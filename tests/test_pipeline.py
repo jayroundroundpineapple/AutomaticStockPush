@@ -336,6 +336,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("2026-11-25", profs[0]["etf_summary"])
         self.assertIn("953,001", profs[0]["etf_summary"])
         self.assertIn("37,788", profs[1]["etf_summary"])
+        self.assertIn("f13_latest", profs[0])
 
     def test_role_translation(self):
         from src.analyzer import _translate_role

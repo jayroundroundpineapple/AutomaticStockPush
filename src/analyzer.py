@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -721,22 +722,126 @@ def _tx_priority(tx: Form4Transaction) -> tuple[int, float]:
     return (0, tx.value_usd)
 
 
+def _parse_13f_holdings(
+    client: SecClient,
+    cik: str,
+    adsh: str,
+    target_ciks_tickers: dict[str, str],
+) -> tuple[dict[str, float], dict[str, float], float]:
+    """Parse 13F-HR informationTable XML for target tickers; returns (shares, values, total_val)."""
+    idx = client.fetch_filing_index_json(cik, adsh)
+    xmls = [
+        i["name"]
+        for i in idx.get("directory", {}).get("item", [])
+        if str(i.get("name") or "").endswith(".xml") and "primary_doc" not in str(i.get("name") or "")
+    ]
+    shares_map = {tk: 0.0 for tk in target_ciks_tickers.values()}
+    vals_map = {tk: 0.0 for tk in target_ciks_tickers.values()}
+    total_val = 0.0
+    for xf in xmls:
+        txt = client.get_text(client.build_archive_url(cik, adsh, xf))
+        if "informationTable" not in txt and "infoTable" not in txt:
+            continue
+        root = ET.fromstring(txt)
+        for it in root:
+            issuer, val, sh, pc = "", 0.0, 0.0, ""
+            for ch in it:
+                tag = ch.tag.split("}")[-1]
+                if tag == "nameOfIssuer":
+                    issuer = (ch.text or "").strip().upper()
+                elif tag == "value":
+                    val = float(ch.text or 0)
+                elif tag == "putCall":
+                    pc = (ch.text or "").strip()
+                elif tag == "shrsOrPrnAmt":
+                    for s in ch:
+                        if s.tag.split("}")[-1] == "sshPrnamt":
+                            sh = float(s.text or 0)
+            total_val += val
+            if pc:
+                continue
+            matched_tk = None
+            for key_kw, tk in target_ciks_tickers.items():
+                if key_kw in issuer:
+                    matched_tk = tk
+                    break
+            if matched_tk:
+                shares_map[matched_tk] += sh
+                vals_map[matched_tk] += val
+    return shares_map, vals_map, total_val
+
+
+def _collect_spotlight_13f(client: SecClient, tickers: list[str]) -> dict[str, list[str]]:
+    """Fetch latest vs previous 13F-HR QoQ holdings across flagship alpha funds."""
+    kw_map = {
+        "NVIDIA": "NVDA",
+        "MICRON": "MU",
+        "SPACE EXPLORATION": "SPCX",
+        "TESLA": "TSLA",
+        "SANDISK": "SNDK",
+    }
+    wanted_kws = {k: v for k, v in kw_map.items() if v in set(tickers)}
+    flagship_funds = [
+        ("0001656456", "Appaloosa(Tepper)"),
+        ("0001135730", "Coatue"),
+        ("0001541617", "Altimeter"),
+        ("0002045724", "SituationalAwareness"),
+    ]
+    out: dict[str, list[str]] = {tk: [] for tk in tickers}
+    for fcik, fname in flagship_funds:
+        try:
+            sub = client.get_submissions(fcik)
+            rec = sub.get("filings", {}).get("recent", {})
+            filings = [
+                (str(dt), str(adsh))
+                for fm, dt, adsh in zip(rec.get("form", []), rec.get("filingDate", []), rec.get("accessionNumber", []))
+                if str(fm).upper() == "13F-HR"
+            ][:2]
+            if not filings:
+                continue
+            latest_dt, latest_adsh = filings[0]
+            s1, v1, t1 = _parse_13f_holdings(client, fcik, latest_adsh, wanted_kws)
+            s0: dict[str, float] = {}
+            if len(filings) > 1:
+                s0, _, _ = _parse_13f_holdings(client, fcik, filings[1][1], wanted_kws)
+
+            for tk in tickers:
+                sh_now = s1.get(tk, 0.0)
+                sh_prev = s0.get(tk, 0.0)
+                if sh_now == 0.0 and sh_prev == 0.0:
+                    continue
+                port_wt = (v1.get(tk, 0.0) / t1 * 100.0) if t1 > 0 else 0.0
+                if sh_prev > 0 and sh_now == 0:
+                    chg_str = f"较上季 **清仓 -100%**（原 `{sh_prev:,.0f}` 股）"
+                elif sh_prev == 0 and sh_now > 0:
+                    chg_str = f"较上季 **新建仓** `{sh_now:,.0f}` 股（占比 `{port_wt:.2f}%`）"
+                else:
+                    pct = (sh_now - sh_prev) / sh_prev * 100.0
+                    chg_str = f"持 `{sh_now:,.0f}` 股（较上季 **{pct:+.1f}%**，占比 `{port_wt:.2f}%`）"
+                out[tk].append(f"{fname}(披露 `{latest_dt}`): {chg_str}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[Spotlight-13F] {fname} error: {exc}", file=sys.stderr)
+    return out
+
+
 def collect_spotlight_profiles(
     client: SecClient,
     tickers: list[str],
     etf_snapshot: dict[str, dict[str, dict[str, Any]]] | None = None,
     ark_trades: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Collect latest real open-market Form 4 (P/S), active 13D/13G, and ETF snapshots for core tickers."""
+    """Collect latest real open-market Form 4 (P/S), recent 90d 13D/13G, latest 13F-HR QoQ, and ETF snapshots."""
     client.load_company_tickers()
     f4_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=180)).isoformat()
-    sc13_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=365)).isoformat()
+    sc13_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=90)).isoformat()
     code_labels = {"P": "二级市场买入", "S": "二级市场卖出"}
     passive_skip = ("VANGUARD", "BLACKROCK", "STATE STREET", "NVIDIA CORP", "MICRON TECHNOLOGY")
 
+    norm_tickers = [t.upper().strip() for t in tickers]
+    f13_map = _collect_spotlight_13f(client, norm_tickers)
+
     profiles: list[dict[str, Any]] = []
-    for raw_tk in tickers:
-        tk = raw_tk.upper().strip()
+    for tk in norm_tickers:
         cik = client.cik_for_ticker(tk)
         company_name = ""
         form4_lines: list[str] = []
@@ -838,6 +943,7 @@ def collect_spotlight_profiles(
                 "company": company_name,
                 "form4_latest": form4_lines,
                 "sc13_latest": sc13_lines,
+                "f13_latest": f13_map.get(tk, []),
                 "etf_summary": etf_summary,
             }
         )
