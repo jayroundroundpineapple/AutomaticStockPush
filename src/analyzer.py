@@ -336,6 +336,7 @@ def run_sec_analysis(
         is_proxy = tk in qqq_proxies
         is_elite = tx.owner_cik in elite_map
         elite_label = elite_map[tx.owner_cik]["name"] if is_elite else ""
+        role_cn = _translate_role(tx.owner_role)
 
         # Ignore routine noise (A=Award, F=Tax withholding, M=Exercise, G=Gift) unless core watchlist non-routine
         if tx.transaction_code == "P" and not tx.is_derivative:
@@ -348,7 +349,7 @@ def run_sec_analysis(
                     source="FORM4",
                     ticker=tk,
                     company=tx.issuer_name,
-                    actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
+                    actor=elite_label or f"{tx.owner_name} ({role_cn})",
                     actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider",
                     summary=(
                         f"买入 **{tx.shares:,.0f} 股** @ ${tx.price:,.2f}（金额 **${tx.value_usd:,.0f}**，"
@@ -378,7 +379,7 @@ def run_sec_analysis(
                             source="FORM4",
                             ticker=tk,
                             company=tx.issuer_name,
-                            actor=f"{tx.owner_name} ({tx.owner_role})",
+                            actor=f"{tx.owner_name} ({role_cn})",
                             actor_tier="insider_10b5_1",
                             summary=(
                                 f"预设10b5-1计划卖出 **{tx.shares:,.0f} 股**（${tx.value_usd:,.0f}，"
@@ -405,7 +406,7 @@ def run_sec_analysis(
                     source="FORM4",
                     ticker=tk,
                     company=tx.issuer_name,
-                    actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
+                    actor=elite_label or f"{tx.owner_name} ({role_cn})",
                     actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider_discretionary",
                     summary=(
                         f"非10b5-1临时卖出 **{tx.shares:,.0f} 股** @ ${tx.price:,.2f}（套现 **${tx.value_usd:,.0f}**，"
@@ -679,6 +680,41 @@ def run_sec_analysis(
     return bundle, new_seen, new_13dg_hist
 
 
+def _translate_role(role: str) -> str:
+    """Translate common SEC Form 4 English officer titles into plain Chinese."""
+    if not role:
+        return "内部人"
+    low = role.lower()
+    mapping = [
+        ("chief accounting officer", "首席会计官"),
+        ("chief financial officer", "首席财务官(CFO)"),
+        ("chief executive officer", "首席执行官(CEO)"),
+        ("chief operating officer", "首席运营官(COO)"),
+        ("chief operations officer", "首席运营官(COO)"),
+        ("chief tech", "技术与产品总裁"),
+        ("general counsel", "法务长/总法律顾问"),
+        ("president real estate", "地产业务执行副总裁"),
+        ("president and coo", "总裁兼首席运营官(COO)"),
+        ("president and ceo", "总裁兼CEO"),
+        ("group pres", "区域总裁"),
+        ("chief development officer", "首席发展官"),
+        ("controller", "财务总监"),
+        ("evp", "执行副总裁"),
+        ("svp", "高级副总裁"),
+        ("vp", "副总裁"),
+        ("director", "董事"),
+    ]
+    matched: list[str] = []
+    for eng, cn in mapping:
+        if eng in low and cn not in matched:
+            matched.append(cn)
+    if "董事" in role and "董事" not in matched:
+        matched.append("董事")
+    if "10%大股东" in role and "10%大股东" not in matched:
+        matched.append("10%大股东")
+    return " / ".join(matched[:2]) if matched else role
+
+
 def _tx_priority(tx: Form4Transaction) -> tuple[int, float]:
     if tx.transaction_code in ("P", "S"):
         return (2 if not tx.is_10b5_1 else 1, tx.value_usd)
@@ -691,11 +727,12 @@ def collect_spotlight_profiles(
     etf_snapshot: dict[str, dict[str, dict[str, Any]]] | None = None,
     ark_trades: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Collect latest Form 4, 13D/13G, and active ETF snapshots (with exact dates) for core focus tickers."""
+    """Collect latest real open-market Form 4 (P/S), active 13D/13G, and ETF snapshots for core tickers."""
     client.load_company_tickers()
     f4_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=180)).isoformat()
     sc13_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=365)).isoformat()
-    code_labels = {"P": "买入", "S": "卖出", "A": "股权授予", "F": "扣税抵股", "M": "期权行权", "G": "赠与/信托"}
+    code_labels = {"P": "二级市场买入", "S": "二级市场卖出"}
+    passive_skip = ("VANGUARD", "BLACKROCK", "STATE STREET", "NVIDIA CORP", "MICRON TECHNOLOGY")
 
     profiles: list[dict[str, Any]] = []
     for raw_tk in tickers:
@@ -726,16 +763,19 @@ def collect_spotlight_profiles(
                         try:
                             xml_text, url = _fetch_xml_for_hit(client, [cik], str(adsh), clean_doc)
                             txs = parse_form4_xml(xml_text, str(adsh), str(fdate), sec_url=url)
-                            if txs:
-                                top_tx = max(txs, key=_tx_priority)
-                                tot_sh = sum(t.shares for t in txs if t.transaction_code == top_tx.transaction_code)
-                                tot_val = sum(t.value_usd for t in txs if t.transaction_code == top_tx.transaction_code)
-                                plan = "10b5-1计划" if top_tx.is_10b5_1 else "非计划"
+                            # Only surface real secondary-market buys/sells (skip tax withholding F, awards A, gifts G, class swaps J)
+                            real_txs = [t for t in txs if t.transaction_code in ("P", "S") and not t.is_derivative]
+                            if real_txs:
+                                top_tx = max(real_txs, key=_tx_priority)
+                                tot_sh = sum(t.shares for t in real_txs if t.transaction_code == top_tx.transaction_code)
+                                tot_val = sum(t.value_usd for t in real_txs if t.transaction_code == top_tx.transaction_code)
+                                plan = "10b5-1预设自动计划" if top_tx.is_10b5_1 else "非计划临时手动"
                                 act = code_labels.get(top_tx.transaction_code, top_tx.transaction_code)
+                                role_cn = _translate_role(top_tx.owner_role)
                                 px_str = f" @ ${top_tx.price:,.2f}" if top_tx.price > 0 else ""
                                 val_str = f"（`${tot_val:,.0f}`）" if tot_val > 0 else ""
                                 form4_lines.append(
-                                    f"交易日 `{top_tx.transaction_date}` ｜ SEC披露 `{fdate}`：{top_tx.owner_name}（{top_tx.owner_role}）"
+                                    f"交易日 `{top_tx.transaction_date}` ｜ SEC披露 `{fdate}`：{top_tx.owner_name}（**{role_cn}**）"
                                     f"**{act}** `{tot_sh:,.0f}` 股{px_str}{val_str}，{plan}，剩余 `{top_tx.shares_after:,.0f}` 股 [原文]({url})"
                                 )
                                 f4_seen += 1
@@ -747,6 +787,8 @@ def collect_spotlight_profiles(
                             parsed = parse_schedule_13_xml(xml_text, str(adsh), str(fdate), fallback_ticker=tk, sec_url=url)
                             if parsed:
                                 who = ", ".join(parsed.reporting_persons[:2]) or f"CIK {parsed.filer_cik}"
+                                if parsed.filer_cik == cik or any(k in who.upper() for k in passive_skip):
+                                    continue
                                 sc13_lines.append(
                                     f"披露日 `{fdate}`：[`{parsed.form_type}`] **{who}** 持股 **{parsed.percent_of_class:.2f}%**（`{parsed.shares_owned:,.0f}` 股） [原文]({url})"
                                 )

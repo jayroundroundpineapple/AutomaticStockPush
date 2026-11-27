@@ -337,6 +337,13 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("953,001", profs[0]["etf_summary"])
         self.assertIn("37,788", profs[1]["etf_summary"])
 
+    def test_role_translation(self):
+        from src.analyzer import _translate_role
+
+        self.assertIn("首席会计官", _translate_role("VP, Chief Accounting Officer"))
+        self.assertIn("法务长", _translate_role("EVP, General Counsel and Secretary"))
+        self.assertEqual(_translate_role("Group Pres, EMEA"), "区域总裁")
+
 
 if __name__ == "__main__":
     unittest.main()
