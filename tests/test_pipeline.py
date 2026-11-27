@@ -363,14 +363,51 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("SEC Form 4 公告", text)
             self.assertNotIn("|---", text)
 
-        # Verify ark_trades alone also triggers LLM path instead of skipping
+        # Verify ark_trades alone also triggers LLM path instead of skipping, and multi-fund ARK aggregation works cleanly
         ark_only = AnalysisBundle(
             generated_at="2026-11-27 11:30:00 CST",
-            ark_trades=[{"etf": "ARKK", "date": "2026-11-25", "ticker": "SPCX", "company": "SpaceX", "direction": "Buy", "shares": 1000, "etf_percent": 0.1}],
+            ark_trades=[
+                {"etf": "ARKK", "date": "2026-11-25", "ticker": "ANT", "company": "Anthropic", "direction": "Buy", "shares": 2000, "etf_percent": 0.2},
+                {"etf": "ARKW", "date": "2026-11-25", "ticker": "ANT", "company": "Anthropic", "direction": "Buy", "shares": 1000, "etf_percent": 0.1},
+            ],
         )
+        raw_ark_md, ark_engine = summarize_with_fallback(ark_only, enable_llm=False)
+        self.assertEqual(ark_engine, "template")
+        self.assertIn("2只ETF齐买", raw_ark_md)
+        self.assertIn("3,000", raw_ark_md)
+
         with patch("src.llm_summarizer._call_gemini", return_value="> 摘要引擎：`Gemini`\n\nARKK 买入 SPCX"):
             text, engine = summarize_with_fallback(ark_only, gemini_key="g", deepseek_key="d")
             self.assertEqual(engine, "gemini")
+
+    def test_13d_amendment_exit_and_specialist_ranking(self):
+        cfg = {
+            "watchlist": {"core_tickers": [], "qqq_proxy_components": []},
+            "elite_ciks": [],
+            "passive_giant_keywords": ["VANGUARD"],
+            "thresholds": {"min_insider_buy_usd": 50000, "etf_consensus_min_funds": 2},
+        }
+        client = FakeSecClient()
+        exit_13da = SAMPLE_13D.replace("<issuerCIK>0002023554</issuerCIK>", "<issuerCIK>0009991111</issuerCIK>") \
+            .replace("<issuerName>Sandisk Corp</issuerName>", "<issuerName>Exit Corp</issuerName>") \
+            .replace("<submissionType>SCHEDULE 13D</submissionType>", "<submissionType>SCHEDULE 13D/A</submissionType>") \
+            .replace("<percentOfClass>6.4</percentOfClass>", "<percentOfClass>3.82</percentOfClass>")
+        spec_13g = SAMPLE_13G.replace("<issuerCik>0001181412</issuerCik>", "<issuerCik>0009992222</issuerCik>") \
+            .replace("<issuerName>SPACE EXPLORATION TECHNOLOGIES CORP</issuerName>", "<issuerName>BioTech Corp</issuerName>") \
+            .replace("Altimeter Capital Management, LP", "OrbiMed Advisors LLC")
+
+        with patch.object(client, "search_efts", side_effect=[
+            [
+                {"_id": "0001111111-26-000001:primary_doc.xml", "_source": {"ciks": ["0001111111"], "form": "SCHEDULE 13D/A", "file_date": "2026-11-25"}},
+                {"_id": "0002222222-26-000001:primary_doc.xml", "_source": {"ciks": ["0002222222"], "form": "SCHEDULE 13G/A", "file_date": "2026-11-25"}},
+            ],
+            [],
+        ]), patch.object(client, "get_text", side_effect=[exit_13da, spec_13g]):
+            bundle, _, _ = run_sec_analysis(client, cfg, set(), {}, [], [], days_back=2, mode="daily")
+            self.assertEqual(len(bundle.risk_signals), 1)
+            self.assertEqual(bundle.risk_signals[0].action_label, "跌破5%撤退")
+            self.assertEqual(len(bundle.opportunity_signals), 1)
+            self.assertGreaterEqual(bundle.opportunity_signals[0].score, 90)
 
     def test_merger_13d_filter(self):
         from src.analyzer import _is_merger_or_structural_13d

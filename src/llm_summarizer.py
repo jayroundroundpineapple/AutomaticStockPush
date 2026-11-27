@@ -205,7 +205,7 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
     if bundle.etf_deltas:
         lines.append("### 📈 6. 主动管理 ETF 持仓股数变化（T vs T-1 对比）")
-        for d in bundle.etf_deltas[:8]:
+        for d in bundle.etf_deltas[:10]:
             arrow = "🟢 [加仓]" if d.delta_shares > 0 else "🔴 [减仓]"
             if d.action == "NEW":
                 arrow = "🆕 [新建仓]"
@@ -214,15 +214,37 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
             lines.append(f"- {arrow} **主动ETF {d.etf}** → **{_display_ticker(d.ticker, d.company)}**")
             lines.append(f"  - 📅 **调仓日期**：`{d.date or '最新交易日'}` ｜ 📦 **变动**：`{d.delta_shares:+,.0f} 股`（约 `${abs(d.est_flow_usd):,.0f}`，权重 `{d.weight_curr:.2f}%`）")
         lines.append("")
-    elif bundle.ark_trades:
-        lines.append("### 📈 6. 主动管理 ETF 最新官方交易日志（ARK 公开披露）")
-        for t in bundle.ark_trades[:8]:
-            is_buy = str(t.get("direction", "")).lower() == "buy"
-            badge = "🟢 [买入 · 主动ETF]" if is_buy else "🔴 [卖出 · 主动ETF]"
-            tk = str(t.get("ticker") or "")
-            co = str(t.get("company") or "")
-            lines.append(f"- {badge} **{t.get('etf')}** → **{_display_ticker(tk, co)}**")
-            lines.append(f"  - 📅 **交易日期**：`{t.get('date') or '最近交易日'}` ｜ 📦 **变动**：`{float(t.get('shares') or 0):,.0f} 股`（占基金 `{float(t.get('etf_percent') or 0):.2f}%`）")
+
+    if bundle.ark_trades:
+        latest_ark_dt = max((str(t.get("date") or "") for t in bundle.ark_trades), default="")
+        recent_trades = [t for t in bundle.ark_trades if str(t.get("date") or "") == latest_ark_dt] if latest_ark_dt else list(bundle.ark_trades)
+        grouped_ark: dict[tuple[str, str], dict[str, object]] = {}
+        for t in recent_trades:
+            tk = str(t.get("ticker") or "").upper()
+            direction = str(t.get("direction") or "").strip().title() or "Buy"
+            key = (direction, tk)
+            bucket = grouped_ark.setdefault(
+                key,
+                {"ticker": tk, "company": str(t.get("company") or ""), "direction": direction, "total_shares": 0.0, "funds": []},
+            )
+            sh = float(t.get("shares") or 0.0)
+            bucket["total_shares"] = float(bucket["total_shares"]) + sh
+            funds_list: list[tuple[str, float, float]] = bucket["funds"]  # type: ignore[assignment]
+            funds_list.append((str(t.get("etf") or ""), sh, float(t.get("etf_percent") or 0.0)))
+
+        grouped_rows = sorted(
+            grouped_ark.values(),
+            key=lambda r: (1 if r["direction"] == "Buy" else 0, len(r["funds"]), float(r["total_shares"])),  # type: ignore[arg-type]
+            reverse=True,
+        )
+        lines.append(f"### 📈 主动管理 ETF 最新官方交易汇总（ARK 全基金 · `{latest_ark_dt or '最近交易日'}`）")
+        for r in grouped_rows[:20]:
+            is_buy = r["direction"] == "Buy"
+            funds_list = r["funds"]  # type: ignore[assignment]
+            n_funds = len(funds_list)
+            badge = f"🟢 [买入 · {n_funds}只ETF齐买]" if (is_buy and n_funds >= 2) else ("🟢 [买入 · 主动ETF]" if is_buy else f"🔴 [卖出 · {n_funds}只ETF]")
+            detail = " / ".join(f"{f} `{s:,.0f}`股({w:.2f}%)" for f, s, w in funds_list)
+            lines.append(f"- {badge} **{_display_ticker(str(r['ticker']), str(r['company']))}** ｜ 合计 **`{float(r['total_shares']):,.0f}` 股**（{detail}）")
         lines.append("")
 
     lines.append("---")
@@ -249,9 +271,9 @@ def _build_llm_prompt(raw_digest: str) -> str:
         "     - 每只标的一定要写出**最新 Form 4 买卖（精确交易日与披露日）+ 最新 Form 144 拟减持（若有，注明是否10b5-1）+ 最新 13D/13G（若有）+ 最新 13F 对冲基金增减仓（标明披露日及较上季变化%）+ 最新 ARK 持仓/调仓**；\n"
         "     - **每只下方必须紧跟一句 `🧭 买方定性`**：说明内部稳不稳、是不是真看空信号、机构和内部人是否出现分歧、当前应该如何应对（如分批观察还是短线谨慎）。\n"
         "   - **🔥 二、 全市场板块怎么挑着看（避雷样本 vs 真正机会线索）**：\n"
-        "     - **🔴 重点避雷样本（最多 Top 3）**：如多人同日非计划协同清仓或高层大比例临时套现（写出人物中文职务、交易日/披露日、套现金额与减持占比，并点评为什么危险），附 `[原文](url)`。\n"
-        "     - **🟢 值得留意的机会线索（最多 Top 3）**：帮用户挑出真正有专业机构背景的信号（如知名医疗/科技垂直基金举牌），如果某几只只是老股东例行微调可直接一笔带过提醒“参考价值弱，勿盲目跟风”，附 `[原文](url)`。\n"
-        "   - **📈 三、 主动 ETF（ARK）今日主线动向**：列出最新交易日加减仓明细，并用一句话总结资金正在“卖什么旧板块、买什么新主线”。\n"
+        "     - **🔴 重点避雷样本（最多 Top 3）**：如多人同日非计划协同清仓（列出主要高管中文职务与清仓/减持比例，如 100%清仓）或高层大比例临时套现（写出人物中文职务、交易日/披露日、套现金额与减持占比，并点评为什么危险），附 `[原文](url)`。\n"
+        "     - **🟢 值得留意的机会线索（最多 Top 3）**：**必须优先挑选有顶级专业/垂直基金背书的信号（板块 2 的多方共识如 OrbiMed 奥博资本、RA Capital，或真正首次新进 13D 举牌）**，不要让老股东例行 `13D/A` 控盘微调霸占前排（老股东微调统一一句话带过提醒勿盲目跟风即可），附 `[原文](url)`。\n"
+        "   - **📈 三、 主动 ETF（ARK）今日主线动向**：**必须覆盖全部 ARK 基金（ARKK/ARKW/ARKQ/ARKG/ARKF/ARKX）的汇总买卖明细**（例如多只基金齐买同一标的一定要写出合计股数与涉及哪几只基金，同时列出主要卖出方向），并用一句话总结资金正在“卖什么旧板块、买什么新主线”。\n"
         "   - **🧭 四、 结尾买方行动总结（必须完整保留在最后）**：用 4～5 条极简要点收尾，给 `NVDA`、`MU`、`SPCX`、`SNDK` 以及今日全市场风险/机会各下一句明确操作定调。\n"
         "5. 严格忠于原始数据中的数字、日期和 URL，**绝不编造任何未给出的数字或链接**；控制总字数在 **1500～2300 中文字**，确保完整收尾不被截断。\n"
     )

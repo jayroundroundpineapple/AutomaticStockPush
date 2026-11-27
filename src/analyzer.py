@@ -56,9 +56,30 @@ class AnalysisBundle:
     stats: dict[str, int] = field(default_factory=dict)
 
 
+SPECIALIST_FUND_KEYWORDS: tuple[str, ...] = (
+    "ORBIMED",
+    "RA CAPITAL",
+    "BAKER BROS",
+    "PERCEPTIVE",
+    "CORMORANT",
+    "DEERFIELD",
+    "BVF PARTNERS",
+    "TANG CAPITAL",
+    "FARALLON",
+    "COATUE",
+    "ALTIMETER",
+    "TIGER GLOBAL",
+)
+
+
 def _is_passive_giant(names: list[str], passive_keywords: list[str]) -> bool:
     joined = " ".join(names).upper()
     return any(kw.upper() in joined for kw in passive_keywords)
+
+
+def _is_specialist_fund(names: list[str]) -> bool:
+    joined = " ".join(names).upper()
+    return any(kw in joined for kw in SPECIALIST_FUND_KEYWORDS)
 
 
 def _is_merger_or_structural_13d(purpose_text: str) -> bool:
@@ -539,30 +560,36 @@ def run_sec_analysis(
 
     for tk, owners_map in sell_clusters.items():
         if len(owners_map) >= 3 and tk not in watched_all:
-            txs = list(owners_map.values())
+            txs = sorted(owners_map.values(), key=lambda t: t.value_usd, reverse=True)
             tot_val = sum(t.value_usd for t in txs)
             if tot_val >= 2_000_000:
                 latest_tx_dt = max((t.transaction_date for t in txs if t.transaction_date), default="")
                 latest_file_dt = max((t.filing_date for t in txs if t.filing_date), default="")
-                sig = SmartSignal(
-                    signal_type="RISK",
-                    source="CLUSTER_SELL",
-                    ticker=tk,
-                    company=txs[0].issuer_name,
-                    actor=f"{len(txs)} 位高管非计划协同套现",
-                    actor_tier="cluster_sell",
-                    summary=f"非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}**",
-                    event_date=latest_tx_dt,
-                    filing_date=latest_file_dt,
-                    action_label="集群卖出",
-                    source_label="SEC Form 4 集群",
-                    value_usd=tot_val,
-                    is_watchlist=False,
-                    sec_url=txs[0].sec_url,
-                    score=88,
+                detail_parts: list[str] = []
+                for t in txs[:4]:
+                    r_cn = _translate_role(t.owner_role)
+                    pct_txt = "100%清仓" if t.shares_after <= 0 else f"减-{t.pct_of_position:.0f}%"
+                    detail_parts.append(f"{t.owner_name}({r_cn}, {pct_txt}, ${t.value_usd:,.0f})")
+                bundle.risk_signals.append(
+                    SmartSignal(
+                        signal_type="RISK",
+                        source="CLUSTER_SELL",
+                        ticker=tk,
+                        company=txs[0].issuer_name,
+                        actor=f"{len(txs)} 位高管非计划协同套现",
+                        actor_tier="cluster_sell",
+                        summary=f"非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}** ｜ 明细：{'；'.join(detail_parts)}",
+                        event_date=latest_tx_dt,
+                        filing_date=latest_file_dt,
+                        action_label="集群卖出",
+                        source_label="SEC Form 4 集群",
+                        value_usd=tot_val,
+                        is_watchlist=False,
+                        sec_url=txs[0].sec_url,
+                        score=92,
+                    )
                 )
-                bundle.risk_signals.append(sig)
-                bundle.non_watchlist_consensus.append(sig)
+                bundle.non_watchlist_consensus.append(bundle.risk_signals[-1])
 
     # Process Schedule 13D / 13G filings
     sc13_by_ticker: dict[str, list[Schedule13Filing]] = defaultdict(list)
@@ -584,8 +611,14 @@ def run_sec_analysis(
             "date": f13.filing_date,
         }
 
+        is_amend = "/A" in f13.form_type.upper()
+        is_specialist = _is_specialist_fund(f13.reporting_persons)
+
         if prev is None:
-            action_lbl = "首次举牌" if is_13d else "首次披露"
+            if is_amend:
+                action_lbl = "持仓修订/重申" if is_13d else "大股东修订"
+            else:
+                action_lbl = "首次举牌" if is_13d else "首次披露"
             change_str = f"持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         elif delta_pct >= 0.5:
             action_lbl = "增持"
@@ -598,17 +631,29 @@ def run_sec_analysis(
             change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
 
         # Skip passive giant 13Gs, minor 13Gs, and pure M&A/SPAC share-exchange 13Ds for unknown filers
-        if not is_13d and not is_elite and not is_watched and abs(delta_pct) < 1.5 and f13.percent_of_class < 5.0:
+        if not is_13d and not is_elite and not is_specialist and not is_watched and abs(delta_pct) < 1.5 and f13.percent_of_class < 5.0:
             continue
-        if is_13d and not is_elite and not is_watched and _is_merger_or_structural_13d(f13.purpose_text):
+        if is_13d and not is_elite and not is_specialist and not is_watched and _is_merger_or_structural_13d(f13.purpose_text):
             continue
 
         actor_name = elite_map[f13.filer_cik]["name"] if is_elite else ", ".join(f13.reporting_persons[:2])
-        is_exit = f13.percent_of_class < 5.0 and prev is not None
+        # Any <5% stake in a /A amendment (even without prior run cache) is an exit below the 5% threshold
+        is_exit = f13.percent_of_class < 5.0 and (prev is not None or is_amend)
         if is_exit:
             action_lbl = "跌破5%撤退"
         sig_type = "RISK" if (is_exit or delta_pct <= -1.0) else "OPPORTUNITY"
         purpose_snippet = f" ｜ 声明意图: {f13.purpose_text[:140]}..." if f13.purpose_text else ""
+
+        if is_13d and (is_elite or is_specialist):
+            sig_score = 98
+        elif is_specialist or is_elite:
+            sig_score = 93
+        elif is_13d and not is_amend:
+            sig_score = 90
+        elif is_13d:
+            sig_score = 62 if prev is None and delta_pct >= 0 else 70
+        else:
+            sig_score = 60
 
         sig = SmartSignal(
             signal_type=sig_type,
@@ -616,7 +661,7 @@ def run_sec_analysis(
             ticker=tk,
             company=f13.issuer_name,
             actor=actor_name or f"CIK {f13.filer_cik}",
-            actor_tier=elite_map[f13.filer_cik]["tier"] if is_elite else ("activist_13d" if is_13d else "holder_13g"),
+            actor_tier=elite_map[f13.filer_cik]["tier"] if is_elite else ("specialist_fund" if is_specialist else ("activist_13d" if is_13d else "holder_13g")),
             summary=f"[`{f13.form_type}`] {change_str}{purpose_snippet}",
             event_date=f13.filing_date,
             filing_date=f13.filing_date,
@@ -625,37 +670,41 @@ def run_sec_analysis(
             delta_pct=delta_pct,
             is_watchlist=is_watched,
             sec_url=f13.sec_url,
-            score=98 if (is_13d and is_elite) else (88 if is_13d else (85 if is_elite else 65)),
+            score=sig_score,
         )
         if is_watched:
             bundle.watchlist_signals.append(sig)
         if sig_type == "OPPORTUNITY":
             bundle.opportunity_signals.append(sig)
+            sc13_by_ticker[tk].append(f13)
         else:
             bundle.risk_signals.append(sig)
-        sc13_by_ticker[tk].append(f13)
 
-    # Non-Watchlist 13D/13G Multi-Filer Consensus
+    # Non-Watchlist 13D/13G Multi-Filer Consensus (opportunities >=5% only)
     for tk, flist in sc13_by_ticker.items():
         distinct_filers = {f.filer_cik for f in flist}
         if len(distinct_filers) >= 2 and tk not in watched_all:
-            actors = ", ".join({", ".join(f.reporting_persons[:1]) for f in flist})
+            actor_pcts = [
+                f"{', '.join(f.reporting_persons[:1]) or f.filer_cik}({f.percent_of_class:.2f}%)"
+                for f in flist
+            ]
+            has_top_fund = any(f.filer_cik in elite_map or _is_specialist_fund(f.reporting_persons) for f in flist)
             bundle.non_watchlist_consensus.append(
                 SmartSignal(
                     signal_type="CONSENSUS",
                     source="SC13_CONSENSUS",
                     ticker=tk,
                     company=flist[0].issuer_name,
-                    actor=f"{len(distinct_filers)} 家大股东（{actors}）",
-                    actor_tier="multi_13dg",
-                    summary=f"密集披露 5%+ 权益变动",
+                    actor=f"{len(distinct_filers)} 家大股东同步（{'，'.join(actor_pcts[:3])}）",
+                    actor_tier="multi_13dg_specialist" if has_top_fund else "multi_13dg",
+                    summary=f"密集披露 5%+ 权益举牌：{' ； '.join(actor_pcts)}",
                     event_date=flist[0].filing_date,
                     filing_date=flist[0].filing_date,
-                    action_label="多方同步举牌",
+                    action_label="顶级基金共振举牌" if has_top_fund else "多方同步举牌",
                     source_label="SEC 13D/13G 多方同步",
                     is_watchlist=False,
                     sec_url=flist[0].sec_url,
-                    score=92,
+                    score=96 if has_top_fund else 90,
                 )
             )
 
