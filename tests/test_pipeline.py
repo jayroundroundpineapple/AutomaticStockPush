@@ -303,7 +303,17 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("默认模板兜底", text)
             self.assertIn("NVDA", text)
             self.assertIn("英伟达", text)
+            self.assertIn("SEC Form 4 公告", text)
             self.assertNotIn("|---", text)
+
+        # Verify ark_trades alone also triggers LLM path instead of skipping
+        ark_only = AnalysisBundle(
+            generated_at="2026-11-27 11:30:00 CST",
+            ark_trades=[{"etf": "ARKK", "date": "2026-11-25", "ticker": "SPCX", "company": "SpaceX", "direction": "Buy", "shares": 1000, "etf_percent": 0.1}],
+        )
+        with patch("src.llm_summarizer._call_gemini", return_value="> 摘要引擎：`Gemini`\n\nARKK 买入 SPCX"):
+            text, engine = summarize_with_fallback(ark_only, gemini_key="g", deepseek_key="d")
+            self.assertEqual(engine, "gemini")
 
     def test_merger_13d_filter(self):
         from src.analyzer import _is_merger_or_structural_13d

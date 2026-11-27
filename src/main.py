@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="Do not send PushPlus notification")
     ap.add_argument("--no-save-state", action="store_true", help="Do not overwrite state files")
     ap.add_argument("--no-llm", action="store_true", help="Force deterministic Markdown template")
+    ap.add_argument("--ignore-seen", action="store_true", help="Rescan filings ignoring seen_accessions cache")
     args = ap.parse_args(argv)
 
     cfg = _load_json(CONFIG_PATH, {})
@@ -68,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     client = SecClient(user_agent=user_agent)
 
     seen_list: list[str] = _load_json(SEEN_PATH, [])
-    seen_set = set(seen_list)
+    seen_set = set() if args.ignore_seen else set(seen_list)
     hist_13dg: dict[str, dict[str, Any]] = _load_json(HIST_13DG_PATH, {})
     etf_prev_blob: dict[str, Any] = _load_json(ETF_PREV_PATH, {})
     etf_prev_snap = etf_prev_blob.get("holdings", {})

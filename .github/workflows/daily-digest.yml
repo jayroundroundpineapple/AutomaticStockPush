@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       lookback_days:
-        description: "回溯天数（默认 2 天）"
+        description: "回溯天数（默认 3 天）"
         required: false
-        default: "2"
+        default: "3"
+      force_rescan:
+        description: "强制忽略去重重新扫描（手动测试建议选 true）"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -35,7 +40,11 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.lookback_days || '2' }}"
-          python src/main.py --mode daily --lookback-days "$DAYS"
+          EXTRA=""
+          if [ "${{ github.event.inputs.force_rescan }}" = "true" ]; then
+            EXTRA="--ignore-seen"
+          fi
+          python src/main.py --mode daily --lookback-days "$DAYS" $EXTRA
 
       - name: 输出报告到 Actions Summary
         if: always()

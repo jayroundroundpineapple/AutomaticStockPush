@@ -27,6 +27,10 @@ class SmartSignal:
     actor: str
     actor_tier: str
     summary: str
+    event_date: str = ""
+    filing_date: str = ""
+    action_label: str = ""
+    source_label: str = ""
     value_usd: float = 0.0
     delta_pct: float = 0.0
     is_watchlist: bool = False
@@ -37,6 +41,7 @@ class SmartSignal:
 @dataclass
 class AnalysisBundle:
     generated_at: str
+    lookback_window: str = ""
     watchlist_signals: list[SmartSignal] = field(default_factory=list)
     non_watchlist_consensus: list[SmartSignal] = field(default_factory=list)
     opportunity_signals: list[SmartSignal] = field(default_factory=list)
@@ -177,6 +182,7 @@ def run_sec_analysis(
 ) -> tuple[AnalysisBundle, set[str], dict[str, dict[str, Any]]]:
     """Execute full SEC + ETF collection, 4-layer filtering, and signal classification."""
     now_str = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S CST")
+    end_date = datetime.now(timezone.utc).date().isoformat()
     cutoff_date = (datetime.now(timezone.utc).date() - timedelta(days=days_back)).isoformat()
 
     wl_cfg = cfg["watchlist"]
@@ -200,6 +206,7 @@ def run_sec_analysis(
 
     bundle = AnalysisBundle(
         generated_at=now_str,
+        lookback_window=f"{cutoff_date} ~ {end_date}",
         etf_deltas=etf_deltas,
         ark_trades=ark_trades,
     )
@@ -256,7 +263,11 @@ def run_sec_analysis(
                         company=meta["name"],
                         actor=meta["name"],
                         actor_tier=meta["tier"],
-                        summary=f"顶级机构 **{meta['name']}** 提交了最新 `{item['form']}` 季度持仓报告（披露日 {item['file_date']}）",
+                        summary=f"顶级机构 **{meta['name']}** 提交了最新 `{item['form']}` 季度持仓报告",
+                        event_date=item["file_date"],
+                        filing_date=item["file_date"],
+                        action_label="季报更新",
+                        source_label="SEC 13F-HR 季报",
                         sec_url=url,
                         score=80,
                     )
@@ -339,9 +350,13 @@ def run_sec_analysis(
                     actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
                     actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider",
                     summary=(
-                        f"二级市场买入 `{tk}` **{tx.shares:,.0f} 股**（均价 ${tx.price:,.2f}，金额 **${tx.value_usd:,.0f}**，"
-                        f"占其持股变动 **+{tx.pct_of_position:.1f}%**，{plan_note}）"
+                        f"买入 **{tx.shares:,.0f} 股** @ ${tx.price:,.2f}（金额 **${tx.value_usd:,.0f}**，"
+                        f"持仓变动 **+{tx.pct_of_position:.1f}%**，交易后持 `{tx.shares_after:,.0f}` 股，{plan_note}）"
                     ),
+                    event_date=tx.transaction_date,
+                    filing_date=tx.filing_date,
+                    action_label="买入",
+                    source_label="SEC Form 4 公告",
                     value_usd=tx.value_usd,
                     delta_pct=tx.pct_of_position,
                     is_watchlist=(is_core or is_proxy),
@@ -365,9 +380,13 @@ def run_sec_analysis(
                             actor=f"{tx.owner_name} ({tx.owner_role})",
                             actor_tier="insider_10b5_1",
                             summary=(
-                                f"[预设10b5-1计划减持·常规资讯] 卖出 `{tk}` **{tx.shares:,.0f} 股**（${tx.value_usd:,.0f}，"
-                                f"占其持股 -{tx.pct_of_position:.1f}%）"
+                                f"预设10b5-1计划卖出 **{tx.shares:,.0f} 股**（${tx.value_usd:,.0f}，"
+                                f"持仓变动 -{tx.pct_of_position:.1f}%，交易后持 `{tx.shares_after:,.0f}` 股）"
                             ),
+                            event_date=tx.transaction_date,
+                            filing_date=tx.filing_date,
+                            action_label="计划减持",
+                            source_label="SEC Form 4 公告",
                             value_usd=tx.value_usd,
                             delta_pct=-tx.pct_of_position,
                             is_watchlist=True,
@@ -388,9 +407,13 @@ def run_sec_analysis(
                     actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
                     actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider_discretionary",
                     summary=(
-                        f"⚠️ **非10b5-1临时手动减持** `{tk}` **{tx.shares:,.0f} 股**（均价 ${tx.price:,.2f}，套现 **${tx.value_usd:,.0f}**，"
-                        f"占其个人持股 **-{tx.pct_of_position:.1f}%**）"
+                        f"非10b5-1临时卖出 **{tx.shares:,.0f} 股** @ ${tx.price:,.2f}（套现 **${tx.value_usd:,.0f}**，"
+                        f"占其个人持股 **-{tx.pct_of_position:.1f}%**，剩余 `{tx.shares_after:,.0f}` 股）"
                     ),
+                    event_date=tx.transaction_date,
+                    filing_date=tx.filing_date,
+                    action_label="非计划卖出",
+                    source_label="SEC Form 4 公告",
                     value_usd=tx.value_usd,
                     delta_pct=-tx.pct_of_position,
                     is_watchlist=(is_core or is_proxy),
@@ -410,16 +433,20 @@ def run_sec_analysis(
             if tot_val < 200_000 and tk not in watched_all:
                 continue
             names = ", ".join(t.owner_name for t in txs[:4])
+            latest_tx_dt = max((t.transaction_date for t in txs if t.transaction_date), default="")
+            latest_file_dt = max((t.filing_date for t in txs if t.filing_date), default="")
             sig = SmartSignal(
                 signal_type="CONSENSUS",
                 source="CLUSTER_BUY",
                 ticker=tk,
                 company=txs[0].issuer_name,
-                actor=f"{len(txs)} 位高管/董事集群买入",
+                actor=f"{len(txs)} 位高管/董事（{names}）",
                 actor_tier="cluster_buy",
-                summary=(
-                    f"🔥 **内部人集群买入**：{len(txs)} 位高管（{names}）同步在二级市场买入 `{tk}`，合计 **${tot_val:,.0f}**"
-                ),
+                summary=f"同步在二级市场买入，合计 **${tot_val:,.0f}**",
+                event_date=latest_tx_dt,
+                filing_date=latest_file_dt,
+                action_label="集群买入",
+                source_label="SEC Form 4 集群",
                 value_usd=tot_val,
                 is_watchlist=(tk in watched_all),
                 sec_url=txs[0].sec_url,
@@ -434,16 +461,20 @@ def run_sec_analysis(
             txs = list(owners_map.values())
             tot_val = sum(t.value_usd for t in txs)
             if tot_val >= 2_000_000:
+                latest_tx_dt = max((t.transaction_date for t in txs if t.transaction_date), default="")
+                latest_file_dt = max((t.filing_date for t in txs if t.filing_date), default="")
                 sig = SmartSignal(
                     signal_type="RISK",
                     source="CLUSTER_SELL",
                     ticker=tk,
                     company=txs[0].issuer_name,
-                    actor=f"{len(txs)} 位高管集群非计划减持",
+                    actor=f"{len(txs)} 位高管非计划协同套现",
                     actor_tier="cluster_sell",
-                    summary=(
-                        f"🚨 **多人临时协同套现**：{len(txs)} 位高管非 10b5-1 卖出 `{tk}`，合计 **${tot_val:,.0f}**"
-                    ),
+                    summary=f"非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}**",
+                    event_date=latest_tx_dt,
+                    filing_date=latest_file_dt,
+                    action_label="集群卖出",
+                    source_label="SEC Form 4 集群",
                     value_usd=tot_val,
                     is_watchlist=False,
                     sec_url=txs[0].sec_url,
@@ -473,13 +504,17 @@ def run_sec_analysis(
         }
 
         if prev is None:
-            change_str = f"首次/最新披露持股 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+            action_lbl = "首次举牌" if is_13d else "首次披露"
+            change_str = f"持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         elif delta_pct >= 0.5:
-            change_str = f"增持 **+{delta_pct:.2f}%** → 持股 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+            action_lbl = "增持"
+            change_str = f"增持 **+{delta_pct:.2f}%** → 持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         elif delta_pct <= -0.5:
-            change_str = f"减持 **{delta_pct:.2f}%** → 降至 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+            action_lbl = "减持"
+            change_str = f"减持 **{delta_pct:.2f}%** → 降至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         else:
-            change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+            action_lbl = "微调"
+            change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
 
         # Skip passive giant 13Gs, minor 13Gs, and pure M&A/SPAC share-exchange 13Ds for unknown filers
         if not is_13d and not is_elite and not is_watched and abs(delta_pct) < 1.5 and f13.percent_of_class < 5.0:
@@ -489,8 +524,10 @@ def run_sec_analysis(
 
         actor_name = elite_map[f13.filer_cik]["name"] if is_elite else ", ".join(f13.reporting_persons[:2])
         is_exit = f13.percent_of_class < 5.0 and prev is not None
+        if is_exit:
+            action_lbl = "跌破5%撤退"
         sig_type = "RISK" if (is_exit or delta_pct <= -1.0) else "OPPORTUNITY"
-        purpose_snippet = f" | 意图: {f13.purpose_text[:120]}..." if f13.purpose_text else ""
+        purpose_snippet = f" ｜ 声明意图: {f13.purpose_text[:140]}..." if f13.purpose_text else ""
 
         sig = SmartSignal(
             signal_type=sig_type,
@@ -500,6 +537,10 @@ def run_sec_analysis(
             actor=actor_name or f"CIK {f13.filer_cik}",
             actor_tier=elite_map[f13.filer_cik]["tier"] if is_elite else ("activist_13d" if is_13d else "holder_13g"),
             summary=f"[`{f13.form_type}`] {change_str}{purpose_snippet}",
+            event_date=f13.filing_date,
+            filing_date=f13.filing_date,
+            action_label=action_lbl,
+            source_label="SEC 13D 举牌" if is_13d else "SEC 13G 大股东",
             delta_pct=delta_pct,
             is_watchlist=is_watched,
             sec_url=f13.sec_url,
@@ -524,9 +565,13 @@ def run_sec_analysis(
                     source="SC13_CONSENSUS",
                     ticker=tk,
                     company=flist[0].issuer_name,
-                    actor=f"{len(distinct_filers)} 家大股东同步披露",
+                    actor=f"{len(distinct_filers)} 家大股东（{actors}）",
                     actor_tier="multi_13dg",
-                    summary=f"多家大股东（{actors}）密集披露 `{tk}` 5%+ 权益变动",
+                    summary=f"密集披露 5%+ 权益变动",
+                    event_date=flist[0].filing_date,
+                    filing_date=flist[0].filing_date,
+                    action_label="多方同步举牌",
+                    source_label="SEC 13D/13G 多方同步",
                     is_watchlist=False,
                     sec_url=flist[0].sec_url,
                     score=92,
@@ -552,7 +597,11 @@ def run_sec_analysis(
                     company=d.company,
                     actor=f"主动ETF {d.etf}",
                     actor_tier="active_etf",
-                    summary=f"{d.etf} {verb} `{d.ticker}` **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）",
+                    summary=f"{verb} **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）",
+                    event_date=d.date,
+                    filing_date=d.date,
+                    action_label=verb,
+                    source_label=f"主动管理 ETF ({d.etf})",
                     value_usd=abs(d.est_flow_usd),
                     is_watchlist=True,
                     score=78,
@@ -569,9 +618,13 @@ def run_sec_analysis(
                 source="ETF_CONSENSUS",
                 ticker=tk,
                 company=dlist[0].company,
-                actor=f"{len({d.etf for d in dlist})} 只主动ETF同步加仓 ({funds_str})",
+                actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"多只主动基金（{funds_str}）同日净买入 `{tk}` 合计约 **${tot_flow:,.0f}**",
+                summary=f"同日净买入合计约 **${tot_flow:,.0f}**",
+                event_date=dlist[0].date,
+                filing_date=dlist[0].date,
+                action_label="多ETF同步买入",
+                source_label="主动管理 ETF 共振",
                 value_usd=tot_flow,
                 is_watchlist=(tk in watched_all),
                 score=86,
@@ -589,9 +642,13 @@ def run_sec_analysis(
                 source="ETF_CONSENSUS",
                 ticker=tk,
                 company=dlist[0].company,
-                actor=f"{len({d.etf for d in dlist})} 只主动ETF同步减仓 ({funds_str})",
+                actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"多只主动基金（{funds_str}）同日净卖出 `{tk}` 合计约 **${tot_flow:,.0f}**",
+                summary=f"同日净卖出合计约 **${tot_flow:,.0f}**",
+                event_date=dlist[0].date,
+                filing_date=dlist[0].date,
+                action_label="多ETF同步卖出",
+                source_label="主动管理 ETF 共振",
                 value_usd=tot_flow,
                 is_watchlist=(tk in watched_all),
                 score=82,
