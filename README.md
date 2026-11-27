@@ -25,11 +25,15 @@
 > ⚠️ 本仓库为公开仓库，**严禁将任何 Token / API Key 硬编码提交到代码中**。
 
 1. 打开你的 GitHub 仓库页面：**Settings → Secrets and variables → Actions → New repository secret**。
-2. 添加以下 **3 个 Secrets**：
+2. 添加以下 **4 个 Secrets**：
    * `PUSHPLUS_TOKEN`：你的 PushPlus 微信推送 Token
    * `GEMINI_API_KEY`：你的 Google Gemini API Key（首选摘要引擎）
    * `DEEPSEEK_API_KEY`：你的 DeepSeek API Key（备选降级引擎）
-3. 前往仓库 **Actions** 页面，确认开启 Workflows，可先手动点击 **`daily-digest` → Run workflow** 测试一次完整推送。
+   * `TIINGO_API_KEY`：你的 Tiingo 免费行情 API Key（用于 `QQQ & VOO` 回撤定投监控，注册网址 `https://www.tiingo.com`）
+3. 前往仓库 **Actions** 页面，确认开启 Workflows：
+   * **`daily-digest`**：北京时间周二～周六 09:30 发送聪明钱早报
+   * **`intraday-alert`**：美股盘中/盘后每 20 分钟扫高优异动
+   * **`dca-monitor`**：北京时间周二～周六 08:30 检查 `QQQ / VOO` 回撤定投触发线，每周一 08:30 发送周度定投体温计
 
 ---
 

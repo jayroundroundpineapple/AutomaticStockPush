@@ -1,0 +1,31 @@
+{
+  "reset_drawdown_pct": 2.0,
+  "history_start_date": "1999-01-01",
+  "etfs": [
+    {
+      "ticker": "QQQ",
+      "name": "纳指100 ETF",
+      "role": "高波科技矛",
+      "start_date": "1999-03-10",
+      "levels": [
+        {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.2x", "label": "轻度观察"},
+        {"level": 2, "drawdown_pct": 5.0, "multiplier": "1.5x", "label": "常规回调"},
+        {"level": 3, "drawdown_pct": 8.0, "multiplier": "2.0x", "label": "黄金加仓区"},
+        {"level": 4, "drawdown_pct": 12.0, "multiplier": "3.0x", "label": "深幅回撤"},
+        {"level": 5, "drawdown_pct": 15.0, "multiplier": "4.0x", "label": "极值黄金坑"}
+      ]
+    },
+    {
+      "ticker": "VOO",
+      "name": "标普500 ETF",
+      "role": "稳健压舱石",
+      "start_date": "2010-09-09",
+      "levels": [
+        {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小幅回调"},
+        {"level": 2, "drawdown_pct": 5.0, "multiplier": "2.0x", "label": "中级调整"},
+        {"level": 3, "drawdown_pct": 8.0, "multiplier": "3.0x", "label": "深幅回撤"},
+        {"level": 4, "drawdown_pct": 12.0, "multiplier": "4.0x", "label": "极端黄金坑"}
+      ]
+    }
+  ]
+}
