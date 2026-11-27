@@ -2,6 +2,7 @@
   "sec_user_agent": "AutomaticStockPush contact@automaticstockpush.org",
   "watchlist": {
     "core_tickers": ["NVDA", "TSLA", "SNDK", "SPCX", "MU"],
+    "spotlight_tickers": ["NVDA", "MU", "SPCX"],
     "etf_proxies": ["QQQ", "VOO"],
     "qqq_proxy_components": ["AAPL", "MSFT", "AMZN", "META", "GOOGL", "GOOG", "AVGO", "NFLX", "COST", "AMD"]
   },

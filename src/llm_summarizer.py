@@ -116,7 +116,28 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
         "",
     ]
 
-    lines.append("### 📌 1. 自选池动态（NVDA / TSLA / QQQ核心权重 / VOO / SNDK / SPCX / MU）")
+    if bundle.spotlight_profiles:
+        lines.append("### 🎯 重点三巨头最新官方档案（NVDA · MU · SPCX｜含精确日期）")
+        for prof in bundle.spotlight_profiles:
+            tk = prof["ticker"]
+            lines.append(f"- **{_display_ticker(tk, prof.get('company', ''))}**")
+            f4_list = prof.get("form4_latest", [])
+            if f4_list:
+                for item in f4_list:
+                    lines.append(f"  - 🧾 **最新 Form 4**：{item}")
+            else:
+                lines.append("  - 🧾 **最新 Form 4**：近180天暂无高管买卖申报")
+            sc_list = prof.get("sc13_latest", [])
+            if sc_list:
+                for item in sc_list:
+                    lines.append(f"  - 🏛️ **最新 13D/13G**：{item}")
+            else:
+                lines.append("  - 🏛️ **最新 13D/13G**：近1年暂无新增举牌/大股东5%+变更")
+            etf_line = prof.get("etf_summary", "")
+            lines.append(f"  - 📈 **主动 ETF (ARK)**：{etf_line}")
+        lines.append("")
+
+    lines.append("### 📌 1. 自选池异动（本窗口新增信号）")
     if bundle.watchlist_signals:
         for sig in bundle.watchlist_signals[:10]:
             lines.extend(_format_signal_card(sig))
@@ -201,19 +222,19 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
 def _build_llm_prompt(raw_digest: str) -> str:
     return (
-        "你是一位华尔街资深买方投研总监，正在给一位用**手机微信**看简报的美股投资者写每日早报（核心自选：NVDA英伟达、TSLA特斯拉、QQQ纳指100、VOO标普500、SNDK闪迪、SPCX SpaceX、MU美光）。\n"
+        "你是一位华尔街资深买方投研总监，正在给一位用**手机微信**看简报的美股投资者写每日早报（核心关注：NVDA英伟达、MU美光、SPCX SpaceX、TSLA特斯拉、QQQ、VOO、SNDK闪迪）。\n"
         "下面是刚刚从 SEC EDGAR（Form 4、Schedule 13D/13G、13F-HR）与主动管理 ETF 抓取并去噪后的结构化事实数据：\n\n"
         f"{raw_digest}\n\n"
         "请你**严格遵守以下排版与内容规范**整理输出中文 Markdown 报告：\n"
-        "1. **绝对禁止使用 Markdown 表格**（不要出现 `|---|---|`），全部使用**可视化分组卡片（Emoji 标签 + 项目符号嵌套）**，保证手机屏清晰好读。\n"
-        "2. **每一条信号都必须清晰标出这 5 个要素**（绝不能省略）：\n"
-        "   - **方向与来源标签**：例如 `🟢 [买入 · SEC Form 4 公告]`、`🟢 [举牌 · SEC 13D]`、`🔴 [非计划卖出 · SEC Form 4]`、`🟢 [买入 · 主动管理 ETF]`\n"
-        "   - **中文公司名 + 行业**：格式统一为 **`代码`（中文公司名 · 一句话主营业务）**，例如 **`ILMN`（因美纳 · 基因测序设备）**、**`ZIM`（以星航运 · 全球集装箱海运）**\n"
+        "1. **绝对禁止使用 Markdown 表格**（不要出现 `|---|---|`），全部使用**可视化分组卡片（Emoji 标签 + 项目符号嵌套）**。\n"
+        "2. **必须完整保留【🎯 重点三巨头最新官方档案（NVDA · MU · SPCX）】板块**，逐一写清三只股票各自的 **最新 Form 4 公告、最新 13D/13G 举牌、以及最新主动 ETF (ARK) 持仓/买卖**，每条都必须保留精确的`交易日 / 披露日 / ETF持仓日`和具体数字，不能遗漏。\n"
+        "3. **全市场每条异动信号必须标出这 5 个要素**：\n"
+        "   - **方向与来源标签**：如 `🟢 [买入 · SEC Form 4]`、`🟢 [举牌 · SEC 13D]`、`🔴 [非计划卖出 · SEC Form 4]`、`🟢 [买入 · 主动ETF]`\n"
+        "   - **中文公司名 + 行业**：格式统一为 **`代码`（中文公司名 · 一句话主营业务）**\n"
         "   - **主体身份**：高管姓名与职务 / 机构名称\n"
-        "   - **明确时间**：写出具体`交易日/调仓日`与`SEC披露日`（数据里给了哪天就写哪天，没有不要编造）\n"
-        "   - **仓位变动明细**：股数、成交均价、金额($)、占个人/总股本变动比例（及剩余持股） + 内联 `[查看SEC原文](url)`\n"
-        "3. **同一只股票绝不在多个板块重复出现**；每块精选最具代表性的 3～5 条，开头保留【📡 扫描仪表盘】和【💡 3句话核心结论】。\n"
-        "4. 严格忠于原始数据中的数字、日期和 URL，**绝不编造任何未给出的数字或链接**，总字数控制在 1200～2000 中文字。\n"
+        "   - **明确时间**：写出具体`交易日/调仓日`与`SEC披露日`（只写数据中有的日期，绝不编造）\n"
+        "   - **仓位变动明细**：股数、金额、比例变动 + 内联 `[查看SEC原文](url)`\n"
+        "4. **控制篇幅防截断**：各全市场板块（非自选高共识 / 重点机会 / 重点风险）每块只精选**最重磅的 Top 3**，同一只股票不在多处重复；确保总篇幅完整收尾、**绝不在中途被截断**（总字数约 1400～2200 中文字）。\n"
     )
 
 
@@ -224,7 +245,7 @@ def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2500},
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 4096},
         }
         req = urllib.request.Request(
             url,
@@ -254,11 +275,11 @@ def _call_deepseek(prompt: str, api_key: str, timeout: int = 25) -> str:
         payload = {
             "model": model,
             "messages": [
-                {"role": "system", "content": "你是严谨的美股机构买方分析师，严格按照结构化卡片模板输出清晰易读的中文研究简报。"},
+                {"role": "system", "content": "你是严谨的美股机构买方分析师，严格按照结构化卡片模板输出完整、精炼、绝不截断的中文研究简报。"},
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.2,
-            "max_tokens": 2500,
+            "max_tokens": 4096,
         }
         req = urllib.request.Request(
             url,
@@ -301,6 +322,7 @@ def summarize_with_fallback(
             bundle.elite_13f_alerts,
             bundle.etf_deltas,
             bundle.ark_trades,
+            bundle.spotlight_profiles,
         )
     )
     if not enable_llm or not has_meaningful_events:

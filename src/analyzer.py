@@ -49,6 +49,7 @@ class AnalysisBundle:
     etf_deltas: list[EtfHoldingDelta] = field(default_factory=list)
     ark_trades: list[dict[str, Any]] = field(default_factory=list)
     elite_13f_alerts: list[SmartSignal] = field(default_factory=list)
+    spotlight_profiles: list[dict[str, Any]] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
 
 
@@ -676,3 +677,126 @@ def run_sec_analysis(
         "risks": len(bundle.risk_signals),
     }
     return bundle, new_seen, new_13dg_hist
+
+
+def _tx_priority(tx: Form4Transaction) -> tuple[int, float]:
+    if tx.transaction_code in ("P", "S"):
+        return (2 if not tx.is_10b5_1 else 1, tx.value_usd)
+    return (0, tx.value_usd)
+
+
+def collect_spotlight_profiles(
+    client: SecClient,
+    tickers: list[str],
+    etf_snapshot: dict[str, dict[str, dict[str, Any]]] | None = None,
+    ark_trades: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Collect latest Form 4, 13D/13G, and active ETF snapshots (with exact dates) for core focus tickers."""
+    client.load_company_tickers()
+    f4_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=180)).isoformat()
+    sc13_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=365)).isoformat()
+    code_labels = {"P": "买入", "S": "卖出", "A": "股权授予", "F": "扣税抵股", "M": "期权行权", "G": "赠与/信托"}
+
+    profiles: list[dict[str, Any]] = []
+    for raw_tk in tickers:
+        tk = raw_tk.upper().strip()
+        cik = client.cik_for_ticker(tk)
+        company_name = ""
+        form4_lines: list[str] = []
+        sc13_lines: list[str] = []
+
+        if cik:
+            try:
+                sub = client.get_submissions(cik)
+                company_name = str(sub.get("name") or "")
+                recent = sub.get("filings", {}).get("recent", {})
+                forms = recent.get("form", [])
+                dates = recent.get("filingDate", [])
+                adshs = recent.get("accessionNumber", [])
+                docs = recent.get("primaryDocument", [])
+
+                f4_seen = 0
+                sc_seen = 0
+                for form, fdate, adsh, doc in zip(forms, dates, adshs, docs):
+                    if f4_seen >= 2 and sc_seen >= 2:
+                        break
+                    norm = str(form).upper().strip()
+                    clean_doc = str(doc).split("/")[-1]
+                    if norm == "4" and f4_seen < 2 and str(fdate) >= f4_cutoff:
+                        try:
+                            xml_text, url = _fetch_xml_for_hit(client, [cik], str(adsh), clean_doc)
+                            txs = parse_form4_xml(xml_text, str(adsh), str(fdate), sec_url=url)
+                            if txs:
+                                top_tx = max(txs, key=_tx_priority)
+                                tot_sh = sum(t.shares for t in txs if t.transaction_code == top_tx.transaction_code)
+                                tot_val = sum(t.value_usd for t in txs if t.transaction_code == top_tx.transaction_code)
+                                plan = "10b5-1计划" if top_tx.is_10b5_1 else "非计划"
+                                act = code_labels.get(top_tx.transaction_code, top_tx.transaction_code)
+                                px_str = f" @ ${top_tx.price:,.2f}" if top_tx.price > 0 else ""
+                                val_str = f"（`${tot_val:,.0f}`）" if tot_val > 0 else ""
+                                form4_lines.append(
+                                    f"交易日 `{top_tx.transaction_date}` ｜ SEC披露 `{fdate}`：{top_tx.owner_name}（{top_tx.owner_role}）"
+                                    f"**{act}** `{tot_sh:,.0f}` 股{px_str}{val_str}，{plan}，剩余 `{top_tx.shares_after:,.0f}` 股 [原文]({url})"
+                                )
+                                f4_seen += 1
+                        except Exception:  # noqa: BLE001
+                            continue
+                    elif ("13D" in norm or "13G" in norm) and sc_seen < 2 and str(fdate) >= sc13_cutoff:
+                        try:
+                            xml_text, url = _fetch_xml_for_hit(client, [cik], str(adsh), clean_doc)
+                            parsed = parse_schedule_13_xml(xml_text, str(adsh), str(fdate), fallback_ticker=tk, sec_url=url)
+                            if parsed:
+                                who = ", ".join(parsed.reporting_persons[:2]) or f"CIK {parsed.filer_cik}"
+                                sc13_lines.append(
+                                    f"披露日 `{fdate}`：[`{parsed.form_type}`] **{who}** 持股 **{parsed.percent_of_class:.2f}%**（`{parsed.shares_owned:,.0f}` 股） [原文]({url})"
+                                )
+                                sc_seen += 1
+                        except Exception:  # noqa: BLE001
+                            continue
+            except Exception as exc:  # noqa: BLE001
+                print(f"[Spotlight] Failed for {tk}: {exc}", file=sys.stderr)
+
+        # Aggregate latest ARK ETF holdings & latest matching trades
+        held_parts: list[str] = []
+        tot_etf_sh = 0.0
+        tot_etf_val = 0.0
+        latest_etf_dt = ""
+        if etf_snapshot:
+            for fund, hmap in sorted(etf_snapshot.items()):
+                row = hmap.get(tk)
+                if row:
+                    sh = float(row.get("shares") or 0.0)
+                    mv = float(row.get("market_value") or 0.0)
+                    wt = float(row.get("weight") or 0.0)
+                    dt = str(row.get("date") or "")
+                    if dt > latest_etf_dt:
+                        latest_etf_dt = dt
+                    tot_etf_sh += sh
+                    tot_etf_val += mv
+                    held_parts.append(f"{fund} {wt:.2f}%(`{sh:,.0f}`股)")
+
+        trade_parts: list[str] = []
+        if ark_trades:
+            for tr in ark_trades:
+                if str(tr.get("ticker") or "").upper() == tk:
+                    trade_parts.append(
+                        f"{tr.get('date')} {tr.get('etf')} {tr.get('direction')} `{float(tr.get('shares') or 0):,.0f}` 股"
+                    )
+
+        if held_parts:
+            etf_summary = f"截至 `{latest_etf_dt or '最新'}` 合计持有 **`{tot_etf_sh:,.0f}` 股**（约 `${tot_etf_val:,.0f}`）：{'，'.join(held_parts)}"
+        else:
+            etf_summary = "最新 ARK 持仓暂未持有该标的"
+        if trade_parts:
+            etf_summary += f" ｜ 最新调仓：{'；'.join(trade_parts[:3])}"
+
+        profiles.append(
+            {
+                "ticker": tk,
+                "company": company_name,
+                "form4_latest": form4_lines,
+                "sc13_latest": sc13_lines,
+                "etf_summary": etf_summary,
+            }
+        )
+    return profiles

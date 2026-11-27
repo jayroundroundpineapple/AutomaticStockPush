@@ -13,7 +13,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from src.analyzer import run_sec_analysis  # noqa: E402
+from src.analyzer import collect_spotlight_profiles, run_sec_analysis  # noqa: E402
 from src.etf_tracker import (  # noqa: E402
     EtfHoldingDelta,
     diff_etf_snapshots,
@@ -102,6 +102,15 @@ def main(argv: list[str] | None = None) -> int:
         days_back=lookback,
         mode=args.mode,
     )
+
+    if args.mode == "daily":
+        spotlight_tickers = cfg.get("watchlist", {}).get("spotlight_tickers", ["NVDA", "MU", "SPCX"])
+        bundle.spotlight_profiles = collect_spotlight_profiles(
+            client=client,
+            tickers=spotlight_tickers,
+            etf_snapshot=curr_etf_snap,
+            ark_trades=ark_trades,
+        )
 
     if args.mode == "intraday":
         has_p0 = bool(

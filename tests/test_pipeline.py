@@ -11,7 +11,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from src.analyzer import AnalysisBundle, SmartSignal, run_sec_analysis  # noqa: E402
+from src.analyzer import AnalysisBundle, SmartSignal, collect_spotlight_profiles, run_sec_analysis  # noqa: E402
 from src.etf_tracker import diff_etf_snapshots  # noqa: E402
 from src.llm_summarizer import summarize_with_fallback  # noqa: E402
 from src.notifier import send_pushplus  # noqa: E402
@@ -324,6 +324,18 @@ class PipelineTests(unittest.TestCase):
 
     def test_pushplus_dry_run(self):
         self.assertTrue(send_pushplus("Test", "# Hello", token="", dry_run=True))
+
+    def test_spotlight_profiles(self):
+        etf_snap = {
+            "ARKK": {"NVDA": {"shares": 953001, "market_value": 148077295, "weight": 2.56, "date": "2026-11-25"}},
+            "ARKQ": {"SPCX": {"shares": 1178486, "market_value": 148265324, "weight": 10.08, "date": "2026-11-25"}},
+        }
+        trades = [{"etf": "ARKK", "date": "2026-11-25", "ticker": "SPCX", "direction": "Buy", "shares": 37788}]
+        profs = collect_spotlight_profiles(FakeSecClient(), ["NVDA", "SPCX"], etf_snapshot=etf_snap, ark_trades=trades)
+        self.assertEqual([p["ticker"] for p in profs], ["NVDA", "SPCX"])
+        self.assertIn("2026-11-25", profs[0]["etf_summary"])
+        self.assertIn("953,001", profs[0]["etf_summary"])
+        self.assertIn("37,788", profs[1]["etf_summary"])
 
 
 if __name__ == "__main__":
