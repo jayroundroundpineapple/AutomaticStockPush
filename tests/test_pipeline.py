@@ -302,6 +302,15 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(engine, "template")
             self.assertIn("默认模板兜底", text)
             self.assertIn("NVDA", text)
+            self.assertIn("英伟达", text)
+            self.assertNotIn("|---", text)
+
+    def test_merger_13d_filter(self):
+        from src.analyzer import _is_merger_or_structural_13d
+
+        self.assertTrue(_is_merger_or_structural_13d("Acquired as consideration in the Merger."))
+        self.assertFalse(_is_merger_or_structural_13d("Acquired additional shares to increase voting power."))
+        self.assertFalse(_is_merger_or_structural_13d("Urge board to accelerate share repurchases."))
 
     def test_pushplus_dry_run(self):
         self.assertTrue(send_pushplus("Test", "# Hello", token="", dry_run=True))

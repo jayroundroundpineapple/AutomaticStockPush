@@ -52,6 +52,34 @@ def _is_passive_giant(names: list[str], passive_keywords: list[str]) -> bool:
     return any(kw.upper() in joined for kw in passive_keywords)
 
 
+def _is_merger_or_structural_13d(purpose_text: str) -> bool:
+    """Detect non-activist 13D filings resulting from M&A/SPAC share-exchange mergers."""
+    if not purpose_text:
+        return False
+    low = purpose_text.lower()
+    passive_markers = (
+        "in the merger",
+        "pursuant to the merger",
+        "merger agreement",
+        "business combination",
+        "consideration in the merger",
+        "reorganization",
+        "lock-up agreement",
+    )
+    activist_markers = (
+        "repurchase",
+        "buyback",
+        "undervalued",
+        "strategic alternatives",
+        "voting power",
+        "board of directors",
+        "replace",
+        "open market",
+        "change or influence control",
+    )
+    return any(m in low for m in passive_markers) and not any(a in low for a in activist_markers)
+
+
 def _extract_adsh_and_file(hit: dict[str, Any]) -> tuple[str, str, list[str], str, str]:
     src = hit.get("_source", {})
     raw_id = str(hit.get("_id") or "")
@@ -453,8 +481,10 @@ def run_sec_analysis(
         else:
             change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
 
-        # Skip minor 13G noise for unknown filers on non-watchlist stocks
+        # Skip passive giant 13Gs, minor 13Gs, and pure M&A/SPAC share-exchange 13Ds for unknown filers
         if not is_13d and not is_elite and not is_watched and abs(delta_pct) < 1.5 and f13.percent_of_class < 5.0:
+            continue
+        if is_13d and not is_elite and not is_watched and _is_merger_or_structural_13d(f13.purpose_text):
             continue
 
         actor_name = elite_map[f13.filer_cik]["name"] if is_elite else ", ".join(f13.reporting_persons[:2])
