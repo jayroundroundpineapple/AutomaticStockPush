@@ -1,0 +1,591 @@
+"""4-layer noise filtering, signal scoring, and cross-market consensus detector."""
+
+from __future__ import annotations
+
+import sys
+from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from src.etf_tracker import EtfHoldingDelta
+from src.parsers import (
+    Form4Transaction,
+    Schedule13Filing,
+    parse_form4_xml,
+    parse_schedule_13_xml,
+)
+from src.sec_client import SecClient
+
+
+@dataclass
+class SmartSignal:
+    signal_type: str  # OPPORTUNITY, RISK, WATCHLIST_INFO, CONSENSUS
+    source: str       # FORM4, SC13D, SC13G, FORM13F, ETF_DIFF, CLUSTER_BUY
+    ticker: str
+    company: str
+    actor: str
+    actor_tier: str
+    summary: str
+    value_usd: float = 0.0
+    delta_pct: float = 0.0
+    is_watchlist: bool = False
+    sec_url: str = ""
+    score: int = 0
+
+
+@dataclass
+class AnalysisBundle:
+    generated_at: str
+    watchlist_signals: list[SmartSignal] = field(default_factory=list)
+    non_watchlist_consensus: list[SmartSignal] = field(default_factory=list)
+    opportunity_signals: list[SmartSignal] = field(default_factory=list)
+    risk_signals: list[SmartSignal] = field(default_factory=list)
+    etf_deltas: list[EtfHoldingDelta] = field(default_factory=list)
+    ark_trades: list[dict[str, Any]] = field(default_factory=list)
+    elite_13f_alerts: list[SmartSignal] = field(default_factory=list)
+    stats: dict[str, int] = field(default_factory=dict)
+
+
+def _is_passive_giant(names: list[str], passive_keywords: list[str]) -> bool:
+    joined = " ".join(names).upper()
+    return any(kw.upper() in joined for kw in passive_keywords)
+
+
+def _extract_adsh_and_file(hit: dict[str, Any]) -> tuple[str, str, list[str], str, str]:
+    src = hit.get("_source", {})
+    raw_id = str(hit.get("_id") or "")
+    adsh = str(src.get("adsh") or raw_id.split(":")[0])
+    filename = raw_id.split(":", 1)[1] if ":" in raw_id else ""
+    ciks = [str(c).zfill(10) for c in src.get("ciks", [])]
+    form = str(src.get("form") or "")
+    file_date = str(src.get("file_date") or "")
+    return adsh, filename, ciks, form, file_date
+
+
+def _fetch_xml_for_hit(client: SecClient, ciks: list[str], adsh: str, filename: str) -> tuple[str, str]:
+    """Resolve and fetch raw XML text for an EFTS hit; returns (xml_text, human_index_url)."""
+    candidates: list[str] = []
+    for c in ciks:
+        if c and c not in candidates:
+            candidates.append(c)
+    filer_prefix = adsh.split("-")[0].zfill(10)
+    if filer_prefix not in candidates:
+        candidates.append(filer_prefix)
+
+    last_err: Exception | None = None
+    for dir_cik in candidates:
+        if filename:
+            xml_url = client.build_archive_url(dir_cik, adsh, filename)
+            try:
+                text = client.get_text(xml_url)
+                if text.lstrip().startswith("<?xml") or "<ownershipDocument" in text or "<edgarSubmission" in text:
+                    return text, client.build_human_index_url(dir_cik, adsh)
+            except Exception as exc:  # noqa: BLE001
+                last_err = exc
+        # Fallback: inspect index.json in the filing directory
+        try:
+            idx = client.fetch_filing_index_json(dir_cik, adsh)
+            items = idx.get("directory", {}).get("item", [])
+            for item in items:
+                name = str(item.get("name") or "")
+                if name.endswith(".xml") and not name.startswith("R") and "FilingSummary" not in name:
+                    xml_url = client.build_archive_url(dir_cik, adsh, name)
+                    text = client.get_text(xml_url)
+                    return text, client.build_human_index_url(dir_cik, adsh)
+        except Exception as exc:  # noqa: BLE001
+            last_err = exc
+
+    raise RuntimeError(f"Unable to download XML for {adsh}: {last_err}")
+
+
+def _collect_from_submissions(
+    client: SecClient,
+    cik10: str,
+    target_forms: set[str],
+    cutoff_date: str,
+) -> list[dict[str, str]]:
+    """Pull recent filings for a specific company or elite fund CIK."""
+    sub = client.get_submissions(cik10)
+    recent = sub.get("filings", {}).get("recent", {})
+    forms = recent.get("form", [])
+    dates = recent.get("filingDate", [])
+    adshs = recent.get("accessionNumber", [])
+    docs = recent.get("primaryDocument", [])
+    tickers = sub.get("tickers", [])
+    default_ticker = str(tickers[0]).upper() if tickers else ""
+
+    out: list[dict[str, str]] = []
+    for form, fdate, adsh, doc in zip(forms, dates, adshs, docs):
+        if fdate < cutoff_date:
+            break
+        norm_form = str(form).upper().strip()
+        if norm_form in target_forms:
+            # primaryDocument often includes xsl prefix like "xslF345X06/ownership.xml" -> strip xsl folder
+            clean_doc = str(doc).split("/")[-1]
+            out.append(
+                {
+                    "form": norm_form,
+                    "file_date": str(fdate),
+                    "adsh": str(adsh),
+                    "filename": clean_doc,
+                    "dir_cik": cik10,
+                    "ticker": default_ticker,
+                    "entity_name": str(sub.get("name") or ""),
+                }
+            )
+    return out
+
+
+def run_sec_analysis(
+    client: SecClient,
+    cfg: dict[str, Any],
+    seen_accessions: set[str],
+    history_13dg: dict[str, dict[str, Any]],
+    etf_deltas: list[EtfHoldingDelta],
+    ark_trades: list[dict[str, Any]],
+    days_back: int = 2,
+    mode: str = "daily",
+) -> tuple[AnalysisBundle, set[str], dict[str, dict[str, Any]]]:
+    """Execute full SEC + ETF collection, 4-layer filtering, and signal classification."""
+    now_str = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S CST")
+    cutoff_date = (datetime.now(timezone.utc).date() - timedelta(days=days_back)).isoformat()
+
+    wl_cfg = cfg["watchlist"]
+    core_tickers = {t.upper() for t in wl_cfg.get("core_tickers", [])}
+    qqq_proxies = {t.upper() for t in wl_cfg.get("qqq_proxy_components", [])}
+    watched_all = core_tickers | qqq_proxies
+    thresholds = cfg.get("thresholds", {})
+    passive_kw = cfg.get("passive_giant_keywords", [])
+
+    elite_map: dict[str, dict[str, str]] = {
+        str(e["cik"]).zfill(10): e for e in cfg.get("elite_ciks", [])
+    }
+
+    # Resolve Ticker -> CIK once
+    client.load_company_tickers()
+    watched_ciks: dict[str, str] = {}
+    for tk in watched_all:
+        cik = client.cik_for_ticker(tk)
+        if cik:
+            watched_ciks[cik] = tk
+
+    bundle = AnalysisBundle(
+        generated_at=now_str,
+        etf_deltas=etf_deltas,
+        ark_trades=ark_trades,
+    )
+    new_seen = set(seen_accessions)
+    new_13dg_hist = dict(history_13dg)
+
+    form4_txs: list[Form4Transaction] = []
+    sc13_filings: list[Schedule13Filing] = []
+
+    target_forms = {"4", "SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"}
+
+    # 1) Targeted scan of Watchlist company CIKs (fast & complete)
+    for cik10, tk in watched_ciks.items():
+        try:
+            filings = _collect_from_submissions(client, cik10, target_forms, cutoff_date)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SEC] Watchlist CIK {cik10} ({tk}) error: {exc}", file=sys.stderr)
+            continue
+        for item in filings:
+            adsh = item["adsh"]
+            if adsh in new_seen:
+                continue
+            try:
+                xml_text, url = _fetch_xml_for_hit(client, [cik10], adsh, item["filename"])
+                if item["form"] == "4":
+                    form4_txs.extend(parse_form4_xml(xml_text, adsh, item["file_date"], sec_url=url))
+                else:
+                    parsed = parse_schedule_13_xml(xml_text, adsh, item["file_date"], fallback_ticker=tk, sec_url=url)
+                    if parsed:
+                        sc13_filings.append(parsed)
+                new_seen.add(adsh)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[SEC] Parse error {adsh}: {exc}", file=sys.stderr)
+
+    # 2) Targeted scan of Elite Smart Money CIKs (13D, 13G, Form 4, and 13F-HR notifications)
+    elite_forms = target_forms | {"13F-HR", "13F-HR/A"}
+    for ecik, meta in elite_map.items():
+        try:
+            filings = _collect_from_submissions(client, ecik, elite_forms, cutoff_date)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SEC] Elite CIK {ecik} error: {exc}", file=sys.stderr)
+            continue
+        for item in filings:
+            adsh = item["adsh"]
+            if adsh in new_seen:
+                continue
+            if item["form"].startswith("13F-HR"):
+                url = client.build_human_index_url(ecik, adsh)
+                bundle.elite_13f_alerts.append(
+                    SmartSignal(
+                        signal_type="OPPORTUNITY",
+                        source="FORM13F",
+                        ticker="PORTFOLIO",
+                        company=meta["name"],
+                        actor=meta["name"],
+                        actor_tier=meta["tier"],
+                        summary=f"顶级机构 **{meta['name']}** 提交了最新 `{item['form']}` 季度持仓报告（披露日 {item['file_date']}）",
+                        sec_url=url,
+                        score=80,
+                    )
+                )
+                new_seen.add(adsh)
+                continue
+
+            try:
+                xml_text, url = _fetch_xml_for_hit(client, [ecik], adsh, item["filename"])
+                if item["form"] == "4":
+                    form4_txs.extend(parse_form4_xml(xml_text, adsh, item["file_date"], sec_url=url))
+                else:
+                    parsed = parse_schedule_13_xml(xml_text, adsh, item["file_date"], sec_url=url)
+                    if parsed:
+                        if not parsed.ticker and parsed.issuer_cik:
+                            parsed.ticker = client.ticker_for_cik(parsed.issuer_cik) or ""
+                        sc13_filings.append(parsed)
+                new_seen.add(adsh)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[SEC] Elite parse error {adsh}: {exc}", file=sys.stderr)
+
+    # 3) Market-wide EFTS scan for ALL Schedule 13D/13G and recent Form 4 (captures non-watchlist alpha)
+    max_hits = int(thresholds.get("max_efts_hits_per_query", 80))
+    for query_forms in (
+        ["SCHEDULE 13D", "SCHEDULE 13G", "SC 13D", "SC 13G"],
+        ["4"],
+    ):
+        try:
+            hits = client.search_efts(query_forms, days_back=days_back, size=max_hits)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SEC] EFTS error {query_forms}: {exc}", file=sys.stderr)
+            continue
+
+        for hit in hits:
+            adsh, fname, ciks, form, fdate = _extract_adsh_and_file(hit)
+            if not adsh or adsh in new_seen:
+                continue
+            try:
+                xml_text, url = _fetch_xml_for_hit(client, ciks, adsh, fname)
+                if form == "4":
+                    form4_txs.extend(parse_form4_xml(xml_text, adsh, fdate, sec_url=url))
+                else:
+                    parsed = parse_schedule_13_xml(xml_text, adsh, fdate, sec_url=url)
+                    if parsed:
+                        if not parsed.ticker and parsed.issuer_cik:
+                            parsed.ticker = client.ticker_for_cik(parsed.issuer_cik) or ""
+                        sc13_filings.append(parsed)
+                new_seen.add(adsh)
+            except Exception:  # noqa: BLE001
+                continue
+
+    # 4) Signal Filtering, Scoring & Classification
+    min_buy = float(thresholds.get("min_insider_buy_usd", 50000))
+    min_sell = float(thresholds.get("min_non_10b5_1_sell_usd", 1000000))
+    min_sell_pct = float(thresholds.get("min_sell_pct_of_holding", 15.0))
+
+    # Track cluster buys and multi-insider sells across ALL tickers
+    buy_clusters: dict[str, dict[str, Form4Transaction]] = defaultdict(dict)
+    sell_clusters: dict[str, dict[str, Form4Transaction]] = defaultdict(dict)
+
+    for tx in form4_txs:
+        tk = tx.ticker or client.ticker_for_cik(tx.issuer_cik) or tx.issuer_name[:8]
+        tx.ticker = tk
+        is_core = tk in core_tickers
+        is_proxy = tk in qqq_proxies
+        is_elite = tx.owner_cik in elite_map
+        elite_label = elite_map[tx.owner_cik]["name"] if is_elite else ""
+
+        # Ignore routine noise (A=Award, F=Tax withholding, M=Exercise, G=Gift) unless core watchlist non-routine
+        if tx.transaction_code == "P" and not tx.is_derivative:
+            if not tx.is_10b5_1:
+                buy_clusters[tk][tx.owner_cik or tx.owner_name] = tx
+            if tx.value_usd >= min_buy or is_core or is_elite:
+                plan_note = "10b5-1计划" if tx.is_10b5_1 else "非计划主动买入"
+                sig = SmartSignal(
+                    signal_type="OPPORTUNITY",
+                    source="FORM4",
+                    ticker=tk,
+                    company=tx.issuer_name,
+                    actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
+                    actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider",
+                    summary=(
+                        f"二级市场买入 `{tk}` **{tx.shares:,.0f} 股**（均价 ${tx.price:,.2f}，金额 **${tx.value_usd:,.0f}**，"
+                        f"占其持股变动 **+{tx.pct_of_position:.1f}%**，{plan_note}）"
+                    ),
+                    value_usd=tx.value_usd,
+                    delta_pct=tx.pct_of_position,
+                    is_watchlist=(is_core or is_proxy),
+                    sec_url=tx.sec_url,
+                    score=90 if (is_core or is_elite) else 70,
+                )
+                if is_core or is_proxy:
+                    bundle.watchlist_signals.append(sig)
+                bundle.opportunity_signals.append(sig)
+
+        elif tx.transaction_code == "S" and not tx.is_derivative:
+            # Key noise filter: ignore scheduled 10b5-1 sales unless massive on core watchlist
+            if tx.is_10b5_1:
+                if is_core and tx.value_usd >= 10_000_000:
+                    bundle.watchlist_signals.append(
+                        SmartSignal(
+                            signal_type="WATCHLIST_INFO",
+                            source="FORM4",
+                            ticker=tk,
+                            company=tx.issuer_name,
+                            actor=f"{tx.owner_name} ({tx.owner_role})",
+                            actor_tier="insider_10b5_1",
+                            summary=(
+                                f"[预设10b5-1计划减持·常规资讯] 卖出 `{tk}` **{tx.shares:,.0f} 股**（${tx.value_usd:,.0f}，"
+                                f"占其持股 -{tx.pct_of_position:.1f}%）"
+                            ),
+                            value_usd=tx.value_usd,
+                            delta_pct=-tx.pct_of_position,
+                            is_watchlist=True,
+                            sec_url=tx.sec_url,
+                            score=40,
+                        )
+                    )
+                continue
+
+            # Non-10b5-1 discretionary selling -> high signal!
+            sell_clusters[tk][tx.owner_cik or tx.owner_name] = tx
+            if (tx.value_usd >= min_sell) or (tx.pct_of_position >= min_sell_pct and tx.value_usd >= 200_000) or (is_core and tx.value_usd >= 250_000):
+                sig = SmartSignal(
+                    signal_type="RISK",
+                    source="FORM4",
+                    ticker=tk,
+                    company=tx.issuer_name,
+                    actor=elite_label or f"{tx.owner_name} ({tx.owner_role})",
+                    actor_tier=elite_map[tx.owner_cik]["tier"] if is_elite else "insider_discretionary",
+                    summary=(
+                        f"⚠️ **非10b5-1临时手动减持** `{tk}` **{tx.shares:,.0f} 股**（均价 ${tx.price:,.2f}，套现 **${tx.value_usd:,.0f}**，"
+                        f"占其个人持股 **-{tx.pct_of_position:.1f}%**）"
+                    ),
+                    value_usd=tx.value_usd,
+                    delta_pct=-tx.pct_of_position,
+                    is_watchlist=(is_core or is_proxy),
+                    sec_url=tx.sec_url,
+                    score=95 if (is_core or tx.pct_of_position >= 20.0) else 75,
+                )
+                if is_core or is_proxy:
+                    bundle.watchlist_signals.append(sig)
+                bundle.risk_signals.append(sig)
+
+    # Detect Form 4 Cluster Buys & Non-Watchlist Insider Consensus
+    min_cluster = int(thresholds.get("cluster_buy_min_insiders", 3))
+    for tk, owners_map in buy_clusters.items():
+        if len(owners_map) >= min_cluster:
+            txs = list(owners_map.values())
+            tot_val = sum(t.value_usd for t in txs)
+            if tot_val < 200_000 and tk not in watched_all:
+                continue
+            names = ", ".join(t.owner_name for t in txs[:4])
+            sig = SmartSignal(
+                signal_type="CONSENSUS",
+                source="CLUSTER_BUY",
+                ticker=tk,
+                company=txs[0].issuer_name,
+                actor=f"{len(txs)} 位高管/董事集群买入",
+                actor_tier="cluster_buy",
+                summary=(
+                    f"🔥 **内部人集群买入**：{len(txs)} 位高管（{names}）同步在二级市场买入 `{tk}`，合计 **${tot_val:,.0f}**"
+                ),
+                value_usd=tot_val,
+                is_watchlist=(tk in watched_all),
+                sec_url=txs[0].sec_url,
+                score=96,
+            )
+            bundle.opportunity_signals.append(sig)
+            if tk not in watched_all:
+                bundle.non_watchlist_consensus.append(sig)
+
+    for tk, owners_map in sell_clusters.items():
+        if len(owners_map) >= 3 and tk not in watched_all:
+            txs = list(owners_map.values())
+            tot_val = sum(t.value_usd for t in txs)
+            if tot_val >= 2_000_000:
+                sig = SmartSignal(
+                    signal_type="RISK",
+                    source="CLUSTER_SELL",
+                    ticker=tk,
+                    company=txs[0].issuer_name,
+                    actor=f"{len(txs)} 位高管集群非计划减持",
+                    actor_tier="cluster_sell",
+                    summary=(
+                        f"🚨 **多人临时协同套现**：{len(txs)} 位高管非 10b5-1 卖出 `{tk}`，合计 **${tot_val:,.0f}**"
+                    ),
+                    value_usd=tot_val,
+                    is_watchlist=False,
+                    sec_url=txs[0].sec_url,
+                    score=88,
+                )
+                bundle.risk_signals.append(sig)
+                bundle.non_watchlist_consensus.append(sig)
+
+    # Process Schedule 13D / 13G filings
+    sc13_by_ticker: dict[str, list[Schedule13Filing]] = defaultdict(list)
+    for f13 in sc13_filings:
+        is_13d = "13D" in f13.form_type
+        is_elite = f13.filer_cik in elite_map
+        if not is_13d and not is_elite and _is_passive_giant(f13.reporting_persons, passive_kw):
+            # Filter out routine Vanguard/BlackRock/StateStreet 13G filings unless extreme drop
+            continue
+
+        tk = f13.ticker or f13.issuer_name[:12]
+        is_watched = f13.ticker in watched_all
+        hist_key = f"{f13.filer_cik}:{f13.issuer_cik}"
+        prev = history_13dg.get(hist_key)
+        delta_pct = (f13.percent_of_class - float(prev.get("percent", 0.0))) if prev else f13.percent_of_class
+        new_13dg_hist[hist_key] = {
+            "shares": f13.shares_owned,
+            "percent": f13.percent_of_class,
+            "date": f13.filing_date,
+        }
+
+        if prev is None:
+            change_str = f"首次/最新披露持股 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+        elif delta_pct >= 0.5:
+            change_str = f"增持 **+{delta_pct:.2f}%** → 持股 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+        elif delta_pct <= -0.5:
+            change_str = f"减持 **{delta_pct:.2f}%** → 降至 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+        else:
+            change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（{f13.shares_owned:,.0f} 股）"
+
+        # Skip minor 13G noise for unknown filers on non-watchlist stocks
+        if not is_13d and not is_elite and not is_watched and abs(delta_pct) < 1.5 and f13.percent_of_class < 5.0:
+            continue
+
+        actor_name = elite_map[f13.filer_cik]["name"] if is_elite else ", ".join(f13.reporting_persons[:2])
+        is_exit = f13.percent_of_class < 5.0 and prev is not None
+        sig_type = "RISK" if (is_exit or delta_pct <= -1.0) else "OPPORTUNITY"
+        purpose_snippet = f" | 意图: {f13.purpose_text[:120]}..." if f13.purpose_text else ""
+
+        sig = SmartSignal(
+            signal_type=sig_type,
+            source="SC13D" if is_13d else "SC13G",
+            ticker=tk,
+            company=f13.issuer_name,
+            actor=actor_name or f"CIK {f13.filer_cik}",
+            actor_tier=elite_map[f13.filer_cik]["tier"] if is_elite else ("activist_13d" if is_13d else "holder_13g"),
+            summary=f"[`{f13.form_type}`] {change_str}{purpose_snippet}",
+            delta_pct=delta_pct,
+            is_watchlist=is_watched,
+            sec_url=f13.sec_url,
+            score=98 if (is_13d and is_elite) else (88 if is_13d else (85 if is_elite else 65)),
+        )
+        if is_watched:
+            bundle.watchlist_signals.append(sig)
+        if sig_type == "OPPORTUNITY":
+            bundle.opportunity_signals.append(sig)
+        else:
+            bundle.risk_signals.append(sig)
+        sc13_by_ticker[tk].append(f13)
+
+    # Non-Watchlist 13D/13G Multi-Filer Consensus
+    for tk, flist in sc13_by_ticker.items():
+        distinct_filers = {f.filer_cik for f in flist}
+        if len(distinct_filers) >= 2 and tk not in watched_all:
+            actors = ", ".join({", ".join(f.reporting_persons[:1]) for f in flist})
+            bundle.non_watchlist_consensus.append(
+                SmartSignal(
+                    signal_type="CONSENSUS",
+                    source="SC13_CONSENSUS",
+                    ticker=tk,
+                    company=flist[0].issuer_name,
+                    actor=f"{len(distinct_filers)} 家大股东同步披露",
+                    actor_tier="multi_13dg",
+                    summary=f"多家大股东（{actors}）密集披露 `{tk}` 5%+ 权益变动",
+                    is_watchlist=False,
+                    sec_url=flist[0].sec_url,
+                    score=92,
+                )
+            )
+
+    # 5) Active ETF Multi-Fund Consensus (Watchlist + Non-Watchlist!)
+    etf_buy_map: dict[str, list[EtfHoldingDelta]] = defaultdict(list)
+    etf_sell_map: dict[str, list[EtfHoldingDelta]] = defaultdict(list)
+    for d in etf_deltas:
+        if d.delta_shares > 0:
+            etf_buy_map[d.ticker].append(d)
+        elif d.delta_shares < 0:
+            etf_sell_map[d.ticker].append(d)
+
+        if d.ticker in watched_all and abs(d.est_flow_usd) >= 100_000:
+            verb = "新建仓" if d.action == "NEW" else ("清仓" if d.action == "EXIT" else ("加仓" if d.delta_shares > 0 else "减仓"))
+            bundle.watchlist_signals.append(
+                SmartSignal(
+                    signal_type="OPPORTUNITY" if d.delta_shares > 0 else "RISK",
+                    source="ETF_DIFF",
+                    ticker=d.ticker,
+                    company=d.company,
+                    actor=f"主动ETF {d.etf}",
+                    actor_tier="active_etf",
+                    summary=f"{d.etf} {verb} `{d.ticker}` **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）",
+                    value_usd=abs(d.est_flow_usd),
+                    is_watchlist=True,
+                    score=78,
+                )
+            )
+
+    min_etf_funds = int(thresholds.get("etf_consensus_min_funds", 2))
+    for tk, dlist in etf_buy_map.items():
+        if len({d.etf for d in dlist}) >= min_etf_funds:
+            tot_flow = sum(d.est_flow_usd for d in dlist)
+            funds_str = ", ".join(sorted({d.etf for d in dlist}))
+            sig = SmartSignal(
+                signal_type="CONSENSUS",
+                source="ETF_CONSENSUS",
+                ticker=tk,
+                company=dlist[0].company,
+                actor=f"{len({d.etf for d in dlist})} 只主动ETF同步加仓 ({funds_str})",
+                actor_tier="etf_consensus",
+                summary=f"多只主动基金（{funds_str}）同日净买入 `{tk}` 合计约 **${tot_flow:,.0f}**",
+                value_usd=tot_flow,
+                is_watchlist=(tk in watched_all),
+                score=86,
+            )
+            if tk not in watched_all:
+                bundle.non_watchlist_consensus.append(sig)
+            bundle.opportunity_signals.append(sig)
+
+    for tk, dlist in etf_sell_map.items():
+        if len({d.etf for d in dlist}) >= min_etf_funds:
+            tot_flow = sum(abs(d.est_flow_usd) for d in dlist)
+            funds_str = ", ".join(sorted({d.etf for d in dlist}))
+            sig = SmartSignal(
+                signal_type="RISK",
+                source="ETF_CONSENSUS",
+                ticker=tk,
+                company=dlist[0].company,
+                actor=f"{len({d.etf for d in dlist})} 只主动ETF同步减仓 ({funds_str})",
+                actor_tier="etf_consensus",
+                summary=f"多只主动基金（{funds_str}）同日净卖出 `{tk}` 合计约 **${tot_flow:,.0f}**",
+                value_usd=tot_flow,
+                is_watchlist=(tk in watched_all),
+                score=82,
+            )
+            if tk not in watched_all:
+                bundle.non_watchlist_consensus.append(sig)
+            bundle.risk_signals.append(sig)
+
+    # Sort all lists by priority score then USD value
+    for lst in (
+        bundle.watchlist_signals,
+        bundle.non_watchlist_consensus,
+        bundle.opportunity_signals,
+        bundle.risk_signals,
+    ):
+        lst.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
+
+    bundle.stats = {
+        "form4_parsed": len(form4_txs),
+        "sc13_parsed": len(sc13_filings),
+        "etf_deltas": len(etf_deltas),
+        "watchlist_hits": len(bundle.watchlist_signals),
+        "non_watchlist_consensus": len(bundle.non_watchlist_consensus),
+        "opportunities": len(bundle.opportunity_signals),
+        "risks": len(bundle.risk_signals),
+    }
+    return bundle, new_seen, new_13dg_hist

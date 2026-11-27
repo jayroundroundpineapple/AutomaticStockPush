@@ -1,0 +1,44 @@
+{
+  "sec_user_agent": "AutomaticStockPush contact@automaticstockpush.org",
+  "watchlist": {
+    "core_tickers": ["NVDA", "TSLA", "SNDK", "SPCX", "MU"],
+    "etf_proxies": ["QQQ", "VOO"],
+    "qqq_proxy_components": ["AAPL", "MSFT", "AMZN", "META", "GOOGL", "GOOG", "AVGO", "NFLX", "COST", "AMD"]
+  },
+  "elite_ciks": [
+    {"cik": "0001791786", "name": "Elliott Investment Management (Paul Singer)", "tier": "activist"},
+    {"cik": "0001517137", "name": "Starboard Value (Jeffrey Smith)", "tier": "activist"},
+    {"cik": "0001336528", "name": "Pershing Square (Bill Ackman)", "tier": "activist"},
+    {"cik": "0001351069", "name": "ValueAct Capital (Mason Morfit)", "tier": "activist"},
+    {"cik": "0001345471", "name": "Trian Fund Management (Nelson Peltz)", "tier": "activist"},
+    {"cik": "0001536411", "name": "Duquesne Family Office (Stanley Druckenmiller)", "tier": "macro_alpha"},
+    {"cik": "0001656456", "name": "Appaloosa LP (David Tepper)", "tier": "macro_alpha"},
+    {"cik": "0001006438", "name": "Appaloosa Management LP (David Tepper)", "tier": "macro_alpha"},
+    {"cik": "0001541617", "name": "Altimeter Capital (Brad Gerstner)", "tier": "tech_alpha"},
+    {"cik": "0001135730", "name": "Coatue Management (Philippe Laffont)", "tier": "tech_alpha"},
+    {"cik": "0002045724", "name": "Situational Awareness LP (Leopold Aschenbrenner)", "tier": "ai_infra"},
+    {"cik": "0001061165", "name": "Lone Pine Capital", "tier": "growth_alpha"},
+    {"cik": "0001167483", "name": "Tiger Global Management", "tier": "tech_alpha"},
+    {"cik": "0001061768", "name": "Baupost Group (Seth Klarman)", "tier": "value_alpha"},
+    {"cik": "0001067983", "name": "Berkshire Hathaway (Warren Buffett)", "tier": "value_alpha"},
+    {"cik": "0001423053", "name": "Citadel Advisors", "tier": "quant_multi"},
+    {"cik": "0001603466", "name": "Point72 Asset Management", "tier": "quant_multi"}
+  ],
+  "passive_giant_keywords": [
+    "VANGUARD GROUP",
+    "BLACKROCK",
+    "STATE STREET CORP",
+    "FMR LLC",
+    "GEODE CAPITAL"
+  ],
+  "active_etfs_ark": ["ARKK", "ARKW", "ARKQ", "ARKG", "ARKF", "ARKX"],
+  "thresholds": {
+    "min_insider_buy_usd": 50000,
+    "min_non_10b5_1_sell_usd": 1000000,
+    "min_sell_pct_of_holding": 15.0,
+    "cluster_buy_min_insiders": 3,
+    "cluster_buy_window_days": 30,
+    "etf_consensus_min_funds": 2,
+    "max_efts_hits_per_query": 80
+  }
+}

@@ -1,0 +1,16 @@
+# Local secrets & environment
+.env
+.env.*
+config.local.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
