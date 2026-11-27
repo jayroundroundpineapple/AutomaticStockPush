@@ -2,14 +2,14 @@ name: dca-monitor
 
 on:
   schedule:
-    # 北京时间周二至周六 08:30（美股周一至周五收盘后，检查是否跌破回撤加仓线）
+    # 美股收盘后检查（北京时间周二～周六 08:30）
     - cron: "30 0 * * 2-6"
-    # 北京时间每周一 08:30（每周定投体温计固定汇总推送）
-    - cron: "30 0 * * 1"
+    # A股收盘后检查 + 每周一 15:35 发送全球指数定投周报体温计
+    - cron: "35 7 * * 1-5"
   workflow_dispatch:
     inputs:
       force_push:
-        description: "强制推送当前回撤体温计到微信（手动测试建议选 true）"
+        description: "强制推送当前美股&A股回撤体温计到微信（手动测试建议选 true）"
         type: boolean
         required: false
         default: true
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 运行 QQQ & VOO 回撤定投监控
+      - name: 运行美股(QQQ/VOO) & A股(A500/沪深300/创业板/科创50)定投监控
         env:
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
@@ -57,5 +57,5 @@ jobs:
           git config user.email "smart-money-bot@users.noreply.github.com"
           git add state/dca_prices.json state/dca_state.json reports/dca_latest.md || true
           git diff --staged --quiet && echo "无状态变更" && exit 0
-          git commit -m "chore(dca): 更新 QQQ/VOO 回撤监控状态 $(date -u +%F)"
+          git commit -m "chore(dca): 更新美股&A股回撤监控状态 $(date -u +%F)"
           git push

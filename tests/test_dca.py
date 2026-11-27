@@ -20,8 +20,11 @@ from src.dca_monitor import (  # noqa: E402
 
 QQQ_CFG = {
     "ticker": "QQQ",
+    "display_ticker": "QQQ",
     "name": "纳指100 ETF",
-    "role": "高波科技矛",
+    "market": "US",
+    "unit": "$",
+    "role": "美股高波科技矛",
     "levels": [
         {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.2x", "label": "轻度观察"},
         {"level": 2, "drawdown_pct": 5.0, "multiplier": "1.5x", "label": "常规回调"},
@@ -33,13 +36,29 @@ QQQ_CFG = {
 
 VOO_CFG = {
     "ticker": "VOO",
+    "display_ticker": "VOO",
     "name": "标普500 ETF",
-    "role": "稳健压舱石",
+    "market": "US",
+    "unit": "$",
+    "role": "美股稳健压舱石",
     "levels": [
         {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小幅回调"},
         {"level": 2, "drawdown_pct": 5.0, "multiplier": "2.0x", "label": "中级调整"},
         {"level": 3, "drawdown_pct": 8.0, "multiplier": "3.0x", "label": "深幅回撤"},
         {"level": 4, "drawdown_pct": 12.0, "multiplier": "4.0x", "label": "极端黄金坑"},
+    ],
+}
+
+STAR50_CFG = {
+    "ticker": "sh000688",
+    "display_ticker": "科创50",
+    "name": "科创50指数",
+    "market": "CN",
+    "unit": "点",
+    "role": "A股硬科技超高弹性",
+    "levels": [
+        {"level": 1, "drawdown_pct": 6.0, "multiplier": "1.2x", "label": "轻度回调"},
+        {"level": 2, "drawdown_pct": 10.0, "multiplier": "1.5x", "label": "中级调整"},
     ],
 }
 
@@ -112,16 +131,32 @@ class DcaMonitorTests(unittest.TestCase):
         self.assertEqual(m_above.ma200_cross, "CROSSED_ABOVE")
         self.assertTrue(m_above.triggered_new_level)
 
+    def test_trigger_anchor_3m_for_ashare(self):
+        # Simulate A-share index peaked 150 bars ago at 200.0, now consolidating around 100.0 -> 96.0 (-4% off 3m high, -52% off ATH)
+        old_peak = [200.0] * 10 + [100.0] * 195
+        cn_cfg = {**STAR50_CFG, "trigger_anchor": "3m", "levels": [{"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小回调"}]}
+        m, st = evaluate_etf_dca(cn_cfg, _make_series(old_peak + [96.0]), {})
+        self.assertEqual(m.current_level, 1)  # Uses 3m (-4%), NOT ATH (-52%)
+        self.assertTrue(m.triggered_new_level)
+        # Rebound to 99.0 (-1% off 3m high) -> resets cooldown even though still -50% below ATH!
+        _, st2 = evaluate_etf_dca(cn_cfg, _make_series(old_peak + [96.0, 99.0]), st, reset_drawdown_pct=2.0)
+        self.assertEqual(st2["alerted_level"], 0)
+
     def test_voo_differentiated_ladder_and_markdown(self):
         base = [100.0] * 210
-        # Drop -5.2% -> VOO L2 (2.0x), QQQ L2 (1.5x)
+        # Drop -5.2% -> VOO L2 (2.0x), QQQ L2 (1.5x), STAR50 L0 (1.0x since L1 is -6%)
         voo_m, _ = evaluate_etf_dca(VOO_CFG, _make_series(base + [94.8]), {})
         qqq_m, _ = evaluate_etf_dca(QQQ_CFG, _make_series(base + [94.8]), {})
+        star_m, _ = evaluate_etf_dca(STAR50_CFG, _make_series(base + [94.8]), {})
         self.assertEqual(voo_m.multiplier, "2.0x")
         self.assertEqual(qqq_m.multiplier, "1.5x")
+        self.assertEqual(star_m.multiplier, "1.0x")
 
-        md = render_dca_markdown([qqq_m, voo_m], mode="weekly")
+        md = render_dca_markdown([qqq_m, voo_m, star_m], mode="weekly")
         self.assertNotIn("|---", md)
+        self.assertIn("美股核心指数", md)
+        self.assertIn("A股核心指数", md)
+        self.assertIn("科创50", md)
         self.assertIn("1个月高点", md)
         self.assertIn("3个月高点", md)
         self.assertIn("半年高点", md)

@@ -1,4 +1,4 @@
-"""QQQ & VOO multi-horizon drawdown & smart DCA monitor using Tiingo EOD API."""
+"""US (QQQ/VOO) & China A-share (A500/CSI300/ChiNext/STAR50) drawdown & smart DCA monitor."""
 
 from __future__ import annotations
 
@@ -34,13 +34,17 @@ class WindowDrawdown:
     label: str
     peak_price: float
     peak_date: str
-    drawdown_pct: float  # negative or 0.0 (e.g., -8.42)
+    drawdown_pct: float
 
 
 @dataclass
 class EtfDcaMetrics:
     ticker: str
+    display_ticker: str
     name: str
+    market: str
+    unit: str
+    trigger_anchor: str
     role: str
     latest_date: str
     latest_price: float
@@ -97,6 +101,37 @@ def fetch_tiingo_eod(ticker: str, start_date: str, token: str, timeout: int = 25
             adj = row.get("close")
         if dt and adj is not None:
             out.append([dt, round(float(adj), 4)])
+    return out
+
+
+def fetch_tencent_kline(code: str, count: int = 1500, timeout: int = 20) -> list[list[Any]]:
+    """Fetch [date, close] daily kline pairs from Tencent Finance (no API key required)."""
+    url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,{count},qfq"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+            "Accept": "*/*",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Tencent kline request failed for {code}: {exc}") from exc
+
+    data_obj = payload.get("data")
+    if not isinstance(data_obj, dict):
+        raise RuntimeError(f"Tencent unexpected payload for {code}: {str(payload)[:160]}")
+    node = data_obj.get(code, {})
+    rows = node.get("qfqday") or node.get("day") or []
+    out: list[list[Any]] = []
+    for row in rows:
+        if len(row) >= 3:
+            dt = str(row[0])[:10]
+            close_px = float(row[2])
+            if dt and close_px > 0:
+                out.append([dt, round(close_px, 4)])
     return out
 
 
@@ -159,7 +194,7 @@ def evaluate_etf_dca(
         "3m": _window_drawdown(series, 63, "3个月"),
         "6m": _window_drawdown(series, 126, "半年"),
         "1y": _window_drawdown(series, 252, "1年"),
-        "ath": _window_drawdown(series, None, "历史最高"),
+        "ath": _window_drawdown(series, None, "历史/全库最高"),
     }
 
     ma120 = sum(closes[-120:]) / min(len(closes), 120)
@@ -177,13 +212,16 @@ def evaluate_etf_dca(
 
     rsi14 = compute_rsi(closes, 14)
 
-    # Determine highest breached drawdown level relative to ATH
-    ath_dd_abs = max(0.0, -windows["ath"].drawdown_pct)
+    anchor_key = str(etf_cfg.get("trigger_anchor") or "ath").lower()
+    if anchor_key not in windows:
+        anchor_key = "ath"
+    anchor_win = windows[anchor_key]
+    anchor_dd_abs = max(0.0, -anchor_win.drawdown_pct)
     cur_level = 0
     multiplier = "1.0x"
     level_label = "常态定投"
     for lv in sorted(etf_cfg["levels"], key=lambda x: float(x["drawdown_pct"])):
-        if ath_dd_abs >= float(lv["drawdown_pct"]):
+        if anchor_dd_abs >= float(lv["drawdown_pct"]):
             cur_level = int(lv["level"])
             multiplier = str(lv["multiplier"])
             level_label = str(lv["label"])
@@ -195,10 +233,9 @@ def evaluate_etf_dca(
 
     if cur_level > last_alerted:
         triggered = True
-        reasons.append(f"首次下穿 Level {cur_level}（{level_label}，回撤 -{ath_dd_abs:.2f}%）")
+        reasons.append(f"首次下穿 Level {cur_level}（{level_label}，距{anchor_win.label}高点 -{anchor_dd_abs:.2f}%）")
         new_alerted = cur_level
-    elif ath_dd_abs < reset_drawdown_pct:
-        # Recovered close to ATH -> reset cooldown lock silently
+    elif anchor_dd_abs < reset_drawdown_pct:
         new_alerted = 0
     else:
         new_alerted = last_alerted
@@ -213,12 +250,17 @@ def evaluate_etf_dca(
     new_state = {
         "alerted_level": new_alerted,
         "last_date": latest_date,
-        "last_ath_dd_pct": round(windows["ath"].drawdown_pct, 2),
+        "trigger_anchor": anchor_key,
+        "last_anchor_dd_pct": round(anchor_win.drawdown_pct, 2),
     }
 
     metrics = EtfDcaMetrics(
         ticker=etf_cfg["ticker"],
+        display_ticker=str(etf_cfg.get("display_ticker") or etf_cfg["ticker"]),
         name=etf_cfg["name"],
+        market=str(etf_cfg.get("market") or "US"),
+        unit=str(etf_cfg.get("unit") or "$"),
+        trigger_anchor=anchor_key,
         role=etf_cfg["role"],
         latest_date=latest_date,
         latest_price=latest_price,
@@ -239,6 +281,10 @@ def evaluate_etf_dca(
     return metrics, new_state
 
 
+def _fmt_px(val: float, unit: str) -> str:
+    return f"${val:,.2f}" if unit == "$" else f"{val:,.2f} {unit}"
+
+
 def _progress_bar(dd_pct: float, max_scale: float = 20.0, width: int = 10) -> str:
     abs_dd = max(0.0, -dd_pct)
     filled = min(width, int(round((abs_dd / max_scale) * width)))
@@ -255,59 +301,77 @@ def _rsi_tag(rsi: float) -> str:
     return f"`{rsi:.1f}`（偏热注意追高）"
 
 
+def _render_etf_block(m: EtfDcaMetrics) -> list[str]:
+    ath = m.windows["ath"]
+    w1m = m.windows["1m"]
+    w3m = m.windows["3m"]
+    w6m = m.windows["6m"]
+    w1y = m.windows["1y"]
+    anchor_win = m.windows.get(m.trigger_anchor, ath)
+    u = m.unit
+
+    badge = "🚨 **新触发**" if m.triggered_new_level else "📊 **当前状态**"
+    level_tag = f"Level {m.current_level}（{m.level_label}）" if m.current_level > 0 else "常态区（未触及回撤阈值）"
+    bar = _progress_bar(anchor_win.drawdown_pct)
+
+    lines = [
+        f"### {'📉' if m.current_level > 0 else '🛡️'} `{m.display_ticker}`（{m.name} · {m.role}）",
+        f"- {badge}：**{level_tag}** → 建议定投倍率：**`{m.multiplier}`**",
+    ]
+    if m.trigger_reasons:
+        lines.append(f"- 🔔 **触发原因**：{'；'.join(m.trigger_reasons)}")
+    lines.extend(
+        [
+            f"- 💵 **最新收盘**（`{m.latest_date}`）：**`{_fmt_px(m.latest_price, u)}`**（日涨跌 `{m.day_change_pct:+.2f}%`）",
+            f"- 🌡️ **触发基准（距{anchor_win.label}高点）**：`[{bar}]` **`{anchor_win.drawdown_pct:.2f}%`**（高点 `{_fmt_px(anchor_win.peak_price, u)}` @ `{anchor_win.peak_date}`）",
+            "- 🗓️ **多周期高点回撤对比**：",
+            f"  - 距 **1个月高点**：`{w1m.drawdown_pct:.2f}%`（`{_fmt_px(w1m.peak_price, u)}` @ `{w1m.peak_date}`）",
+            f"  - 距 **3个月高点**：`{w3m.drawdown_pct:.2f}%`（`{_fmt_px(w3m.peak_price, u)}` @ `{w3m.peak_date}`）",
+            f"  - 距 **半年高点**：`{w6m.drawdown_pct:.2f}%`（`{_fmt_px(w6m.peak_price, u)}` @ `{w6m.peak_date}`）",
+            f"  - 距 **1年高点**：`{w1y.drawdown_pct:.2f}%`（`{_fmt_px(w1y.peak_price, u)}` @ `{w1y.peak_date}`）",
+            f"  - 距 **历史高点**：`{ath.drawdown_pct:.2f}%`（`{_fmt_px(ath.peak_price, u)}` @ `{ath.peak_date}`）",
+            f"- 🧭 **均线与超卖**：距 `MA120` `{m.ma120_diff_pct:+.2f}%`（`{_fmt_px(m.ma120, u)}`）｜ 距 `MA200` `{m.ma200_diff_pct:+.2f}%`（`{_fmt_px(m.ma200, u)}`）｜ `RSI(14)` {_rsi_tag(m.rsi14)}",
+            "",
+        ]
+    )
+    return lines
+
+
 def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger") -> str:
-    """Render mobile-friendly visual Markdown cards (zero tables)."""
+    """Render mobile-friendly visual Markdown cards grouped by US and CN markets (zero tables)."""
     now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M CST")
     any_triggered = any(m.triggered_new_level for m in metrics_list)
     if mode == "weekly" and not any_triggered:
-        header = "# 🌡️ QQQ & VOO 每周定投体温计"
+        header = "# 🌡️ 美股 & A股每周定投体温计"
     else:
-        header = "# 🚨 QQQ & VOO 回撤定投触发提醒"
+        header = "# 🚨 美股 & A股指数回撤加仓提醒"
 
     lines: list[str] = [
         header,
-        f"> 更新时间：`{now_str}` ｜ 数据口径：前复权收盘价（含分红修正）",
+        f"> 更新时间：`{now_str}` ｜ 覆盖：QQQ / VOO / 中证A500 / 沪深300 / 创业板指 / 科创50",
         "",
     ]
 
-    for m in metrics_list:
-        ath = m.windows["ath"]
-        w1m = m.windows["1m"]
-        w3m = m.windows["3m"]
-        w6m = m.windows["6m"]
-        w1y = m.windows["1y"]
+    us_list = [m for m in metrics_list if m.market == "US"]
+    cn_list = [m for m in metrics_list if m.market == "CN"]
 
-        badge = "🚨 **新触发**" if m.triggered_new_level else "📊 **当前状态**"
-        level_tag = f"Level {m.current_level}（{m.level_label}）" if m.current_level > 0 else "常态区（未触及回撤阈值）"
-        bar = _progress_bar(ath.drawdown_pct)
+    if us_list:
+        lines.append("## 🇺🇸 美股核心指数（Tiingo 前复权口径）")
+        for m in us_list:
+            lines.extend(_render_etf_block(m))
 
-        lines.append(f"### {'📉' if m.current_level > 0 else '🛡️'} `{m.ticker}`（{m.name} · {m.role}）")
-        lines.append(f"- {badge}：**{level_tag}** → 建议定投倍率：**`{m.multiplier}`**")
-        if m.trigger_reasons:
-            lines.append(f"- 🔔 **触发原因**：{'；'.join(m.trigger_reasons)}")
-        lines.append(
-            f"- 💵 **最新收盘**（`{m.latest_date}`）：**`${m.latest_price:,.2f}`**（日涨跌 `{m.day_change_pct:+.2f}%`）"
-        )
-        lines.append(
-            f"- 🌡️ **历史回撤进度**：`[{bar}]` **`{ath.drawdown_pct:.2f}%`**（历史高点 `${ath.peak_price:,.2f}` @ `{ath.peak_date}`）"
-        )
-        lines.append("- 🗓️ **多周期高点回撤矩阵**：")
-        lines.append(f"  - 距 **1个月高点**：`{w1m.drawdown_pct:.2f}%`（高点 `${w1m.peak_price:,.2f}` @ `{w1m.peak_date}`）")
-        lines.append(f"  - 距 **3个月高点**：`{w3m.drawdown_pct:.2f}%`（高点 `${w3m.peak_price:,.2f}` @ `{w3m.peak_date}`）")
-        lines.append(f"  - 距 **半年高点**：`{w6m.drawdown_pct:.2f}%`（高点 `${w6m.peak_price:,.2f}` @ `{w6m.peak_date}`）")
-        lines.append(f"  - 距 **1年高点**：`{w1y.drawdown_pct:.2f}%`（高点 `${w1y.peak_price:,.2f}` @ `{w1y.peak_date}`）")
-        lines.append(
-            f"- 🧭 **均线与超卖温度**：距 `MA120` 半年线 `{m.ma120_diff_pct:+.2f}%`（`${m.ma120:,.2f}`）｜ 距 `MA200` 年线 `{m.ma200_diff_pct:+.2f}%`（`${m.ma200:,.2f}`）｜ `RSI(14)` {_rsi_tag(m.rsi14)}"
-        )
-        lines.append("")
+    if cn_list:
+        lines.append("## 🇨🇳 A股核心指数（腾讯日K线口径）")
+        for m in cn_list:
+            lines.extend(_render_etf_block(m))
 
     lines.append("---")
-    lines.append("*规则说明：同一档位触发后自动开启冷却锁，仅在跌破更深一档、或反弹至距高点 -2% 内复位后才再次弹窗，防止震荡刷屏。*")
+    lines.append("*防刷屏机制：同一档位触发后自动开启冷却锁，仅在跌破更深一档、或反弹至距高点 -2% 内复位后才再次弹窗。*")
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="QQQ & VOO Drawdown DCA Monitor")
+    ap = argparse.ArgumentParser(description="US & China Index Drawdown DCA Monitor")
     ap.add_argument("--mode", choices=["trigger", "weekly"], default="trigger")
     ap.add_argument("--force", action="store_true", help="Send PushPlus even if no new level breached")
     ap.add_argument("--dry-run", action="store_true", help="Do not send PushPlus")
@@ -329,19 +393,37 @@ def main(argv: list[str] | None = None) -> int:
 
     for etf_cfg in cfg.get("etfs", []):
         tk = etf_cfg["ticker"]
+        src = str(etf_cfg.get("source") or "tiingo")
         existing = prices_cache.get(tk, [])
-        if tiingo_token:
-            if existing:
-                last_dt = datetime.strptime(str(existing[-1][0]), "%Y-%m-%d").date()
-                start_dt = (last_dt - timedelta(days=7)).isoformat()
-            else:
-                start_dt = str(etf_cfg.get("start_date") or cfg.get("history_start_date", "1999-01-01"))
-            incoming = fetch_tiingo_eod(tk, start_dt, tiingo_token)
-            series = merge_price_series(existing, incoming)
+        series: list[list[Any]] = []
+
+        if src == "tencent":
+            try:
+                count = 30 if len(existing) >= 300 else 2000
+                incoming = fetch_tencent_kline(tk, count=count)
+                series = merge_price_series(existing, incoming)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[DCA] Tencent fetch failed for {tk}: {exc}", file=sys.stderr)
+                series = existing
         else:
-            if not existing:
-                raise RuntimeError("Missing TIINGO_API_KEY and no local price cache available.")
-            series = existing
+            if tiingo_token:
+                try:
+                    if existing:
+                        last_dt = datetime.strptime(str(existing[-1][0]), "%Y-%m-%d").date()
+                        start_dt = (last_dt - timedelta(days=7)).isoformat()
+                    else:
+                        start_dt = str(etf_cfg.get("start_date") or cfg.get("history_start_date", "1999-01-01"))
+                    incoming = fetch_tiingo_eod(tk, start_dt, tiingo_token)
+                    series = merge_price_series(existing, incoming)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"[DCA] Tiingo fetch failed for {tk}: {exc}", file=sys.stderr)
+                    series = existing
+            else:
+                print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
+                series = existing
+
+        if len(series) < 2:
+            continue
 
         updated_cache[tk] = series
         metrics, new_st = evaluate_etf_dca(
@@ -352,6 +434,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         metrics_list.append(metrics)
         updated_state[tk] = new_st
+
+    if not metrics_list:
+        print("[DCA] No ETF metrics evaluated (check TIINGO_API_KEY or network).", file=sys.stderr)
+        return 1
 
     should_push = args.force or args.mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
     md = render_dca_markdown(metrics_list, mode=args.mode)
@@ -369,11 +455,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     today_cn = datetime.now(CST).strftime("%m-%d")
-    triggered_tickers = [m.ticker for m in metrics_list if m.triggered_new_level]
-    if triggered_tickers:
-        title = f"🚨 {today_cn} {'/'.join(triggered_tickers)} 回撤加仓触发提醒"
+    triggered_names = [m.display_ticker for m in metrics_list if m.triggered_new_level]
+    if triggered_names:
+        title = f"🚨 {today_cn} {'/'.join(triggered_names)} 回撤加仓提醒"
     else:
-        title = f"🌡️ {today_cn} QQQ/VOO 每周定投体温计"
+        title = f"🌡️ {today_cn} 美股&A股每周定投体温计"
 
     token = resolve_pushplus_token(LOCAL_CONFIG_PATH)
     send_pushplus(title=title, markdown_content=md, token=token, dry_run=args.dry_run)

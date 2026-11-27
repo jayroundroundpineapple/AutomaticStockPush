@@ -5,7 +5,11 @@
     {
       "ticker": "QQQ",
       "name": "纳指100 ETF",
-      "role": "高波科技矛",
+      "market": "US",
+      "source": "tiingo",
+      "unit": "$",
+      "trigger_anchor": "1y",
+      "role": "美股高波科技矛",
       "start_date": "1999-03-10",
       "levels": [
         {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.2x", "label": "轻度观察"},
@@ -18,13 +22,82 @@
     {
       "ticker": "VOO",
       "name": "标普500 ETF",
-      "role": "稳健压舱石",
+      "market": "US",
+      "source": "tiingo",
+      "unit": "$",
+      "trigger_anchor": "1y",
+      "role": "美股稳健压舱石",
       "start_date": "2010-09-09",
       "levels": [
         {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小幅回调"},
         {"level": 2, "drawdown_pct": 5.0, "multiplier": "2.0x", "label": "中级调整"},
         {"level": 3, "drawdown_pct": 8.0, "multiplier": "3.0x", "label": "深幅回撤"},
         {"level": 4, "drawdown_pct": 12.0, "multiplier": "4.0x", "label": "极端黄金坑"}
+      ]
+    },
+    {
+      "ticker": "sh000510",
+      "display_ticker": "中证A500",
+      "name": "中证A500指数",
+      "market": "CN",
+      "source": "tencent",
+      "unit": "点",
+      "trigger_anchor": "3m",
+      "role": "A股新一代核心底仓",
+      "levels": [
+        {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小幅回调"},
+        {"level": 2, "drawdown_pct": 5.0, "multiplier": "2.0x", "label": "中级调整"},
+        {"level": 3, "drawdown_pct": 8.0, "multiplier": "3.0x", "label": "深幅回撤"},
+        {"level": 4, "drawdown_pct": 12.0, "multiplier": "4.0x", "label": "极端黄金坑"}
+      ]
+    },
+    {
+      "ticker": "sh000300",
+      "display_ticker": "沪深300",
+      "name": "沪深300指数",
+      "market": "CN",
+      "source": "tencent",
+      "unit": "点",
+      "trigger_anchor": "3m",
+      "role": "A股大盘蓝筹稳盘",
+      "levels": [
+        {"level": 1, "drawdown_pct": 3.0, "multiplier": "1.5x", "label": "小幅回调"},
+        {"level": 2, "drawdown_pct": 5.0, "multiplier": "2.0x", "label": "中级调整"},
+        {"level": 3, "drawdown_pct": 8.0, "multiplier": "3.0x", "label": "深幅回撤"},
+        {"level": 4, "drawdown_pct": 12.0, "multiplier": "4.0x", "label": "极端黄金坑"}
+      ]
+    },
+    {
+      "ticker": "sz399006",
+      "display_ticker": "创业板指",
+      "name": "创业板指数",
+      "market": "CN",
+      "source": "tencent",
+      "unit": "点",
+      "trigger_anchor": "3m",
+      "role": "A股高弹性成长主线",
+      "levels": [
+        {"level": 1, "drawdown_pct": 5.0, "multiplier": "1.5x", "label": "常规回调"},
+        {"level": 2, "drawdown_pct": 8.0, "multiplier": "2.0x", "label": "黄金加仓区"},
+        {"level": 3, "drawdown_pct": 12.0, "multiplier": "3.0x", "label": "深幅回撤"},
+        {"level": 4, "drawdown_pct": 15.0, "multiplier": "4.0x", "label": "极值黄金坑"}
+      ]
+    },
+    {
+      "ticker": "sh000688",
+      "display_ticker": "科创50",
+      "name": "科创50指数",
+      "market": "CN",
+      "source": "tencent",
+      "unit": "点",
+      "trigger_anchor": "3m",
+      "role": "A股硬科技超高弹性",
+      "levels": [
+        {"level": 1, "drawdown_pct": 6.0, "multiplier": "1.2x", "label": "轻度回调"},
+        {"level": 2, "drawdown_pct": 10.0, "multiplier": "1.5x", "label": "中级调整"},
+        {"level": 3, "drawdown_pct": 15.0, "multiplier": "2.5x", "label": "深幅回撤"},
+        {"level": 4, "drawdown_pct": 20.0, "multiplier": "3.5x", "label": "深度恐慌区"},
+        {"level": 5, "drawdown_pct": 25.0, "multiplier": "4.5x", "label": "极限黄金坑"}
       ]
     }
   ]
