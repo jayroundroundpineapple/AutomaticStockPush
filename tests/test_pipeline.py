@@ -15,7 +15,7 @@ from src.analyzer import AnalysisBundle, SmartSignal, collect_spotlight_profiles
 from src.etf_tracker import diff_etf_snapshots  # noqa: E402
 from src.llm_summarizer import summarize_with_fallback  # noqa: E402
 from src.notifier import send_pushplus  # noqa: E402
-from src.parsers import parse_form4_xml, parse_schedule_13_xml  # noqa: E402
+from src.parsers import parse_form144_xml, parse_form4_xml, parse_schedule_13_xml  # noqa: E402
 
 
 SAMPLE_FORM4_BUY = """<?xml version="1.0"?>
@@ -139,6 +139,49 @@ SAMPLE_13G = """<?xml version="1.0" encoding="UTF-8"?>
 </edgarSubmission>
 """
 
+SAMPLE_FORM144_DISCRETIONARY = """<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/ownership">
+  <headerData><submissionType>144</submissionType></headerData>
+  <formData>
+    <issuerInfo>
+      <issuerCik>0000723125</issuerCik>
+      <issuerName>MICRON TECHNOLOGY, INC.</issuerName>
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>SUMIT SADANA</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <relationshipsToIssuer><relationshipToIssuer>Officer</relationshipToIssuer></relationshipsToIssuer>
+    </issuerInfo>
+    <securitiesInformation>
+      <noOfUnitsSold>14000</noOfUnitsSold>
+      <aggregateMarketValue>11407062.80</aggregateMarketValue>
+      <approxSaleDate>11/11/2026</approxSaleDate>
+    </securitiesInformation>
+    <noticeSignature><noticeDate>11/12/2026</noticeDate><planAdoptionDates/></noticeSignature>
+  </formData>
+</edgarSubmission>
+"""
+
+SAMPLE_FORM144_10B51 = """<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/ownership">
+  <headerData><submissionType>144</submissionType></headerData>
+  <formData>
+    <issuerInfo>
+      <issuerCik>0001045810</issuerCik>
+      <issuerName>NVIDIA CORP</issuerName>
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Teter Timothy S.</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <relationshipsToIssuer><relationshipToIssuer>Officer</relationshipToIssuer></relationshipsToIssuer>
+    </issuerInfo>
+    <securitiesInformation>
+      <noOfUnitsSold>30000</noOfUnitsSold>
+      <aggregateMarketValue>4542782.00</aggregateMarketValue>
+      <approxSaleDate>11/19/2026</approxSaleDate>
+    </securitiesInformation>
+    <noticeSignature>
+      <noticeDate>11/19/2026</noticeDate>
+      <planAdoptionDates><planAdoptionDate>05/22/2026</planAdoptionDate></planAdoptionDates>
+    </noticeSignature>
+  </formData>
+</edgarSubmission>
+"""
+
 
 class FakeSecClient:
     def load_company_tickers(self):
@@ -162,10 +205,20 @@ class FakeSecClient:
                 "name": "NVIDIA CORP",
                 "filings": {
                     "recent": {
-                        "form": ["4", "4"],
-                        "filingDate": ["2099-01-01", "2099-01-01"],
-                        "accessionNumber": ["0001045810-99-000001", "0001045810-99-000002"],
-                        "primaryDocument": ["xslF345X06/form4a.xml", "xslF345X06/form4b.xml"],
+                        "form": ["4", "4", "144", "144"],
+                        "filingDate": ["2099-01-01", "2099-01-01", "2099-01-01", "2099-01-01"],
+                        "accessionNumber": [
+                            "0001045810-99-000001",
+                            "0001045810-99-000002",
+                            "0001045810-99-000144",
+                            "0001045810-99-000145",
+                        ],
+                        "primaryDocument": [
+                            "xslF345X06/form4a.xml",
+                            "xslF345X06/form4b.xml",
+                            "xsl144X01/primary_doc.xml",
+                            "xsl144X01/primary_doc.xml",
+                        ],
                     }
                 },
             }
@@ -192,6 +245,8 @@ class FakeSecClient:
             return SAMPLE_FORM4_BUY
         if "000104581099000002" in url:
             return SAMPLE_FORM4_10B51_SELL
+        if "000104581099000144" in url or "000104581099000145" in url:
+            return SAMPLE_FORM144_DISCRETIONARY
         if "000179178699000001" in url:
             return SAMPLE_13D
         raise RuntimeError("not found")
@@ -278,7 +333,9 @@ class PipelineTests(unittest.TestCase):
         bundle, seen, hist = run_sec_analysis(
             FakeSecClient(), cfg, set(), {}, deltas, [], days_back=2, mode="daily"
         )
-        self.assertGreaterEqual(bundle.stats["watchlist_hits"], 2)  # NVDA buy + SNDK 13D
+        self.assertGreaterEqual(bundle.stats["watchlist_hits"], 3)  # NVDA buy + NVDA Form 144 + SNDK 13D
+        self.assertEqual(bundle.stats["form144_parsed"], 1)  # deduplicated Form 144 pair
+        self.assertTrue(any(s.source == "FORM144" and s.ticker == "NVDA" for s in bundle.watchlist_signals))
         self.assertTrue(any(s.ticker == "PLTR" for s in bundle.non_watchlist_consensus))
         self.assertIn("0001791786-99-000001", seen)
         self.assertIn("0001791786:0002023554", hist)
@@ -337,6 +394,22 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("953,001", profs[0]["etf_summary"])
         self.assertIn("37,788", profs[1]["etf_summary"])
         self.assertIn("f13_latest", profs[0])
+        self.assertEqual(len(profs[0]["form144_latest"]), 1)  # deduplicated identical Form 144 pair
+        self.assertIn("SUMIT SADANA", profs[0]["form144_latest"][0])
+
+    def test_parse_form144_xml(self):
+        f1 = parse_form144_xml(SAMPLE_FORM144_DISCRETIONARY, "acc144a", "2026-11-12", fallback_ticker="MU")
+        self.assertIsNotNone(f1)
+        self.assertFalse(f1.is_10b5_1)
+        self.assertEqual(f1.approx_sale_date, "2026-11-11")
+        self.assertEqual(f1.seller_name, "SUMIT SADANA")
+        self.assertEqual(f1.shares, 14000.0)
+
+        f2 = parse_form144_xml(SAMPLE_FORM144_10B51, "acc144b", "2026-11-19", fallback_ticker="NVDA")
+        self.assertIsNotNone(f2)
+        self.assertTrue(f2.is_10b5_1)
+        self.assertEqual(f2.plan_adoption_date, "2026-05-22")
+        self.assertEqual(f2.approx_sale_date, "2026-11-19")
 
     def test_role_translation(self):
         from src.analyzer import _translate_role

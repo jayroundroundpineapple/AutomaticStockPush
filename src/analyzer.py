@@ -11,8 +11,10 @@ from typing import Any
 
 from src.etf_tracker import EtfHoldingDelta
 from src.parsers import (
+    Form144Filing,
     Form4Transaction,
     Schedule13Filing,
+    parse_form144_xml,
     parse_form4_xml,
     parse_schedule_13_xml,
 )
@@ -216,14 +218,16 @@ def run_sec_analysis(
     new_13dg_hist = dict(history_13dg)
 
     form4_txs: list[Form4Transaction] = []
+    form144_filings: list[Form144Filing] = []
     sc13_filings: list[Schedule13Filing] = []
 
     target_forms = {"4", "SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"}
+    watchlist_forms = target_forms | {"144", "144/A"}
 
-    # 1) Targeted scan of Watchlist company CIKs (fast & complete)
+    # 1) Targeted scan of Watchlist company CIKs (fast & complete, including Form 144 proposed insider/affiliate sales)
     for cik10, tk in watched_ciks.items():
         try:
-            filings = _collect_from_submissions(client, cik10, target_forms, cutoff_date)
+            filings = _collect_from_submissions(client, cik10, watchlist_forms, cutoff_date)
         except Exception as exc:  # noqa: BLE001
             print(f"[SEC] Watchlist CIK {cik10} ({tk}) error: {exc}", file=sys.stderr)
             continue
@@ -235,6 +239,10 @@ def run_sec_analysis(
                 xml_text, url = _fetch_xml_for_hit(client, [cik10], adsh, item["filename"])
                 if item["form"] == "4":
                     form4_txs.extend(parse_form4_xml(xml_text, adsh, item["file_date"], sec_url=url))
+                elif item["form"].startswith("144"):
+                    parsed144 = parse_form144_xml(xml_text, adsh, item["file_date"], fallback_ticker=tk, sec_url=url)
+                    if parsed144:
+                        form144_filings.append(parsed144)
                 else:
                     parsed = parse_schedule_13_xml(xml_text, adsh, item["file_date"], fallback_ticker=tk, sec_url=url)
                     if parsed:
@@ -426,6 +434,76 @@ def run_sec_analysis(
                 if is_core or is_proxy:
                     bundle.watchlist_signals.append(sig)
                 bundle.risk_signals.append(sig)
+
+    # 4b) Watchlist Form 144 Proposed Sales (catches former officers/affiliates who stopped filing Form 4)
+    seen_f144_keys: set[tuple[str, str, str, int]] = set()
+    for f144 in form144_filings:
+        tk = f144.ticker
+        dedup_key = (tk, f144.seller_name.upper(), f144.approx_sale_date, int(round(f144.shares)))
+        if dedup_key in seen_f144_keys:
+            continue
+        seen_f144_keys.add(dedup_key)
+
+        is_core = tk in core_tickers
+        # Skip if Form 4 already captured the same seller & ~same share sale on this ticker
+        seller_last = f144.seller_name.upper().split()[-1] if f144.seller_name.strip() else ""
+        already_in_form4 = any(
+            tx.ticker == tk
+            and tx.transaction_code == "S"
+            and seller_last
+            and seller_last in tx.owner_name.upper()
+            and abs(tx.shares - f144.shares) <= max(5.0, 0.02 * f144.shares)
+            for tx in form4_txs
+        )
+        if already_in_form4:
+            continue
+
+        rel_cn = _translate_role(" / ".join(f144.relationships))
+        if f144.is_10b5_1:
+            if not (is_core and f144.market_value_usd >= 10_000_000):
+                continue
+            plan_txt = f"预设10b5-1计划（签于 {f144.plan_adoption_date}）" if f144.plan_adoption_date else "预设10b5-1计划"
+            bundle.watchlist_signals.append(
+                SmartSignal(
+                    signal_type="WATCHLIST_INFO",
+                    source="FORM144",
+                    ticker=tk,
+                    company=f144.issuer_name,
+                    actor=f"{f144.seller_name} ({rel_cn})",
+                    actor_tier="affiliate_144_10b5_1",
+                    summary=f"{plan_txt}拟卖出 **{f144.shares:,.0f} 股**（申报市值 **${f144.market_value_usd:,.0f}**）",
+                    event_date=f144.approx_sale_date,
+                    filing_date=f144.filing_date,
+                    action_label="计划拟减持",
+                    source_label="SEC Form 144 拟减持",
+                    value_usd=f144.market_value_usd,
+                    is_watchlist=True,
+                    sec_url=f144.sec_url,
+                    score=38,
+                )
+            )
+            continue
+
+        if (is_core and f144.market_value_usd >= 250_000) or f144.market_value_usd >= min_sell:
+            sig = SmartSignal(
+                signal_type="RISK",
+                source="FORM144",
+                ticker=tk,
+                company=f144.issuer_name,
+                actor=f"{f144.seller_name} ({rel_cn})",
+                actor_tier="affiliate_144_discretionary",
+                summary=f"非10b5-1临时拟卖出 **{f144.shares:,.0f} 股**（申报市值 **${f144.market_value_usd:,.0f}**）",
+                event_date=f144.approx_sale_date,
+                filing_date=f144.filing_date,
+                action_label="非计划拟减持",
+                source_label="SEC Form 144 拟减持",
+                value_usd=f144.market_value_usd,
+                is_watchlist=True,
+                sec_url=f144.sec_url,
+                score=88 if is_core else 72,
+            )
+            bundle.watchlist_signals.append(sig)
+            bundle.risk_signals.append(sig)
 
     # Detect Form 4 Cluster Buys & Non-Watchlist Insider Consensus
     min_cluster = int(thresholds.get("cluster_buy_min_insiders", 3))
@@ -671,6 +749,7 @@ def run_sec_analysis(
 
     bundle.stats = {
         "form4_parsed": len(form4_txs),
+        "form144_parsed": len(seen_f144_keys),
         "sc13_parsed": len(sc13_filings),
         "etf_deltas": len(etf_deltas),
         "watchlist_hits": len(bundle.watchlist_signals),
@@ -682,7 +761,7 @@ def run_sec_analysis(
 
 
 def _translate_role(role: str) -> str:
-    """Translate common SEC Form 4 English officer titles into plain Chinese."""
+    """Translate common SEC Form 4 / Form 144 English officer titles into plain Chinese."""
     if not role:
         return "内部人"
     low = role.lower()
@@ -703,7 +782,9 @@ def _translate_role(role: str) -> str:
         ("evp", "执行副总裁"),
         ("svp", "高级副总裁"),
         ("vp", "副总裁"),
+        ("officer", "高管"),
         ("director", "董事"),
+        ("10% stockholder", "10%大股东"),
     ]
     matched: list[str] = []
     for eng, cn in mapping:
@@ -830,10 +911,10 @@ def collect_spotlight_profiles(
     etf_snapshot: dict[str, dict[str, dict[str, Any]]] | None = None,
     ark_trades: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Collect latest real open-market Form 4 (P/S), recent 90d 13D/13G, latest 13F-HR QoQ, and ETF snapshots."""
+    """Collect latest real open-market Form 4 (P/S), 90d Form 144, 90d 13D/13G, 13F-HR QoQ, and ETF snapshots."""
     client.load_company_tickers()
     f4_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=180)).isoformat()
-    sc13_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=90)).isoformat()
+    recent_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=90)).isoformat()
     code_labels = {"P": "二级市场买入", "S": "二级市场卖出"}
     passive_skip = ("VANGUARD", "BLACKROCK", "STATE STREET", "NVIDIA CORP", "MICRON TECHNOLOGY")
 
@@ -845,7 +926,9 @@ def collect_spotlight_profiles(
         cik = client.cik_for_ticker(tk)
         company_name = ""
         form4_lines: list[str] = []
+        form144_lines: list[str] = []
         sc13_lines: list[str] = []
+        seen_f144_spotlight: set[tuple[str, str, int]] = set()
 
         if cik:
             try:
@@ -858,9 +941,10 @@ def collect_spotlight_profiles(
                 docs = recent.get("primaryDocument", [])
 
                 f4_seen = 0
+                f144_seen = 0
                 sc_seen = 0
                 for form, fdate, adsh, doc in zip(forms, dates, adshs, docs):
-                    if f4_seen >= 2 and sc_seen >= 2:
+                    if f4_seen >= 2 and f144_seen >= 2 and sc_seen >= 2:
                         break
                     norm = str(form).upper().strip()
                     clean_doc = str(doc).split("/")[-1]
@@ -886,7 +970,29 @@ def collect_spotlight_profiles(
                                 f4_seen += 1
                         except Exception:  # noqa: BLE001
                             continue
-                    elif ("13D" in norm or "13G" in norm) and sc_seen < 2 and str(fdate) >= sc13_cutoff:
+                    elif norm.startswith("144") and f144_seen < 2 and str(fdate) >= recent_cutoff:
+                        try:
+                            xml_text, url = _fetch_xml_for_hit(client, [cik], str(adsh), clean_doc)
+                            parsed144 = parse_form144_xml(xml_text, str(adsh), str(fdate), fallback_ticker=tk, sec_url=url)
+                            if parsed144:
+                                dedup = (parsed144.seller_name.upper(), parsed144.approx_sale_date, int(round(parsed144.shares)))
+                                if dedup in seen_f144_spotlight:
+                                    continue
+                                seen_f144_spotlight.add(dedup)
+                                rel_cn = _translate_role(" / ".join(parsed144.relationships))
+                                if parsed144.is_10b5_1:
+                                    plan_str = f"10b5-1预设计划（签于 `{parsed144.plan_adoption_date}`）" if parsed144.plan_adoption_date else "10b5-1预设计划"
+                                else:
+                                    plan_str = "**非计划临时拟减持**"
+                                val_str = f"（申报市值 `${parsed144.market_value_usd:,.0f}`）" if parsed144.market_value_usd > 0 else ""
+                                form144_lines.append(
+                                    f"拟售日 `{parsed144.approx_sale_date}` ｜ SEC披露 `{fdate}`：{parsed144.seller_name}（**{rel_cn}**）"
+                                    f"拟卖出 `{parsed144.shares:,.0f}` 股{val_str}，{plan_str} [原文]({url})"
+                                )
+                                f144_seen += 1
+                        except Exception:  # noqa: BLE001
+                            continue
+                    elif ("13D" in norm or "13G" in norm) and sc_seen < 2 and str(fdate) >= recent_cutoff:
                         try:
                             xml_text, url = _fetch_xml_for_hit(client, [cik], str(adsh), clean_doc)
                             parsed = parse_schedule_13_xml(xml_text, str(adsh), str(fdate), fallback_ticker=tk, sec_url=url)
@@ -942,6 +1048,7 @@ def collect_spotlight_profiles(
                 "ticker": tk,
                 "company": company_name,
                 "form4_latest": form4_lines,
+                "form144_latest": form144_lines,
                 "sc13_latest": sc13_lines,
                 "f13_latest": f13_map.get(tk, []),
                 "etf_summary": etf_summary,

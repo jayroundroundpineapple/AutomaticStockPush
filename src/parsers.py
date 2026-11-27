@@ -1,7 +1,8 @@
-"""Structured XML parsers for SEC Form 4, Schedule 13D, and Schedule 13G."""
+"""Structured XML parsers for SEC Form 4, Form 144, Schedule 13D, and Schedule 13G."""
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
@@ -91,6 +92,23 @@ class Schedule13Filing:
     shares_owned: float
     percent_of_class: float
     purpose_text: str
+    sec_url: str = ""
+
+
+@dataclass
+class Form144Filing:
+    accession: str
+    filing_date: str
+    issuer_cik: str
+    issuer_name: str
+    ticker: str
+    seller_name: str
+    relationships: list[str]
+    shares: float
+    market_value_usd: float
+    approx_sale_date: str
+    plan_adoption_date: str = ""
+    is_10b5_1: bool = False
     sec_url: str = ""
 
 
@@ -272,5 +290,80 @@ def parse_schedule_13_xml(
         shares_owned=max_shares,
         percent_of_class=max_pct,
         purpose_text=purpose_text[:600],
+        sec_url=sec_url,
+    )
+
+
+def _normalize_mdy_date(val: str) -> str:
+    txt = val.strip()
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", txt)
+    if m:
+        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    return txt
+
+
+def parse_form144_xml(
+    xml_text: str,
+    accession: str,
+    filing_date: str,
+    fallback_ticker: str = "",
+    sec_url: str = "",
+) -> Form144Filing | None:
+    """Parse SEC Form 144 <edgarSubmission> XML (notice of proposed sale of securities)."""
+    root = ET.fromstring(xml_text)
+
+    issuer_el = next((e for e in root.iter() if _local_name(e.tag) == "issuerInfo"), None)
+    issuer_cik = _find_text(issuer_el, "issuerCik", "issuerCIK").zfill(10) if issuer_el is not None else ""
+    issuer_name = _find_text(issuer_el, "issuerName") if issuer_el is not None else ""
+    seller_name = _find_text(root, "nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold")
+    if not seller_name:
+        return None
+
+    relationships: list[str] = []
+    for elem in root.iter():
+        if _local_name(elem.tag) == "relationshipToIssuer":
+            txt = (elem.text or "").strip()
+            if txt and txt not in relationships:
+                relationships.append(txt)
+
+    shares = 0.0
+    market_value = 0.0
+    approx_dates: list[str] = []
+    for elem in root.iter():
+        if _local_name(elem.tag) == "securitiesInformation":
+            shares += _to_float(_find_direct_text(elem, "noOfUnitsSold"))
+            market_value += _to_float(_find_direct_text(elem, "aggregateMarketValue"))
+            dt = _normalize_mdy_date(_find_direct_text(elem, "approxSaleDate"))
+            if dt:
+                approx_dates.append(dt)
+
+    if shares == 0.0:
+        shares = _to_float(_find_text(root, "noOfUnitsSold"))
+    if market_value == 0.0:
+        market_value = _to_float(_find_text(root, "aggregateMarketValue"))
+    approx_sale_date = approx_dates[0] if approx_dates else (_normalize_mdy_date(_find_text(root, "approxSaleDate")) or filing_date)
+
+    plan_dates = [
+        _normalize_mdy_date((elem.text or "").strip())
+        for elem in root.iter()
+        if _local_name(elem.tag) == "planAdoptionDate" and (elem.text or "").strip()
+    ]
+    plan_adoption_date = plan_dates[0] if plan_dates else ""
+    remarks = _find_text(root, "remarks").lower()
+    is_10b5_1 = bool(plan_adoption_date) or ("10b5-1" in remarks)
+
+    return Form144Filing(
+        accession=accession,
+        filing_date=filing_date,
+        issuer_cik=issuer_cik,
+        issuer_name=issuer_name,
+        ticker=fallback_ticker.upper(),
+        seller_name=seller_name,
+        relationships=relationships,
+        shares=shares,
+        market_value_usd=market_value,
+        approx_sale_date=approx_sale_date,
+        plan_adoption_date=plan_adoption_date,
+        is_10b5_1=is_10b5_1,
         sec_url=sec_url,
     )
