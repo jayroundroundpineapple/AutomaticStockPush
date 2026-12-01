@@ -44,6 +44,9 @@ TICKER_CN_MAP: dict[str, str] = {
     "TSM": "台积电 · 晶圆代工龙头",
     "ASML": "阿斯麦 · 光刻机设备",
     "ARM": "Arm · 芯片架构IP",
+    "VIX": "Cboe 恐慌指数 · 宏观波动率",
+    "PCR": "Cboe 全市场看跌/看涨比",
+    "MACRO": "美国重磅宏观事件",
 }
 
 
@@ -61,6 +64,11 @@ def _source_badge(sig: SmartSignal) -> str:
     mapping = {
         "FORM4": "SEC Form 4 公告",
         "FORM144": "SEC Form 144 拟减持",
+        "FORM8K": "SEC Form 8-K 重大事项",
+        "MACRO_VIX": "宏观波动率 VIX",
+        "EARNINGS_CAL": "财报日历",
+        "MACRO_CAL": "宏观经济日历",
+        "OPTIONS_SENTIMENT": "Cboe 期权情绪",
         "SC13D": "SEC 13D 举牌",
         "SC13G": "SEC 13G 大股东",
         "FORM13F": "SEC 13F-HR 季报",
@@ -112,13 +120,33 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
         "",
         "### 📡 本期数据扫描仪表盘",
         f"- 🗓️ **数据窗口**：{window_str}",
-        f"- 🧾 **SEC 公告**：Form 4 高管交易 `{bundle.stats.get('form4_parsed', 0)}` 份 ｜ 13D/13G 大股东举牌 `{bundle.stats.get('sc13_parsed', 0)}` 份",
+        f"- 🧾 **SEC 公告**：Form 4 `{bundle.stats.get('form4_parsed', 0)}` 份 ｜ 13D/13G `{bundle.stats.get('sc13_parsed', 0)}` 份 ｜ 8-K 重大事项 `{bundle.stats.get('form8k_signals', 0)}` 条",
         f"- 🎯 **命中统计**：自选池 `{bundle.stats.get('watchlist_hits', 0)}` ｜ 非自选高共识 `{bundle.stats.get('non_watchlist_consensus', 0)}` ｜ 机会 `{bundle.stats.get('opportunities', 0)}` ｜ 风险 `{bundle.stats.get('risks', 0)}`",
-        "",
     ]
+    if bundle.vix_snapshot:
+        v = bundle.vix_snapshot
+        lines.append(
+            f"- 🌡️ **宏观恐慌温度计 (VIX)**：`{v.get('close')}`（日涨跌 `{v.get('day_change_pct', 0):+.2f}%`，**{v.get('regime', '')}**，20日分位 `{v.get('pct_rank_20d', 0):.0f}%`，数据 `{v.get('date', '')}`）"
+        )
+    if bundle.options_sentiment:
+        o = bundle.options_sentiment
+        lines.append(
+            f"- ⚖️ **期权情绪温度计 (Put/Call)**：`{o.get('pcr')}`（5日均值 `{o.get('ma5_pcr')}`，**{o.get('regime', '')}**，来源 `{o.get('source', '')}`）"
+        )
+    lines.append("")
+
+    if bundle.upcoming_events:
+        lines.append("### 📅 未来 7 天关键事件日历（财报 / 宏观）")
+        for ev in bundle.upcoming_events[:10]:
+            icon = "🏛️" if ev.get("kind") == "MACRO" else "🧾"
+            dleft = ev.get("days_left", 0)
+            tag = "今日" if dleft == 0 else f"T-{dleft}"
+            lines.append(f"- {icon} **[{tag}]** {ev.get('label', '')}")
+        lines.append("")
 
     if bundle.spotlight_profiles:
-        lines.append("### 🎯 重点三巨头最新官方档案（NVDA · MU · SPCX｜含精确日期）")
+        sp_names = " · ".join(str(p.get("ticker", "")) for p in bundle.spotlight_profiles)
+        lines.append(f"### 🎯 重点自选深度官方档案（{sp_names}｜含精确日期）")
         for prof in bundle.spotlight_profiles:
             tk = prof["ticker"]
             lines.append(f"- **{_display_ticker(tk, prof.get('company', ''))}**")
@@ -249,6 +277,51 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
     lines.append("---")
     lines.append("*已过滤：10b5-1 预设自动减持、股权激励/扣税、被动指数巨头例行 13G、及纯并购换股型 13D。*")
+    return "\n".join(lines)
+
+
+def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> str:
+    """Render ultra-concise <1s fast-channel alert for P0 intraday events (bypasses LLM latency)."""
+    candidates: list[SmartSignal] = []
+    seen_keys: set[tuple[str, str, str, str]] = set()
+    for sig in (
+        bundle.watchlist_signals
+        + bundle.non_watchlist_consensus
+        + bundle.risk_signals
+        + bundle.opportunity_signals
+    ):
+        threshold = 70 if sig.is_watchlist else min_score
+        if sig.score < threshold:
+            continue
+        key = (sig.source, sig.ticker, sig.actor, sig.event_date)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        candidates.append(sig)
+
+    candidates.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
+    lines: list[str] = [
+        "# ⚡ 美股聪明钱极速快讯（直发快通道）",
+        f"> 触发时间：`{bundle.generated_at}` ｜ 摘要引擎：`极速直发模板 (<1s)`",
+        "",
+    ]
+    if bundle.vix_snapshot:
+        v = bundle.vix_snapshot
+        lines.append(
+            f"> 🌡️ VIX：`{v.get('close')}`（`{v.get('day_change_pct', 0):+.2f}%` · {v.get('regime', '')}）"
+        )
+        lines.append("")
+
+    for sig in candidates[:8]:
+        emoji = _action_emoji(sig)
+        badge = _source_badge(sig)
+        link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
+        lines.append(f"- {emoji} **{_display_ticker(sig.ticker, sig.company)}** ｜ `[{sig.action_label} · {badge}]`（分值 `{sig.score}`）")
+        lines.append(f"  - 👤 {sig.actor} ｜ 📅 `{sig.event_date or sig.filing_date}`")
+        lines.append(f"  - 📝 {sig.summary}{link}")
+
+    if not candidates:
+        lines.append("- 本窗口暂无达到 P0 阈值的突发异动。")
     return "\n".join(lines)
 
 

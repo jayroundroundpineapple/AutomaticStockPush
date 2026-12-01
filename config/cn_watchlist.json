@@ -1,0 +1,46 @@
+{
+  "endpoints": {
+    "datacenter_api": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "notice_api": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "etf_quote_api": "https://push2.eastmoney.com/api/qt/ulist.np/get",
+    "detail_base": "https://data.eastmoney.com"
+  },
+  "watchlist": {
+    "core_stocks": [
+      {"code": "600519", "name": "贵州茅台", "sector": "消费龙头"},
+      {"code": "300750", "name": "宁德时代", "sector": "新能源电池"},
+      {"code": "688981", "name": "中芯国际", "sector": "半导体晶圆"},
+      {"code": "688256", "name": "寒武纪", "sector": "国产AI算力"},
+      {"code": "002594", "name": "比亚迪", "sector": "新能源汽车"},
+      {"code": "300308", "name": "中际旭创", "sector": "AI光模块"}
+    ],
+    "sector_etfs": [
+      {"code": "510300", "name": "沪深300ETF", "role": "大盘蓝筹宽基"},
+      {"code": "512050", "name": "A500ETF", "role": "新一代核心宽基"},
+      {"code": "588000", "name": "科创50ETF", "role": "硬科技宽基"},
+      {"code": "159915", "name": "创业板ETF", "role": "成长主线宽基"},
+      {"code": "512480", "name": "半导体ETF", "role": "半导体行业"},
+      {"code": "515070", "name": "人工智能AIETF", "role": "AI算力与应用"},
+      {"code": "510880", "name": "红利ETF", "role": "高股息防御"}
+    ]
+  },
+  "thresholds": {
+    "min_holder_increase_cny": 10000000,
+    "min_holder_decrease_cny": 50000000,
+    "min_lhb_inst_net_buy_cny": 50000000,
+    "min_lhb_inst_net_sell_cny": 80000000,
+    "min_lhb_inst_seats": 2,
+    "min_block_trade_cny": 30000000,
+    "min_block_discount_pct": 8.0,
+    "max_notice_pages": 2,
+    "max_telegraph_items": 40
+  },
+  "fast_channel": {
+    "min_score": 85,
+    "skip_llm_in_intraday": true
+  },
+  "telegraph_keywords": {
+    "risk": ["立案调查", "留置", "退市风险", "大幅预亏", "业绩暴雷", "清仓减持", "实控人变更", "违规担保"],
+    "opportunity": ["举牌", "大额回购", "回购注销", "业绩大增", "预增超", "重大合同", "中标", "增持计划"]
+  }
+}

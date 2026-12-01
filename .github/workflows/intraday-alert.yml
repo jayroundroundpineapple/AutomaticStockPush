@@ -2,9 +2,9 @@ name: intraday-alert
 
 on:
   schedule:
-    # 美股盘中及盘后 SEC 密集挂网窗口（周一至周五 UTC 14:00-23:40，周二至周六 UTC 00:00-04:00，每20分钟）
-    - cron: "*/20 14-23 * * 1-5"
-    - cron: "*/20 0-4 * * 2-6"
+    # 美股盘中及盘后 SEC 密集挂网窗口（周一至周五 UTC 14:00-23:50，周二至周六 UTC 00:00-04:00，每10分钟）
+    - cron: "*/10 14-23 * * 1-5"
+    - cron: "*/10 0-4 * * 2-6"
   workflow_dispatch:
 
 permissions:
@@ -24,9 +24,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 扫描 SEC 高优 P0 异动并即时推送
+      - name: 扫描 SEC 实时 8-K / Form 4 / 13D 与 VIX 高优 P0 异动并极速推送
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: python src/main.py --mode intraday --lookback-days 1
@@ -37,5 +41,5 @@ jobs:
           git config user.email "smart-money-bot@users.noreply.github.com"
           git add state/ reports/latest.md || true
           git diff --staged --quiet && echo "无新增公告" && exit 0
-          git commit -m "chore(intraday): 更新已扫描SEC状态 $(date -u +%FT%H:%MZ)"
+          git commit -m "chore(intraday): 更新已扫描SEC与VIX状态 $(date -u +%FT%H:%MZ)"
           git push

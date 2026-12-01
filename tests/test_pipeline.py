@@ -455,6 +455,230 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("法务长", _translate_role("EVP, General Counsel and Secretary"))
         self.assertEqual(_translate_role("Group Pres, EMEA"), "区域总裁")
 
+    def test_phase1_watchlist_30_institutions(self):
+        import json
+
+        with open(os.path.join(ROOT_DIR, "config", "watchlist.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+        self.assertGreaterEqual(len(cfg["elite_ciks"]), 30)
+        for entry in cfg["elite_ciks"]:
+            self.assertEqual(len(entry["cik"]), 10)
+            self.assertTrue(entry["cik"].isdigit())
+            self.assertIn("track_13f_holdings", entry)
+
+    def test_phase1_8k_atom_and_vix_and_fast_channel(self):
+        from src.analyzer import merge_provider_signals
+        from src.llm_summarizer import render_fast_alert_markdown, render_fallback_markdown
+        from src.notifier import send_bark, send_webhook
+        from src.providers.sec_8k import collect_8k_signals, parse_8k_atom_feed
+        from src.providers.vix import evaluate_vix_signals, parse_cboe_vix_csv, parse_fred_vix_csv
+
+        atom_xml = """<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>8-K - NVIDIA CORP (0001045810) (Filer)</title>
+    <link href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm"/>
+    <summary>AccNo: 0001045810-26-000088 Items 5.02, 9.01</summary>
+    <updated>2026-12-01T14:05:12-05:00</updated>
+  </entry>
+</feed>"""
+        entries = parse_8k_atom_feed(atom_xml)
+        self.assertEqual(len(entries), 1)
+        self.assertIn("5.02", entries[0]["items"])
+
+        client = FakeSecClient()
+        cfg = {
+            "watchlist": {"core_tickers": ["NVDA"], "qqq_proxy_components": [], "sector_watch": {}},
+            "form8k_config": {"enabled": True, "use_atom_feed": True, "high_signal_items": ["5.02", "4.02"]},
+        }
+        with patch.object(client, "get_text", return_value=atom_xml):
+            sigs_8k, seen_8k = collect_8k_signals(client, cfg, set(), days_back=1, mode="intraday")
+        self.assertEqual(len(sigs_8k), 1)
+        self.assertEqual(sigs_8k[0].source, "FORM8K")
+        self.assertIn("0001045810-26-000088", seen_8k)
+
+        rows = parse_fred_vix_csv("observation_date,VIXCLS\n2026-11-28,17.50\n2026-12-01,21.40\n")
+        self.assertEqual(rows, [("2026-11-28", 17.5), ("2026-12-01", 21.4)])
+        self.assertEqual(
+            parse_cboe_vix_csv("DATE,OPEN,HIGH,LOW,CLOSE\n11/28/2026,17,18,16,17.5\n12/01/2026,18,22,18,21.4\n"),
+            rows,
+        )
+        vix_cfg = {"levels": [20.0, 25.0, 30.0], "daily_spike_pct": 15.0, "reset_level": 18.0}
+        sigs_vix, snap, st1 = evaluate_vix_signals(rows, vix_cfg, {}, source_name="FRED")
+        self.assertEqual(len(sigs_vix), 1)
+        self.assertEqual(st1["alerted_threshold"], 20.0)
+        sigs_vix2, _, st2 = evaluate_vix_signals(rows + [("2026-12-02", 21.8)], vix_cfg, st1, source_name="FRED")
+        self.assertEqual(len(sigs_vix2), 0)
+        _, _, st3 = evaluate_vix_signals(rows + [("2026-12-02", 21.8), ("2026-12-03", 16.5)], vix_cfg, st2, source_name="FRED")
+        self.assertEqual(st3["alerted_threshold"], 0.0)
+
+        bundle = AnalysisBundle(generated_at="2026-12-01 18:30:00 CST", vix_snapshot=snap)
+        merge_provider_signals(bundle, sigs_8k + sigs_vix)
+        self.assertEqual(bundle.stats["form8k_signals"], 1)
+        self.assertEqual(bundle.stats["vix_signals"], 1)
+
+        fast_md = render_fast_alert_markdown(bundle, min_score=85)
+        self.assertIn("极速直发模板", fast_md)
+        self.assertIn("NVDA", fast_md)
+        self.assertIn("宏观恐慌温度计 (VIX)", render_fallback_markdown(bundle))
+        self.assertTrue(send_bark("Test", fast_md, "https://example.com/bark", dry_run=True))
+        self.assertTrue(send_webhook("Test", fast_md, "https://example.com/hook", dry_run=True))
+
+    def test_phase1_configurable_13f_and_cache(self):
+        class Fake13FClient(FakeSecClient):
+            def __init__(self):
+                self.xml_calls = 0
+
+            def get_submissions(self, cik10: str):
+                if cik10 == "0001040273":
+                    return {
+                        "filings": {
+                            "recent": {
+                                "form": ["13F-HR", "13F-HR"],
+                                "filingDate": ["2026-11-17", "2026-08-15"],
+                                "accessionNumber": ["acc_q3", "acc_q2"],
+                                "primaryDocument": ["primary_doc.xml", "primary_doc.xml"],
+                            }
+                        }
+                    }
+                return {"name": "NVIDIA CORP", "filings": {"recent": {"form": [], "filingDate": [], "accessionNumber": [], "primaryDocument": []}}}
+
+            def fetch_filing_index_json(self, dir_cik: str, accession: str):
+                return {"directory": {"item": [{"name": "infotable.xml"}]}}
+
+            def get_text(self, url: str) -> str:
+                self.xml_calls += 1
+                sh = "150000" if "acc_q3" in url else "100000"
+                return f"<informationTable><infoTable><nameOfIssuer>NVIDIA CORP</nameOfIssuer><value>500000</value><shrsOrPrnAmt><sshPrnamt>{sh}</sshPrnamt></shrsOrPrnAmt></infoTable></informationTable>"
+
+        fc = Fake13FClient()
+        cache: dict = {}
+        cfg = {
+            "watchlist": {"issuer_aliases": {"NVDA": ["NVIDIA"]}},
+            "elite_ciks": [{"cik": "0001040273", "name": "Third Point LLC (Dan Loeb)", "tier": "activist", "track_13f_holdings": True}],
+        }
+        p1 = collect_spotlight_profiles(fc, ["NVDA"], cfg=cfg, cache_13f=cache)
+        self.assertEqual(fc.xml_calls, 2)
+        self.assertTrue(any("Third Point LLC" in line and "+50.0%" in line for line in p1[0]["f13_latest"]))
+        p2 = collect_spotlight_profiles(fc, ["NVDA"], cfg=cfg, cache_13f=cache)
+        self.assertEqual(fc.xml_calls, 2)
+        self.assertEqual(p1[0]["f13_latest"], p2[0]["f13_latest"])
+
+    def test_phase2_cn_smart_money_pipeline(self):
+        import json
+        from src.cn_analyzer import run_cn_analysis
+        from src.cn_summarizer import render_cn_fast_alert_markdown, summarize_cn_with_fallback
+
+        with open(os.path.join(ROOT_DIR, "config", "cn_watchlist.json"), encoding="utf-8") as f:
+            cn_cfg = json.load(f)
+        self.assertIn("endpoints", cn_cfg)
+        self.assertGreaterEqual(len(cn_cfg["watchlist"]["core_stocks"]), 5)
+
+        class FakeCnClient:
+            def fetch_major_notices(self, page_size=60, pages=1):
+                return [
+                    {"id": "n1", "code": "688981", "name": "测试芯片", "title": "关于收到立案调查告知书的公告", "notice_date": "2026-12-01", "url": ""},
+                    {"id": "n2", "code": "000001", "name": "测试银行", "title": "关于以集中竞价交易方式回购公司股份方案", "notice_date": "2026-12-01", "url": ""},
+                    {"id": "n3", "code": "000002", "name": "测试地产", "title": "关于召开年度股东大会的通知", "notice_date": "2026-12-01", "url": ""},
+                ]
+
+            def fetch_holder_changes(self, page_size=60):
+                return [
+                    {"code": "600519", "name": "测试消费", "holder": "控股股东", "direction": "增持", "shares": 50000, "change_ratio_pct": 0.04, "after_ratio_pct": 54.04, "avg_price": 1500.0, "est_value_cny": 75000000.0, "event_date": "2026-12-01", "notice_date": "2026-12-01", "url": ""},
+                ]
+
+            def fetch_lhb_institution_stats(self, page_size=80):
+                return [
+                    {"code": "002230", "name": "测试AI", "trade_date": "2026-12-01", "close_price": 50.0, "change_pct": 10.0, "buy_seats": 3, "sell_seats": 1, "buy_amt_cny": 180000000.0, "sell_amt_cny": 20000000.0, "net_buy_cny": 160000000.0, "reason": "涨停", "url": ""},
+                ]
+
+            def fetch_block_trades(self, page_size=80):
+                return [
+                    {"code": "000999", "name": "测试医药", "trade_date": "2026-12-01", "deal_price": 40.0, "close_price": 45.0, "premium_pct": -11.11, "amount_cny": 60000000.0, "buyer": "普通营业部", "seller": "大股东席位", "url": ""},
+                    {"code": "300750", "name": "测试电池", "trade_date": "2026-12-01", "deal_price": 250.0, "close_price": 250.0, "premium_pct": 0.0, "amount_cny": 90000000.0, "buyer": "机构专用", "seller": "普通营业部", "url": ""},
+                ]
+
+            def fetch_etf_snapshots(self, etf_cfgs):
+                return {"510300": {"code": "510300", "name": "沪深300ETF", "role": "大盘蓝筹宽基", "price": 4.0, "change_pct": 1.2, "turnover_cny": 5e9, "shares": 1.05e10}}
+
+        prev_etf = {"510300": {"code": "510300", "shares": 1.0e10, "price": 3.95}}
+        bundle, seen, curr_etf = run_cn_analysis(FakeCnClient(), cn_cfg, set(), prev_etf, mode="daily")
+        self.assertIn("notice:n1", seen)
+        self.assertNotIn("notice:n3", seen)
+        self.assertTrue(any(s.ticker == "688981" and s.signal_type == "RISK" for s in bundle.risk_signals))
+        self.assertTrue(any(s.ticker == "600519" and s.source == "CN_HOLDER" for s in bundle.watchlist_signals))
+        self.assertTrue(any(s.ticker == "002230" and s.source == "CN_LHB" for s in bundle.non_watchlist_consensus))
+        self.assertTrue(any(s.ticker == "000999" and s.source == "CN_BLOCK" for s in bundle.risk_signals))
+        self.assertTrue(any(s.ticker == "300750" and s.source == "CN_BLOCK" for s in bundle.opportunity_signals))
+        self.assertAlmostEqual(bundle.etf_flows[0].est_flow_cny, 2.0e9)
+        self.assertIn("510300", curr_etf)
+
+        md_daily, eng = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False)
+        self.assertEqual(eng, "template")
+        self.assertIn("A股聪明钱每日汇总晚报", md_daily)
+        self.assertNotIn("|---", md_daily)
+
+        md_fast = render_cn_fast_alert_markdown(bundle, min_score=85)
+        self.assertIn("A股聪明钱极速快讯", md_fast)
+        self.assertIn("688981", md_fast)
+
+    def test_phase3_calendar_and_options_sentiment(self):
+        import json
+        from datetime import date
+        from src.analyzer import merge_provider_signals
+        from src.llm_summarizer import render_fallback_markdown
+        from src.providers.calendar import evaluate_earnings_entries, evaluate_macro_events
+        from src.providers.options_sentiment import evaluate_pcr_sentiment, parse_cboe_pcr_csv
+
+        with open(os.path.join(ROOT_DIR, "config", "macro_events.json"), encoding="utf-8") as f:
+            macro_data = json.load(f)
+        self.assertGreaterEqual(len(macro_data["events"]), 5)
+
+        today = date(2026, 12, 9)
+        e_entries = [
+            {"symbol": "NVDA", "date": "2026-12-10", "hour": "amc", "epsEstimate": 1.15},
+            {"symbol": "MSFT", "date": "2026-12-15", "hour": "bmo", "epsEstimate": 3.40},
+            {"symbol": "UNWATCHED", "date": "2026-12-10", "hour": "bmo", "epsEstimate": 0.50},
+        ]
+        e_sigs, e_up = evaluate_earnings_entries(e_entries, {"NVDA", "MSFT"}, {"NVDA"}, today)
+        self.assertEqual(len(e_up), 2)
+        self.assertEqual(len(e_sigs), 1)  # only NVDA is <= 3 days away
+        self.assertEqual(e_sigs[0].source, "EARNINGS_CAL")
+        self.assertGreaterEqual(e_sigs[0].score, 80)
+
+        m_sigs, m_up = evaluate_macro_events(macro_data["events"], today, window_days=10)
+        self.assertTrue(any("CPI" in item["label"] for item in m_up))
+        self.assertEqual(len(m_sigs), 1)  # 2026-12-10 CPI is T-1
+        self.assertEqual(m_sigs[0].source, "MACRO_CAL")
+
+        pcr_csv = "CBOE EQUITY PUT/CALL RATIO\nDATE,CALL,PUT,TOTAL,P/C Ratio\n12/08/2026,1000,700,1700,0.70\n12/09/2026,1000,1220,2220,1.22\n"
+        rows = parse_cboe_pcr_csv(pcr_csv)
+        self.assertEqual(rows, [("2026-12-08", 0.7), ("2026-12-09", 1.22)])
+
+        opt_cfg = {"extreme_fear_pcr": 1.15, "extreme_greed_pcr": 0.55}
+        p_sigs, p_snap = evaluate_pcr_sentiment(rows, opt_cfg)
+        self.assertEqual(len(p_sigs), 1)
+        self.assertEqual(p_sigs[0].signal_type, "OPPORTUNITY")
+        self.assertAlmostEqual(p_snap["pcr"], 1.22)
+
+        greed_sigs, _ = evaluate_pcr_sentiment([("2026-12-08", 0.60), ("2026-12-09", 0.48)], opt_cfg)
+        self.assertEqual(len(greed_sigs), 1)
+        self.assertEqual(greed_sigs[0].signal_type, "RISK")
+
+        bundle = AnalysisBundle(
+            generated_at="2026-12-09 09:30:00 CST",
+            options_sentiment=p_snap,
+            upcoming_events=m_up + e_up,
+        )
+        merge_provider_signals(bundle, e_sigs + m_sigs + p_sigs)
+        self.assertEqual(bundle.stats["calendar_signals"], 2)
+        self.assertEqual(bundle.stats["options_signals"], 1)
+
+        md = render_fallback_markdown(bundle)
+        self.assertIn("期权情绪温度计 (Put/Call)", md)
+        self.assertIn("未来 7 天关键事件日历", md)
+        self.assertIn("CPI", md)
+
 
 if __name__ == "__main__":
     unittest.main()

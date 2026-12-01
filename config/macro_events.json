@@ -1,0 +1,11 @@
+{
+  "events": [
+    {"date": "2026-12-04", "time_cst": "21:30", "name": "美国11月非农就业报告 (NFP)", "impact": "high", "note": "就业与薪资增速直接影响降息预期"},
+    {"date": "2026-12-10", "time_cst": "21:30", "name": "美国11月 CPI 消费者物价指数", "impact": "high", "note": "通胀核心风向标，美股盘前高波动"},
+    {"date": "2026-12-17", "time_cst": "03:00", "name": "美联储 FOMC 利率决议与点阵图", "impact": "high", "note": "关注利率路径与鲍威尔新闻发布会表态"},
+    {"date": "2026-12-23", "time_cst": "21:30", "name": "美国11月核心 PCE 物价指数", "impact": "high", "note": "美联储最青睐的通胀指标"},
+    {"date": "2027-01-08", "time_cst": "21:30", "name": "美国12月非农就业报告 (NFP)", "impact": "high", "note": "新年首份重磅就业数据"},
+    {"date": "2027-01-13", "time_cst": "21:30", "name": "美国12月 CPI 消费者物价指数", "impact": "high", "note": "年度通胀收官读数"},
+    {"date": "2027-01-28", "time_cst": "03:00", "name": "美联储 FOMC 利率决议", "impact": "high", "note": "2027年首次议息会议"}
+  ]
+}

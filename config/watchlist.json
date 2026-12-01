@@ -2,28 +2,64 @@
   "sec_user_agent": "AutomaticStockPush contact@automaticstockpush.org",
   "watchlist": {
     "core_tickers": ["NVDA", "TSLA", "SNDK", "SPCX", "MU"],
-    "spotlight_tickers": ["NVDA", "MU", "SPCX"],
+    "spotlight_tickers": ["NVDA", "MU", "SPCX", "TSLA", "SNDK"],
     "etf_proxies": ["QQQ", "VOO"],
-    "qqq_proxy_components": ["AAPL", "MSFT", "AMZN", "META", "GOOGL", "GOOG", "AVGO", "NFLX", "COST", "AMD"]
+    "qqq_proxy_components": ["AAPL", "MSFT", "AMZN", "META", "GOOGL", "GOOG", "AVGO", "NFLX", "COST", "AMD"],
+    "sector_watch": {
+      "ai_compute": ["NVDA", "AMD", "AVGO", "TSM", "ARM"],
+      "memory_storage": ["MU", "SNDK", "WDC", "STX"],
+      "semiconductor_equip": ["ASML", "AMAT", "LRCX", "KLAC"],
+      "cloud_software": ["MSFT", "AMZN", "GOOGL", "META", "PLTR"]
+    },
+    "issuer_aliases": {
+      "NVDA": ["NVIDIA"],
+      "MU": ["MICRON TECHNOLOGY", "MICRON TECH"],
+      "SPCX": ["SPACE EXPLORATION"],
+      "TSLA": ["TESLA"],
+      "SNDK": ["SANDISK"],
+      "AAPL": ["APPLE INC"],
+      "MSFT": ["MICROSOFT"],
+      "AMZN": ["AMAZON COM"],
+      "META": ["META PLATFORMS"],
+      "GOOGL": ["ALPHABET"],
+      "AVGO": ["BROADCOM"],
+      "AMD": ["ADVANCED MICRO DEVICES"],
+      "TSM": ["TAIWAN SEMICONDUCTOR"],
+      "ASML": ["ASML HOLDING"],
+      "PLTR": ["PALANTIR"]
+    }
   },
   "elite_ciks": [
-    {"cik": "0001791786", "name": "Elliott Investment Management (Paul Singer)", "tier": "activist"},
-    {"cik": "0001517137", "name": "Starboard Value (Jeffrey Smith)", "tier": "activist"},
-    {"cik": "0001336528", "name": "Pershing Square (Bill Ackman)", "tier": "activist"},
-    {"cik": "0001351069", "name": "ValueAct Capital (Mason Morfit)", "tier": "activist"},
-    {"cik": "0001345471", "name": "Trian Fund Management (Nelson Peltz)", "tier": "activist"},
-    {"cik": "0001536411", "name": "Duquesne Family Office (Stanley Druckenmiller)", "tier": "macro_alpha"},
-    {"cik": "0001656456", "name": "Appaloosa LP (David Tepper)", "tier": "macro_alpha"},
-    {"cik": "0001006438", "name": "Appaloosa Management LP (David Tepper)", "tier": "macro_alpha"},
-    {"cik": "0001541617", "name": "Altimeter Capital (Brad Gerstner)", "tier": "tech_alpha"},
-    {"cik": "0001135730", "name": "Coatue Management (Philippe Laffont)", "tier": "tech_alpha"},
-    {"cik": "0002045724", "name": "Situational Awareness LP (Leopold Aschenbrenner)", "tier": "ai_infra"},
-    {"cik": "0001061165", "name": "Lone Pine Capital", "tier": "growth_alpha"},
-    {"cik": "0001167483", "name": "Tiger Global Management", "tier": "tech_alpha"},
-    {"cik": "0001061768", "name": "Baupost Group (Seth Klarman)", "tier": "value_alpha"},
-    {"cik": "0001067983", "name": "Berkshire Hathaway (Warren Buffett)", "tier": "value_alpha"},
-    {"cik": "0001423053", "name": "Citadel Advisors", "tier": "quant_multi"},
-    {"cik": "0001603466", "name": "Point72 Asset Management", "tier": "quant_multi"}
+    {"cik": "0001791786", "name": "Elliott Investment Management (Paul Singer)", "tier": "activist", "track_13f_holdings": true},
+    {"cik": "0001517137", "name": "Starboard Value (Jeffrey Smith)", "tier": "activist", "track_13f_holdings": false},
+    {"cik": "0001336528", "name": "Pershing Square (Bill Ackman)", "tier": "activist", "track_13f_holdings": true},
+    {"cik": "0001351069", "name": "ValueAct Capital (Mason Morfit)", "tier": "activist", "track_13f_holdings": false},
+    {"cik": "0001345471", "name": "Trian Fund Management (Nelson Peltz)", "tier": "activist", "track_13f_holdings": false},
+    {"cik": "0001040273", "name": "Third Point LLC (Dan Loeb)", "tier": "activist", "track_13f_holdings": true},
+    {"cik": "0001536411", "name": "Duquesne Family Office (Stanley Druckenmiller)", "tier": "macro_alpha", "track_13f_holdings": true},
+    {"cik": "0001656456", "name": "Appaloosa LP (David Tepper)", "tier": "macro_alpha", "track_13f_holdings": true},
+    {"cik": "0001006438", "name": "Appaloosa Management LP (David Tepper)", "tier": "macro_alpha", "track_13f_holdings": false},
+    {"cik": "0001350694", "name": "Bridgewater Associates (Ray Dalio)", "tier": "macro_alpha", "track_13f_holdings": true},
+    {"cik": "0001029160", "name": "Soros Fund Management", "tier": "macro_alpha", "track_13f_holdings": false},
+    {"cik": "0001541617", "name": "Altimeter Capital (Brad Gerstner)", "tier": "tech_alpha", "track_13f_holdings": true},
+    {"cik": "0001135730", "name": "Coatue Management (Philippe Laffont)", "tier": "tech_alpha", "track_13f_holdings": true},
+    {"cik": "0002045724", "name": "Situational Awareness LP (Leopold Aschenbrenner)", "tier": "ai_infra", "track_13f_holdings": true},
+    {"cik": "0001061165", "name": "Lone Pine Capital", "tier": "growth_alpha", "track_13f_holdings": true},
+    {"cik": "0001167483", "name": "Tiger Global Management", "tier": "tech_alpha", "track_13f_holdings": true},
+    {"cik": "0001103804", "name": "Viking Global Investors", "tier": "growth_alpha", "track_13f_holdings": true},
+    {"cik": "0001602189", "name": "Dragoneer Investment Group", "tier": "tech_alpha", "track_13f_holdings": false},
+    {"cik": "0001061768", "name": "Baupost Group (Seth Klarman)", "tier": "value_alpha", "track_13f_holdings": true},
+    {"cik": "0001067983", "name": "Berkshire Hathaway (Warren Buffett)", "tier": "value_alpha", "track_13f_holdings": true},
+    {"cik": "0001709323", "name": "Himalaya Capital (李录)", "tier": "value_alpha", "track_13f_holdings": true},
+    {"cik": "0000949509", "name": "Oaktree Capital Management (Howard Marks)", "tier": "value_alpha", "track_13f_holdings": false},
+    {"cik": "0001055951", "name": "OrbiMed Advisors", "tier": "biotech_specialist", "track_13f_holdings": false},
+    {"cik": "0001346824", "name": "RA Capital Management", "tier": "biotech_specialist", "track_13f_holdings": false},
+    {"cik": "0001263508", "name": "Baker Bros. Advisors", "tier": "biotech_specialist", "track_13f_holdings": false},
+    {"cik": "0001224962", "name": "Perceptive Advisors", "tier": "biotech_specialist", "track_13f_holdings": false},
+    {"cik": "0001423053", "name": "Citadel Advisors", "tier": "quant_multi", "track_13f_holdings": false},
+    {"cik": "0001603466", "name": "Point72 Asset Management", "tier": "quant_multi", "track_13f_holdings": false},
+    {"cik": "0001273087", "name": "Millennium Management", "tier": "quant_multi", "track_13f_holdings": false},
+    {"cik": "0001037389", "name": "Renaissance Technologies", "tier": "quant_multi", "track_13f_holdings": false}
   ],
   "passive_giant_keywords": [
     "VANGUARD GROUP",
@@ -33,6 +69,31 @@
     "GEODE CAPITAL"
   ],
   "active_etfs_ark": ["ARKK", "ARKW", "ARKQ", "ARKG", "ARKF", "ARKX"],
+  "form8k_config": {
+    "enabled": true,
+    "use_atom_feed": true,
+    "atom_count": 40,
+    "high_signal_items": ["1.01", "1.02", "1.03", "2.01", "2.02", "4.02", "5.02"]
+  },
+  "vix_config": {
+    "enabled": true,
+    "levels": [20.0, 25.0, 30.0],
+    "daily_spike_pct": 15.0,
+    "reset_level": 18.0
+  },
+  "calendar_config": {
+    "enabled": true,
+    "lookahead_days": 7
+  },
+  "options_sentiment_config": {
+    "enabled": true,
+    "extreme_fear_pcr": 1.15,
+    "extreme_greed_pcr": 0.55
+  },
+  "fast_channel": {
+    "min_score": 85,
+    "skip_llm_in_intraday": true
+  },
   "thresholds": {
     "min_insider_buy_usd": 50000,
     "min_non_10b5_1_sell_usd": 1000000,
@@ -40,6 +101,6 @@
     "cluster_buy_min_insiders": 3,
     "cluster_buy_window_days": 30,
     "etf_consensus_min_funds": 2,
-    "max_efts_hits_per_query": 80
+    "max_efts_hits_per_query": 120
   }
 }

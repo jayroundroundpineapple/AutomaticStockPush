@@ -53,7 +53,52 @@ class AnalysisBundle:
     ark_trades: list[dict[str, Any]] = field(default_factory=list)
     elite_13f_alerts: list[SmartSignal] = field(default_factory=list)
     spotlight_profiles: list[dict[str, Any]] = field(default_factory=list)
+    vix_snapshot: dict[str, Any] = field(default_factory=dict)
+    options_sentiment: dict[str, Any] = field(default_factory=dict)
+    upcoming_events: list[dict[str, Any]] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
+
+
+def merge_provider_signals(bundle: AnalysisBundle, signals: list[SmartSignal]) -> None:
+    """Merge pluggable provider SmartSignals into AnalysisBundle and refresh sorting/stats."""
+    if not signals:
+        return
+    for sig in signals:
+        if sig.is_watchlist:
+            bundle.watchlist_signals.append(sig)
+        if sig.signal_type == "RISK":
+            bundle.risk_signals.append(sig)
+        elif sig.signal_type == "OPPORTUNITY":
+            bundle.opportunity_signals.append(sig)
+        elif sig.signal_type == "CONSENSUS":
+            bundle.opportunity_signals.append(sig)
+            if not sig.is_watchlist:
+                bundle.non_watchlist_consensus.append(sig)
+
+    for lst in (
+        bundle.watchlist_signals,
+        bundle.non_watchlist_consensus,
+        bundle.opportunity_signals,
+        bundle.risk_signals,
+    ):
+        lst.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
+
+    bundle.stats["form8k_signals"] = bundle.stats.get("form8k_signals", 0) + sum(
+        1 for s in signals if s.source == "FORM8K"
+    )
+    bundle.stats["vix_signals"] = bundle.stats.get("vix_signals", 0) + sum(
+        1 for s in signals if s.source == "MACRO_VIX"
+    )
+    bundle.stats["calendar_signals"] = bundle.stats.get("calendar_signals", 0) + sum(
+        1 for s in signals if s.source in ("EARNINGS_CAL", "MACRO_CAL")
+    )
+    bundle.stats["options_signals"] = bundle.stats.get("options_signals", 0) + sum(
+        1 for s in signals if s.source == "OPTIONS_SENTIMENT"
+    )
+    bundle.stats["watchlist_hits"] = len(bundle.watchlist_signals)
+    bundle.stats["non_watchlist_consensus"] = len(bundle.non_watchlist_consensus)
+    bundle.stats["opportunities"] = len(bundle.opportunity_signals)
+    bundle.stats["risks"] = len(bundle.risk_signals)
 
 
 SPECIALIST_FUND_KEYWORDS: tuple[str, ...] = (
@@ -852,21 +897,25 @@ def _tx_priority(tx: Form4Transaction) -> tuple[int, float]:
     return (0, tx.value_usd)
 
 
-def _parse_13f_holdings(
+def _parse_13f_full_table(
     client: SecClient,
     cik: str,
     adsh: str,
-    target_ciks_tickers: dict[str, str],
-) -> tuple[dict[str, float], dict[str, float], float]:
-    """Parse 13F-HR informationTable XML for target tickers; returns (shares, values, total_val)."""
+    cache_13f: dict[str, Any] | None = None,
+) -> tuple[dict[str, list[float]], float]:
+    """Parse (or load cached) 13F-HR equity holdings as ({issuer_upper: [shares, value]}, total_val)."""
+    cache_key = f"{cik}:{adsh}"
+    if cache_13f is not None and cache_key in cache_13f:
+        entry = cache_13f[cache_key]
+        return entry.get("issuers", {}), float(entry.get("total_val", 0.0))
+
     idx = client.fetch_filing_index_json(cik, adsh)
     xmls = [
         i["name"]
         for i in idx.get("directory", {}).get("item", [])
         if str(i.get("name") or "").endswith(".xml") and "primary_doc" not in str(i.get("name") or "")
     ]
-    shares_map = {tk: 0.0 for tk in target_ciks_tickers.values()}
-    vals_map = {tk: 0.0 for tk in target_ciks_tickers.values()}
+    issuers_map: dict[str, list[float]] = {}
     total_val = 0.0
     for xf in xmls:
         txt = client.get_text(client.build_archive_url(cik, adsh, xf))
@@ -888,37 +937,94 @@ def _parse_13f_holdings(
                         if s.tag.split("}")[-1] == "sshPrnamt":
                             sh = float(s.text or 0)
             total_val += val
-            if pc:
+            if pc or not issuer:
                 continue
-            matched_tk = None
-            for key_kw, tk in target_ciks_tickers.items():
-                if key_kw in issuer:
-                    matched_tk = tk
-                    break
-            if matched_tk:
-                shares_map[matched_tk] += sh
-                vals_map[matched_tk] += val
-    return shares_map, vals_map, total_val
+            prev_pair = issuers_map.get(issuer, [0.0, 0.0])
+            issuers_map[issuer] = [prev_pair[0] + sh, prev_pair[1] + val]
+
+    if cache_13f is not None:
+        cache_13f[cache_key] = {"total_val": total_val, "issuers": issuers_map}
+    return issuers_map, total_val
 
 
-def _collect_spotlight_13f(client: SecClient, tickers: list[str]) -> dict[str, list[str]]:
-    """Fetch latest vs previous 13F-HR QoQ holdings across flagship alpha funds."""
-    kw_map = {
-        "NVIDIA": "NVDA",
-        "MICRON": "MU",
-        "SPACE EXPLORATION": "SPCX",
-        "TESLA": "TSLA",
-        "SANDISK": "SNDK",
+def _build_issuer_kw_map(
+    tickers: list[str],
+    cfg: dict[str, Any] | None,
+    client: SecClient,
+) -> dict[str, str]:
+    """Build {ISSUER_KEYWORD_UPPER: TICKER} dynamically from config issuer_aliases + SEC company titles."""
+    aliases_cfg = (cfg or {}).get("watchlist", {}).get("issuer_aliases", {})
+    default_aliases = {
+        "NVDA": ["NVIDIA"],
+        "MU": ["MICRON TECHNOLOGY", "MICRON TECH"],
+        "SPCX": ["SPACE EXPLORATION"],
+        "TSLA": ["TESLA"],
+        "SNDK": ["SANDISK"],
     }
-    wanted_kws = {k: v for k, v in kw_map.items() if v in set(tickers)}
-    flagship_funds = [
-        ("0001656456", "Appaloosa(Tepper)"),
+    kw_map: dict[str, str] = {}
+    company_table = client.load_company_tickers()
+    for tk in tickers:
+        tk_u = tk.upper().strip()
+        raw_aliases = aliases_cfg.get(tk_u) or default_aliases.get(tk_u) or []
+        for alias in raw_aliases:
+            kw = str(alias).upper().strip()
+            if kw:
+                kw_map[kw] = tk_u
+        if tk_u not in kw_map.values():
+            title = str(company_table.get(tk_u, {}).get("title") or "").upper().strip()
+            if title:
+                core_kw = " ".join(title.replace(",", "").split()[:2])
+                if len(core_kw) >= 4:
+                    kw_map[core_kw] = tk_u
+    return kw_map
+
+
+def _select_tracked_13f_funds(cfg: dict[str, Any] | None) -> list[tuple[str, str]]:
+    """Select 13F-tracked institutions dynamically from config elite_ciks."""
+    if cfg and cfg.get("elite_ciks"):
+        tracked = [
+            (str(e["cik"]).zfill(10), str(e["name"]).split(" (")[0].strip())
+            for e in cfg["elite_ciks"]
+            if e.get("track_13f_holdings", False)
+        ]
+        if tracked:
+            return tracked
+    return [
+        ("0001656456", "Appaloosa"),
         ("0001135730", "Coatue"),
         ("0001541617", "Altimeter"),
         ("0002045724", "SituationalAwareness"),
     ]
+
+
+def _match_issuers_to_tickers(
+    issuers_map: dict[str, list[float]],
+    wanted_kws: dict[str, str],
+    tickers: list[str],
+) -> tuple[dict[str, float], dict[str, float]]:
+    shares_map = {tk: 0.0 for tk in tickers}
+    vals_map = {tk: 0.0 for tk in tickers}
+    for issuer, pair in issuers_map.items():
+        sh, val = float(pair[0]), float(pair[1])
+        for key_kw, tk in wanted_kws.items():
+            if key_kw in issuer:
+                shares_map[tk] += sh
+                vals_map[tk] += val
+                break
+    return shares_map, vals_map
+
+
+def _collect_spotlight_13f(
+    client: SecClient,
+    tickers: list[str],
+    cfg: dict[str, Any] | None = None,
+    cache_13f: dict[str, Any] | None = None,
+) -> dict[str, list[str]]:
+    """Fetch latest vs previous 13F-HR QoQ holdings across config-driven tracked institutions."""
+    wanted_kws = _build_issuer_kw_map(tickers, cfg, client)
+    tracked_funds = _select_tracked_13f_funds(cfg)
     out: dict[str, list[str]] = {tk: [] for tk in tickers}
-    for fcik, fname in flagship_funds:
+    for fcik, fname in tracked_funds:
         try:
             sub = client.get_submissions(fcik)
             rec = sub.get("filings", {}).get("recent", {})
@@ -930,10 +1036,12 @@ def _collect_spotlight_13f(client: SecClient, tickers: list[str]) -> dict[str, l
             if not filings:
                 continue
             latest_dt, latest_adsh = filings[0]
-            s1, v1, t1 = _parse_13f_holdings(client, fcik, latest_adsh, wanted_kws)
+            iss1, t1 = _parse_13f_full_table(client, fcik, latest_adsh, cache_13f=cache_13f)
+            s1, v1 = _match_issuers_to_tickers(iss1, wanted_kws, tickers)
             s0: dict[str, float] = {}
             if len(filings) > 1:
-                s0, _, _ = _parse_13f_holdings(client, fcik, filings[1][1], wanted_kws)
+                iss0, _ = _parse_13f_full_table(client, fcik, filings[1][1], cache_13f=cache_13f)
+                s0, _ = _match_issuers_to_tickers(iss0, wanted_kws, tickers)
 
             for tk in tickers:
                 sh_now = s1.get(tk, 0.0)
@@ -959,6 +1067,8 @@ def collect_spotlight_profiles(
     tickers: list[str],
     etf_snapshot: dict[str, dict[str, dict[str, Any]]] | None = None,
     ark_trades: list[dict[str, Any]] | None = None,
+    cfg: dict[str, Any] | None = None,
+    cache_13f: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Collect latest real open-market Form 4 (P/S), 90d Form 144, 90d 13D/13G, 13F-HR QoQ, and ETF snapshots."""
     client.load_company_tickers()
@@ -968,7 +1078,7 @@ def collect_spotlight_profiles(
     passive_skip = ("VANGUARD", "BLACKROCK", "STATE STREET", "NVIDIA CORP", "MICRON TECHNOLOGY")
 
     norm_tickers = [t.upper().strip() for t in tickers]
-    f13_map = _collect_spotlight_13f(client, norm_tickers)
+    f13_map = _collect_spotlight_13f(client, norm_tickers, cfg=cfg, cache_13f=cache_13f)
 
     profiles: list[dict[str, Any]] = []
     for tk in norm_tickers:

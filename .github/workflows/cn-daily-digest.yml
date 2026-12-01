@@ -1,0 +1,58 @@
+name: cn-daily-digest
+
+on:
+  schedule:
+    # 北京时间周一至周五 17:30（A股盘后龙虎榜、大宗交易与第一波晚间公告落地）
+    - cron: "30 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force_rescan:
+        description: "强制忽略去重重新扫描（手动测试建议选 true）"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-money-state
+  cancel-in-progress: false
+
+jobs:
+  cn_daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行 A 股聪明钱每日汇总与独立推送
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.force_rescan }}" = "true" ]; then
+            EXTRA="--ignore-seen"
+          fi
+          python src/cn_main.py --mode daily $EXTRA
+
+      - name: 输出报告到 Actions Summary
+        if: always()
+        run: |
+          if [ -f reports/cn_latest.md ]; then
+            cat reports/cn_latest.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: 提交 A 股去重状态与最新日报
+        run: |
+          git config user.name "smart-money-bot"
+          git config user.email "smart-money-bot@users.noreply.github.com"
+          git add state/cn_*.json reports/cn_latest.md || true
+          git diff --staged --quiet && echo "无状态变更" && exit 0
+          git commit -m "chore(cn-digest): A股聪明钱每日汇总 $(date -u +%F)"
+          git push
