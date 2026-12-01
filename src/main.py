@@ -21,7 +21,7 @@ from src.etf_tracker import (  # noqa: E402
     fetch_ark_recent_trades,
 )
 from src.llm_summarizer import render_fast_alert_markdown, summarize_with_fallback  # noqa: E402
-from src.notifier import dispatch_fast_alert, resolve_pushplus_token, send_pushplus  # noqa: E402
+from src.notifier import dispatch_daily_report, dispatch_fast_alert  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
@@ -205,8 +205,12 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         title = f"📊 {today_cn} 美股聪明钱每日汇总"
-        token = resolve_pushplus_token(LOCAL_CONFIG_PATH)
-        send_pushplus(title=title, markdown_content=markdown_body, token=token, dry_run=args.dry_run)
+        dispatch_daily_report(
+            title=title,
+            markdown_content=markdown_body,
+            local_config_path=LOCAL_CONFIG_PATH,
+            dry_run=args.dry_run,
+        )
     return 0
 
 

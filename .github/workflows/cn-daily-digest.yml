@@ -32,6 +32,7 @@ jobs:
       - name: 运行 A 股聪明钱每日汇总与独立推送
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |

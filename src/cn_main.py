@@ -16,7 +16,7 @@ if ROOT_DIR not in sys.path:
 from src.cn_analyzer import run_cn_analysis  # noqa: E402
 from src.cn_client import CnMarketClient  # noqa: E402
 from src.cn_summarizer import render_cn_fast_alert_markdown, summarize_cn_with_fallback  # noqa: E402
-from src.notifier import dispatch_fast_alert, resolve_pushplus_token, send_pushplus  # noqa: E402
+from src.notifier import dispatch_daily_report, dispatch_fast_alert  # noqa: E402
 
 
 CN_CONFIG_PATH = os.path.join(ROOT_DIR, "config", "cn_watchlist.json")
@@ -122,8 +122,12 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         title = f"📊 {today_cn} A股聪明钱每日汇总"
-        token = resolve_pushplus_token(LOCAL_CONFIG_PATH)
-        send_pushplus(title=title, markdown_content=markdown_body, token=token, dry_run=args.dry_run)
+        dispatch_daily_report(
+            title=title,
+            markdown_content=markdown_body,
+            local_config_path=LOCAL_CONFIG_PATH,
+            dry_run=args.dry_run,
+        )
     return 0
 
 
