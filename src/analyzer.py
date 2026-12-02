@@ -44,6 +44,7 @@ class SmartSignal:
     filing_at: str = ""
     filing_time_kind: str = "acceptance"
     source_id: str = ""
+    evidence: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

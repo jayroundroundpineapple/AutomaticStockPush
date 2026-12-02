@@ -323,15 +323,16 @@ def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
     models = ["gemini-3.8-flash", "gemini-2.5-flash"]
     last_err: Exception | None = None
     for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 4096},
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 4096,
+                                 "responseMimeType": "application/json"},
         }
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
@@ -356,7 +357,7 @@ def _call_deepseek(prompt: str, api_key: str, timeout: int = 25) -> str:
         payload = {
             "model": model,
             "messages": [
-                {"role": "system", "content": "你是披露摘要编辑，只输出 JSON 编号数组。"},
+                {"role": "system", "content": "你是金融信息解读编辑。依据所给证据回答，仅输出用户要求格式的有效 JSON。"},
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.2,

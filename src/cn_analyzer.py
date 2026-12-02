@@ -141,6 +141,31 @@ def _revision(key: str, row: dict[str, Any]) -> str:
     return f"revision:{key}:{sha256(raw).hexdigest()[:20]}"
 
 
+def _notice_stage(title: str, progress: str | None) -> str:
+    if progress:
+        return "progress"
+    if any(word in title for word in ("增持", "减持", "回购")) and any(
+        word in title for word in ("实施结果", "实施完成", "实施完毕", "届满", "终止", "取消")
+    ):
+        return "progress"
+    if "计划" in title or "预披露" in title or "拟" in title:
+        return "plan"
+    return "disclosure"
+
+
+def _institutional_seat(name: str) -> bool | None:
+    # The broker's name does not disclose its underlying customer's identity.
+    return ("机构专用" in name) if name and name not in {"-", "未披露", "未知"} else None
+
+
+def _lhb_period(reason: str) -> str:
+    if any(term in reason for term in ("连续", "累计", "三个交易日", "五个交易日")):
+        return "multi_day"
+    if any(term in reason for term in ("当日", "单日", "日涨幅", "日跌幅", "日换手", "日振幅", "日收盘")):
+        return "day"
+    return "unknown"
+
+
 def run_cn_analysis(
     client: CnMarketClient,
     cfg: dict[str, Any],
@@ -216,6 +241,7 @@ def run_cn_analysis(
             filing_date=n["notice_date"], filing_at=n.get("published_at", ""),
             action_label=action_lbl, source_label="上市公司公告",
             is_watchlist=is_watched, sec_url=n["url"], score=score, source_id=ev_id,
+            evidence={"stage": _notice_stage(title, progress)},
         )
         if is_watched:
             bundle.watchlist_signals.append(sig)
@@ -269,6 +295,8 @@ def run_cn_analysis(
                 action_label="股东" + direction, source_label="股东增减持", value_usd=val or 0,
                 delta_pct=(1 if is_inc else -1) * abs(ratio or 0), is_watchlist=is_watched,
                 sec_url=h["url"], score=90 if is_watched else 80, source_id=ev_id,
+                evidence={"stage": "reported_change", "direction": direction,
+                          "shares": h["shares"], "est_value_cny": val},
             )
             if is_watched:
                 bundle.watchlist_signals.append(sig)
@@ -305,6 +333,9 @@ def run_cn_analysis(
                 event_date=row["trade_date"], value_usd=abs(net), is_watchlist=is_watched, sec_url=row["url"],
                 score=94 if seats >= 3 or abs(net) >= 150_000_000 else (86 if is_buy else 82),
                 source_id=ev_id,
+                evidence={"buy_amt_cny": row["buy_amt_cny"], "sell_amt_cny": row["sell_amt_cny"],
+                          "net_buy_cny": net, "buy_seats": row["buy_seats"], "sell_seats": row["sell_seats"],
+                          "period_kind": _lhb_period(reason), "reason": reason},
             )
             if is_watched:
                 bundle.watchlist_signals.append(sig)
@@ -341,6 +372,11 @@ def run_cn_analysis(
                 event_date=b["trade_date"], action_label="大宗折价成交" if risk else "大宗成交",
                 source_label="大宗交易", value_usd=amount, delta_pct=prem, is_watchlist=is_watched,
                 sec_url=b["url"], score=86 if risk else 80, source_id=ev_id,
+                evidence={"buyer": b["buyer"], "seller": b["seller"],
+                          "buyer_is_institution": _institutional_seat(b["buyer"]),
+                          "seller_is_institution": _institutional_seat(b["seller"]),
+                          "amount_cny": amount, "deal_price": b["deal_price"],
+                          "close_price": b.get("close_price"), "premium_pct": prem},
             )
             if is_watched:
                 bundle.watchlist_signals.append(sig)

@@ -53,9 +53,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="Do not send notifications")
     ap.add_argument("--no-save-state", action="store_true", help="Do not overwrite state files")
     ap.add_argument("--no-llm", action="store_true", help="Force deterministic Markdown template")
+    ap.add_argument("--require-ai", action="store_true", help="只接受包含有效模型解读的日报，无法生成时停止投递")
     ap.add_argument("--ignore-seen", action="store_true", help="Rescan ignoring cn_seen_events cache")
     add_delivery_arguments(ap)
     args = ap.parse_args(argv)
+    if args.require_ai and (args.no_llm or args.mode != "daily"):
+        ap.error("--require-ai 仅适用于启用模型的日报")
     with exclusive(os.path.join(STATE_DIR, "cn-scan")):
         return scan(args)
 
@@ -85,8 +88,8 @@ def scan(args) -> int:
 
     queue = process_bundle("cn", args.mode, cfg, bundle, STATE_DIR, REPORTS_DIR,
                            LOCAL_CONFIG_PATH, summarize_cn_with_fallback,
-                           preview=preview, enable_llm=not args.no_llm and not preview,
-                           replay=args.ignore_seen)
+                           preview=preview, enable_llm=not args.no_llm and (not preview or args.require_ai),
+                           replay=args.ignore_seen, require_ai=args.require_ai)
     if preview:
         return 0
     save_json(CN_SEEN_PATH, retained_keys(seen_list, updated_seen))

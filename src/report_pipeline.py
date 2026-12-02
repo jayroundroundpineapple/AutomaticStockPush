@@ -39,7 +39,9 @@ def collect_records(bundle, ledger, day):
                 found[key][1].append(group)
     for key, (sig, groups) in found.items():
         data = asdict(sig)
-        evidence = {k: v for k, v in data.items() if k not in {"score", "is_watchlist", "signal_type"}}
+        # The typed evidence mirrors fields already rendered by the collectors.
+        # Adding it to older ledger entries must not create a new alert.
+        evidence = {k: v for k, v in data.items() if k not in {"score", "is_watchlist", "signal_type", "evidence"}}
         revision = fingerprint(evidence)
         versions = ledger.setdefault(key, [])
         if versions and versions[-1]["revision"] == revision:
@@ -119,16 +121,16 @@ def _daily_body(bundle, rows, queue, market, summarizer, enable_llm):
     for group, count in (("watchlist_signals", "watchlist_hits"), ("risk_signals", "risks"),
                          ("opportunity_signals", "opportunities"), ("non_watchlist_consensus", "non_watchlist_consensus")):
         bundle.stats[count] = len(groups.get(group, []))
-    body, _ = summarizer(bundle, mode="daily", enable_llm=enable_llm)
+    body, engine = summarizer(bundle, mode="daily", enable_llm=enable_llm)
     # Summary sections may rank only the top three; keep each other distinct fact accessible.
     missing = [_card(market, s) for s in signals if s.summary and s.summary not in body]
     if missing:
         body += "\n\n### 其余事件与时间明细\n\n" + "\n\n".join(missing)
-    return body
+    return body, engine
 
 
 def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_config,
-                   summarizer, preview=False, enable_llm=True, day=None, replay=False):
+                   summarizer, preview=False, enable_llm=True, day=None, replay=False, require_ai=False):
     day = day or market_day(market)
     path = Path(state_dir) / f"{market}_events.json"
     ledger = {} if preview and replay else read_json(path, {})
@@ -138,9 +140,13 @@ def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_conf
     def finish(intent):
         batch, kind, report_day = intent["batch"], intent["kind"], intent["day"]
         body = intent["body"]
+        engine = intent.get("engine", "unknown")
+        if require_ai and engine not in {"gemini", "deepseek"}:
+            raise RuntimeError("本次要求 AI 解读，待发内容没有可确认的模型来源")
         record = queue.enqueue(batch, intent["title"], notification_body(body, market, report_day, kind, batch),
                                kind=kind, metadata={"events": intent["events"],
-                                                    "config_version": intent["version"], "report": body})
+                                                    "config_version": intent["version"], "report": body,
+                                                    "summary_engine": engine})
         archive_report(reports_dir, market, report_day, kind, batch, record["metadata"]["report"])
         for ref in record["metadata"]["events"]:
             key, rev = ref.split("/", 1)
@@ -161,12 +167,14 @@ def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_conf
     rows = [(f"{key}/{history[-1]['revision']}", history[-1]) for key, history in ledger.items()]
     rows.sort(key=lambda row: (row[1]["signal"]["score"], row[1]["signal"]["value_usd"]), reverse=True)
 
-    def publish(batch, title, body, selected):
+    def publish(batch, title, body, selected, engine):
+        if require_ai and engine not in {"deepseek", "gemini"}:
+            raise RuntimeError("未取得有效的 AI 解读，本次通知尚未登记投递")
         if preview:
             print(title + "\n" + body)
             return
         intent = {"batch": batch, "kind": mode, "day": day, "title": title, "body": body,
-                  "events": [key for key, _ in selected], "version": config_version(cfg)}
+                  "events": [key for key, _ in selected], "version": config_version(cfg), "engine": engine}
         save_json(intent_path, intent)
         finish(intent)
 
@@ -176,12 +184,16 @@ def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_conf
         existing = read_json(queue.path(batch), None) if not preview else None
         if existing:
             # A restart after enqueue uses precisely the original membership. Later arrivals roll forward.
+            if require_ai and existing["metadata"].get("summary_engine") not in {"deepseek", "gemini"}:
+                raise RuntimeError("已有批次未记录有效 AI 解读，不能作为本次 AI 通知投递")
             archive_report(reports_dir, market, day, mode, batch, existing["metadata"]["report"])
         else:
-            body = _daily_body(bundle, rows_for_daily, queue, market, summarizer, enable_llm)
+            body, engine = _daily_body(bundle, rows_for_daily, queue, market, summarizer, enable_llm)
             count = sum("watchlist_signals" in rec["groups"] for _, rec in rows_for_daily)
             title = f"{LABEL[market]}{'晚报' if market == 'cn' else '早报'}｜自选 {count} 项更新 · {day}"
-            publish(batch, title, body, rows_for_daily)
+            if market == "cn" and engine in {"deepseek", "gemini"}:
+                title = f"A股晚报｜AI 解读买卖与影响 · {day}"
+            publish(batch, title, body, rows_for_daily, engine)
     else:
         grouped = _fast_groups(rows, cfg, day)
         for selected in list(grouped.values())[:8]:
@@ -189,9 +201,16 @@ def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_conf
             title = f"{LABEL[market]}｜{first.company or first.ticker} {first.action_label or first.source_label}"
             if len(selected) > 1:
                 title += f" · {len(selected)} 项"
-            body = "\n\n".join(_card(market, _signal(rec)) for _, rec in selected)
+            signals = [_signal(rec) for _, rec in selected]
+            if market == "cn":
+                from src.cn_summarizer import compact_cn_intraday
+                use_ai = enable_llm and not cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False)
+                body, engine = compact_cn_intraday(signals, enable_llm=use_ai)
+            else:
+                body = "\n\n".join(_card(market, s) for s in signals)
+                engine = "template"
             batch = f"{market}:intraday:{fingerprint(sorted(key for key, _ in selected))}"
-            publish(batch, title, body, selected)
+            publish(batch, title, body, selected, engine)
         if not preview:
             save_json(path, ledger)
         if not grouped:

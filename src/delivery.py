@@ -88,6 +88,12 @@ def notification_body(body, market, day, kind, batch):
     base = os.getenv("AUTOPUSH_REPORT_BASE_URL", "").strip().rstrip("/")
     if os.getenv("AUTOPUSH_FORMAT") == "full" or kind not in {"daily", "weekly"} or not base.startswith("https://"):
         return body
+    link = f"[完整报告与逐笔时间]({base}/{quote(str(archive_path(market, day, kind, batch)))})"
+    if market == "cn" and kind == "daily":
+        # The A-share renderer has already chosen the cards for the mobile edition.
+        front, separator, _ = body.partition("\n## 逐项证据\n")
+        if separator and front.strip():
+            return f"{front.rstrip()}\n\n{link}"
     blocks = list(card_blocks(body))
     excerpt = []
     size = 0
@@ -99,7 +105,7 @@ def notification_body(body, market, day, kind, batch):
     if len(excerpt) == len(blocks):
         return body
     summary = "".join(excerpt).rstrip()
-    return summary + f"\n\n[完整报告与逐笔时间]({base}/{quote(str(archive_path(market, day, kind, batch)))})"
+    return f"{summary}\n\n{link}"
 
 
 def add_delivery_arguments(parser):

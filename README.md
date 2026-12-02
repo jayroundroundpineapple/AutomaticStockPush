@@ -12,7 +12,7 @@ AutoPush 汇总 A 股公告、股东增减持、龙虎榜、大宗交易和 ETF 
 | SEC、ARK | Form 4 列每笔交易日和独立的 SEC 披露记录；Form 144 列拟售日。13F 列报告期末，持仓快照列两次日期，ARK 有交易披露时列买卖方向和交易日。 |
 | 指数和 ETF | 行情列截至日，估算申赎列份额比较区间；缺少基准或来源过期会在报告中说明。 |
 
-模型只从已采集事项中选择首屏重点。金额、时间、来源链接和详情由程序生成。
+A 股晚报和盘中快讯会在微信正文先给出买卖方向、信号偏利好或偏利空的理由，以及需要继续观察的情况。双边均为机构的大宗交易会写明席位之间换手，龙虎榜净额限于上榜席位。金额、参与方、日期与原文由采集记录提供；Gemini 或 DeepSeek 根据这些记录撰写解读。未能取得有效模型结果时，首屏会标明“规则解读”。完整报告保留逐项证据。
 
 ## 管理自选股
 
@@ -26,6 +26,9 @@ python3 -m src.cn_main --mode daily --ignore-seen --dry-run --no-llm
 python3 -m src.main --mode daily --lookback-days 3 --ignore-seen --dry-run --no-llm
 python3 -m src.dca_monitor --mode weekly --dry-run
 
+# 本机已有模型密钥时，生成一份真实 AI 预览并保留现有投递状态
+python3 -m src.cn_main --mode daily --ignore-seen --dry-run --require-ai
+
 # 查询状态和最近七天运行质量
 python3 -m src.delivery cn
 python3 -m src.health --days 7
@@ -38,7 +41,7 @@ Actions 手动运行默认预览。定时任务沿用 A 股盘中与晚报、美
 
 ## 渠道和归档设置
 
-在 GitHub Actions Secrets 或本机环境中配置所用密钥。PushPlus 用 `PUSHPLUS_TOKEN`，企业微信或飞书可用 `WECOM_WEBHOOK_URL`、`FEISHU_WEBHOOK_URL`，并兼容 `FAST_WEBHOOK_URL`。Bark 和 Telegram 可用于快讯。美股数据可配置 `SEC_USER_AGENT`、`FINNHUB_API_KEY`，收盘价使用 `TIINGO_API_KEY`。首屏重点选择可配置 `GEMINI_API_KEY`、`DEEPSEEK_API_KEY`。密钥只放在 Secrets 或被 Git 忽略的本机配置中。
+在 GitHub Actions Secrets 或本机环境中配置所用密钥。PushPlus 用 `PUSHPLUS_TOKEN`，企业微信或飞书可用 `WECOM_WEBHOOK_URL`、`FEISHU_WEBHOOK_URL`，并兼容 `FAST_WEBHOOK_URL`。Bark 和 Telegram 可用于快讯。美股数据可配置 `SEC_USER_AGENT`、`FINNHUB_API_KEY`，收盘价使用 `TIINGO_API_KEY`。AI 解读可配置 `GEMINI_API_KEY`、`DEEPSEEK_API_KEY`。密钥只放在 Secrets 或被 Git 忽略的本机配置中。
 
 - A 股、美股的日报默认送已配置的 PushPlus 和群机器人。快讯另用已配置的 Bark、Telegram。指数监控默认送 PushPlus。试运行可以通过仓库变量 `AUTOPUSH_CN_CHANNELS`、`AUTOPUSH_US_CHANNELS`、`AUTOPUSH_DCA_CHANNELS` 指定该市场的渠道，例如 `wecom`；指定的每个渠道都记入待发表。
 - Bark 按市场分组。普通通知为默认，显式将 `BARK_TIME_SENSITIVE=1` 才启用时效性通知。快讯按标的和来源合并，默认间隔 15 分钟。可在相应市场 JSON 的 `fast_channel` 中设置 `group_minutes` 和 `quiet_hours`，如 `{"zone":"Asia/Shanghai","start":"23:00","end":"07:00"}`。静默期间的有效事件仍可入日报，次日恢复扫描时也可汇总尚未发布的快讯。

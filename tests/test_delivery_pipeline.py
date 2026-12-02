@@ -52,7 +52,9 @@ class DeliveryTests(unittest.TestCase):
         self.assertFalse((self.state / "outbox").exists())
         q = self.collect("daily")
         body = (self.reports / "cn_latest.md").read_text()
-        self.assertEqual(body.count("公告事项 82"), 1)
+        _, evidence_heading, evidence = body.partition("\n## 逐项证据\n")
+        self.assertTrue(evidence_heading)
+        self.assertEqual(evidence.count("公告事项 82"), 1)
         self.collect("daily", notice("new"))
         self.assertEqual(body, (self.reports / "cn_latest.md").read_text())
         self.assertEqual(len(list(q.dir.glob("*.json"))), 1)
@@ -82,6 +84,28 @@ class DeliveryTests(unittest.TestCase):
         self.collect("daily", notice("extra"), preview=True)
         self.assertFalse(self.state.exists())
         self.assertFalse(self.reports.exists())
+
+    def test_required_ai_is_checked_before_enqueuing_and_survives_a_restart(self):
+        bundle = CnAnalysisBundle(generated_at=DAY, opportunity_signals=[notice("proof")])
+        def build(provider, strict):
+            return process_bundle("cn", "daily", WATCH, bundle, self.state, self.reports, None,
+                                  lambda current, **kwargs: ("测试解读正文", provider),
+                                  day=DAY, require_ai=strict)
+
+        with self.assertRaisesRegex(RuntimeError, "未取得有效的 AI 解读"):
+            build("template", True)
+        self.assertFalse((self.state / "outbox").exists())
+        q = build("gemini", True)
+        meta = read_json(q.path("cn:daily:" + DAY), {})["metadata"]
+        self.assertEqual(meta["summary_engine"], "gemini")
+        build("template", True)  # immutable prepared AI batch
+        self.assertEqual(len(list(q.dir.glob("*.json"))), 1)
+
+    def test_existing_template_is_ineligible_for_ai_only_send(self):
+        self.collect("daily", notice("old"))
+        with self.assertRaisesRegex(RuntimeError, "已有批次"):
+            process_bundle("cn", "daily", WATCH, CnAnalysisBundle(DAY), self.state, self.reports,
+                           None, summarize_cn_with_fallback, day=DAY, require_ai=True)
 
     def test_fragments_and_failed_channel_resume(self):
         self.targets["pushplus"] = Target("pushplus", "https://example.org/test", "unused")
@@ -141,3 +165,29 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(brief.count("交易日期"), brief.count("[原文]"))
         self.assertLess(len(brief.encode()), len(body.encode()))
         self.assertEqual(notification_body(body, "cn", DAY, "daily", "batch"), body)
+
+    def test_cn_mobile_digest_keeps_interpretations_and_stops_before_evidence(self):
+        cards = []
+        for name, direction, impact in (
+            ("宁德时代", "买卖双方均为机构专用席位", "中性"),
+            ("示例甲", "上榜机构买入金额较大", "短期偏利好"),
+            ("示例乙", "上榜机构卖出金额较大", "短期偏利空"),
+        ):
+            context = "仅覆盖这次公开披露的交易。" * 14
+            cards.append(f"- **{name}｜{impact}**\n  - {DAY}，{direction}。\n  - 解读：{context}")
+        front = "# A股晚报\n\n## AI 解读（Gemini）\n\n" + "\n\n".join(cards)
+        full = front + "\n\n## 逐项证据\n\n- 唯一的原始明细\n"
+        self.assertGreater(len(front.encode()), 1800)
+        with patch.dict(os.environ, AUTOPUSH_REPORT_BASE_URL="https://example.org/reports"):
+            brief = notification_body(full, "cn", DAY, "daily", "evening")
+            self.assertEqual(brief.split("\n\n[完整报告与逐笔时间]", 1)[0], front)
+            self.assertNotIn("唯一的原始明细", brief)
+            self.assertTrue(brief.endswith(f"/{archive_path('cn', DAY, 'daily', 'evening')})"))
+            pushplus = fragments("pushplus", "A股晚报", brief)
+            self.assertEqual(len(pushplus), 1)
+            self.assertTrue(all(card in pushplus[0][1] for card in cards))
+            with patch.dict(os.environ, AUTOPUSH_FORMAT="full"):
+                self.assertEqual(notification_body(full, "cn", DAY, "daily", "evening"), full)
+            short = "# 其他市场\n## 逐项证据\n- 原始明细"
+            self.assertEqual(notification_body(short, "us", DAY, "daily", "evening"), short)
+        self.assertEqual(notification_body(full, "cn", DAY, "daily", "evening"), full)

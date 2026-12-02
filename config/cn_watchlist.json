@@ -39,7 +39,7 @@
   },
   "fast_channel": {
     "min_score": 85,
-    "skip_llm_in_intraday": true
+    "skip_llm_in_intraday": false
   },
   "telegraph_keywords": {
     "risk": ["立案调查", "留置", "退市风险", "大幅预亏", "业绩暴雷", "清仓减持", "实控人变更", "违规担保"],
