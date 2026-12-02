@@ -236,11 +236,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "77a0ab4fca5d4ad48fc4aef46f08d12f",
+          "started_at": "2026-12-02T03:06:13+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "# A股聪明钱每日汇总晚报\n自选 11 项 · 市场 202 项 · 扫描完成 2026-12-02 11:05:03 CST\n优先复核：688246 风险公告（立案告知书）、300044 风险公告（退市风险）、603359 风险公告（终止上市）\n\n## 我的关注\n- **300750 宁德时代｜大宗成交**\n  - 买卖双方成交日 2026-12-01（北京时间），具体时刻未披露\n  - 买方：机构专用 ／ 卖方：机构专用。成交金额 3.52 亿元，成交价 ¥220.00，折溢价 +0.00%。 [查看原始记录](https://data.eastmoney.com/dzjy/detail/300750.html)\n- **300750 宁德时代｜大宗成交**\n  - 买卖双方成交日 2026-12-01（北京时间），具体时刻未披露\n  - 买方：机构专用 ／ 卖方：机构专用。成交金额 3.30 亿元，成交价 ¥220.00，折溢价 +0.00%。 [查看原始记录](https://data.eastmoney.com/dzjy/detail/300750.html)\n- **300750 宁德时代｜大宗成交**\n  - 买卖双方成交日 2026-11-30（北京时间），具体时刻未披露\n  - 买方：机构专用 ／ 卖方：机构专用。成交金额 3.50 亿元，成交价 ¥218.80，折溢价 +0.00%。 [查看原始记录](https://data.eastmoney.com/dzjy/detail/300750.html)\n- **688256 寒武纪｜大宗成交**\n  - 买卖双方成交日 2026-11-30（北京时间），具体时刻未披露\n  - 买方：瑞银证券有限责任公司上海花园石桥路证券营业部 ／ 卖方：机构专用。成交金额 1.66 亿元，成交价 ¥1127.98，折溢价 -1.49%。 [查看原始记录](https://data.eastmoney.com/dzjy/detail/688256.html)\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/codex/cn-notify-20261202-mx5jlod3/reports/cn/2026-12-02/daily-3ab9c960bd32bf47ce46d37e.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "A股晚报｜自选 11 项更新 · 2026-12-02"
     }
   ]
