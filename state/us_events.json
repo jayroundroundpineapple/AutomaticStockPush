@@ -251,6 +251,42 @@
       "supersedes": 0
     }
   ],
+  "268db6c0a0e46e6913fa473d": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T19:15:58+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "59f3213634f6bf71ef8d41f2",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "River Road Asset Management, LLC",
+        "actor_tier": "holder_13g",
+        "company": "CoreCivic, Inc.",
+        "delta_pct": 4.8,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1070985/000134140126000025/0001341401-26-000025-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001341401-26-000025",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.80%**（`4,114,724` 股）",
+        "ticker": "CXW",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "26a156757c9f8676746c87ab": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1440,6 +1476,42 @@
       "supersedes": 0
     }
   ],
+  "b7f43f13183282bba12d60cc": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T19:15:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5b36cd15f1777839d428b9e3",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Hatsopoulos Daphne",
+        "actor_tier": "holder_13g",
+        "company": "TECOGEN INC.",
+        "delta_pct": 9.1,
+        "event_date": "2018-12-31",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1537435/000174070526000004/0001740705-26-000004-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001740705-26-000004",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.10%**（`2,740,065` 股）",
+        "ticker": "TGEN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c5774c8ac17c876a524a00cd": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1796,6 +1868,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **25.00%**（`10,000,000` 股） ｜ 声明意图: Founder Shares. In connection with the organization of the Issuer, on August 22, 2025, the Sponsor paid $25,000, or approximately $0.003 per...",
         "ticker": "MEVO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fb681377c1d9a659d04881df": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T19:15:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4a91ca53b395baf227345d4e",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Wasatch Advisors LP",
+        "actor_tier": "holder_13g",
+        "company": "Journey Medical Corp",
+        "delta_pct": 5.8,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1867066/000081413326000138/0000814133-26-000138-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000814133-26-000138",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **5.80%**（`1,286,540` 股）",
+        "ticker": "DERM",
         "value_usd": 0.0
       },
       "supersedes": 0
