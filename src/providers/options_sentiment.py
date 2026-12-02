@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import datetime, timezone
 import io
 import sys
 import urllib.error
@@ -11,6 +12,7 @@ from typing import Any
 
 from src.analyzer import SmartSignal
 from src.http_utils import get_ssl_context
+from src.market_sessions import latest_close_day
 
 CBOE_EQUITY_PCR_URL = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/equitypc.csv"
 CBOE_TOTAL_PCR_URL = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv"
@@ -64,16 +66,22 @@ def parse_cboe_pcr_csv(csv_text: str) -> list[tuple[str, float]]:
     return out
 
 
-def fetch_cboe_pcr_series() -> tuple[list[tuple[str, float]], str]:
+def fetch_cboe_pcr_series(expected_date: str = "") -> tuple[list[tuple[str, float]], str]:
     """Fetch Cboe Put/Call Ratio series (Equity PCR primary -> Total PCR fallback)."""
+    best, source = [], ""
     for url, label in ((CBOE_EQUITY_PCR_URL, "Cboe Equity PCR"), (CBOE_TOTAL_PCR_URL, "Cboe Total PCR")):
         try:
             rows = parse_cboe_pcr_csv(_fetch_text(url))
+            if expected_date:
+                rows = [r for r in rows if r[0] <= expected_date]
             if len(rows) >= 2:
-                return rows, label
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-            print(f"[OptionsSentiment] {label} fetch failed: {exc}", file=sys.stderr)
-    return [], ""
+                if not expected_date or rows[-1][0] == expected_date:
+                    return rows, label
+                if not best or rows[-1][0] > best[-1][0]:
+                    best, source = rows, label
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f"[OptionsSentiment] {label} fetch failed: {type(exc).__name__}", file=sys.stderr)
+    return best, source
 
 
 def evaluate_pcr_sentiment(
@@ -148,11 +156,16 @@ def evaluate_pcr_sentiment(
     return signals, snapshot
 
 
-def collect_options_sentiment(cfg: dict[str, Any]) -> tuple[list[SmartSignal], dict[str, Any]]:
+def collect_options_sentiment(cfg: dict[str, Any], now: datetime | None = None) -> tuple[list[SmartSignal], dict[str, Any]]:
     opt_cfg = cfg.get("options_sentiment_config", {})
     if not opt_cfg.get("enabled", True):
         return [], {}
-    series, src = fetch_cboe_pcr_series()
+    expected = latest_close_day("US", now or datetime.now(timezone.utc))
+    series, src = fetch_cboe_pcr_series(expected)
     if not series:
         return [], {}
-    return evaluate_pcr_sentiment(series, opt_cfg, source_name=src)
+    signals, snap = evaluate_pcr_sentiment(series, opt_cfg, source_name=src)
+    if snap and snap["date"] != expected:
+        snap["coverage"] = f"Put/Call 截至 {snap['date']}，应有收盘日 {expected}，保留历史读数并暂停新提醒"
+        return [], snap
+    return signals, snap

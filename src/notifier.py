@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import json
 import os
-import sys
+import re
+from dataclasses import dataclass
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -53,239 +54,217 @@ def _resolve_setting(env_name: str, local_key: str, local_config_path: str | Non
     return str(_read_local_cfg(local_config_path).get(local_key) or "").strip()
 
 
-def _split_markdown(content: str, max_chars: int = 18000) -> list[str]:
-    if len(content) <= max_chars:
-        return [content]
-    chunks: list[str] = []
-    cur: list[str] = []
-    cur_len = 0
+
+@dataclass(frozen=True)
+class Target:
+    channel: str
+    url: str
+    token: str = ""
+    chat: str = ""
+
+
+@dataclass(frozen=True)
+class Receipt:
+    status: str
+    code: str = ""
+    reference: str = ""
+
+
+def webhook_type(url: str) -> str:
+    host = urllib.parse.urlsplit(url).hostname
+    if host == "qyapi.weixin.qq.com":
+        return "wecom"
+    if host in {"open.feishu.cn", "open.larksuite.com"}:
+        return "feishu"
+    return "webhook"
+
+
+def configured_targets(kind: str, local: str | None) -> dict[str, Target]:
+    targets = {}
+    token = resolve_pushplus_token(local)
+    if token:
+        targets["pushplus"] = Target("pushplus", PUSHPLUS_ENDPOINT, token)
+    for name in ("FAST_WEBHOOK_URL", "WECOM_WEBHOOK_URL", "FEISHU_WEBHOOK_URL"):
+        url = _resolve_setting(name, name.lower(), local)
+        if url:
+            channel = webhook_type(url)
+            targets.setdefault(channel, Target(channel, url))
+    if kind == "intraday":
+        bark = _resolve_setting("BARK_URL", "bark_url", local)
+        if bark:
+            targets["bark"] = Target("bark", bark)
+        bot = _resolve_setting("TELEGRAM_BOT_TOKEN", "telegram_bot_token", local)
+        chat = _resolve_setting("TELEGRAM_CHAT_ID", "telegram_chat_id", local)
+        if bot and chat:
+            targets["telegram"] = Target("telegram", f"https://api.telegram.org/bot{bot}/sendMessage", chat=chat)
+    return targets
+
+
+def card_blocks(content: str):
+    """Keep a list item with its indented evidence and any source link."""
+    block = ""
     for line in content.splitlines(keepends=True):
-        if cur_len + len(line) > max_chars and cur:
-            chunks.append("".join(cur))
-            cur = [line]
-            cur_len = len(line)
-        else:
-            cur.append(line)
-            cur_len += len(line)
-    if cur:
-        chunks.append("".join(cur))
-    return chunks
-
-
-def _post_json(url: str, payload: dict[str, Any], timeout: int = 12) -> str:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def send_pushplus(
-    title: str,
-    markdown_content: str,
-    token: str,
-    dry_run: bool = False,
-) -> bool:
-    """Send Markdown message to WeChat via PushPlus."""
-    if dry_run:
-        print(f"[PushPlus][DRY-RUN] Title: {title} ({len(markdown_content)} chars)")
-        return True
-
-    if not token:
-        print("[PushPlus] 未配置 PUSHPLUS_TOKEN，跳过微信推送（仅生成本地报告）", file=sys.stderr)
-        return False
-
-    parts = _split_markdown(markdown_content)
-    all_ok = True
-    for idx, part in enumerate(parts, start=1):
-        part_title = title if len(parts) == 1 else f"{title} ({idx}/{len(parts)})"
-        payload = {
-            "token": token,
-            "title": part_title[:100],
-            "content": part,
-            "template": "markdown",
-        }
-        try:
-            body = _post_json(PUSHPLUS_ENDPOINT, payload, timeout=15)
-            parsed = json.loads(body) if body.startswith("{") else {}
-            if parsed.get("code") == 200:
-                print(f"[PushPlus] 推送成功 ({idx}/{len(parts)}): {body[:120]}")
-            else:
-                print(f"[PushPlus] 接口返回异常: {body[:200]}", file=sys.stderr)
-                all_ok = False
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
-            print(f"[PushPlus] 推送失败: {exc}", file=sys.stderr)
-            all_ok = False
-    return all_ok
-
-
-def send_bark(
-    title: str,
-    body_text: str,
-    bark_url: str,
-    dry_run: bool = False,
-) -> bool:
-    """Send instant iOS lock-screen push via Bark (free, <1s delivery)."""
-    if not bark_url:
-        return False
-    if dry_run:
-        print(f"[Bark][DRY-RUN] Title: {title} ({len(body_text)} chars)")
-        return True
-    endpoint = bark_url.rstrip("/")
-    payload = {
-        "title": title[:100],
-        "body": body_text[:3500],
-        "group": "AutomaticStockPush",
-        "level": "timeSensitive",
-    }
-    try:
-        resp = _post_json(endpoint, payload, timeout=10)
-        print(f"[Bark] 推送成功: {resp[:120]}")
-        return True
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        print(f"[Bark] 推送失败: {exc}", file=sys.stderr)
-        return False
+        if block and not line.startswith((" ", "\t")):
+            yield block
+            block = ""
+        block += line
+    if block:
+        yield block
 
 
 def _split_utf8_bytes(content: str, max_bytes: int = 3600) -> list[str]:
-    """Split Markdown by line boundaries so every chunk stays under WeCom's 4096-byte UTF-8 limit."""
-    if len(content.encode("utf-8")) <= max_bytes:
-        return [content]
-    chunks: list[str] = []
-    cur: list[str] = []
-    cur_bytes = 0
-    for line in content.splitlines(keepends=True):
-        line_bytes = len(line.encode("utf-8"))
-        if cur_bytes + line_bytes > max_bytes and cur:
-            chunks.append("".join(cur))
-            cur = [line]
-            cur_bytes = line_bytes
-        else:
-            cur.append(line)
-            cur_bytes += line_bytes
-    if cur:
-        chunks.append("".join(cur))
+    """Prefer card/line boundaries and keep ordinary Markdown links intact."""
+    if max_bytes < 4:
+        raise ValueError("max_bytes must allow one Unicode character")
+    chunks, current, used = [], "", 0
+    for line in card_blocks(content):
+        if current and used + len(line.encode()) > max_bytes:
+            chunks.append(current)
+            current, used = "", 0
+        for token in re.findall(r"\[[^\]\n]*\]\(https?://[^\s)]+\)|https?://[^\s)]+|.", line, re.S):
+            size = len(token.encode())
+            if current and used + size > max_bytes:
+                chunks.append(current)
+                current, used = "", 0
+            if size > max_bytes:
+                # Individual links longer than a channel's whole message must use the archive.
+                for char in token:
+                    n = len(char.encode())
+                    if used + n > max_bytes:
+                        chunks.append(current)
+                        current, used = "", 0
+                    current, used = current + char, used + n
+            else:
+                current, used = current + token, used + size
+    if current or not chunks:
+        chunks.append(current)
     return chunks
 
 
-def send_webhook(
-    title: str,
-    markdown_content: str,
-    webhook_url: str,
-    dry_run: bool = False,
-) -> bool:
-    """Send alert or daily report to Feishu / WeCom / generic bot webhook (auto-chunks for WeCom 4096B limit)."""
-    if not webhook_url:
-        return False
-    if dry_run:
-        print(f"[Webhook][DRY-RUN] Title: {title} ({len(markdown_content)} chars)")
-        return True
-    low = webhook_url.lower()
-    is_wecom = "qyapi.weixin.qq.com" in low
-    is_feishu = "open.feishu.cn" in low or "open.larksuite.com" in low
-
-    parts = _split_utf8_bytes(markdown_content, max_bytes=3600) if is_wecom else [markdown_content[:3800]]
-    all_ok = True
-    for idx, part in enumerate(parts, start=1):
-        part_title = title if len(parts) == 1 else f"{title} ({idx}/{len(parts)})"
-        if is_feishu:
-            payload: dict[str, Any] = {
-                "msg_type": "text",
-                "content": {"text": f"{part_title}\n\n{part}"},
-            }
-        elif is_wecom:
-            payload = {
-                "msgtype": "markdown",
-                "markdown": {"content": f"### {part_title}\n{part}"},
-            }
-        else:
-            payload = {"title": part_title, "content": part}
-        try:
-            resp = _post_json(webhook_url, payload, timeout=12)
-            print(f"[Webhook] 推送成功 ({idx}/{len(parts)}): {resp[:120]}")
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-            print(f"[Webhook] 推送失败 ({idx}/{len(parts)}): {exc}", file=sys.stderr)
-            all_ok = False
-    return all_ok
+def fragments(channel: str, title: str, body: str) -> list[tuple[str, str]]:
+    title = " ".join(title.splitlines())[:76]
+    if channel == "bark":
+        body = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 \2", body)
+        body = re.sub(r"[#\x60*]", "", body)
+    limit = {"wecom": 4096, "telegram": 4096, "bark": 3500,
+             "pushplus": 18000, "feishu": 16000}.get(channel, 3800)
+    budget = limit - len(title.encode()) - 32
+    parts = _split_utf8_bytes(body, budget)
+    return [(title if len(parts) == 1 else f"{title} ({i}/{len(parts)})", part)
+            for i, part in enumerate(parts, 1)]
 
 
-def send_telegram(
-    title: str,
-    text_content: str,
-    bot_token: str,
-    chat_id: str,
-    dry_run: bool = False,
-) -> bool:
-    """Send instant alert via Telegram Bot API."""
-    if not bot_token or not chat_id:
-        return False
-    if dry_run:
-        print(f"[Telegram][DRY-RUN] Title: {title} ({len(text_content)} chars)")
-        return True
-    url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-    payload = {
-        "chat_id": chat_id,
-        "text": f"{title}\n\n{text_content[:3800]}",
-        "disable_web_page_preview": True,
-    }
+def _post_json(url: str, payload: dict[str, Any], timeout: int = 12) -> str:
+    req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def send_fragment(target: Target, title: str, body: str, market: str) -> Receipt:
+    channel = target.channel
+    if channel == "pushplus":
+        payload = {"token": target.token, "title": title, "content": body, "template": "markdown"}
+    elif channel == "wecom":
+        payload = {"msgtype": "markdown", "markdown": {"content": f"### {title}\n{body}"}}
+    elif channel == "feishu":
+        payload = {"msg_type": "text", "content": {"text": f"{title}\n\n{body}"}}
+    elif channel == "telegram":
+        payload = {"chat_id": target.chat, "text": f"{title}\n\n{body}", "disable_web_page_preview": True}
+    elif channel == "bark":
+        level = "timeSensitive" if os.getenv("BARK_TIME_SENSITIVE") == "1" else "active"
+        payload = {"title": title, "body": body, "group": f"AutoPush-{market}", "level": level}
+        link = re.search(r"https?://[^\s)]+", body)
+        if link:
+            payload["url"] = link.group()
+    else:
+        payload = {"title": title, "content": body}
     try:
-        resp = _post_json(url, payload, timeout=10)
-        print(f"[Telegram] 推送成功: {resp[:120]}")
+        raw = _post_json(target.url, payload)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            return Receipt("retry", str(exc.code))
+        return Receipt("unknown" if exc.code >= 500 or exc.code == 408 else "failed", str(exc.code))
+    except (OSError, TimeoutError) as exc:
+        # The server may have received the POST before the connection broke.
+        return Receipt("unknown", type(exc).__name__)
+    if channel == "webhook" and not raw.strip():
+        return Receipt("accepted", "HTTP 2xx")
+    try:
+        res = json.loads(raw)
+    except ValueError:
+        return Receipt("unknown", "invalid-response")
+    if not isinstance(res, dict):
+        return Receipt("unknown", "invalid-response")
+    if channel == "telegram":
+        if res.get("ok") is True:
+            return Receipt("accepted", "ok", str((res.get("result") or {}).get("message_id", "")))
+        code = res.get("error_code")
+    else:
+        key = next((k for k in ("errcode", "code", "StatusCode") if k in res), "")
+        code = res.get(key)
+        if code is None:
+            return Receipt("unknown", "unrecognized-response")
+        expected = 200 if channel in {"pushplus", "bark"} else 0
+        if str(code) == str(expected):
+            reference = res.get("data") if channel == "pushplus" else ""
+            return Receipt("accepted", str(code), reference if isinstance(reference, str) else "")
+    if code is None:
+        return Receipt("unknown", "unrecognized-response")
+    retryable = str(code) in {"429", "45009", "45011", "130101", "9499", "-1"}
+    return Receipt("retry" if retryable else "failed", str(code))
+
+
+def query_pushplus_receipt(reference: str, access_key: str) -> str:
+    """Query the platform's send status without resubmitting the original content."""
+    query = urllib.parse.urlencode({"shortCode": reference})
+    url = "https://www.pushplus.plus/api/open/message/sendMessageResult?" + query
+    req = urllib.request.Request(url, headers={"access-key": access_key})
+    try:
+        with urllib.request.urlopen(req, timeout=8, context=get_ssl_context()) as response:
+            result = json.load(response)
+        if result.get("code") == 200 and isinstance(result.get("data"), dict):
+            return {2: "confirmed", 3: "failed"}.get(result["data"].get("status"), "accepted")
+    except (OSError, ValueError, AttributeError):
+        pass
+    return "accepted"
+
+
+# Kept for external callers of the original public functions.
+def _direct(target: Target, title: str, body: str, configured: bool, dry_run: bool) -> bool:
+    if dry_run:
         return True
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        print(f"[Telegram] 推送失败: {exc}", file=sys.stderr)
+    if not configured:
         return False
+    results = [send_fragment(target, t, b, "manual") for t, b in fragments(target.channel, title, body)]
+    return all(r.status == "accepted" for r in results)
 
 
-def dispatch_fast_alert(
-    title: str,
-    fast_markdown: str,
-    local_config_path: str | None = None,
-    dry_run: bool = False,
-) -> dict[str, bool]:
-    """Fan-out P0 fast alert to all configured instant channels (Bark/Webhook/Telegram) + PushPlus."""
-    results: dict[str, bool] = {}
-
-    bark_url = _resolve_setting("BARK_URL", "bark_url", local_config_path)
-    if bark_url:
-        results["bark"] = send_bark(title, fast_markdown, bark_url, dry_run=dry_run)
-
-    webhook_url = (
-        _resolve_setting("FAST_WEBHOOK_URL", "fast_webhook_url", local_config_path)
-        or _resolve_setting("FEISHU_WEBHOOK_URL", "feishu_webhook_url", local_config_path)
-        or _resolve_setting("WECOM_WEBHOOK_URL", "wecom_webhook_url", local_config_path)
-    )
-    if webhook_url:
-        results["webhook"] = send_webhook(title, fast_markdown, webhook_url, dry_run=dry_run)
-
-    tg_token = _resolve_setting("TELEGRAM_BOT_TOKEN", "telegram_bot_token", local_config_path)
-    tg_chat = _resolve_setting("TELEGRAM_CHAT_ID", "telegram_chat_id", local_config_path)
-    if tg_token and tg_chat:
-        results["telegram"] = send_telegram(title, fast_markdown, tg_token, tg_chat, dry_run=dry_run)
-
-    pushplus_token = resolve_pushplus_token(local_config_path)
-    results["pushplus"] = send_pushplus(title, fast_markdown, token=pushplus_token, dry_run=dry_run)
-    return results
+def send_pushplus(title, markdown_content, token, dry_run=False):
+    return _direct(Target("pushplus", PUSHPLUS_ENDPOINT, token), title, markdown_content, bool(token), dry_run)
 
 
-def dispatch_daily_report(
-    title: str,
-    markdown_content: str,
-    local_config_path: str | None = None,
-    dry_run: bool = False,
-) -> dict[str, bool]:
-    """Send daily report to PushPlus (unchanged) AND optionally sync to configured FAST_WEBHOOK_URL (WeCom/Feishu)."""
-    results: dict[str, bool] = {}
-    pushplus_token = resolve_pushplus_token(local_config_path)
-    results["pushplus"] = send_pushplus(title, markdown_content, token=pushplus_token, dry_run=dry_run)
+def send_webhook(title, markdown_content, webhook_url, dry_run=False):
+    return _direct(Target(webhook_type(webhook_url), webhook_url), title, markdown_content, bool(webhook_url), dry_run)
 
-    webhook_url = (
-        _resolve_setting("FAST_WEBHOOK_URL", "fast_webhook_url", local_config_path)
-        or _resolve_setting("FEISHU_WEBHOOK_URL", "feishu_webhook_url", local_config_path)
-        or _resolve_setting("WECOM_WEBHOOK_URL", "wecom_webhook_url", local_config_path)
-    )
-    if webhook_url:
-        results["webhook"] = send_webhook(title, markdown_content, webhook_url, dry_run=dry_run)
-    return results
+
+def send_bark(title, body_text, bark_url, dry_run=False):
+    return _direct(Target("bark", bark_url), title, body_text, bool(bark_url), dry_run)
+
+
+def send_telegram(title, text_content, bot_token, chat_id, dry_run=False):
+    target = Target("telegram", f"https://api.telegram.org/bot{bot_token}/sendMessage", chat=chat_id)
+    return _direct(target, title, text_content, bool(bot_token and chat_id), dry_run)
+
+
+def _dispatch(title, body, local, dry_run, kind):
+    return {key: _direct(target, title, body, True, dry_run)
+            for key, target in configured_targets(kind, local).items()}
+
+
+def dispatch_daily_report(title, markdown_content, local_config_path=None, dry_run=False):
+    return _dispatch(title, markdown_content, local_config_path, dry_run, "daily")
+
+
+def dispatch_fast_alert(title, fast_markdown, local_config_path=None, dry_run=False):
+    return _dispatch(title, fast_markdown, local_config_path, dry_run, "intraday")

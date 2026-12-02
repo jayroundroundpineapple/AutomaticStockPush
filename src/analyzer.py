@@ -5,11 +5,12 @@ from __future__ import annotations
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from src.etf_tracker import EtfHoldingDelta
+from src.event_time import disclosure_time, market_day
 from src.parsers import (
     Form144Filing,
     Form4Transaction,
@@ -39,6 +40,10 @@ class SmartSignal:
     is_watchlist: bool = False
     sec_url: str = ""
     score: int = 0
+    period_start: str = ""
+    filing_at: str = ""
+    filing_time_kind: str = "acceptance"
+    source_id: str = ""
 
 
 @dataclass
@@ -57,6 +62,7 @@ class AnalysisBundle:
     options_sentiment: dict[str, Any] = field(default_factory=dict)
     upcoming_events: list[dict[str, Any]] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
+    coverage_notes: list[str] = field(default_factory=list)
 
 
 def merge_provider_signals(bundle: AnalysisBundle, signals: list[SmartSignal]) -> None:
@@ -202,6 +208,11 @@ def _fetch_xml_for_hit(client: SecClient, ciks: list[str], adsh: str, filename: 
     raise RuntimeError(f"Unable to download XML for {adsh}: {last_err}")
 
 
+def _column(recent: dict, key: str, index: int) -> str:
+    values = recent.get(key) or []
+    return str(values[index] or "") if index < len(values) else ""
+
+
 def _collect_from_submissions(
     client: SecClient,
     cik10: str,
@@ -219,7 +230,7 @@ def _collect_from_submissions(
     default_ticker = str(tickers[0]).upper() if tickers else ""
 
     out: list[dict[str, str]] = []
-    for form, fdate, adsh, doc in zip(forms, dates, adshs, docs):
+    for i, (form, fdate, adsh, doc) in enumerate(zip(forms, dates, adshs, docs)):
         if fdate < cutoff_date:
             break
         norm_form = str(form).upper().strip()
@@ -230,6 +241,8 @@ def _collect_from_submissions(
                 {
                     "form": norm_form,
                     "file_date": str(fdate),
+                    "accepted": _column(recent, "acceptanceDateTime", i),
+                    "period": _column(recent, "reportDate", i),
                     "adsh": str(adsh),
                     "filename": clean_doc,
                     "dir_cik": cik10,
@@ -249,6 +262,7 @@ def run_sec_analysis(
     ark_trades: list[dict[str, Any]],
     days_back: int = 2,
     mode: str = "daily",
+    cluster_state: dict[str, Any] | None = None,
 ) -> tuple[AnalysisBundle, set[str], dict[str, dict[str, Any]]]:
     """Execute full SEC + ETF collection, 4-layer filtering, and signal classification."""
     now_str = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S CST")
@@ -269,10 +283,10 @@ def run_sec_analysis(
     # Resolve Ticker -> CIK once
     client.load_company_tickers()
     watched_ciks: dict[str, str] = {}
-    for tk in watched_all:
+    for tk in sorted(watched_all, key=lambda t: (t not in core_tickers, t)):
         cik = client.cik_for_ticker(tk)
         if cik:
-            watched_ciks[cik] = tk
+            watched_ciks.setdefault(cik, tk)
 
     bundle = AnalysisBundle(
         generated_at=now_str,
@@ -283,11 +297,14 @@ def run_sec_analysis(
     new_seen = set(seen_accessions)
     new_13dg_hist = dict(history_13dg)
 
+    parse_errors = set()
+    accepted = {}
+    form4_files = set()
     form4_txs: list[Form4Transaction] = []
     form144_filings: list[Form144Filing] = []
     sc13_filings: list[Schedule13Filing] = []
 
-    target_forms = {"4", "SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"}
+    target_forms = {"4", "4/A", "SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"}
     watchlist_forms = target_forms | {"144", "144/A"}
 
     # 1) Targeted scan of Watchlist company CIKs (fast & complete, including Form 144 proposed insider/affiliate sales)
@@ -295,16 +312,19 @@ def run_sec_analysis(
         try:
             filings = _collect_from_submissions(client, cik10, watchlist_forms, cutoff_date)
         except Exception as exc:  # noqa: BLE001
+            bundle.coverage_notes.append(f"自选 {tk} 的 SEC 申报数据未取到")
             print(f"[SEC] Watchlist CIK {cik10} ({tk}) error: {exc}", file=sys.stderr)
             continue
         for item in filings:
             adsh = item["adsh"]
+            accepted[adsh] = item.get("accepted", "")
             if adsh in new_seen:
                 continue
             try:
                 xml_text, url = _fetch_xml_for_hit(client, [cik10], adsh, item["filename"])
-                if item["form"] == "4":
+                if item["form"] in ("4", "4/A"):
                     form4_txs.extend(parse_form4_xml(xml_text, adsh, item["file_date"], sec_url=url))
+                    form4_files.add(adsh)
                 elif item["form"].startswith("144"):
                     parsed144 = parse_form144_xml(xml_text, adsh, item["file_date"], fallback_ticker=tk, sec_url=url)
                     if parsed144:
@@ -315,6 +335,7 @@ def run_sec_analysis(
                         sc13_filings.append(parsed)
                 new_seen.add(adsh)
             except Exception as exc:  # noqa: BLE001
+                parse_errors.add(adsh)
                 print(f"[SEC] Parse error {adsh}: {exc}", file=sys.stderr)
 
     # 2) Targeted scan of Elite Smart Money CIKs (13D, 13G, Form 4, and 13F-HR notifications)
@@ -323,10 +344,12 @@ def run_sec_analysis(
         try:
             filings = _collect_from_submissions(client, ecik, elite_forms, cutoff_date)
         except Exception as exc:  # noqa: BLE001
+            bundle.coverage_notes.append(f"{meta['name']} 的 SEC 申报数据未取到")
             print(f"[SEC] Elite CIK {ecik} error: {exc}", file=sys.stderr)
             continue
         for item in filings:
             adsh = item["adsh"]
+            accepted[adsh] = item.get("accepted", "")
             if adsh in new_seen:
                 continue
             if item["form"].startswith("13F-HR"):
@@ -340,7 +363,9 @@ def run_sec_analysis(
                         actor=meta["name"],
                         actor_tier=meta["tier"],
                         summary=f"顶级机构 **{meta['name']}** 提交了最新 `{item['form']}` 季度持仓报告",
-                        event_date=item["file_date"],
+                        event_date=item["period"],
+                        source_id=adsh,
+                        filing_at=item["accepted"],
                         filing_date=item["file_date"],
                         action_label="季报更新",
                         source_label="SEC 13F-HR 季报",
@@ -353,8 +378,9 @@ def run_sec_analysis(
 
             try:
                 xml_text, url = _fetch_xml_for_hit(client, [ecik], adsh, item["filename"])
-                if item["form"] == "4":
+                if item["form"] in ("4", "4/A"):
                     form4_txs.extend(parse_form4_xml(xml_text, adsh, item["file_date"], sec_url=url))
+                    form4_files.add(adsh)
                 else:
                     parsed = parse_schedule_13_xml(xml_text, adsh, item["file_date"], sec_url=url)
                     if parsed:
@@ -363,17 +389,19 @@ def run_sec_analysis(
                         sc13_filings.append(parsed)
                 new_seen.add(adsh)
             except Exception as exc:  # noqa: BLE001
+                parse_errors.add(adsh)
                 print(f"[SEC] Elite parse error {adsh}: {exc}", file=sys.stderr)
 
     # 3) Market-wide EFTS scan for ALL Schedule 13D/13G and recent Form 4 (captures non-watchlist alpha)
     max_hits = int(thresholds.get("max_efts_hits_per_query", 80))
     for query_forms in (
-        ["SCHEDULE 13D", "SCHEDULE 13G", "SC 13D", "SC 13G"],
-        ["4"],
+        ["SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"],
+        ["4", "4/A"],
     ):
         try:
             hits = client.search_efts(query_forms, days_back=days_back, size=max_hits)
         except Exception as exc:  # noqa: BLE001
+            bundle.coverage_notes.append(f"EFTS {query_forms[0]} 查询失败，覆盖不完整")
             print(f"[SEC] EFTS error {query_forms}: {exc}", file=sys.stderr)
             continue
 
@@ -383,8 +411,9 @@ def run_sec_analysis(
                 continue
             try:
                 xml_text, url = _fetch_xml_for_hit(client, ciks, adsh, fname)
-                if form == "4":
+                if form in ("4", "4/A"):
                     form4_txs.extend(parse_form4_xml(xml_text, adsh, fdate, sec_url=url))
+                    form4_files.add(adsh)
                 else:
                     parsed = parse_schedule_13_xml(xml_text, adsh, fdate, sec_url=url)
                     if parsed:
@@ -393,15 +422,19 @@ def run_sec_analysis(
                         sc13_filings.append(parsed)
                 new_seen.add(adsh)
             except Exception:  # noqa: BLE001
+                parse_errors.add(adsh)
                 continue
+
+    if parse_errors:
+        bundle.coverage_notes.append(f"SEC 原文未解析 {len(parse_errors - new_seen)} 份，下轮重试" if parse_errors - new_seen else "SEC 初次解析失败的原文已补取")
+    bundle.coverage_notes.extend(getattr(client, "efts_coverage", []))
 
     # 4) Signal Filtering, Scoring & Classification
     min_buy = float(thresholds.get("min_insider_buy_usd", 50000))
     min_sell = float(thresholds.get("min_non_10b5_1_sell_usd", 1000000))
     min_sell_pct = float(thresholds.get("min_sell_pct_of_holding", 15.0))
 
-    # Track cluster buys and multi-insider sells across ALL tickers
-    buy_clusters: dict[str, dict[str, Form4Transaction]] = defaultdict(dict)
+    # Cluster sales from this scan; buy history is retained across scheduled runs.
     sell_clusters: dict[str, dict[str, Form4Transaction]] = defaultdict(dict)
 
     for tx in form4_txs:
@@ -415,8 +448,6 @@ def run_sec_analysis(
 
         # Ignore routine noise (A=Award, F=Tax withholding, M=Exercise, G=Gift) unless core watchlist non-routine
         if tx.transaction_code == "P" and not tx.is_derivative:
-            if not tx.is_10b5_1:
-                buy_clusters[tk][tx.owner_cik or tx.owner_name] = tx
             if tx.value_usd >= min_buy or is_core or is_elite:
                 plan_note = "10b5-1计划" if tx.is_10b5_1 else "非计划主动买入"
                 sig = SmartSignal(
@@ -432,6 +463,8 @@ def run_sec_analysis(
                     ),
                     event_date=tx.transaction_date,
                     filing_date=tx.filing_date,
+                    filing_at=accepted.get(tx.accession, ""),
+                    source_id=f"{tx.accession}:{tx.line_number}",
                     action_label="买入",
                     source_label="SEC Form 4 公告",
                     value_usd=tx.value_usd,
@@ -462,6 +495,8 @@ def run_sec_analysis(
                             ),
                             event_date=tx.transaction_date,
                             filing_date=tx.filing_date,
+                            filing_at=accepted.get(tx.accession, ""),
+                            source_id=f"{tx.accession}:{tx.line_number}",
                             action_label="计划减持",
                             source_label="SEC Form 4 公告",
                             value_usd=tx.value_usd,
@@ -489,6 +524,8 @@ def run_sec_analysis(
                     ),
                     event_date=tx.transaction_date,
                     filing_date=tx.filing_date,
+                    filing_at=accepted.get(tx.accession, ""),
+                    source_id=f"{tx.accession}:{tx.line_number}",
                     action_label="非计划卖出",
                     source_label="SEC Form 4 公告",
                     value_usd=tx.value_usd,
@@ -540,6 +577,8 @@ def run_sec_analysis(
                     summary=f"{plan_txt}拟卖出 **{f144.shares:,.0f} 股**（申报市值 **${f144.market_value_usd:,.0f}**）",
                     event_date=f144.approx_sale_date,
                     filing_date=f144.filing_date,
+                    filing_at=accepted.get(f144.accession, ""),
+                    source_id=f144.accession,
                     action_label="计划拟减持",
                     source_label="SEC Form 144 拟减持",
                     value_usd=f144.market_value_usd,
@@ -561,6 +600,8 @@ def run_sec_analysis(
                 summary=f"非10b5-1临时拟卖出 **{f144.shares:,.0f} 股**（申报市值 **${f144.market_value_usd:,.0f}**）",
                 event_date=f144.approx_sale_date,
                 filing_date=f144.filing_date,
+                filing_at=accepted.get(f144.accession, ""),
+                source_id=f144.accession,
                 action_label="非计划拟减持",
                 source_label="SEC Form 144 拟减持",
                 value_usd=f144.market_value_usd,
@@ -573,35 +614,50 @@ def run_sec_analysis(
 
     # Detect Form 4 Cluster Buys & Non-Watchlist Insider Consensus
     min_cluster = int(thresholds.get("cluster_buy_min_insiders", 3))
-    for tk, owners_map in buy_clusters.items():
-        if len(owners_map) >= min_cluster:
-            txs = list(owners_map.values())
-            tot_val = sum(t.value_usd for t in txs)
-            if tot_val < 200_000 and tk not in watched_all:
-                continue
-            names = ", ".join(t.owner_name for t in txs[:4])
-            latest_tx_dt = max((t.transaction_date for t in txs if t.transaction_date), default="")
-            latest_file_dt = max((t.filing_date for t in txs if t.filing_date), default="")
-            sig = SmartSignal(
-                signal_type="CONSENSUS",
-                source="CLUSTER_BUY",
-                ticker=tk,
-                company=txs[0].issuer_name,
-                actor=f"{len(txs)} 位高管/董事（{names}）",
-                actor_tier="cluster_buy",
-                summary=f"同步在二级市场买入，合计 **${tot_val:,.0f}**",
-                event_date=latest_tx_dt,
-                filing_date=latest_file_dt,
-                action_label="集群买入",
-                source_label="SEC Form 4 集群",
-                value_usd=tot_val,
-                is_watchlist=(tk in watched_all),
-                sec_url=txs[0].sec_url,
-                score=96,
-            )
-            bundle.opportunity_signals.append(sig)
-            if tk not in watched_all:
-                bundle.non_watchlist_consensus.append(sig)
+    state = cluster_state if cluster_state is not None else {}
+    buy_history = state.setdefault("transactions", {})
+    active_clusters = state.setdefault("active", {})
+    horizon = max(1, int(thresholds.get("cluster_buy_window_days", 30)))
+    cluster_start = (datetime.fromisoformat(end_date).date() - timedelta(days=horizon - 1)).isoformat()
+    for key, row in list(buy_history.items()):
+        if not cluster_start <= str(row.get("transaction_date") or "") <= end_date:
+            del buy_history[key]
+    for tx in form4_txs:
+        if (tx.transaction_code == "P" and not tx.is_derivative and not tx.is_10b5_1
+                and cluster_start <= tx.transaction_date <= end_date):
+            buy_history[f"{tx.accession}:{tx.line_number}"] = asdict(tx)
+
+    by_issuer = defaultdict(list)
+    for row in buy_history.values():
+        by_issuer[row["issuer_cik"] or row["ticker"]].append(Form4Transaction(**row))
+    next_clusters = {}
+    for issuer, txs in by_issuer.items():
+        txs.sort(key=lambda t: (t.transaction_date, t.filing_date, t.accession, t.line_number))
+        owners = sorted({t.owner_cik if t.owner_cik.strip("0") else t.owner_name for t in txs} - {""})
+        tk = txs[-1].ticker
+        tot_val = sum(t.value_usd for t in txs)
+        if len(owners) < min_cluster or (tot_val < 200_000 and tk not in watched_all):
+            continue
+        next_clusters[issuer] = owners
+        if active_clusters.get(issuer) == owners:
+            continue
+        details = "；".join(f"{t.owner_name} {t.transaction_date} 买入 {t.shares:,.0f} 股 [原文]({t.sec_url})" for t in txs)
+        sig = SmartSignal(
+            signal_type="CONSENSUS", source="CLUSTER_BUY", ticker=tk, company=txs[-1].issuer_name,
+            actor=f"{len(owners)} 位不同报告人", actor_tier="cluster_buy",
+            summary=f"{horizon} 天内披露买入合计 **${tot_val:,.0f}**。{details}",
+            period_start=txs[0].transaction_date, event_date=txs[-1].transaction_date,
+            filing_date=max(t.filing_date for t in txs),
+            source_id=f"{issuer}:{txs[-1].accession}:{txs[-1].line_number}:{'-'.join(owners)}",
+            action_label="集群买入", source_label="SEC Form 4 集群", value_usd=tot_val,
+            is_watchlist=tk in watched_all, sec_url=txs[-1].sec_url, score=96,
+        )
+        bundle.opportunity_signals.append(sig)
+        if sig.is_watchlist:
+            bundle.watchlist_signals.append(sig)
+        else:
+            bundle.non_watchlist_consensus.append(sig)
+    state["active"] = next_clusters
 
     for tk, owners_map in sell_clusters.items():
         if len(owners_map) >= 3 and tk not in watched_all:
@@ -614,7 +670,7 @@ def run_sec_analysis(
                 for t in txs[:4]:
                     r_cn = _translate_role(t.owner_role)
                     pct_txt = "100%清仓" if t.shares_after <= 0 else f"减-{t.pct_of_position:.0f}%"
-                    detail_parts.append(f"{t.owner_name}({r_cn}, {pct_txt}, ${t.value_usd:,.0f})")
+                    detail_parts.append(f"{t.owner_name}({r_cn}, {t.transaction_date or '日期未知'}, {pct_txt}, ${t.value_usd:,.0f})")
                 bundle.risk_signals.append(
                     SmartSignal(
                         signal_type="RISK",
@@ -624,6 +680,7 @@ def run_sec_analysis(
                         actor=f"{len(txs)} 位高管非计划协同套现",
                         actor_tier="cluster_sell",
                         summary=f"非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}** ｜ 明细：{'；'.join(detail_parts)}",
+                        period_start=min((t.transaction_date for t in txs if t.transaction_date), default=""),
                         event_date=latest_tx_dt,
                         filing_date=latest_file_dt,
                         action_label="集群卖出",
@@ -638,7 +695,7 @@ def run_sec_analysis(
 
     # Process Schedule 13D / 13G filings
     sc13_by_ticker: dict[str, list[Schedule13Filing]] = defaultdict(list)
-    for f13 in sc13_filings:
+    for f13 in sorted(sc13_filings, key=lambda f: (f.filing_date, f.accession)):
         is_13d = "13D" in f13.form_type
         is_elite = f13.filer_cik in elite_map
         if not is_13d and not is_elite and _is_passive_giant(f13.reporting_persons, passive_kw):
@@ -648,13 +705,15 @@ def run_sec_analysis(
         tk = f13.ticker or f13.issuer_name[:12]
         is_watched = f13.ticker in watched_all
         hist_key = f"{f13.filer_cik}:{f13.issuer_cik}"
-        prev = history_13dg.get(hist_key)
+        latest_known = new_13dg_hist.get(hist_key)
+        prev = latest_known if latest_known and latest_known.get("date", "") <= f13.filing_date else None
         delta_pct = (f13.percent_of_class - float(prev.get("percent", 0.0))) if prev else f13.percent_of_class
-        new_13dg_hist[hist_key] = {
-            "shares": f13.shares_owned,
-            "percent": f13.percent_of_class,
-            "date": f13.filing_date,
-        }
+        if not latest_known or latest_known.get("date", "") <= f13.filing_date:
+            new_13dg_hist[hist_key] = {
+                "shares": f13.shares_owned,
+                "percent": f13.percent_of_class,
+                "date": f13.filing_date,
+            }
 
         is_amend = "/A" in f13.form_type.upper()
         is_specialist = _is_specialist_fund(f13.reporting_persons)
@@ -666,11 +725,11 @@ def run_sec_analysis(
                 action_lbl = "首次举牌" if is_13d else "首次披露"
             change_str = f"持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         elif delta_pct >= 0.5:
-            action_lbl = "增持"
-            change_str = f"增持 **+{delta_pct:.2f}%** → 持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
+            action_lbl = "持股比例上升"
+            change_str = f"持股比例上升 **{delta_pct:.2f} 个百分点** → 持股 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         elif delta_pct <= -0.5:
-            action_lbl = "减持"
-            change_str = f"减持 **{delta_pct:.2f}%** → 降至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
+            action_lbl = "持股比例下降"
+            change_str = f"持股比例下降 **{abs(delta_pct):.2f} 个百分点** → 降至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
         else:
             action_lbl = "微调"
             change_str = f"持仓微调至 **{f13.percent_of_class:.2f}%**（`{f13.shares_owned:,.0f}` 股）"
@@ -685,7 +744,7 @@ def run_sec_analysis(
         # Any <5% stake in a /A amendment (even without prior run cache) is an exit below the 5% threshold
         is_exit = f13.percent_of_class < 5.0 and (prev is not None or is_amend)
         if is_exit:
-            action_lbl = "跌破5%撤退"
+            action_lbl = "持股披露低于5%"
         sig_type = "RISK" if (is_exit or delta_pct <= -1.0) else "OPPORTUNITY"
         purpose_snippet = f" ｜ 声明意图: {f13.purpose_text[:140]}..." if f13.purpose_text else ""
 
@@ -708,7 +767,9 @@ def run_sec_analysis(
             actor=actor_name or f"CIK {f13.filer_cik}",
             actor_tier=elite_map[f13.filer_cik]["tier"] if is_elite else ("specialist_fund" if is_specialist else ("activist_13d" if is_13d else "holder_13g")),
             summary=f"[`{f13.form_type}`] {change_str}{purpose_snippet}",
-            event_date=f13.filing_date,
+            event_date=f13.trigger_date,
+            filing_at=accepted.get(f13.accession, ""),
+            source_id=f13.accession,
             filing_date=f13.filing_date,
             action_label=action_lbl,
             source_label="SEC 13D 举牌" if is_13d else "SEC 13G 大股东",
@@ -743,8 +804,8 @@ def run_sec_analysis(
                     actor=f"{len(distinct_filers)} 家大股东同步（{'，'.join(actor_pcts[:3])}）",
                     actor_tier="multi_13dg_specialist" if has_top_fund else "multi_13dg",
                     summary=f"密集披露 5%+ 权益举牌：{' ； '.join(actor_pcts)}",
-                    event_date=flist[0].filing_date,
-                    filing_date=flist[0].filing_date,
+                    source_id=":".join(sorted(f.accession for f in flist)),
+                    filing_date=max(f.filing_date for f in flist),
                     action_label="顶级基金共振举牌" if has_top_fund else "多方同步举牌",
                     source_label="SEC 13D/13G 多方同步",
                     is_watchlist=False,
@@ -754,16 +815,16 @@ def run_sec_analysis(
             )
 
     # 5) Active ETF Multi-Fund Consensus (Watchlist + Non-Watchlist!)
-    etf_buy_map: dict[str, list[EtfHoldingDelta]] = defaultdict(list)
-    etf_sell_map: dict[str, list[EtfHoldingDelta]] = defaultdict(list)
+    etf_buy_map: dict[tuple[str, str, str], list[EtfHoldingDelta]] = defaultdict(list)
+    etf_sell_map: dict[tuple[str, str, str], list[EtfHoldingDelta]] = defaultdict(list)
     for d in etf_deltas:
         if d.delta_shares > 0:
-            etf_buy_map[d.ticker].append(d)
+            etf_buy_map[d.ticker, d.previous_date, d.date].append(d)
         elif d.delta_shares < 0:
-            etf_sell_map[d.ticker].append(d)
+            etf_sell_map[d.ticker, d.previous_date, d.date].append(d)
 
         if d.ticker in watched_all and abs(d.est_flow_usd) >= 100_000:
-            verb = "新建仓" if d.action == "NEW" else ("清仓" if d.action == "EXIT" else ("加仓" if d.delta_shares > 0 else "减仓"))
+            verb = {"NEW": "快照新出现", "EXIT": "快照中消失", "INCREASE": "持股数增加", "DECREASE": "持股数减少"}[d.action]
             bundle.watchlist_signals.append(
                 SmartSignal(
                     signal_type="OPPORTUNITY" if d.delta_shares > 0 else "RISK",
@@ -774,7 +835,8 @@ def run_sec_analysis(
                     actor_tier="active_etf",
                     summary=f"{verb} **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）",
                     event_date=d.date,
-                    filing_date=d.date,
+                    period_start=d.previous_date,
+                    source_id=f"{d.etf}:{d.date}:{d.ticker}",
                     action_label=verb,
                     source_label=f"主动管理 ETF ({d.etf})",
                     value_usd=abs(d.est_flow_usd),
@@ -784,7 +846,7 @@ def run_sec_analysis(
             )
 
     min_etf_funds = int(thresholds.get("etf_consensus_min_funds", 2))
-    for tk, dlist in etf_buy_map.items():
+    for (tk, previous_date, snapshot_date), dlist in etf_buy_map.items():
         if len({d.etf for d in dlist}) >= min_etf_funds:
             tot_flow = sum(d.est_flow_usd for d in dlist)
             funds_str = ", ".join(sorted({d.etf for d in dlist}))
@@ -795,10 +857,10 @@ def run_sec_analysis(
                 company=dlist[0].company,
                 actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"同日净买入合计约 **${tot_flow:,.0f}**",
+                summary=f"同区间持股增加，按快照价格估算约 **${tot_flow:,.0f}**",
                 event_date=dlist[0].date,
-                filing_date=dlist[0].date,
-                action_label="多ETF同步买入",
+                period_start=previous_date,
+                action_label="多ETF持股增加",
                 source_label="主动管理 ETF 共振",
                 value_usd=tot_flow,
                 is_watchlist=(tk in watched_all),
@@ -808,7 +870,7 @@ def run_sec_analysis(
                 bundle.non_watchlist_consensus.append(sig)
             bundle.opportunity_signals.append(sig)
 
-    for tk, dlist in etf_sell_map.items():
+    for (tk, previous_date, snapshot_date), dlist in etf_sell_map.items():
         if len({d.etf for d in dlist}) >= min_etf_funds:
             tot_flow = sum(abs(d.est_flow_usd) for d in dlist)
             funds_str = ", ".join(sorted({d.etf for d in dlist}))
@@ -819,10 +881,10 @@ def run_sec_analysis(
                 company=dlist[0].company,
                 actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"同日净卖出合计约 **${tot_flow:,.0f}**",
+                summary=f"同区间持股减少，按快照价格估算约 **${tot_flow:,.0f}**",
                 event_date=dlist[0].date,
-                filing_date=dlist[0].date,
-                action_label="多ETF同步卖出",
+                period_start=previous_date,
+                action_label="多ETF持股减少",
                 source_label="主动管理 ETF 共振",
                 value_usd=tot_flow,
                 is_watchlist=(tk in watched_all),
@@ -843,6 +905,8 @@ def run_sec_analysis(
 
     bundle.stats = {
         "form4_parsed": len(form4_txs),
+        "form4_filings": len(form4_files),
+        "form4_selected": len({s.source_id for group in [bundle.watchlist_signals, bundle.opportunity_signals, bundle.risk_signals] for s in group if s.source == "FORM4"}),
         "form144_parsed": len(seen_f144_keys),
         "sc13_parsed": len(sc13_filings),
         "etf_deltas": len(etf_deltas),
@@ -891,12 +955,6 @@ def _translate_role(role: str) -> str:
     return " / ".join(matched[:2]) if matched else role
 
 
-def _tx_priority(tx: Form4Transaction) -> tuple[int, float]:
-    if tx.transaction_code in ("P", "S"):
-        return (2 if not tx.is_10b5_1 else 1, tx.value_usd)
-    return (0, tx.value_usd)
-
-
 def _parse_13f_full_table(
     client: SecClient,
     cik: str,
@@ -904,7 +962,7 @@ def _parse_13f_full_table(
     cache_13f: dict[str, Any] | None = None,
 ) -> tuple[dict[str, list[float]], float]:
     """Parse (or load cached) 13F-HR equity holdings as ({issuer_upper: [shares, value]}, total_val)."""
-    cache_key = f"{cik}:{adsh}"
+    cache_key = f"equity-v2:{cik}:{adsh}"
     if cache_13f is not None and cache_key in cache_13f:
         entry = cache_13f[cache_key]
         return entry.get("issuers", {}), float(entry.get("total_val", 0.0))
@@ -917,17 +975,24 @@ def _parse_13f_full_table(
     ]
     issuers_map: dict[str, list[float]] = {}
     total_val = 0.0
+    has_table = False
     for xf in xmls:
         txt = client.get_text(client.build_archive_url(cik, adsh, xf))
         if "informationTable" not in txt and "infoTable" not in txt:
             continue
         root = ET.fromstring(txt)
+        has_table = True
         for it in root:
+            cusip, security_class, share_type = "", "", ""
             issuer, val, sh, pc = "", 0.0, 0.0, ""
             for ch in it:
                 tag = ch.tag.split("}")[-1]
                 if tag == "nameOfIssuer":
                     issuer = (ch.text or "").strip().upper()
+                elif tag == "cusip":
+                    cusip = (ch.text or "").strip().upper()
+                elif tag == "titleOfClass":
+                    security_class = (ch.text or "").strip().upper()
                 elif tag == "value":
                     val = float(ch.text or 0)
                 elif tag == "putCall":
@@ -936,12 +1001,17 @@ def _parse_13f_full_table(
                     for s in ch:
                         if s.tag.split("}")[-1] == "sshPrnamt":
                             sh = float(s.text or 0)
+                        elif s.tag.split("}")[-1] == "sshPrnamtType":
+                            share_type = (s.text or "").strip()
             total_val += val
-            if pc or not issuer:
+            if pc or not issuer or share_type != "SH":
                 continue
-            prev_pair = issuers_map.get(issuer, [0.0, 0.0])
-            issuers_map[issuer] = [prev_pair[0] + sh, prev_pair[1] + val]
+            security = "|".join((issuer, cusip, security_class))
+            prev_pair = issuers_map.get(security, [0.0, 0.0])
+            issuers_map[security] = [prev_pair[0] + sh, prev_pair[1] + val]
 
+    if not has_table:
+        raise ValueError("13F 持仓表未取到")
     if cache_13f is not None:
         cache_13f[cache_key] = {"total_val": total_val, "issuers": issuers_map}
     return issuers_map, total_val
@@ -997,23 +1067,6 @@ def _select_tracked_13f_funds(cfg: dict[str, Any] | None) -> list[tuple[str, str
     ]
 
 
-def _match_issuers_to_tickers(
-    issuers_map: dict[str, list[float]],
-    wanted_kws: dict[str, str],
-    tickers: list[str],
-) -> tuple[dict[str, float], dict[str, float]]:
-    shares_map = {tk: 0.0 for tk in tickers}
-    vals_map = {tk: 0.0 for tk in tickers}
-    for issuer, pair in issuers_map.items():
-        sh, val = float(pair[0]), float(pair[1])
-        for key_kw, tk in wanted_kws.items():
-            if key_kw in issuer:
-                shares_map[tk] += sh
-                vals_map[tk] += val
-                break
-    return shares_map, vals_map
-
-
 def _collect_spotlight_13f(
     client: SecClient,
     tickers: list[str],
@@ -1028,35 +1081,66 @@ def _collect_spotlight_13f(
         try:
             sub = client.get_submissions(fcik)
             rec = sub.get("filings", {}).get("recent", {})
-            filings = [
-                (str(dt), str(adsh))
-                for fm, dt, adsh in zip(rec.get("form", []), rec.get("filingDate", []), rec.get("accessionNumber", []))
-                if str(fm).upper() == "13F-HR"
-            ][:2]
-            if not filings:
+            # Keep amendments with their report period. An add-only amendment cannot
+            # substitute for a complete table; defer that period's comparison.
+            periods: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+            for i, form in enumerate(rec.get("form", [])):
+                if form in {"13F-HR", "13F-HR/A"}:
+                    periods[_column(rec, "reportDate", i)].append(
+                        (str(form), _column(rec, "filingDate", i), _column(rec, "accessionNumber", i)))
+            if not periods:
                 continue
-            latest_dt, latest_adsh = filings[0]
-            iss1, t1 = _parse_13f_full_table(client, fcik, latest_adsh, cache_13f=cache_13f)
-            s1, v1 = _match_issuers_to_tickers(iss1, wanted_kws, tickers)
-            s0: dict[str, float] = {}
-            if len(filings) > 1:
-                iss0, _ = _parse_13f_full_table(client, fcik, filings[1][1], cache_13f=cache_13f)
-                s0, _ = _match_issuers_to_tickers(iss0, wanted_kws, tickers)
-
+            latest_period = max(periods, key=lambda k: max(e[1] for e in periods[k])) if "" in periods else max(periods)
+            rows = periods[latest_period]
+            originals = [row for row in rows if row[0] == "13F-HR"]
+            if not originals:
+                for tk in tickers:
+                    out[tk].append(f"{fname} · {latest_period or '报告期未知'} 有修订申报，完整基准待核实")
+                continue
+            _, latest_dt, latest_adsh = max(originals, key=lambda row: row[1])
+            current, total = _parse_13f_full_table(client, fcik, latest_adsh, cache_13f)
+            baseline = None
+            reason = "上期未知"
+            prior_period = ""
+            if market_day(latest_period):
+                d = datetime.fromisoformat(latest_period).date()
+                if d.month in (3, 6, 9, 12):
+                    prior_period = (d.replace(month=d.month - 2, day=1) - timedelta(days=1)).isoformat()
+                prior = periods.get(prior_period, [])
+                if len(rows) != 1 or len(prior) > 1 or (prior and prior[0][0] != "13F-HR"):
+                    reason = "含修订申报，期间变化待核实"
+                elif prior and prior_period:
+                    try:
+                        baseline, _ = _parse_13f_full_table(client, fcik, prior[0][2], cache_13f)
+                    except Exception:
+                        reason = "上期持仓表未取到"
             for tk in tickers:
-                sh_now = s1.get(tk, 0.0)
-                sh_prev = s0.get(tk, 0.0)
-                if sh_now == 0.0 and sh_prev == 0.0:
-                    continue
-                port_wt = (v1.get(tk, 0.0) / t1 * 100.0) if t1 > 0 else 0.0
-                if sh_prev > 0 and sh_now == 0:
-                    chg_str = f"较上季 **清仓 -100%**（原 `{sh_prev:,.0f}` 股）"
-                elif sh_prev == 0 and sh_now > 0:
-                    chg_str = f"较上季 **新建仓** `{sh_now:,.0f}` 股（占比 `{port_wt:.2f}%`）"
-                else:
-                    pct = (sh_now - sh_prev) / sh_prev * 100.0
-                    chg_str = f"持 `{sh_now:,.0f}` 股（较上季 **{pct:+.1f}%**，占比 `{port_wt:.2f}%`）"
-                out[tk].append(f"{fname}(披露 `{latest_dt}`): {chg_str}")
+                aliases = [key for key, ticker in wanted_kws.items() if ticker == tk]
+                # Multiple classes of the same issuer need an explicit security mapping.
+                # Show individual CUSIPs instead of aggregating share counts across them.
+                by_security = {}
+                for side, table in (("now", current), ("prev", baseline or {})):
+                    for security, pair in table.items():
+                        issuer, cusip, klass = security.split("|")
+                        if not any(kw in issuer for kw in aliases):
+                            continue
+                        row = by_security.setdefault((cusip, klass), {"now": [0, 0], "prev": [0, 0]})
+                        row[side][0] += pair[0]
+                        row[side][1] += pair[1]
+                for (cusip, klass), sides in sorted(by_security.items()):
+                    sh_now, value = sides["now"]
+                    sh_prev = sides["prev"][0]
+                    wt = value / total * 100 if total else 0
+                    if baseline is None or not cusip or not klass:
+                        change = reason if baseline is None else "证券类别或 CUSIP 缺失"
+                        chg_str = f"本期申报持有 {sh_now:,.0f} 股；{change}"
+                    elif sh_prev == 0:
+                        chg_str = f"本期新增持仓 {sh_now:,.0f} 股"
+                    else:
+                        chg_str = f"持 {sh_now:,.0f} 股（较上季 **{(sh_now / sh_prev - 1) * 100:+.1f}%**，占比 {wt:.2f}%）"
+                    url = client.build_human_index_url(fcik, latest_adsh)
+                    out[tk].append(f"{fname} · 报告期末 {latest_period or '未披露'} · {klass} {cusip} · "
+                                   f"披露 {latest_dt} · {chg_str}；逐笔买卖时间未知 [原文]({url})")
         except Exception as exc:  # noqa: BLE001
             print(f"[Spotlight-13F] {fname} error: {exc}", file=sys.stderr)
     return out
@@ -1078,6 +1162,8 @@ def collect_spotlight_profiles(
     passive_skip = ("VANGUARD", "BLACKROCK", "STATE STREET", "NVIDIA CORP", "MICRON TECHNOLOGY")
 
     norm_tickers = [t.upper().strip() for t in tickers]
+    if not norm_tickers:
+        return []
     f13_map = _collect_spotlight_13f(client, norm_tickers, cfg=cfg, cache_13f=cache_13f)
 
     profiles: list[dict[str, Any]] = []
@@ -1102,7 +1188,8 @@ def collect_spotlight_profiles(
                 f4_seen = 0
                 f144_seen = 0
                 sc_seen = 0
-                for form, fdate, adsh, doc in zip(forms, dates, adshs, docs):
+                for idx, (form, fdate, adsh, doc) in enumerate(zip(forms, dates, adshs, docs)):
+                    disclosed = disclosure_time(str(fdate), _column(recent, "acceptanceDateTime", idx))
                     if f4_seen >= 2 and f144_seen >= 2 and sc_seen >= 2:
                         break
                     norm = str(form).upper().strip()
@@ -1114,18 +1201,14 @@ def collect_spotlight_profiles(
                             # Only surface real secondary-market buys/sells (skip tax withholding F, awards A, gifts G, class swaps J)
                             real_txs = [t for t in txs if t.transaction_code in ("P", "S") and not t.is_derivative]
                             if real_txs:
-                                top_tx = max(real_txs, key=_tx_priority)
-                                tot_sh = sum(t.shares for t in real_txs if t.transaction_code == top_tx.transaction_code)
-                                tot_val = sum(t.value_usd for t in real_txs if t.transaction_code == top_tx.transaction_code)
-                                plan = "10b5-1预设自动计划" if top_tx.is_10b5_1 else "非计划临时手动"
-                                act = code_labels.get(top_tx.transaction_code, top_tx.transaction_code)
-                                role_cn = _translate_role(top_tx.owner_role)
-                                px_str = f" @ ${top_tx.price:,.2f}" if top_tx.price > 0 else ""
-                                val_str = f"（`${tot_val:,.0f}`）" if tot_val > 0 else ""
-                                form4_lines.append(
-                                    f"交易日 `{top_tx.transaction_date}` ｜ SEC披露 `{fdate}`：{top_tx.owner_name}（**{role_cn}**）"
-                                    f"**{act}** `{tot_sh:,.0f}` 股{px_str}{val_str}，{plan}，剩余 `{top_tx.shares_after:,.0f}` 股 [原文]({url})"
-                                )
+                                for tx in real_txs:
+                                    role_cn = _translate_role(tx.owner_role)
+                                    plan = "10b5-1 计划" if tx.is_10b5_1 else "未标注 10b5-1 计划"
+                                    form4_lines.append(
+                                        f"{code_labels[tx.transaction_code]}日 {tx.transaction_date or '未披露'}（具体时刻未披露）"
+                                        f" ｜ SEC 披露 {disclosed} · {tx.owner_name}（{role_cn}）"
+                                        f"{tx.shares:,.0f} 股 @ ${tx.price:,.2f}（${tx.value_usd:,.0f}），{plan} [原文]({url})"
+                                    )
                                 f4_seen += 1
                         except Exception:  # noqa: BLE001
                             continue
@@ -1145,7 +1228,7 @@ def collect_spotlight_profiles(
                                     plan_str = "**非计划临时拟减持**"
                                 val_str = f"（申报市值 `${parsed144.market_value_usd:,.0f}`）" if parsed144.market_value_usd > 0 else ""
                                 form144_lines.append(
-                                    f"拟售日 `{parsed144.approx_sale_date}` ｜ SEC披露 `{fdate}`：{parsed144.seller_name}（**{rel_cn}**）"
+                                    f"拟售日 `{parsed144.approx_sale_date or '未披露'}`（实际成交待确认） ｜ SEC披露 `{disclosed}`：{parsed144.seller_name}（**{rel_cn}**）"
                                     f"拟卖出 `{parsed144.shares:,.0f}` 股{val_str}，{plan_str} [原文]({url})"
                                 )
                                 f144_seen += 1
@@ -1160,7 +1243,7 @@ def collect_spotlight_profiles(
                                 if parsed.filer_cik == cik or any(k in who.upper() for k in passive_skip):
                                     continue
                                 sc13_lines.append(
-                                    f"披露日 `{fdate}`：[`{parsed.form_type}`] **{who}** 持股 **{parsed.percent_of_class:.2f}%**（`{parsed.shares_owned:,.0f}` 股） [原文]({url})"
+                                    f"SEC 披露 `{disclosed}` · 逐笔交易时间未知：[`{parsed.form_type}`] **{who}** 持股 **{parsed.percent_of_class:.2f}%**（`{parsed.shares_owned:,.0f}` 股） [原文]({url})"
                                 )
                                 sc_seen += 1
                         except Exception:  # noqa: BLE001
@@ -1170,22 +1253,14 @@ def collect_spotlight_profiles(
 
         # Aggregate latest ARK ETF holdings & latest matching trades
         held_parts: list[str] = []
-        tot_etf_sh = 0.0
-        tot_etf_val = 0.0
-        latest_etf_dt = ""
         if etf_snapshot:
             for fund, hmap in sorted(etf_snapshot.items()):
                 row = hmap.get(tk)
                 if row:
                     sh = float(row.get("shares") or 0.0)
-                    mv = float(row.get("market_value") or 0.0)
                     wt = float(row.get("weight") or 0.0)
                     dt = str(row.get("date") or "")
-                    if dt > latest_etf_dt:
-                        latest_etf_dt = dt
-                    tot_etf_sh += sh
-                    tot_etf_val += mv
-                    held_parts.append(f"{fund} {wt:.2f}%(`{sh:,.0f}`股)")
+                    held_parts.append(f"{fund} 截至 {dt or '未知'}，{wt:.2f}%(`{sh:,.0f}`股)")
 
         trade_parts: list[str] = []
         if ark_trades:
@@ -1196,11 +1271,11 @@ def collect_spotlight_profiles(
                     )
 
         if held_parts:
-            etf_summary = f"截至 `{latest_etf_dt or '最新'}` 合计持有 **`{tot_etf_sh:,.0f}` 股**（约 `${tot_etf_val:,.0f}`）：{'，'.join(held_parts)}"
+            etf_summary = "逐基金持仓：" + "；".join(held_parts)
         else:
-            etf_summary = "最新 ARK 持仓暂未持有该标的"
+            etf_summary = "可用 ARK 快照中未查到持仓"
         if trade_parts:
-            etf_summary += f" ｜ 最新调仓：{'；'.join(trade_parts[:3])}"
+            etf_summary += f" ｜ 交易披露（具体时刻未披露）：{'；'.join(trade_parts[:3])}"
 
         profiles.append(
             {

@@ -3,6 +3,8 @@
     "datacenter_api": "https://datacenter-web.eastmoney.com/api/data/v1/get",
     "notice_api": "https://np-anotice-stock.eastmoney.com/api/security/ann",
     "etf_quote_api": "https://push2.eastmoney.com/api/qt/ulist.np/get",
+    "etf_quote_backup_api": "https://33.push2.eastmoney.com/api/qt/ulist.np/get",
+    "etf_tencent_quote_api": "https://qt.gtimg.cn/",
     "detail_base": "https://data.eastmoney.com"
   },
   "watchlist": {
@@ -32,7 +34,7 @@
     "min_lhb_inst_seats": 2,
     "min_block_trade_cny": 30000000,
     "min_block_discount_pct": 8.0,
-    "max_notice_pages": 2,
+    "max_notice_pages": 40,
     "max_telegraph_items": 40
   },
   "fast_channel": {

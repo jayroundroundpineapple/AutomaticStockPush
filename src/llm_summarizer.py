@@ -10,6 +10,7 @@ import urllib.request
 
 from src.analyzer import AnalysisBundle, SmartSignal
 from src.http_utils import get_ssl_context
+from src.event_time import describe_time, market_day
 
 
 TICKER_CN_MAP: dict[str, str] = {
@@ -93,14 +94,9 @@ def _format_signal_card(sig: SmartSignal) -> list[str]:
     badge = _source_badge(sig)
     action = sig.action_label or ("预警" if sig.signal_type == "RISK" else "关注")
     emoji = _action_emoji(sig)
-    time_parts: list[str] = []
-    if sig.event_date:
-        time_parts.append(f"变动/交易日 `{sig.event_date}`")
-    if sig.filing_date and sig.filing_date != sig.event_date:
-        time_parts.append(f"SEC披露 `{sig.filing_date}`")
-    time_str = " ｜ ".join(time_parts) if time_parts else "近期窗口"
+    time_str = describe_time(sig)
 
-    link_str = f" · [查看SEC原文]({sig.sec_url})" if sig.sec_url else ""
+    link_str = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
     return [
         f"- {emoji} **[{action} · {badge}]** **{_display_ticker(sig.ticker, sig.company)}**",
         f"  - 👤 **主体**：{sig.actor}",
@@ -116,13 +112,33 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
     lines: list[str] = [
         f"# {title_prefix}",
-        f"> 更新时间：`{bundle.generated_at}` ｜ 摘要引擎：`{engine_tag}`",
+        f"> 报告生成 {bundle.generated_at}",
         "",
-        "### 📡 本期数据扫描仪表盘",
-        f"- 🗓️ **数据窗口**：{window_str}",
-        f"- 🧾 **SEC 公告**：Form 4 `{bundle.stats.get('form4_parsed', 0)}` 份 ｜ 13D/13G `{bundle.stats.get('sc13_parsed', 0)}` 份 ｜ 8-K 重大事项 `{bundle.stats.get('form8k_signals', 0)}` 条",
-        f"- 🎯 **命中统计**：自选池 `{bundle.stats.get('watchlist_hits', 0)}` ｜ 非自选高共识 `{bundle.stats.get('non_watchlist_consensus', 0)}` ｜ 机会 `{bundle.stats.get('opportunities', 0)}` ｜ 风险 `{bundle.stats.get('risks', 0)}`",
     ]
+    shown = set()
+    for title, group in (
+        ("我的关注", bundle.watchlist_signals),
+        ("市场重要变化 · 多方披露", bundle.non_watchlist_consensus),
+        ("市场重要变化 · 卖出及风险事项", bundle.risk_signals),
+        ("市场重要变化 · 买入及其他事项", bundle.opportunity_signals),
+        ("机构季度持仓披露", bundle.elite_13f_alerts),
+    ):
+        cards = []
+        for sig in group:
+            identity = _signal_key(sig)
+            if identity in shown:
+                continue
+            shown.add(identity)
+            cards.extend(_format_signal_card(sig))
+        if cards or title == "我的关注":
+            lines.extend([f"### {title}", *(cards or ["本窗口已取得的记录中无新增自选事项。"]), ""])
+    lines.extend([
+        "### 数据覆盖",
+        f"- SEC 查询窗口 {window_str}。本次解析 Form 4 {bundle.stats.get('form4_filings', 0)} 份、"
+        f"{bundle.stats.get('form4_parsed', 0)} 笔交易，入选 {bundle.stats.get('form4_selected', 0)} 笔。"
+        f"13D/13G {bundle.stats.get('sc13_parsed', 0)} 份。",
+        *[f"- {note}" for note in bundle.coverage_notes],
+    ])
     if bundle.vix_snapshot:
         v = bundle.vix_snapshot
         lines.append(
@@ -131,7 +147,7 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
     if bundle.options_sentiment:
         o = bundle.options_sentiment
         lines.append(
-            f"- ⚖️ **期权情绪温度计 (Put/Call)**：`{o.get('pcr')}`（5日均值 `{o.get('ma5_pcr')}`，**{o.get('regime', '')}**，来源 `{o.get('source', '')}`）"
+            f"- ⚖️ **期权情绪温度计 (Put/Call)**：`{o.get('pcr')}`（5日均值 `{o.get('ma5_pcr')}`，**{o.get('regime', '')}**，来源 `{o.get('source', '')}`，截至 `{o.get('date', '未知')}`）"
         )
     lines.append("")
 
@@ -154,20 +170,14 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
             if f4_list:
                 for item in f4_list:
                     lines.append(f"  - 🧾 **最新 Form 4**：{item}")
-            else:
-                lines.append("  - 🧾 **最新 Form 4**：近180天暂无高管买卖申报")
             f144_list = prof.get("form144_latest", [])
             if f144_list:
                 for item in f144_list:
                     lines.append(f"  - 📋 **最新 Form 144（限售股/拟减持）**：{item}")
-            else:
-                lines.append("  - 📋 **最新 Form 144（限售股/拟减持）**：近90天暂无新增减持申报")
             sc_list = prof.get("sc13_latest", [])
             if sc_list:
                 for item in sc_list:
                     lines.append(f"  - 🏛️ **最新 13D/13G**：{item}")
-            else:
-                lines.append("  - 🏛️ **最新 13D/13G**：近90天暂无新增举牌/大股东5%+变更")
             f13_list = prof.get("f13_latest", [])
             if f13_list:
                 lines.append(f"  - 🏦 **最新 13F 对冲基金**：{' ； '.join(f13_list)}")
@@ -175,85 +185,38 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
             lines.append(f"  - 📈 **主动 ETF (ARK)**：{etf_line}")
         lines.append("")
 
-    lines.append("### 📌 1. 自选池异动（本窗口新增信号）")
-    if bundle.watchlist_signals:
-        for sig in bundle.watchlist_signals[:10]:
-            lines.extend(_format_signal_card(sig))
-    else:
-        lines.append("- ✅ 本窗口内自选池暂无高优非计划性异动或大股东举牌，整体平稳。")
-    lines.append("")
-
-    seen_in_consensus: set[str] = set()
-    lines.append("### 🔥 2. 非自选高共识雷达（多人/多机构同步动作）")
-    if bundle.non_watchlist_consensus:
-        for sig in bundle.non_watchlist_consensus[:5]:
-            seen_in_consensus.add(sig.ticker)
-            lines.extend(_format_signal_card(sig))
-    else:
-        lines.append("- 暂无非自选标的触发跨机构/多内部人同步共振。")
-    lines.append("")
-
-    lines.append("### 🟢 3. 重点机会信号（13D 举牌 / 主动买入）")
-    opp_items = [s for s in bundle.opportunity_signals if s.ticker not in seen_in_consensus]
-    shown_opp: set[str] = set()
-    opp_count = 0
-    for sig in opp_items:
-        if sig.ticker in shown_opp:
-            continue
-        shown_opp.add(sig.ticker)
-        lines.extend(_format_signal_card(sig))
-        opp_count += 1
-        if opp_count >= 5:
-            break
-    if opp_count == 0:
-        lines.append("- 今日暂无新增高质量主动买入或维权举牌信号。")
-    lines.append("")
-
-    lines.append("### 🔴 4. 重点风险预警（非 10b5-1 临时减持 / 撤退）")
-    risk_items = [s for s in bundle.risk_signals if s.ticker not in seen_in_consensus]
-    shown_risk: set[str] = set()
-    risk_count = 0
-    for sig in risk_items:
-        if sig.ticker in shown_risk:
-            continue
-        shown_risk.add(sig.ticker)
-        lines.extend(_format_signal_card(sig))
-        risk_count += 1
-        if risk_count >= 5:
-            break
-    if risk_count == 0:
-        lines.append("- 今日暂无新增高危大额抛售信号。")
-    lines.append("")
-
-    if bundle.elite_13f_alerts:
-        lines.append("### 🏛️ 5. 顶级机构季报（SEC 13F-HR）新发布提醒")
-        for sig in bundle.elite_13f_alerts[:5]:
-            lines.extend(_format_signal_card(sig))
-        lines.append("")
-
     if bundle.etf_deltas:
-        lines.append("### 📈 6. 主动管理 ETF 持仓股数变化（T vs T-1 对比）")
-        for d in bundle.etf_deltas[:10]:
-            arrow = "🟢 [加仓]" if d.delta_shares > 0 else "🔴 [减仓]"
+        lines.append("### 📈 主动管理 ETF 持仓股数变化（两次快照对比）")
+        for d in bundle.etf_deltas:
+            arrow = "🟢 [持股数增加]" if d.delta_shares > 0 else "🔴 [持股数减少]"
             if d.action == "NEW":
-                arrow = "🆕 [新建仓]"
+                arrow = "🆕 [快照新出现]"
             elif d.action == "EXIT":
-                arrow = "🚨 [清仓]"
+                arrow = "🔻 [快照中消失]"
             lines.append(f"- {arrow} **主动ETF {d.etf}** → **{_display_ticker(d.ticker, d.company)}**")
-            lines.append(f"  - 📅 **调仓日期**：`{d.date or '最新交易日'}` ｜ 📦 **变动**：`{d.delta_shares:+,.0f} 股`（约 `${abs(d.est_flow_usd):,.0f}`，权重 `{d.weight_curr:.2f}%`）")
+            lines.append(f"  - 📅 **快照区间**：{d.previous_date or '上期未知'} 至 {d.date or '本期未知'}（逐笔买卖时间未知） ｜ 📦 **变动**：`{d.delta_shares:+,.0f} 股`（约 `${abs(d.est_flow_usd):,.0f}`，权重 `{d.weight_curr:.2f}%`）")
         lines.append("")
 
     if bundle.ark_trades:
-        latest_ark_dt = max((str(t.get("date") or "") for t in bundle.ark_trades), default="")
-        recent_trades = [t for t in bundle.ark_trades if str(t.get("date") or "") == latest_ark_dt] if latest_ark_dt else list(bundle.ark_trades)
-        grouped_ark: dict[tuple[str, str], dict[str, object]] = {}
-        for t in recent_trades:
+        latest_by_fund = {}
+        for t in bundle.ark_trades:
+            fund = t.get("etf", "")
+            latest_by_fund[fund] = max(latest_by_fund.get(fund, ""), market_day(t.get("date")))
+        start_day, _, end_day = bundle.lookback_window.partition(" ~ ")
+        grouped_ark: dict[tuple[str, str, str], dict[str, object]] = {}
+        for t in bundle.ark_trades:
+            day = market_day(t.get("date"))
+            in_window = start_day and end_day and start_day <= day <= end_day
+            if not in_window and day != latest_by_fund[t.get("etf", "")]:
+                continue
             tk = str(t.get("ticker") or "").upper()
-            direction = str(t.get("direction") or "").strip().title() or "Buy"
-            key = (direction, tk)
+            direction = str(t.get("direction") or "").strip().title() or ""
+            if direction not in ("Buy", "Sell"):
+                continue
+            key = (day, direction, tk)
             bucket = grouped_ark.setdefault(
                 key,
-                {"ticker": tk, "company": str(t.get("company") or ""), "direction": direction, "total_shares": 0.0, "funds": []},
+                {"date": day, "ticker": tk, "company": str(t.get("company") or ""), "direction": direction, "total_shares": 0.0, "funds": []},
             )
             sh = float(t.get("shares") or 0.0)
             bucket["total_shares"] = float(bucket["total_shares"]) + sh
@@ -262,28 +225,33 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
         grouped_rows = sorted(
             grouped_ark.values(),
-            key=lambda r: (1 if r["direction"] == "Buy" else 0, len(r["funds"]), float(r["total_shares"])),  # type: ignore[arg-type]
+            key=lambda r: (r["date"], len(r["funds"]), float(r["total_shares"])),  # type: ignore[arg-type]
             reverse=True,
         )
-        lines.append(f"### 📈 主动管理 ETF 最新官方交易汇总（ARK 全基金 · `{latest_ark_dt or '最近交易日'}`）")
-        for r in grouped_rows[:20]:
+        lines.append("### 主动 ETF 交易披露（各基金最近记录及本窗口明细，具体时刻未披露）")
+        for r in grouped_rows:
             is_buy = r["direction"] == "Buy"
             funds_list = r["funds"]  # type: ignore[assignment]
-            n_funds = len(funds_list)
+            n_funds = len({fund for fund, _, _ in funds_list})
             badge = f"🟢 [买入 · {n_funds}只ETF齐买]" if (is_buy and n_funds >= 2) else ("🟢 [买入 · 主动ETF]" if is_buy else f"🔴 [卖出 · {n_funds}只ETF]")
             detail = " / ".join(f"{f} `{s:,.0f}`股({w:.2f}%)" for f, s, w in funds_list)
-            lines.append(f"- {badge} **{_display_ticker(str(r['ticker']), str(r['company']))}** ｜ 合计 **`{float(r['total_shares']):,.0f}` 股**（{detail}）")
+            stale = " · 往期记录" if start_day and str(r["date"]) < start_day else ""
+            lines.append(f"- {badge} {r['date'] or '日期未知'}{stale} · **{_display_ticker(str(r['ticker']), str(r['company']))}** ｜ 合计 **`{float(r['total_shares']):,.0f}` 股**（{detail}）")
         lines.append("")
 
     lines.append("---")
-    lines.append("*已过滤：10b5-1 预设自动减持、股权激励/扣税、被动指数巨头例行 13G、及纯并购换股型 13D。*")
+    lines.append(f"报告方式 · {engine_tag}")
     return "\n".join(lines)
+
+
+def _signal_key(sig: SmartSignal) -> tuple:
+    return (sig.source, sig.ticker, sig.source_id or (sig.sec_url, sig.event_date, sig.actor, sig.action_label, sig.summary))
 
 
 def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> str:
     """Render ultra-concise <1s fast-channel alert for P0 intraday events (bypasses LLM latency)."""
     candidates: list[SmartSignal] = []
-    seen_keys: set[tuple[str, str, str, str]] = set()
+    seen_keys = set()
     for sig in (
         bundle.watchlist_signals
         + bundle.non_watchlist_consensus
@@ -293,7 +261,7 @@ def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> s
         threshold = 70 if sig.is_watchlist else min_score
         if sig.score < threshold:
             continue
-        key = (sig.source, sig.ticker, sig.actor, sig.event_date)
+        key = _signal_key(sig)
         if key in seen_keys:
             continue
         seen_keys.add(key)
@@ -302,7 +270,7 @@ def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> s
     candidates.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
     lines: list[str] = [
         "# ⚡ 美股聪明钱极速快讯（直发快通道）",
-        f"> 触发时间：`{bundle.generated_at}` ｜ 摘要引擎：`极速直发模板 (<1s)`",
+        f"> 触发时间：`{bundle.generated_at}`",
         "",
     ]
     if bundle.vix_snapshot:
@@ -316,8 +284,8 @@ def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> s
         emoji = _action_emoji(sig)
         badge = _source_badge(sig)
         link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
-        lines.append(f"- {emoji} **{_display_ticker(sig.ticker, sig.company)}** ｜ `[{sig.action_label} · {badge}]`（分值 `{sig.score}`）")
-        lines.append(f"  - 👤 {sig.actor} ｜ 📅 `{sig.event_date or sig.filing_date}`")
+        lines.append(f"- {emoji} **{_display_ticker(sig.ticker, sig.company)}** ｜ `[{sig.action_label} · {badge}]`")
+        lines.append(f"  - 👤 {sig.actor} ｜ 📅 {describe_time(sig)}")
         lines.append(f"  - 📝 {sig.summary}{link}")
 
     if not candidates:
@@ -325,31 +293,30 @@ def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> s
     return "\n".join(lines)
 
 
-def _build_llm_prompt(raw_digest: str) -> str:
-    return (
-        "你是一位华尔街资深买方投研总监，正在给一位用**手机微信**看简报的美股投资者写每日早报（核心关注：NVDA英伟达、MU美光、SPCX SpaceX、TSLA特斯拉、QQQ、VOO、SNDK闪迪）。\n"
-        "下面是刚刚从 SEC EDGAR（Form 4、Schedule 13D/13G）与主动管理 ETF 抓取并去噪后的结构化事实数据：\n\n"
-        f"{raw_digest}\n\n"
-        "请你**严格遵守以下内容、翻译与排版规范**，生成一份有深度、有判断、一眼看懂的中文买方简报：\n"
-        "1. **绝对禁止使用 Markdown 表格**（不要出现 `|---|---|`），全部使用**可视化分组卡片（Emoji 标签 + 简洁项目符号）**。\n"
-        "2. **彻底中文化（绝不留英文职位/英文公司名）**：\n"
-        "   - 每只美股必须写成 **`代码`（中文公司名 · 一句话主营业务）**。\n"
-        "   - **所有人物职务必须翻译成地道中文**（例如 `VP, Chief Accounting Officer` 必须写成 `副总裁兼首席会计官`，绝不能写成 `CFO` 或留英文；`EVP, President Real Estate` 写成 `地产业务执行副总裁`；`Group Pres, EMEA` 写成 `欧非中东区总裁`；`General Counsel` 写成 `法务长`；`COO` 写成 `首席运营官`）。\n"
-        "3. **自动忽略纯“财务背景板”噪音**：\n"
-        "   - 不要把扣税抵股、股权授予、零元信托赠与、内部股权类别转换（J类）或贝莱德/先锋的例行持仓拿来占篇幅；只聚焦**二级市场真实买卖（P/S）**、**外部专业基金举牌（13D/13G）**和**主动 ETF 调仓**。\n"
-        "   - 注：`10b5-1` 是提前几个月签好的自动定投/定卖计划（不代表高管临时看空）；`非10b5-1` 才是高管临时手动下单（信号强度远高于计划单），请在解读中自然点出含义。\n"
-        "   - **严禁拿过时旧闻做当下定性**：若某只标的近90天没有新的 13D/13G，**必须优先看最新季报 13F 对冲基金动向（如 11月中旬刚披露的 Q3 13F 增减仓数据）、最新 Form 4 与 Form 144 拟减持申报（尤其能捕捉前高管/关联方不报 Form 4 时的减持动作）**，写清披露日与较上季增减幅。\n"
-        "4. **必须包含以下 4 个核心板块，每个板块都要带“专业解读”，而不仅仅是罗列数字**：\n"
-        "   - **🎯 一、 重点三巨头与自选池现状深度解读（`NVDA` / `MU` / `SPCX` / `SNDK` 等）**：\n"
-        "     - 每只标的一定要写出**最新 Form 4 买卖（精确交易日与披露日）+ 最新 Form 144 拟减持（若有，注明是否10b5-1）+ 最新 13D/13G（若有）+ 最新 13F 对冲基金增减仓（标明披露日及较上季变化%）+ 最新 ARK 持仓/调仓**；\n"
-        "     - **每只下方必须紧跟一句 `🧭 买方定性`**：说明内部稳不稳、是不是真看空信号、机构和内部人是否出现分歧、当前应该如何应对（如分批观察还是短线谨慎）。\n"
-        "   - **🔥 二、 全市场板块怎么挑着看（避雷样本 vs 真正机会线索）**：\n"
-        "     - **🔴 重点避雷样本（最多 Top 3）**：如多人同日非计划协同清仓（列出主要高管中文职务与清仓/减持比例，如 100%清仓）或高层大比例临时套现（写出人物中文职务、交易日/披露日、套现金额与减持占比，并点评为什么危险），附 `[原文](url)`。\n"
-        "     - **🟢 值得留意的机会线索（最多 Top 3）**：**必须优先挑选有顶级专业/垂直基金背书的信号（板块 2 的多方共识如 OrbiMed 奥博资本、RA Capital，或真正首次新进 13D 举牌）**，不要让老股东例行 `13D/A` 控盘微调霸占前排（老股东微调统一一句话带过提醒勿盲目跟风即可），附 `[原文](url)`。\n"
-        "   - **📈 三、 主动 ETF（ARK）今日主线动向**：**必须覆盖全部 ARK 基金（ARKK/ARKW/ARKQ/ARKG/ARKF/ARKX）的汇总买卖明细**（例如多只基金齐买同一标的一定要写出合计股数与涉及哪几只基金，同时列出主要卖出方向），并用一句话总结资金正在“卖什么旧板块、买什么新主线”。\n"
-        "   - **🧭 四、 结尾买方行动总结（必须完整保留在最后）**：用 4～5 条极简要点收尾，给 `NVDA`、`MU`、`SPCX`、`SNDK` 以及今日全市场风险/机会各下一句明确操作定调。\n"
-        "5. 严格忠于原始数据中的数字、日期和 URL，**绝不编造任何未给出的数字或链接**；控制总字数在 **1500～2300 中文字**，确保完整收尾不被截断。\n"
-    )
+def _headline_choices(bundle: AnalysisBundle) -> list[str]:
+    choices = []
+    seen = set()
+    for sig in (bundle.watchlist_signals + bundle.non_watchlist_consensus + bundle.risk_signals
+                + bundle.opportunity_signals + bundle.elite_13f_alerts):
+        if _signal_key(sig) not in seen:
+            seen.add(_signal_key(sig))
+            choices.append(f"{sig.ticker} · {sig.action_label or sig.source} · {sig.actor} · {describe_time(sig)}")
+    if not choices:
+        for trade in sorted(bundle.ark_trades, key=lambda t: str(t.get("date") or ""), reverse=True):
+            side = {"buy": "买入", "sell": "卖出"}.get(str(trade.get("direction")).lower())
+            if side:
+                choices.append(f"{trade.get('etf')} {side} {trade.get('ticker')} · 交易日 {trade.get('date') or '未披露'}（具体时刻未披露）")
+    return choices[:80]
+
+
+def _select_headlines(response: str, choices: list[str], report: str, engine: str) -> str:
+    ids = json.loads(response.strip())
+    if (not isinstance(ids, list) or not 1 <= len(ids) <= 3
+            or any(type(i) is not int or not 1 <= i <= len(choices) for i in ids)):
+        raise ValueError("摘要未提供有效的事实编号")
+    selected = ["- " + choices[i - 1] for i in dict.fromkeys(ids)]
+    head, _, tail = report.partition("\n")
+    return "\n".join([head, "", "**今日速览**", *selected, "", tail.replace("报告方式 · 默认模板兜底", "事实选摘 · " + engine)])
 
 
 def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
@@ -374,7 +341,7 @@ def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
                 parts = candidates[0].get("content", {}).get("parts", [])
                 text = "".join(str(p.get("text", "")) for p in parts).strip()
                 if text:
-                    return f"> 摘要引擎：`Gemini ({model})`\n\n{text}"
+                    return text
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
             last_err = exc
             continue
@@ -389,7 +356,7 @@ def _call_deepseek(prompt: str, api_key: str, timeout: int = 25) -> str:
         payload = {
             "model": model,
             "messages": [
-                {"role": "system", "content": "你是严谨的美股机构买方分析师，严格按照结构化卡片模板输出完整、精炼、绝不截断的中文研究简报。"},
+                {"role": "system", "content": "你是披露摘要编辑，只输出 JSON 编号数组。"},
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.2,
@@ -410,7 +377,7 @@ def _call_deepseek(prompt: str, api_key: str, timeout: int = 25) -> str:
             if choices:
                 text = str(choices[0].get("message", {}).get("content", "")).strip()
                 if text:
-                    return f"> 摘要引擎：`DeepSeek ({model})`\n\n{text}"
+                    return text
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
             last_err = exc
             continue
@@ -444,17 +411,22 @@ def summarize_with_fallback(
 
     g_key = (gemini_key if gemini_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
     d_key = (deepseek_key if deepseek_key is not None else os.environ.get("DEEPSEEK_API_KEY", "")).strip()
-    prompt = _build_llm_prompt(raw_md)
+    choices = _headline_choices(bundle)
+    if not choices:
+        return raw_md, "template"
+    prompt = ("从下列已核实的事件中选择一至三项作手机消息首屏，优先自选与新披露。"
+              "仅返回由编号组成的 JSON 数组，例如 [1,2]。\n"
+              + "\n".join(f"{i}. {line}" for i, line in enumerate(choices, 1)))
 
     if g_key:
         try:
-            return _call_gemini(prompt, g_key), "gemini"
+            return _select_headlines(_call_gemini(prompt, g_key), choices, raw_md, "Gemini"), "gemini"
         except Exception as exc:  # noqa: BLE001
             print(f"[LLM] Gemini failed, falling back to DeepSeek: {exc}", file=sys.stderr)
 
     if d_key:
         try:
-            return _call_deepseek(prompt, d_key), "deepseek"
+            return _select_headlines(_call_deepseek(prompt, d_key), choices, raw_md, "DeepSeek"), "deepseek"
         except Exception as exc:  # noqa: BLE001
             print(f"[LLM] DeepSeek failed, falling back to deterministic template: {exc}", file=sys.stderr)
 

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoPush · 自选股</title><link rel="stylesheet" href="/ui.css"><script src="/ui.js" defer></script></head><body>
+<nav><span class="brand">AutoPush</span><span>自选股管理</span></nav>
+<main><header><div><h1>自选股</h1><div class="tabs" aria-label="市场"><button id="cn" aria-pressed="true">A 股</button><button id="us" aria-pressed="false">美股</button></div></div><div id="version"></div></header>
+<p id="message" role="status" aria-live="polite"></p>
+<section><div class="section-head"><h2>添加证券</h2><button id="refreshDirectory">更新证券目录</button></div><label id="inputLabel" for="terms">输入六位代码或公司名，可粘贴多行</label><div class="input-row"><textarea id="terms" rows="2" maxlength="12000"></textarea><button id="search">查询代码</button></div><div id="candidates"></div><div class="actions"><button id="add" hidden>加入草稿</button><small id="directory"></small></div></section>
+<section><div class="section-head"><h2>监控名单</h2><input id="filter" type="search" aria-label="筛选自选股" placeholder="筛选代码或名称"></div>
+<div class="scroll"><table><thead><tr><th>证券</th><th>分组</th><th>监控</th><th>紧急提醒</th><th id="spotHd">重点画像</th><th>管理</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="proxies"></p><div class="tools"><button id="publish" class="primary">发布草稿</button><button id="discard">放弃草稿</button><button id="refresh">同步远端</button><button id="rebase" hidden>合并远端</button></div></section>
+<section><div class="section-head"><h2>发布记录</h2><button id="restore">恢复上一版到草稿</button></div><ul id="history"></ul></section>
+</main></body></html>

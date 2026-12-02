@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 import urllib.error
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from src.http_utils import get_ssl_context
+from src.event_time import market_day
 
 
 @dataclass
@@ -26,6 +28,7 @@ class EtfHoldingDelta:
     share_price: float
     est_flow_usd: float
     weight_curr: float
+    previous_date: str = ""
 
 
 def _http_get_json(url: str, timeout: int = 20) -> Any:
@@ -46,68 +49,109 @@ def fetch_ark_holdings_snapshot(funds: list[str]) -> tuple[str, dict[str, dict[s
     Returns (latest_date, {etf_symbol: {stock_ticker: holding_dict}}).
     """
     snapshot: dict[str, dict[str, dict[str, Any]]] = {}
-    latest_date = ""
-
     for fund in funds:
         url = f"https://arkfunds.io/api/v2/etf/holdings?symbol={fund}"
         try:
             data = _http_get_json(url)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            print(f"[ETF] Failed to fetch {fund}: {exc}", file=sys.stderr)
-            continue
-
-        date_to = str(data.get("date_to") or "")
-        if date_to > latest_date:
-            latest_date = date_to
-
-        fund_map: dict[str, dict[str, Any]] = {}
-        for row in data.get("holdings", []):
-            ticker = str(row.get("ticker") or "").upper().strip()
-            if not ticker:
-                continue
-            fund_map[ticker] = {
-                "ticker": ticker,
-                "company": str(row.get("company") or "").strip(),
-                "shares": float(row.get("shares") or 0.0),
-                "share_price": float(row.get("share_price") or 0.0),
-                "market_value": float(row.get("market_value") or 0.0),
-                "weight": float(row.get("weight") or 0.0),
-                "date": str(row.get("date") or date_to),
-            }
-        if fund_map:
+            holdings = _rows(data, "holdings")
+            fund_map = {}
+            for row in holdings:
+                ticker = str(row.get("ticker") or "").upper().strip()
+                if not ticker or ticker in fund_map:
+                    raise ValueError("持仓证券代码缺失或重复")
+                fund_map[ticker] = {
+                    "ticker": ticker,
+                    "company": str(row.get("company") or "").strip(),
+                    "shares": _number(row["shares"]),
+                    "share_price": _number(row.get("share_price") or 0),
+                    "market_value": _number(row.get("market_value") or 0),
+                    "weight": _number(row.get("weight") or 0),
+                    "date": market_day(row.get("date") or data.get("date_to")),
+                }
+            if not _fund_date(fund_map):
+                raise ValueError("无有效且一致的持仓日期")
             snapshot[fund] = fund_map
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            print(f"[ETF] Failed to fetch holdings for {fund}: {exc}", file=sys.stderr)
         time.sleep(0.2)
+    return max((_fund_date(rows) for rows in snapshot.values()), default=""), snapshot
 
-    return latest_date, snapshot
+
+def _number(raw: Any) -> float:
+    value = float(raw)
+    if not math.isfinite(value):
+        raise ValueError("非有限数值")
+    return value
 
 
-def fetch_ark_recent_trades(funds: list[str]) -> list[dict[str, Any]]:
-    """Fetch official daily trade logs (Buy/Sell) reported by ARK funds."""
-    all_trades: list[dict[str, Any]] = []
+def _rows(data: dict, key: str) -> list[dict]:
+    rows = data[key]
+    if not isinstance(rows, list):
+        raise ValueError("缺少明细")
+    if data.get("has_more") or data.get("next") or (data.get("total") is not None and int(data["total"]) > len(rows)):
+        raise ValueError("返回结果不完整")
+    return rows
+
+
+def fetch_ark_recent_trades(funds: list[str], coverage_notes: list[str] | None = None) -> list[dict[str, Any]]:
+    """Read disclosed trade records separately from inferred holdings deltas."""
+    all_trades = []
     for fund in funds:
         url = f"https://arkfunds.io/api/v2/etf/trades?symbol={fund}"
         try:
             data = _http_get_json(url)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            rows = _rows(data, "trades")
+            trades = []
+            for row in rows:
+                ticker = str(row.get("ticker") or "").upper().strip()
+                day = market_day(row.get("date"))
+                side = str(row.get("direction") or "").title().strip()
+                if not ticker or not day or side not in {"Buy", "Sell"}:
+                    raise ValueError("交易明细缺少有效方向、证券或日期")
+                trades.append({
+                    "etf": fund, "date": day, "ticker": ticker, "company": str(row.get("company") or "").strip(),
+                    "direction": side, "shares": _number(row["shares"]), "etf_percent": _number(row.get("etf_percent") or 0),
+                })
+            if coverage_notes is not None:
+                latest = max((t["date"] for t in trades), default="")
+                coverage_notes.append(f"{fund} 交易披露最近日期 {latest}" if latest else f"{fund} 本次返回零条交易披露")
+            all_trades.extend(trades)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            if coverage_notes is not None:
+                coverage_notes.append(f"{fund} 交易明细未完整取到")
             print(f"[ETF] Failed to fetch trades for {fund}: {exc}", file=sys.stderr)
-            continue
-        for t in data.get("trades", []):
-            ticker = str(t.get("ticker") or "").upper().strip()
-            if not ticker:
-                continue
-            all_trades.append(
-                {
-                    "etf": fund,
-                    "date": str(t.get("date") or ""),
-                    "ticker": ticker,
-                    "company": str(t.get("company") or "").strip(),
-                    "direction": str(t.get("direction") or "").strip(),
-                    "shares": float(t.get("shares") or 0.0),
-                    "etf_percent": float(t.get("etf_percent") or 0.0),
-                }
-            )
         time.sleep(0.2)
     return all_trades
+
+
+def _fund_date(rows: dict[str, dict]) -> str:
+    dates = {market_day(row.get("date")) for row in rows.values()}
+    return dates.pop() if len(dates) == 1 else ""
+
+
+def reconcile_ark_snapshots(previous_holdings: dict, fetched_holdings: dict, configured_funds: list[str]) -> tuple[dict, list[EtfHoldingDelta], list[str]]:
+    """Advance independently dated fund baselines; missing and stale funds retain history."""
+    merged = {fund: previous_holdings[fund] for fund in configured_funds if fund in previous_holdings}
+    deltas = []
+    coverage = []
+    newest = max((_fund_date(fetched_holdings.get(f, {})) for f in configured_funds), default="")
+    for fund in configured_funds:
+        old = previous_holdings.get(fund, {})
+        new = fetched_holdings.get(fund, {})
+        old_day, new_day = _fund_date(old), _fund_date(new)
+        if not new_day or (old_day and new_day < old_day):
+            coverage.append(f"{fund} 本次快照缺失、混期或倒退；保留基线 {old_day or '未知'}")
+            continue
+        if new_day < newest:
+            coverage.append(f"{fund} 数据截至 {new_day}，落后于其他基金 {newest}")
+        if new_day == old_day:
+            continue
+        if old_day:
+            deltas.extend(diff_etf_snapshots({fund: old}, {fund: new}))
+        else:
+            coverage.append(f"{fund} 首次建立 {new_day} 基线，本期不计算变化")
+        merged[fund] = new
+    return merged, sorted(deltas, key=lambda d: abs(d.est_flow_usd), reverse=True), coverage
 
 
 def diff_etf_snapshots(
@@ -125,6 +169,8 @@ def diff_etf_snapshots(
         if not prev_map:
             continue
 
+        current_day = _fund_date(curr_map) or fallback_date
+        previous_day = _fund_date(prev_map)
         all_tickers = set(prev_map.keys()) | set(curr_map.keys())
         for ticker in all_tickers:
             prev_row = prev_map.get(ticker)
@@ -150,7 +196,8 @@ def diff_etf_snapshots(
             deltas.append(
                 EtfHoldingDelta(
                     etf=etf,
-                    date=str(ref.get("date") or fallback_date),
+                    date=current_day,
+                    previous_date=previous_day,
                     ticker=ticker,
                     company=str(ref.get("company") or ""),
                     action=action,

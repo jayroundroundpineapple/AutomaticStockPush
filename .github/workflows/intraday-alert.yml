@@ -6,40 +6,54 @@ on:
     - cron: "*/10 14-23 * * 1-5"
     - cron: "*/10 0-4 * * 2-6"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "仅预览，保留生产状态并跳过投递"
+        type: boolean
+        default: true
+      lookback_days:
+        description: "扫描回溯天数"
+        type: number
+        default: 1
 
 permissions:
   contents: write
 
 concurrency:
-  group: smart-money-state
+  group: autopush-us-${{ github.ref }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
-  scan:
+  monitor:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 扫描 SEC 实时 8-K / Form 4 / 13D 与 VIX 高优 P0 异动并极速推送
+      - name: 采集、持久化待发记录及按分片投递
         env:
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_ACCESS_KEY: ${{ secrets.PUSHPLUS_ACCESS_KEY }}
           FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: python src/main.py --mode intraday --lookback-days 1
-
-      - name: 提交去重状态
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
+          AUTOPUSH_US_CHANNELS: ${{ vars.AUTOPUSH_US_CHANNELS }}
+          AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}
+          AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || 1 }}
         run: |
-          git config user.name "smart-money-bot"
-          git config user.email "smart-money-bot@users.noreply.github.com"
-          git add state/ reports/latest.md || true
-          git diff --staged --quiet && echo "无新增公告" && exit 0
-          git commit -m "chore(intraday): 更新已扫描SEC与VIX状态 $(date -u +%FT%H:%MZ)"
-          git push
+          bash scripts/run-monitor.sh us intraday
+      - name: 本市场投递回执
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
+        run: python -m src.delivery us >> "$GITHUB_STEP_SUMMARY"

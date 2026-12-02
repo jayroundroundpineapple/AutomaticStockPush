@@ -27,6 +27,7 @@ class SecClient:
         self.timeout_sec = timeout_sec
         self._last_req_ts = 0.0
         self._ticker_cache: dict[str, dict[str, Any]] | None = None
+        self.efts_coverage: list[str] = []
         self._cik_to_ticker: dict[str, str] = {}
 
     def _throttle(self) -> None:
@@ -116,9 +117,42 @@ class SecClient:
         }
         if extra_query:
             params["q"] = extra_query
-        url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(params)
-        res = self.get_json(url)
-        return res.get("hits", {}).get("hits", [])
+        budget = max(1, size)
+        rows = []
+        pages = 0
+        total = None
+        exact = False
+        incomplete = False
+        while len(rows) < budget:
+            page_size = min(100, budget - len(rows))
+            params.update({"from": str(len(rows)), "size": str(page_size)})
+            url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(params)
+            try:
+                hits = self.get_json(url)["hits"]
+                page = hits["hits"]
+            except Exception:
+                if not rows:
+                    raise
+                incomplete = True
+                break
+            pages += 1
+            count = hits.get("total")
+            if isinstance(count, dict):
+                total = count.get("value")
+                exact = count.get("relation") == "eq"
+            elif isinstance(count, int):
+                total, exact = count, True
+            rows.extend(page[:page_size])
+            if exact and total is not None and len(rows) >= total:
+                break
+            if len(page) < page_size:
+                incomplete = total is not None and total > len(rows)
+                break
+        else:
+            incomplete = True
+        note = "覆盖不完整" if incomplete else "已读完返回结果"
+        self.efts_coverage.append(f"EFTS {forms[0]} · {start_dt} 至 {end_dt} · {pages} 页，读取 {len(rows)} / {total if total is not None else '未知'} 条，{note}")
+        return rows
 
     def fetch_filing_index_json(self, dir_cik: str, accession: str) -> dict[str, Any]:
         cik_num = str(int(dir_cik))

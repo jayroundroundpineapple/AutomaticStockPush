@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import math
+import re
+from datetime import date, datetime, timedelta, timezone
 import sys
 import time
 import urllib.error
@@ -16,13 +19,34 @@ from src.http_utils import get_ssl_context
 DEFAULT_USER_AGENT = "AutomaticStockPush/2.0"
 
 
-def _to_float(val: Any) -> float:
-    if val is None or val == "" or val == "-":
-        return 0.0
+CST = timezone(timedelta(hours=8))
+
+
+def _number(val: Any) -> float | None:
     try:
-        return float(val)
+        number = float(val)
     except (ValueError, TypeError):
-        return 0.0
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _day(value: Any) -> str:
+    try:
+        return datetime.fromisoformat(str(value)[:10]).date().isoformat()
+    except ValueError:
+        return ""
+
+
+def _public_time(value: Any) -> str:
+    # Eastmoney display_time sometimes has a fourth colon before milliseconds.
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2} [0-2]\d:[0-5]\d:[0-5]\d)(?::\d{3})?", str(value or ""))
+    if not match:
+        return ""
+    try:
+        dt = datetime.strptime(match[1], "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        return ""
+    return "" if dt.time() == datetime.min.time() else match[1] + " 北京时间"
 
 
 def _em_secid(code: str) -> str:
@@ -43,6 +67,12 @@ class CnMarketClient:
         self.min_interval_sec = min_interval_sec
         self.timeout_sec = timeout_sec
         self._last_ts = 0.0
+        self.coverage: dict[str, str] = {}
+        self.notice_watermark = ""
+        self.notice_state: dict[str, Any] = {}
+        self.next_notice_state: dict[str, Any] = {}
+        self.source_dates: dict[str, str] = {}
+        self.completed_dates: dict[str, str] = {}
 
     def _throttle(self) -> None:
         elapsed = time.monotonic() - self._last_ts
@@ -54,10 +84,10 @@ class CnMarketClient:
         last_err: Exception | None = None
         for attempt in range(retries + 1):
             self._throttle()
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": DEFAULT_USER_AGENT, "Accept": "application/json,*/*"},
-            )
+            headers = {"User-Agent": DEFAULT_USER_AGENT, "Accept": "application/json,*/*"}
+            if "/api/qt/" in url:
+                headers.update({"User-Agent": "Mozilla/5.0", "Referer": "https://quote.eastmoney.com/"})
+            req = urllib.request.Request(url, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout_sec, context=get_ssl_context()) as resp:
                     raw = resp.read().decode("utf-8", errors="replace")
@@ -76,32 +106,54 @@ class CnMarketClient:
     def _datacenter_get(self, report_name: str, columns: str, sort_cols: str, sort_types: str, page_size: int) -> list[dict[str, Any]]:
         base = self.endpoints.get("datacenter_api", "").strip()
         if not base:
+            self.coverage[report_name] = "未配置数据源"
             return []
-        params = urllib.parse.urlencode(
-            {
-                "sortColumns": sort_cols,
-                "sortTypes": sort_types,
-                "pageSize": str(page_size),
-                "pageNumber": "1",
-                "reportName": report_name,
-                "columns": columns,
-                "source": "WEB",
-                "client": "WEB",
-            }
-        )
-        try:
-            payload = self.get_json(f"{base}?{params}")
-            return (payload.get("result") or {}).get("data") or []
-        except Exception as exc:  # noqa: BLE001
-            print(f"[CN] {report_name} failed: {exc}", file=sys.stderr)
-            return []
+        day_field = sort_cols.split(",")[0]
+        today = datetime.now(CST).date()
+        rolling_start = today - timedelta(days=4)
+        last_date = self.source_dates.get(report_name, "")
+        start = min(rolling_start, date.fromisoformat(last_date)) if _day(last_date) else rolling_start
+        end = min(start + timedelta(days=4), today)
+        upper = end + timedelta(days=1) if day_field == "NOTICE_DATE" else end
+        filters = f"({day_field}>='{start}')({day_field}<='{upper}')"
+        if report_name == "RPT_DATA_BLOCKTRADE":
+            filters += '(SECURITY_TYPE="EQA")'
+        out: list[dict[str, Any]] = []
+        for page in range(1, 41):
+            params = urllib.parse.urlencode({
+                "sortColumns": sort_cols, "sortTypes": sort_types,
+                "pageSize": page_size, "pageNumber": page, "reportName": report_name,
+                "columns": columns, "source": "WEB", "client": "WEB", "filter": filters,
+            })
+            try:
+                payload = self.get_json(f"{base}?{params}")
+                result = payload.get("result")
+                if result is None and (str(payload.get("code")) == "9201" or payload.get("message") == "暂无数据"):
+                    result = {"data": [], "pages": 0}
+                if not isinstance(result, dict) or not isinstance(result.get("data"), list):
+                    raise ValueError("返回数据缺少有效明细")
+                rows = result["data"]
+                out.extend(rows)
+                self.coverage[report_name] = f"{start} 至 {upper}，{page} 页，{len(out)} 条"
+                if page >= int(result.get("pages", page + 1)) or len(rows) < page_size:
+                    self.completed_dates[report_name] = end.isoformat()
+                    if end < today:
+                        self.coverage[report_name] += "，正在补采历史窗口"
+                    break
+            except Exception as exc:
+                self.coverage[report_name] = f"第 {page} 页读取失败，仅取得 {len(out)} 条"
+                print(f"[CN] {report_name} page {page}: {exc}", file=sys.stderr)
+                break
+        else:
+            self.coverage[report_name] += "，达到页数上限，覆盖不完整"
+        return out
 
     def fetch_holder_changes(self, page_size: int = 60) -> list[dict[str, Any]]:
         rows = self._datacenter_get(
             "RPT_SHARE_HOLDER_INCREASE",
-            "SECURITY_CODE,SECURITY_NAME_ABBR,HOLDER_NAME,DIRECTION,CHANGE_NUM,CHANGE_RATIO,AFTER_CHANGE_RATIO,AVG_PRICE,END_DATE,NOTICE_DATE",
-            "END_DATE,SECURITY_CODE",
-            "-1,-1",
+            "SECURITY_CODE,SECURITY_NAME_ABBR,HOLDER_NAME,DIRECTION,CHANGE_NUM,AFTER_CHANGE_RATE,HOLD_RATIO,TRADE_AVERAGE_PRICE,START_DATE,END_DATE,NOTICE_DATE,MARKET",
+            "NOTICE_DATE,SECURITY_CODE,HOLDER_NAME",
+            "-1,1,1",
             page_size,
         )
         out: list[dict[str, Any]] = []
@@ -109,8 +161,11 @@ class CnMarketClient:
             code = str(r.get("SECURITY_CODE") or "").strip()
             if not code:
                 continue
-            shares = _to_float(r.get("CHANGE_NUM"))
-            price = _to_float(r.get("AVG_PRICE"))
+            shares_wan = _number(r.get("CHANGE_NUM"))
+            if shares_wan is None:
+                continue
+            shares = abs(shares_wan) * 10000
+            price = _number(r.get("TRADE_AVERAGE_PRICE"))
             out.append(
                 {
                     "code": code,
@@ -118,13 +173,15 @@ class CnMarketClient:
                     "holder": str(r.get("HOLDER_NAME") or "").strip(),
                     "direction": str(r.get("DIRECTION") or "").strip(),
                     "shares": shares,
-                    "change_ratio_pct": _to_float(r.get("CHANGE_RATIO")),
-                    "after_ratio_pct": _to_float(r.get("AFTER_CHANGE_RATIO")),
+                    "change_ratio_pct": _number(r.get("AFTER_CHANGE_RATE")),
+                    "after_ratio_pct": _number(r.get("HOLD_RATIO")),
                     "avg_price": price,
-                    "est_value_cny": abs(shares * price),
+                    "est_value_cny": shares * price if price is not None and price > 0 else None,
+                    "start_date": _day(r.get("START_DATE")),
+                    "market": str(r.get("MARKET") or ""),
                     "event_date": str(r.get("END_DATE") or "")[:10],
                     "notice_date": str(r.get("NOTICE_DATE") or "")[:10],
-                    "url": self._detail_url(f"/gdggcg/detail/{code}.html"),
+                    "url": self._detail_url(f"/gdggcg/gddetail/{code}.html"),
                 }
             )
         return out
@@ -133,8 +190,8 @@ class CnMarketClient:
         rows = self._datacenter_get(
             "RPT_ORGANIZATION_TRADE_DETAILS",
             "SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,CLOSE_PRICE,CHANGE_RATE,BUY_TIMES,SELL_TIMES,BUY_AMT,SELL_AMT,NET_BUY_AMT,EXPLANATION",
-            "TRADE_DATE,NET_BUY_AMT",
-            "-1,-1",
+            "TRADE_DATE,SECURITY_CODE,EXPLANATION",
+            "-1,1,1",
             page_size,
         )
         out: list[dict[str, Any]] = []
@@ -148,13 +205,13 @@ class CnMarketClient:
                     "code": code,
                     "name": str(r.get("SECURITY_NAME_ABBR") or "").strip(),
                     "trade_date": trade_dt,
-                    "close_price": _to_float(r.get("CLOSE_PRICE")),
-                    "change_pct": _to_float(r.get("CHANGE_RATE")),
-                    "buy_seats": int(_to_float(r.get("BUY_TIMES"))),
-                    "sell_seats": int(_to_float(r.get("SELL_TIMES"))),
-                    "buy_amt_cny": _to_float(r.get("BUY_AMT")),
-                    "sell_amt_cny": _to_float(r.get("SELL_AMT")),
-                    "net_buy_cny": _to_float(r.get("NET_BUY_AMT")),
+                    "close_price": _number(r.get("CLOSE_PRICE")),
+                    "change_pct": _number(r.get("CHANGE_RATE")),
+                    "buy_seats": _number(r.get("BUY_TIMES")),
+                    "sell_seats": _number(r.get("SELL_TIMES")),
+                    "buy_amt_cny": _number(r.get("BUY_AMT")),
+                    "sell_amt_cny": _number(r.get("SELL_AMT")),
+                    "net_buy_cny": _number(r.get("NET_BUY_AMT")),
                     "reason": str(r.get("EXPLANATION") or "").strip(),
                     "url": self._detail_url(f"/stock/lhb,{trade_dt},{code}.html"),
                 }
@@ -164,9 +221,9 @@ class CnMarketClient:
     def fetch_block_trades(self, page_size: int = 80) -> list[dict[str, Any]]:
         rows = self._datacenter_get(
             "RPT_DATA_BLOCKTRADE",
-            "SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,DEAL_PRICE,CLOSE_PRICE,PREMIUM_RATIO,DEAL_AMT,DEAL_VOLUME,BUYER_NAME,SELLER_NAME",
-            "TRADE_DATE,DEAL_AMT",
-            "-1,-1",
+            "SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,DEAL_PRICE,CLOSE_PRICE,PREMIUM_RATIO,DEAL_AMT,DEAL_VOLUME,BUYER_NAME,SELLER_NAME,DAILY_RANK",
+            "TRADE_DATE,SECURITY_CODE,DAILY_RANK",
+            "-1,1,1",
             page_size,
         )
         out: list[dict[str, Any]] = []
@@ -174,19 +231,29 @@ class CnMarketClient:
             code = str(r.get("SECURITY_CODE") or "").strip()
             if not code:
                 continue
-            raw_amt = _to_float(r.get("DEAL_AMT"))
-            amt_cny = raw_amt * 10000.0 if 0 < raw_amt < 1_000_000 else raw_amt
-            prem_ratio = _to_float(r.get("PREMIUM_RATIO"))
-            prem_pct = prem_ratio * 100.0 if abs(prem_ratio) <= 1.0 else prem_ratio
+            amount = _number(r.get("DEAL_AMT"))  # raw yuan, not the website's displayed 万元
+            volume = _number(r.get("DEAL_VOLUME"))  # shares
+            price = _number(r.get("DEAL_PRICE"))
+            close = _number(r.get("CLOSE_PRICE"))
+            ratio = _number(r.get("PREMIUM_RATIO"))  # raw fraction: -0.005 means -0.5%
+            premium = ratio * 100 if ratio is not None else None
+            if not (amount and volume and price and close and min(amount, volume, price, close) > 0):
+                amount = None
+            elif not math.isclose(amount, volume * price, rel_tol=0.001, abs_tol=100):
+                amount = None
+            if premium is None or not price or not close or abs(premium - (price / close - 1) * 100) > 0.1:
+                premium = None
             out.append(
                 {
                     "code": code,
                     "name": str(r.get("SECURITY_NAME_ABBR") or "").strip(),
                     "trade_date": str(r.get("TRADE_DATE") or "")[:10],
-                    "deal_price": _to_float(r.get("DEAL_PRICE")),
-                    "close_price": _to_float(r.get("CLOSE_PRICE")),
-                    "premium_pct": round(prem_pct, 2),
-                    "amount_cny": amt_cny,
+                    "deal_price": _number(r.get("DEAL_PRICE")),
+                    "close_price": _number(r.get("CLOSE_PRICE")),
+                    "premium_pct": premium,
+                    "amount_cny": amount,
+                    "raw_amount": r.get("DEAL_AMT"),
+                    "daily_rank": r.get("DAILY_RANK"),
                     "buyer": str(r.get("BUYER_NAME") or "").strip(),
                     "seller": str(r.get("SELLER_NAME") or "").strip(),
                     "url": self._detail_url(f"/dzjy/detail/{code}.html"),
@@ -194,54 +261,153 @@ class CnMarketClient:
             )
         return out
 
+    def _notice_page(self, base: str, page: int, size: int, start: str, end: str):
+        params = urllib.parse.urlencode({"sr": "-1", "page_size": size, "page_index": page,
+            "ann_type": "A", "f_node": "0", "s_node": "0", "begin_time": start, "end_time": end})
+        data = self.get_json(f"{base}?{params}").get("data") or {}
+        rows = data.get("list")
+        if not isinstance(rows, list):
+            raise ValueError("公告返回缺少明细")
+        out = []
+        for row in rows:
+            title = str(row.get("title") or "").strip()
+            art = str(row.get("art_code") or "").strip()
+            for stock in row.get("codes") or []:
+                code = str(stock.get("stock_code") or "").strip()
+                if not code or not title:
+                    continue
+                day = _day(row.get("notice_date"))
+                path = f"/notices/detail/{code}/{art}.html" if art else f"/notices/stock/{code}.html"
+                out.append(dict(id=art or f"{code}:{day}:{title}", code=code, name=stock.get("short_name") or code,
+                                title=title, notice_date=day, published_at=_public_time(row.get("display_time")),
+                                url=self._detail_url(path)))
+        total = data.get("total_hits")
+        done = len(rows) < size or (total is not None and page * size >= int(total))
+        return out, done
+
     def fetch_major_notices(self, page_size: int = 60, pages: int = 1) -> list[dict[str, Any]]:
         base = self.endpoints.get("notice_api", "").strip()
         if not base:
+            self.coverage["公告"] = "未配置数据源"
             return []
-        out: list[dict[str, Any]] = []
-        for page in range(1, max(1, pages) + 1):
-            params = urllib.parse.urlencode(
-                {"sr": "-1", "page_size": str(page_size), "page_index": str(page), "ann_type": "A", "f_node": "0", "s_node": "0"}
-            )
+        today = datetime.now(CST).date()
+        fallback = (today - timedelta(days=4)).isoformat()
+        # Tomorrow-dated company notices are commonly already visible in today's evening feed.
+        end = (today + timedelta(days=1)).isoformat()
+        start = min(self.notice_state.get("head_day", fallback), fallback)
+        anchor = self.notice_state.get("head", self.notice_watermark)
+        pending = dict(self.notice_state.get("backlog", {}))
+        result: dict[tuple[str, str], dict[str, Any]] = {}
+        head_day = self.notice_state.get("head_day", fallback)
+        head = anchor
+        count = 0
+        try:
+            for page in range(1, max(1, pages) + 1):
+                rows, done = self._notice_page(base, page, page_size, start, end)
+                count += 1
+                result.update(((row["id"], row.get("code", "")), row) for row in rows)
+                if done or (anchor and any(r["id"] == anchor for r in rows)):
+                    break
+            else:
+                # Freeze the unvisited date range as independent one-day queries.
+                # Keeping a separate page cursor per day lets the next run process a
+                # fresh head while resuming a large evening backlog after a restart.
+                last = date.fromisoformat(end)
+                day = date.fromisoformat(start)
+                while day <= last:
+                    pending.setdefault(day.isoformat(), {"page": 1, "tail": ""})
+                    day += timedelta(days=1)
+            if result:
+                first = next(iter(result.values()))
+                head, head_day = first["id"], first["notice_date"] or fallback
+            for _ in range(min(max(1, pages), 10)):
+                if not pending:
+                    break
+                day = min(pending)
+                cursor = pending[day]
+                page = cursor["page"]
+                if page > 1 and cursor.get("tail"):
+                    previous, _ = self._notice_page(base, page - 1, page_size, day, day)
+                    count += 1
+                    if not previous or previous[-1]["id"] != cursor["tail"]:
+                        # An insertion, deletion or reordering shifted the boundary.
+                        page = 1
+                rows, done = self._notice_page(base, page, page_size, day, day)
+                count += 1
+                result.update(((r["id"], r.get("code", "")), r) for r in rows)
+                # Persist the last processed boundary only after a successful response.
+                if done:
+                    del pending[day]
+                else:
+                    pending[day] = {"page": page + 1, "tail": rows[-1]["id"] if rows else ""}
+            status = "已扫描"
+        except Exception as exc:
+            status = "部分读取失败，下轮接续"
+            print(f"[CN] announcement page failed: {type(exc).__name__}", file=sys.stderr)
+        self.next_notice_state = dict(head=head, head_day=head_day, backlog=pending)
+        status += f" {count} 页，取得 {len(result)} 条"
+        if pending:
+            status += f"，尚有 {len(pending)} 个日期待补采，最早 {min(pending)}"
+        self.coverage["公告"] = status
+        return list(result.values())
+
+    def _tencent_etfs(self, configs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+        base = self.endpoints.get("etf_tencent_quote_api")
+        if not base:
+            return {}
+        funds = {str(f["code"]): f for f in configs}
+        symbols = ",".join(("sh" if _em_secid(code).startswith("1.") else "sz") + code for code in funds)
+        try:
+            self._throttle()
+            req = urllib.request.Request(base + "?q=" + symbols, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=self.timeout_sec, context=get_ssl_context()) as resp:
+                lines = resp.read().decode("gbk").splitlines()
+        except (OSError, UnicodeError) as exc:
+            print(f"[CN] Tencent ETF quote unavailable: {type(exc).__name__}", file=sys.stderr)
+            return {}
+        snapshots = {}
+        for line in lines:
+            parts = line.split('"')
+            cells = parts[1].split("~") if len(parts) >= 3 else []
+            if len(cells) <= 73 or cells[2] not in funds or cells[61] != "ETF":
+                continue
+            code = cells[2]
             try:
-                payload = self.get_json(f"{base}?{params}")
-                rows = (payload.get("data") or {}).get("list") or []
-            except Exception as exc:  # noqa: BLE001
-                print(f"[CN] fetch_major_notices page {page} failed: {exc}", file=sys.stderr)
-                break
-            for r in rows:
-                codes = r.get("codes") or []
-                code = str(codes[0].get("stock_code") or "").strip() if codes else ""
-                name = str(codes[0].get("short_name") or "").strip() if codes else ""
-                art_code = str(r.get("art_code") or "").strip()
-                title = str(r.get("title") or "").strip()
-                if not code or not title:
-                    continue
-                path = f"/notices/detail/{code}/{art_code}.html" if art_code else f"/notices/stock/{code}.html"
-                out.append(
-                    {
-                        "id": art_code or f"{code}:{title[:24]}",
-                        "code": code,
-                        "name": name,
-                        "title": title,
-                        "notice_date": str(r.get("notice_date") or "")[:10],
-                        "url": self._detail_url(path),
-                    }
-                )
-        return out
+                quoted = datetime.strptime(cells[30], "%Y%m%d%H%M%S")
+            except ValueError:
+                continue
+            price, shares, capital = (_number(cells[i]) for i in (3, 73, 45))
+            # Protect against shifted columns or changed units using total market cap (亿元).
+            if not price or not shares or not capital or not math.isclose(price * shares, capital * 1e8, rel_tol=.001, abs_tol=550000):
+                shares = None
+            fields = cells[35].split("/")
+            snapshots[code] = dict(code=code, name=funds[code].get("name", cells[1]), role=funds[code].get("role", ""),
+                quote_date=quoted.date().isoformat(), quote_at=quoted.strftime("%Y-%m-%d %H:%M:%S 北京时间"),
+                provider="腾讯", shares=shares, price=price, change_pct=_number(cells[32]),
+                turnover_cny=_number(fields[2]) if len(fields) == 3 else None)
+        return snapshots
 
     def fetch_etf_snapshots(self, etf_cfgs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         base = self.endpoints.get("etf_quote_api", "").strip()
         if not etf_cfgs or not base:
+            self.coverage["ETF 行情"] = "未配置"
             return {}
         secids = ",".join(_em_secid(e["code"]) for e in etf_cfgs)
-        params = urllib.parse.urlencode({"fltt": "2", "invt": "2", "fields": "f12,f14,f2,f3,f5,f6,f38", "secids": secids})
-        try:
-            payload = self.get_json(f"{base}?{params}")
-            rows = (payload.get("data") or {}).get("diff") or []
-        except Exception as exc:  # noqa: BLE001
-            print(f"[CN] fetch_etf_snapshots failed: {exc}", file=sys.stderr)
-            return {}
+        params = urllib.parse.urlencode({"fltt": "2", "invt": "2", "fields": "f12,f14,f2,f3,f5,f6,f38,f124", "secids": secids}, safe=",")
+        hosts = [base, self.endpoints.get("etf_quote_backup_api")]
+        for host in dict.fromkeys(h for h in hosts if h):
+            try:
+                payload = self.get_json(f"{host}?{params}", retries=0)
+                rows = (payload.get("data") or {}).get("diff")
+                if not isinstance(rows, list) or not rows:
+                    raise ValueError("行情列表为空")
+                break
+            except Exception as exc:
+                print(f"[CN] ETF quote unavailable: {type(exc).__name__}", file=sys.stderr)
+        else:
+            snapshots = self._tencent_etfs(etf_cfgs)
+            self.coverage["ETF 行情"] = f"东方财富读取失败，腾讯取得 {len(snapshots)}/{len(etf_cfgs)} 只"
+            return snapshots
         meta_map = {str(e["code"]): e for e in etf_cfgs}
         snap: dict[str, dict[str, Any]] = {}
         for r in rows:
@@ -249,13 +415,25 @@ class CnMarketClient:
             if not code:
                 continue
             meta = meta_map.get(code, {})
+            ts = _number(r.get("f124"))
+            quote_date = datetime.fromtimestamp(ts, CST).date().isoformat() if ts and 0 < ts < 5e9 else ""
             snap[code] = {
+                "quote_date": quote_date,
+                "quote_at": datetime.fromtimestamp(ts, CST).strftime("%Y-%m-%d %H:%M:%S 北京时间") if quote_date else "",
+                "provider": "东方财富",
+                "observed_on": datetime.now(CST).date().isoformat(),
                 "code": code,
                 "name": str(meta.get("name") or r.get("f14") or code),
                 "role": str(meta.get("role") or ""),
-                "price": _to_float(r.get("f2")),
-                "change_pct": _to_float(r.get("f3")),
-                "turnover_cny": _to_float(r.get("f6")),
-                "shares": _to_float(r.get("f38")),
+                "price": _number(r.get("f2")),
+                "change_pct": _number(r.get("f3")),
+                "turnover_cny": _number(r.get("f6")),
+                "shares": _number(r.get("f38")),
             }
+        incomplete = [e for e in etf_cfgs if not snap.get(e["code"], {}).get("shares")
+                      or not snap.get(e["code"], {}).get("quote_date")]
+        if incomplete:
+            backups = self._tencent_etfs(incomplete)
+            snap.update((code, row) for code, row in backups.items() if row.get("quote_date") and row.get("shares"))
+        self.coverage["ETF 行情"] = f"取得 {len(snap)}/{len(etf_cfgs)} 只"
         return snap

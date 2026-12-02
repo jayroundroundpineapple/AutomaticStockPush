@@ -200,10 +200,13 @@ def collect_calendar_signals(
     macro_events_path: str,
     local_config_path: str | None = None,
     today: date | None = None,
+    coverage_notes: list[str] | None = None,
 ) -> tuple[list[SmartSignal], list[dict[str, Any]]]:
     """Collect upcoming earnings (Finnhub free tier) & US macro events (static fallback + Finnhub)."""
+    notes = coverage_notes if coverage_notes is not None else []
     cal_cfg = cfg.get("calendar_config", {})
     if not cal_cfg.get("enabled", True):
+        notes.append("财报与宏观日历已停用")
         return [], []
 
     ref_today = today or datetime.now(CST).date()
@@ -223,9 +226,17 @@ def collect_calendar_signals(
     if macro_events_path and os.path.exists(macro_events_path):
         try:
             with open(macro_events_path, encoding="utf-8") as f:
-                static_events = json.load(f).get("events", [])
+                loaded = json.load(f)["events"]
+                if not isinstance(loaded, list) or any(not isinstance(x, dict) for x in loaded):
+                    raise ValueError("事件格式错误")
+                static_events = loaded
+                last = max((str(ev.get("date") or "") for ev in static_events), default="")
+                notes.append(f"随包宏观日历最后列出 {last or '无'}" + ("，已超出维护日期" if last and last < start_str else ""))
         except Exception as exc:  # noqa: BLE001
-            print(f"[Calendar] Failed reading macro_events.json: {exc}", file=sys.stderr)
+            notes.append(f"随包宏观日历读取失败（{type(exc).__name__}）")
+            print(notes[-1], file=sys.stderr)
+    else:
+        notes.append("随包宏观日历文件缺失")
 
     # 2) Optional Finnhub free API for live Earnings Calendar + Economic Calendar
     finnhub_key = _resolve_finnhub_key(local_config_path)
@@ -233,21 +244,27 @@ def collect_calendar_signals(
         try:
             q = urllib.parse.urlencode({"from": start_str, "to": end_str, "token": finnhub_key})
             payload = _http_get_json(f"{FINNHUB_EARNINGS_URL}?{q}")
+            if not isinstance(payload.get("earningsCalendar"), list):
+                raise ValueError("缺财报日历")
             e_sigs, e_up = evaluate_earnings_entries(
-                payload.get("earningsCalendar", []),
+                payload["earningsCalendar"],
                 watched_tickers=watched_tickers,
                 core_tickers=core_tickers,
                 today=ref_today,
             )
             all_signals.extend(e_sigs)
             all_upcoming.extend(e_up)
+            notes.append(f"Finnhub 财报日历 · 查询 {start_str} 至 {end_str} · 命中 {len(e_up)} 项")
         except Exception as exc:  # noqa: BLE001
-            print(f"[Calendar] Finnhub earnings fetch skipped: {exc}", file=sys.stderr)
+            notes.append(f"Finnhub 财报日历请求或解析失败（{type(exc).__name__}）")
+            print(notes[-1], file=sys.stderr)
 
         try:
             q = urllib.parse.urlencode({"from": start_str, "to": end_str, "token": finnhub_key})
             eco_payload = _http_get_json(f"{FINNHUB_ECONOMIC_URL}?{q}")
-            for row in eco_payload.get("economicCalendar", []):
+            if not isinstance(eco_payload.get("economicCalendar"), list):
+                raise ValueError("缺经济日历")
+            for row in eco_payload["economicCalendar"]:
                 country = str(row.get("country") or "").upper()
                 event_name = str(row.get("event") or "").strip()
                 impact = str(row.get("impact") or "").lower()
@@ -264,9 +281,11 @@ def collect_calendar_signals(
                         "note": f"预期 {row.get('estimate')}" if row.get("estimate") not in (None, "") else "",
                     }
                 )
-        except Exception:  # noqa: BLE001
-            # Economic calendar may require higher tier on some Finnhub keys; static fallback covers core US events
-            pass
+        except Exception as exc:
+            notes.append(f"Finnhub 宏观日历未完整取到（{type(exc).__name__}），另列本地已知事件")
+            print(notes[-1], file=sys.stderr)
+    else:
+        notes.append("Finnhub 财报与实时宏观日历未配置，宏观事件仅取自本地日历")
 
     m_sigs, m_up = evaluate_macro_events(static_events, today=ref_today, window_days=window_days)
     all_signals.extend(m_sigs)

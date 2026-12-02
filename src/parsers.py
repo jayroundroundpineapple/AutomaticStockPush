@@ -75,6 +75,7 @@ class Form4Transaction:
     pct_of_position: float
     footnotes: list[str] = field(default_factory=list)
     sec_url: str = ""
+    line_number: int = 0
 
 
 @dataclass
@@ -93,6 +94,7 @@ class Schedule13Filing:
     percent_of_class: float
     purpose_text: str
     sec_url: str = ""
+    trigger_date: str = ""
 
 
 @dataclass
@@ -167,7 +169,7 @@ def parse_form4_xml(
         if lname not in ("nonDerivativeTransaction", "derivativeTransaction"):
             continue
         is_deriv = lname == "derivativeTransaction"
-        tx_date = _find_direct_text(elem, "transactionDate") or filing_date
+        tx_date = _find_direct_text(elem, "transactionDate")
         coding_el = next((c for c in elem if _local_name(c.tag) == "transactionCoding"), None)
         tx_code = _find_direct_text(coding_el, "transactionCode").upper()
 
@@ -207,6 +209,7 @@ def parse_form4_xml(
                 acquired_disposed=acq_disp,
                 shares_after=shares_after,
                 pct_of_position=pct_of_pos,
+                line_number=len(txs) + 1,
                 footnotes=footnotes[:3],
                 sec_url=sec_url,
             )
@@ -290,6 +293,7 @@ def parse_schedule_13_xml(
         shares_owned=max_shares,
         percent_of_class=max_pct,
         purpose_text=purpose_text[:600],
+        trigger_date=_normalize_mdy_date(_find_text(root, "dateOfEvent", "eventDateRequiresFilingThisStatement")),
         sec_url=sec_url,
     )
 
@@ -341,7 +345,7 @@ def parse_form144_xml(
         shares = _to_float(_find_text(root, "noOfUnitsSold"))
     if market_value == 0.0:
         market_value = _to_float(_find_text(root, "aggregateMarketValue"))
-    approx_sale_date = approx_dates[0] if approx_dates else (_normalize_mdy_date(_find_text(root, "approxSaleDate")) or filing_date)
+    approx_sale_date = "、".join(sorted(set(approx_dates))) or _normalize_mdy_date(_find_text(root, "approxSaleDate"))
 
     plan_dates = [
         _normalize_mdy_date((elem.text or "").strip())

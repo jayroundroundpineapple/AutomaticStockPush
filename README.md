@@ -1,48 +1,49 @@
-# AutomaticStockPush — 美股聪明钱与机构动向自动推送系统
+# AutoPush 股票监控
 
-纯 Python 3.12 标准库实现（零第三方依赖），直接对接 **SEC EDGAR 官方实时数据** 与 **主动管理 ETF 每日持仓**，经过 4 层降噪与共振打分后，通过 **Gemini → DeepSeek → 默认模板** 三级容灾生成中文摘要，由 **PushPlus** 推送到微信。
+AutoPush 汇总 A 股公告、股东增减持、龙虎榜、大宗交易和 ETF 份额，也跟踪美股 SEC 披露、ARK 交易与持仓，以及六个指数或 ETF 的回撤。五个 GitHub Actions 工作流使用 Python 3.12 标准库。
 
----
+## 通知里怎么看时间
 
-## 核心功能
+| 数据 | 通知里显示的时间 |
+| --- | --- |
+| A 股大宗交易 | 逐笔列交易日、买卖席位、成交价与金额。来源只提供日期时，标注具体时刻未披露。 |
+| 龙虎榜 | 单日榜列交易日，多日榜列统计截止日和上榜原因。买入额、卖出额和净额沿用同一统计口径。 |
+| 股东增减持、公司公告 | 增减持列起止日和公告日。公告另列可核实的公开展示时间。 |
+| SEC、ARK | Form 4 列每笔交易日和独立的 SEC 披露记录；Form 144 列拟售日。13F 列报告期末，持仓快照列两次日期，ARK 有交易披露时列买卖方向和交易日。 |
+| 指数和 ETF | 行情列截至日，估算申赎列份额比较区间；缺少基准或来源过期会在报告中说明。 |
 
-1. **官方一手 SEC 监控（Form 4 + Schedule 13D/13G + 13F-HR）**：
-   * **Form 4 深度去噪**：自动剥离股权激励 (`A`)、扣税 (`F`)、行权 (`M`) 及提前报备的 **`10b5-1` 自动卖单**，只抓高管/大股东在二级市场的真金白银买入 (`P`) 与临时手动大额减持 (`S`)，并计算占其个人持仓百分比 `Δ%`。
-   * **Schedule 13D / 13G 结构化 XML 解析**：直接读取 SEC 2024 年底强制实施的结构化 XML，对比历史快照算出精准增减仓幅度，并过滤被动指数巨头（Vanguard / BlackRock / State Street）的例行微调。
-2. **比木头姐更牛的顶级“聪明钱”矩阵**：
-   * 覆盖 17 家顶级维权、宏观、科技与长周期机构 CIK（Elliott、Starboard、Pershing Square、ValueAct、Trian、Druckenmiller、Appaloosa、Altimeter、Coatue、Situational Awareness、Lone Pine、Tiger Global、Baupost、Berkshire、Citadel、Point72）。
-   * 同步追踪主动管理 ETF（`ARKK/ARKW/ARKQ/ARKG/ARKF/ARKX`）按真实股数 `ΔShares` 还原的每日买卖。
-3. **定制自选池 + 非自选全市场高共识雷达**：
-   * 自选池：`NVDA`（英伟达）、`TSLA`（特斯拉）、`SNDK`（闪迪）、`SPCX`（SpaceX）、`MU`（美光），以及 `QQQ / VOO` 联动穿透核心科技权重股。
-   * **非自选共振雷达**：即使不在自选池里，只要出现 **3 人以上内部人集群买入**、**顶级维权 13D 举牌**、**多家大股东同步 13G** 或 **≥2 只主动 ETF 同步净买入/卖出**，自动单独提示机会与风险。
-4. **三级大模型容灾**：
-   * `Gemini (gemini-3.8-flash / 2.5-flash)` → `DeepSeek (deepseek-chat / flash)` → `本地确定性 Markdown 模板兜底`。
+模型只从已采集事项中选择首屏重点。金额、时间、来源链接和详情由程序生成。
 
----
+## 管理自选股
 
-## GitHub Actions 部署步骤（必读）
+在本项目目录运行 `python3 -m src.admin`。A 股可输入六位代码或中文简称，美股可输入 Ticker，例如 `AAPL` 或 `BRK.B`。新增时默认进入日报，可为每只证券单独开启紧急提醒。[自选股后台说明](docs/自选股后台.md)
 
-> ⚠️ 本仓库为公开仓库，**严禁将任何 Token / API Key 硬编码提交到代码中**。
+## 运行和验证
 
-1. 打开你的 GitHub 仓库页面：**Settings → Secrets and variables → Actions → New repository secret**。
-2. 添加以下 **4 个 Secrets**：
-   * `PUSHPLUS_TOKEN`：你的 PushPlus 微信推送 Token
-   * `GEMINI_API_KEY`：你的 Google Gemini API Key（首选摘要引擎）
-   * `DEEPSEEK_API_KEY`：你的 DeepSeek API Key（备选降级引擎）
-   * `TIINGO_API_KEY`：你的 Tiingo 免费行情 API Key（用于 `QQQ & VOO` 回撤定投监控，注册网址 `https://www.tiingo.com`）
-3. 前往仓库 **Actions** 页面，确认开启 Workflows：
-   * **`daily-digest`**：北京时间周二～周六 09:30 发送聪明钱早报
-   * **`intraday-alert`**：美股盘中/盘后每 20 分钟扫高优异动
-   * **`dca-monitor`**：北京时间周二～周六 `08:30`（美股收盘后）与周一～周五 `15:35`（A股收盘后）自动检查 `QQQ / VOO / 中证A500 / 沪深300 / 创业板指 / 科创50` 回撤触发线；每周一 `15:35` 固定发送周度定投体温计
+```sh
+# 按当前来源读数生成预览，仅输出到终端
+python3 -m src.cn_main --mode daily --ignore-seen --dry-run --no-llm
+python3 -m src.main --mode daily --lookback-days 3 --ignore-seen --dry-run --no-llm
+python3 -m src.dca_monitor --mode weekly --dry-run
 
----
+# 查询状态和最近七天运行质量
+python3 -m src.delivery cn
+python3 -m src.health --days 7
 
-## 本地调试运行
-
-```bash
-# 仅跑通流程、不发微信且不污染 state（强制走本地模板）
-python3 src/main.py --mode daily --lookback-days 3 --dry-run --no-save-state --no-llm
-
-# 运行全量单元测试
-python3 -m unittest discover -s tests -v
+# 离线测试
+python3 -B -m unittest discover -s tests -q
 ```
+
+Actions 手动运行默认预览。定时任务沿用 A 股盘中与晚报、美股盘中与早报、指数收盘监控的五份时间表，详见 [.github/workflows](.github/workflows)。每个市场独立排队，采集任务先写事件和待发记录，成功推送这些状态到 Git 后才联系通知渠道。每次外发前和拿到回执后分别写回。跨市场同时运行可合并各自的文件，同市场发生远端竞争时任务中止并等待从最新状态重跑。
+
+## 渠道和归档设置
+
+在 GitHub Actions Secrets 或本机环境中配置所用密钥。PushPlus 用 `PUSHPLUS_TOKEN`，企业微信或飞书可用 `WECOM_WEBHOOK_URL`、`FEISHU_WEBHOOK_URL`，并兼容 `FAST_WEBHOOK_URL`。Bark 和 Telegram 可用于快讯。美股数据可配置 `SEC_USER_AGENT`、`FINNHUB_API_KEY`，收盘价使用 `TIINGO_API_KEY`。首屏重点选择可配置 `GEMINI_API_KEY`、`DEEPSEEK_API_KEY`。密钥只放在 Secrets 或被 Git 忽略的本机配置中。
+
+- A 股、美股的日报默认送已配置的 PushPlus 和群机器人。快讯另用已配置的 Bark、Telegram。指数监控默认送 PushPlus。试运行可以通过仓库变量 `AUTOPUSH_CN_CHANNELS`、`AUTOPUSH_US_CHANNELS`、`AUTOPUSH_DCA_CHANNELS` 指定该市场的渠道，例如 `wecom`；指定的每个渠道都记入待发表。
+- Bark 按市场分组。普通通知为默认，显式将 `BARK_TIME_SENSITIVE=1` 才启用时效性通知。快讯按标的和来源合并，默认间隔 15 分钟。可在相应市场 JSON 的 `fast_channel` 中设置 `group_minutes` 和 `quiet_hours`，如 `{"zone":"Asia/Shanghai","start":"23:00","end":"07:00"}`。静默期间的有效事件仍可入日报，次日恢复扫描时也可汇总尚未发布的快讯。
+- 分市场归档位于 `reports/<市场>/<日期>/`，历史快讯和日报分别保存。公开 GitHub 仓库默认用首屏摘要链接当批全文。自托管或私有仓库可用 `AUTOPUSH_REPORT_BASE_URL` 设置收件人可访问的 reports 根地址。没有全文地址时分片发送。设置 `AUTOPUSH_FORMAT=full` 可切回全文分片。
+- `accepted` 表示接口受理。PushPlus 返回的流水号随分片记录；配置有效的 `PUSHPLUS_ACCESS_KEY` 后可查询平台最终状态。超时或发送中断记为 `unknown`，待人工核对。渠道拒绝、未配置与可退避重试分别记录，工作流会反映异常。[PushPlus 结果查询](https://www.pushplus.plus/doc/guide/openApi.html)
+- 用 `python3 -m src.delivery cn` 核对批次。确认需要补送时，可用 `python3 -m src.delivery cn --send --batch '实际批次ID' --channel wecom --retry-failed`。该命令会真实发送，请在与调度共享最新状态的环境使用。对未知回执重试可能造成重复，已受理的分片会跳过。如果收件人或平台已核实结果，可以用同一命令的查询入口加上 `--batch 批次 --channel 渠道 --part 分片号 --resolve confirmed` 单独登记，无需再次发送。
+
+有关首次上线后的时延、覆盖和抽检，可查看[运行质量说明](docs/运行质量.md)。

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import datetime, timezone
 import io
 import sys
 import urllib.error
@@ -11,6 +12,7 @@ from typing import Any
 
 from src.analyzer import SmartSignal
 from src.http_utils import get_ssl_context
+from src.market_sessions import latest_close_day
 
 FRED_VIX_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
 CBOE_VIX_CSV_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
@@ -66,23 +68,23 @@ def parse_cboe_vix_csv(csv_text: str) -> list[tuple[str, float]]:
     return out
 
 
-def fetch_vix_series() -> tuple[list[tuple[str, float]], str]:
-    """Fetch VIX daily series from FRED (primary) or Cboe (fallback)."""
-    try:
-        rows = parse_fred_vix_csv(_fetch_text(FRED_VIX_CSV_URL))
-        if len(rows) >= 2:
-            return rows, "FRED"
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        print(f"[VIX] FRED fetch failed, trying Cboe fallback: {exc}", file=sys.stderr)
-
-    try:
-        rows = parse_cboe_vix_csv(_fetch_text(CBOE_VIX_CSV_URL))
-        if len(rows) >= 2:
-            return rows, "Cboe"
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        print(f"[VIX] Cboe fallback failed: {exc}", file=sys.stderr)
-
-    return [], ""
+def fetch_vix_series(expected_date: str = "") -> tuple[list[tuple[str, float]], str]:
+    """Prefer complete data for the latest close; retain older dates for context."""
+    best, source = [], ""
+    for url, parser, name in ((FRED_VIX_CSV_URL, parse_fred_vix_csv, "FRED"),
+                              (CBOE_VIX_CSV_URL, parse_cboe_vix_csv, "Cboe")):
+        try:
+            rows = parser(_fetch_text(url))
+            if expected_date:
+                rows = [r for r in rows if r[0] <= expected_date]
+            if len(rows) >= 2:
+                if not expected_date or rows[-1][0] == expected_date:
+                    return rows, name
+                if not best or rows[-1][0] > best[-1][0]:
+                    best, source = rows, name
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f"[VIX] {name} fetch failed: {type(exc).__name__}", file=sys.stderr)
+    return best, source
 
 
 def evaluate_vix_signals(
@@ -184,12 +186,18 @@ def evaluate_vix_signals(
 def collect_vix_signals(
     cfg: dict[str, Any],
     prev_state: dict[str, Any],
+    now: datetime | None = None,
 ) -> tuple[list[SmartSignal], dict[str, Any], dict[str, Any]]:
     """Fetch and evaluate VIX; returns (signals, snapshot, new_state)."""
     vix_cfg = cfg.get("vix_config", {})
     if not vix_cfg.get("enabled", True):
         return [], {}, dict(prev_state)
-    series, source_name = fetch_vix_series()
+    expected = latest_close_day("US", now or datetime.now(timezone.utc))
+    series, source_name = fetch_vix_series(expected)
     if not series:
         return [], {}, dict(prev_state)
-    return evaluate_vix_signals(series, vix_cfg, prev_state, source_name=source_name)
+    signals, snap, state = evaluate_vix_signals(series, vix_cfg, prev_state, source_name=source_name)
+    if snap and (snap["date"] != expected or snap["date"] < prev_state.get("last_date", "")):
+        snap["coverage"] = f"VIX 截至 {snap['date']}，应有收盘日 {expected}，保留历史读数并暂停新提醒"
+        return [], snap, dict(prev_state)
+    return signals, snap, state

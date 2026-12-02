@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from hashlib import sha256
+import json
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -30,7 +33,6 @@ HIGH_OPP_NOTICE_KWS: tuple[str, ...] = (
     "回购注销",
     "集中竞价交易方式回购",
     "业绩预增",
-    "业绩快报",
     "增持计划",
     "中标",
     "重大合同",
@@ -43,11 +45,15 @@ class CnEtfFlow:
     name: str
     role: str
     date: str
-    price: float
-    change_pct: float
-    delta_shares: float
-    est_flow_cny: float
-    turnover_cny: float
+    price: float | None
+    change_pct: float | None
+    delta_shares: float | None
+    est_flow_cny: float | None
+    turnover_cny: float | None
+    start_date: str = ""
+    end_date: str = ""
+    quote_at: str = ""
+    provider: str = ""
 
 
 @dataclass
@@ -62,6 +68,9 @@ class CnAnalysisBundle:
     etf_flows: list[CnEtfFlow] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
 
+    coverage: dict[str, str] = field(default_factory=dict)
+    market_news: list[SmartSignal] = field(default_factory=list)
+
     def to_generic_bundle(self) -> AnalysisBundle:
         return AnalysisBundle(
             generated_at=self.generated_at,
@@ -74,7 +83,9 @@ class CnAnalysisBundle:
         )
 
 
-def _fmt_cny(val: float) -> str:
+def _fmt_cny(val: float | None) -> str:
+    if val is None:
+        return "金额待核实"
     abs_v = abs(val)
     sign = "-" if val < 0 else ""
     if abs_v >= 1e8:
@@ -92,26 +103,42 @@ def diff_cn_etf_snapshots(
     flows: list[CnEtfFlow] = []
     for code, curr in curr_snap.items():
         prev = prev_snap.get(code, {})
+        provider = curr.get("provider", "东方财富")
+        if prev and prev.get("provider", "东方财富") != provider:
+            prev = prev.get("other_sources", {}).get(provider, {})
+        if curr.get("quote_date") and curr["quote_date"] == prev.get("quote_date"):
+            prev = prev.get("prior", {})
         sh_curr = float(curr.get("shares") or 0.0)
         sh_prev = float(prev.get("shares") or 0.0)
         price = float(curr.get("price") or 0.0)
-        delta_sh = (sh_curr - sh_prev) if (sh_prev > 0 and sh_curr > 0) else 0.0
-        est_flow = delta_sh * price
+        start = str(prev.get("baseline_date") or prev.get("quote_date") or "")
+        end = str(curr.get("quote_date") or "")
+        # f38 is a quote snapshot, with no separately verified fund disclosure date.
+        comparable = sh_prev > 0 and sh_curr > 0 and start and end and start < end
+        delta_sh = sh_curr - sh_prev if comparable else None
+        est_flow = delta_sh * price if delta_sh is not None and price > 0 else None
         flows.append(
             CnEtfFlow(
                 code=code,
                 name=str(curr.get("name") or code),
                 role=str(curr.get("role") or ""),
-                date=date_str,
-                price=price,
-                change_pct=float(curr.get("change_pct") or 0.0),
+                date=end,
+                start_date=start, end_date=end, quote_at=curr.get("quote_at", ""), provider=provider,
+                price=curr.get("price"),
+                change_pct=curr.get("change_pct"),
                 delta_shares=delta_sh,
                 est_flow_cny=est_flow,
-                turnover_cny=float(curr.get("turnover_cny") or 0.0),
+                turnover_cny=curr.get("turnover_cny"),
             )
         )
-    flows.sort(key=lambda x: abs(x.est_flow_cny) if x.est_flow_cny != 0 else x.turnover_cny, reverse=True)
+    flows.sort(key=lambda x: (x.est_flow_cny is not None, abs(x.est_flow_cny or 0)), reverse=True)
     return flows
+
+
+def _revision(key: str, row: dict[str, Any]) -> str:
+    # Keep the event's stable identity for delivery while revisiting revised facts.
+    raw = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    return f"revision:{key}:{sha256(raw).hexdigest()[:20]}"
 
 
 def run_cn_analysis(
@@ -148,44 +175,47 @@ def run_cn_analysis(
     new_seen = set(seen_events)
 
     # 1) Major company notices (runs in BOTH intraday & daily for fast alpha!)
-    notices = client.fetch_major_notices(page_size=60, pages=1 if mode == "intraday" else int(th.get("max_notice_pages", 2)))
+    prior_watermark = max((k.removeprefix("watermark:notice:") for k in seen_events if k.startswith("watermark:notice:")), default="")
+    if isinstance(client, CnMarketClient):
+        client.notice_watermark = prior_watermark
+        cursor = max((k for k in seen_events if k.startswith("notice_cursor:")), default="")
+        if cursor:
+            client.notice_state = json.loads(cursor.split(":", 2)[2])
+        for key in seen_events:
+            if key.startswith("watermark:feed:"):
+                _, _, source, day = key.split(":", 3)
+                client.source_dates[source] = max(day, client.source_dates.get(source, ""))
+    notices = client.fetch_major_notices(page_size=60, pages=max(2, int(th.get("max_notice_pages", 20))))
     for n in notices:
         ev_id = f"notice:{n['id']}"
-        if ev_id in new_seen:
+        rev = _revision(ev_id, n)
+        if rev in new_seen:
             continue
         code = n["code"]
         title = n["title"]
         is_watched = code in core_codes
         hit_risk = next((k for k in HIGH_RISK_NOTICE_KWS if k in title), None)
         hit_opp = next((k for k in HIGH_OPP_NOTICE_KWS if k in title), None)
-        if not is_watched and not hit_risk and not hit_opp:
+        progress = next((k for k in ("申请撤销", "申请解除", "撤销退市风险警示", "解除退市风险警示", "解除留置", "终止调查", "更正", "进展") if k in title), "")
+        if not (is_watched or hit_risk or hit_opp):
             continue
-
-        if hit_risk:
-            sig_type, action_lbl = "RISK", f"重大风险({hit_risk})"
+        if progress:
+            sig_type, action_lbl, score = "WATCHLIST_INFO", f"事项进展（{progress}）", 55
+        elif hit_risk:
+            sig_type, action_lbl = "RISK", f"风险公告（{hit_risk}）"
             score = 96 if (is_watched or hit_risk in ("立案调查", "立案告知书", "留置", "退市风险")) else 88
         elif hit_opp:
-            sig_type, action_lbl = "OPPORTUNITY", f"重大利好({hit_opp})"
+            sig_type, action_lbl = "OPPORTUNITY", f"公司事项（{hit_opp}）"
             score = 90 if is_watched else 82
         else:
-            sig_type, action_lbl = "WATCHLIST_INFO", "自选重要公告"
-            score = 72
+            sig_type, action_lbl, score = "WATCHLIST_INFO", "自选常规公告", 50
 
         sig = SmartSignal(
-            signal_type=sig_type,
-            source="CN_NOTICE",
-            ticker=code,
-            company=n["name"],
-            actor=f"公司公告 ({n['name']})",
-            actor_tier="cn_notice",
-            summary=f"发布公告：**{title}**",
-            event_date=n["notice_date"] or today_str,
-            filing_date=n["notice_date"] or today_str,
-            action_label=action_lbl,
-            source_label="A股上市公司公告",
-            is_watchlist=is_watched,
-            sec_url=n["url"],
-            score=score,
+            signal_type=sig_type, source="CN_NOTICE", ticker=code, company=n["name"],
+            actor=n["name"], actor_tier="cn_notice", summary=title,
+            filing_date=n["notice_date"], filing_at=n.get("published_at", ""),
+            action_label=action_lbl, source_label="上市公司公告",
+            is_watchlist=is_watched, sec_url=n["url"], score=score, source_id=ev_id,
         )
         if is_watched:
             bundle.watchlist_signals.append(sig)
@@ -193,7 +223,13 @@ def run_cn_analysis(
             bundle.risk_signals.append(sig)
         elif sig_type == "OPPORTUNITY":
             bundle.opportunity_signals.append(sig)
-        new_seen.add(ev_id)
+        elif not is_watched:
+            bundle.market_news.append(sig)
+        new_seen.update((ev_id, rev))
+
+    if isinstance(getattr(client, "next_notice_state", None), dict) and client.next_notice_state:
+        encoded = json.dumps(client.next_notice_state, ensure_ascii=False, separators=(",", ":"))
+        new_seen.add(f"notice_cursor:{time.time_ns()}:{encoded}")
 
     holder_rows: list[dict[str, Any]] = []
     lhb_rows: list[dict[str, Any]] = []
@@ -204,193 +240,132 @@ def run_cn_analysis(
     if mode == "daily":
         holder_rows = client.fetch_holder_changes(page_size=60)
         for h in holder_rows:
-            ev_id = f"holder:{h['code']}:{h['holder']}:{h['event_date']}:{int(h['shares'])}"
-            if ev_id in new_seen:
-                continue
             code = h["code"]
             is_watched = code in core_codes
             val = h["est_value_cny"]
-            is_inc = "增" in h["direction"]
-            is_dec = "减" in h["direction"]
-
-            if is_inc and (val >= min_inc or is_watched or h["change_ratio_pct"] >= 1.0):
-                sig = SmartSignal(
-                    signal_type="OPPORTUNITY",
-                    source="CN_HOLDER",
-                    ticker=code,
-                    company=h["name"],
-                    actor=h["holder"] or "重要股东",
-                    actor_tier="cn_holder_buy",
-                    summary=(
-                        f"二级市场增持 **`{h['shares']:,.0f}` 股**（估算 **{_fmt_cny(val)}**，"
-                        f"占总股本 `+{h['change_ratio_pct']:.2f}%`，增持后持股 `{h['after_ratio_pct']:.2f}%`）"
-                    ),
-                    event_date=h["event_date"],
-                    filing_date=h["notice_date"],
-                    action_label="股东增持",
-                    source_label="A股股东增减持",
-                    value_usd=val,
-                    delta_pct=h["change_ratio_pct"],
-                    is_watchlist=is_watched,
-                    sec_url=h["url"],
-                    score=90 if (is_watched or val >= 50_000_000) else 78,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
-                bundle.opportunity_signals.append(sig)
-                new_seen.add(ev_id)
-
-            elif is_dec and (val >= min_dec or h["change_ratio_pct"] >= 2.0 or (is_watched and val >= 10_000_000)):
-                sig = SmartSignal(
-                    signal_type="RISK",
-                    source="CN_HOLDER",
-                    ticker=code,
-                    company=h["name"],
-                    actor=h["holder"] or "重要股东",
-                    actor_tier="cn_holder_sell",
-                    summary=(
-                        f"减持 **`{h['shares']:,.0f}` 股**（估算套现 **{_fmt_cny(val)}**，"
-                        f"占总股本 `-{h['change_ratio_pct']:.2f}%`，剩余 `{h['after_ratio_pct']:.2f}%`）"
-                    ),
-                    event_date=h["event_date"],
-                    filing_date=h["notice_date"],
-                    action_label="股东大额减持",
-                    source_label="A股股东增减持",
-                    value_usd=val,
-                    delta_pct=-h["change_ratio_pct"],
-                    is_watchlist=is_watched,
-                    sec_url=h["url"],
-                    score=92 if (is_watched or h["change_ratio_pct"] >= 3.0) else 80,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
-                bundle.risk_signals.append(sig)
-                new_seen.add(ev_id)
+            ratio = h["change_ratio_pct"]
+            is_inc = h["direction"] == "增持"
+            if not is_inc and h["direction"] != "减持":
+                continue
+            if not (is_watched or (val is not None and val >= (min_inc if is_inc else min_dec))
+                    or (ratio is not None and ratio >= (1 if is_inc else 2))):
+                continue
+            ev_id = f"holder:{code}:{h['holder']}:{h['event_date']}:{h.get('market', '')}:{h['direction']}:{h.get('start_date', '')}"
+            rev = _revision(ev_id, h)
+            if rev in new_seen:
+                continue
+            direction = h["direction"]
+            facts = [f"{h.get('market') or ''}{direction} {h['shares']:,.0f} 股"]
+            facts.append("按披露均价估算 " + _fmt_cny(val) if val is not None else "未给出成交均价，金额待核实")
+            if ratio is not None:
+                facts.append(f"变动占总股本 {abs(ratio):.2f}%")
+            if h["after_ratio_pct"] is not None:
+                facts.append(f"变动后持股 {h['after_ratio_pct']:.2f}%")
+            sig = SmartSignal(
+                signal_type="OPPORTUNITY" if is_inc else "RISK", source="CN_HOLDER",
+                ticker=code, company=h["name"], actor=h["holder"] or "重要股东",
+                actor_tier="cn_holder_buy" if is_inc else "cn_holder_sell", summary="，".join(facts),
+                period_start=h.get("start_date", ""), event_date=h["event_date"], filing_date=h["notice_date"],
+                action_label="股东" + direction, source_label="股东增减持", value_usd=val or 0,
+                delta_pct=(1 if is_inc else -1) * abs(ratio or 0), is_watchlist=is_watched,
+                sec_url=h["url"], score=90 if is_watched else 80, source_id=ev_id,
+            )
+            if is_watched:
+                bundle.watchlist_signals.append(sig)
+            (bundle.opportunity_signals if is_inc else bundle.risk_signals).append(sig)
+            new_seen.update((ev_id, rev))
 
         lhb_rows = client.fetch_lhb_institution_stats(page_size=80)
         for row in lhb_rows:
-            ev_id = f"lhb:{row['code']}:{row['trade_date']}"
-            if ev_id in new_seen:
-                continue
             code = row["code"]
-            is_watched = code in core_codes
+            reason = row.get("reason", "")
+            ev_id = f"lhb:{code}:{row['trade_date']}:{reason}"
+            rev = _revision(ev_id, row)
+            if rev in new_seen:
+                continue
             net = row["net_buy_cny"]
-            if net >= min_lhb_buy and (row["buy_seats"] >= min_lhb_seats or is_watched):
-                sig = SmartSignal(
-                    signal_type="CONSENSUS" if row["buy_seats"] >= min_lhb_seats else "OPPORTUNITY",
-                    source="CN_LHB",
-                    ticker=code,
-                    company=row["name"],
-                    actor=f"{row['buy_seats']} 家机构专用席位买 / {row['sell_seats']} 家卖",
-                    actor_tier="cn_lhb_inst",
-                    summary=(
-                        f"龙虎榜机构净买入 **{_fmt_cny(net)}**（买 {_fmt_cny(row['buy_amt_cny'])} / 卖 {_fmt_cny(row['sell_amt_cny'])}，"
-                        f"当日涨跌 `{row['change_pct']:+.2f}%`）"
-                    ),
-                    event_date=row["trade_date"],
-                    filing_date=row["trade_date"],
-                    action_label="机构龙虎榜共振买入",
-                    source_label="A股龙虎榜机构席位",
-                    value_usd=net,
-                    is_watchlist=is_watched,
-                    sec_url=row["url"],
-                    score=94 if (row["buy_seats"] >= 3 or net >= 150_000_000) else 86,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
-                else:
-                    bundle.non_watchlist_consensus.append(sig)
-                bundle.opportunity_signals.append(sig)
-                new_seen.add(ev_id)
-
-            elif net <= -min_lhb_sell and (row["sell_seats"] >= min_lhb_seats or is_watched):
-                sig = SmartSignal(
-                    signal_type="RISK",
-                    source="CN_LHB",
-                    ticker=code,
-                    company=row["name"],
-                    actor=f"{row['sell_seats']} 家机构专用席位净卖出",
-                    actor_tier="cn_lhb_inst_sell",
-                    summary=(
-                        f"龙虎榜机构净卖出 **{_fmt_cny(abs(net))}**（买 {_fmt_cny(row['buy_amt_cny'])} / 卖 {_fmt_cny(row['sell_amt_cny'])}，"
-                        f"当日涨跌 `{row['change_pct']:+.2f}%`）"
-                    ),
-                    event_date=row["trade_date"],
-                    filing_date=row["trade_date"],
-                    action_label="机构龙虎榜集中撤退",
-                    source_label="A股龙虎榜机构席位",
-                    value_usd=abs(net),
-                    is_watchlist=is_watched,
-                    sec_url=row["url"],
-                    score=90 if (row["sell_seats"] >= 3 or abs(net) >= 150_000_000) else 82,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
-                bundle.risk_signals.append(sig)
-                new_seen.add(ev_id)
+            if net is None or net == 0:
+                continue
+            is_buy = net > 0
+            is_watched = code in core_codes
+            seats = row["buy_seats" if is_buy else "sell_seats"] or 0
+            if abs(net) < (min_lhb_buy if is_buy else min_lhb_sell) or (seats < min_lhb_seats and not is_watched):
+                continue
+            signal_type = ("CONSENSUS" if seats >= min_lhb_seats else "OPPORTUNITY") if is_buy else "RISK"
+            label = "机构席位净买入" if is_buy else "机构席位净卖出"
+            seat_text = "、".join(f"{direction}方 {int(n)} 个机构席位" for direction, n in
+                                 (("买", row["buy_seats"]), ("卖", row["sell_seats"])) if n is not None)
+            price_text = f"。上榜日涨跌 {row['change_pct']:+.2f}%" if row.get("change_pct") is not None else ""
+            sig = SmartSignal(
+                signal_type=signal_type, source="CN_LHB", ticker=code, company=row["name"],
+                actor=seat_text or "龙虎榜机构专用席位", actor_tier=("cn_lhb_period" if not reason or "连续" in reason or "累计" in reason else "cn_lhb_day"),
+                action_label=label, source_label="龙虎榜",
+                summary=(f"{label} {_fmt_cny(abs(net))}。买入 {_fmt_cny(row['buy_amt_cny'])}，"
+                         f"卖出 {_fmt_cny(row['sell_amt_cny'])}{price_text}。上榜原因：{reason or '未披露'}。"),
+                event_date=row["trade_date"], value_usd=abs(net), is_watchlist=is_watched, sec_url=row["url"],
+                score=94 if seats >= 3 or abs(net) >= 150_000_000 else (86 if is_buy else 82),
+                source_id=ev_id,
+            )
+            if is_watched:
+                bundle.watchlist_signals.append(sig)
+            elif signal_type == "CONSENSUS":
+                bundle.non_watchlist_consensus.append(sig)
+            (bundle.opportunity_signals if is_buy else bundle.risk_signals).append(sig)
+            new_seen.update((ev_id, rev))
 
         block_rows = client.fetch_block_trades(page_size=80)
         for b in block_rows:
-            ev_id = f"block:{b['code']}:{b['trade_date']}:{int(b['amount_cny'])}"
-            if ev_id in new_seen or b["amount_cny"] < min_block:
+            code, amount, prem = b["code"], b["amount_cny"], b["premium_pct"]
+            if amount is None or prem is None:
+                bundle.stats["block_unverified"] = bundle.stats.get("block_unverified", 0) + 1
                 continue
-            code = b["code"]
+            if amount < min_block:
+                continue
+            detail = b.get("daily_rank")
+            if detail is None:
+                detail = f"{amount}:{b['deal_price']}:{b['buyer']}:{b['seller']}"
+            ev_id = f"block:{code}:{b['trade_date']}:{detail}"
+            rev = _revision(ev_id, b)
+            if rev in new_seen:
+                continue
             is_watched = code in core_codes
-            prem = b["premium_pct"]
-            inst_buyer = "机构专用" in b["buyer"]
-
-            if prem <= -min_disc:
-                sig = SmartSignal(
-                    signal_type="RISK",
-                    source="CN_BLOCK",
-                    ticker=code,
-                    company=b["name"],
-                    actor=f"买方:{b['buyer'] or '未知'} / 卖方:{b['seller'] or '未知'}",
-                    actor_tier="cn_block_discount",
-                    summary=f"大宗交易大幅折价 **`{prem:+.2f}%`** 成交 **{_fmt_cny(b['amount_cny'])}**（成交价 `¥{b['deal_price']:.2f}`）",
-                    event_date=b["trade_date"],
-                    filing_date=b["trade_date"],
-                    action_label="大宗高折价出货",
-                    source_label="A股大宗交易",
-                    value_usd=b["amount_cny"],
-                    delta_pct=prem,
-                    is_watchlist=is_watched,
-                    sec_url=b["url"],
-                    score=86 if is_watched else 78,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
+            risk = prem <= -min_disc
+            if not risk and not (("机构专用" in b["buyer"] and prem >= -1.0) or is_watched):
+                continue
+            sig = SmartSignal(
+                signal_type="RISK" if risk else ("WATCHLIST_INFO" if is_watched else "OPPORTUNITY"),
+                source="CN_BLOCK", ticker=code, company=b["name"],
+                actor=f"买方：{b['buyer'] or '未披露'} ／ 卖方：{b['seller'] or '未披露'}",
+                actor_tier="cn_block_discount" if risk else "cn_block_inst_buy",
+                summary=f"成交金额 {_fmt_cny(amount)}，成交价 ¥{b['deal_price']:.2f}，折溢价 {prem:+.2f}%。",
+                event_date=b["trade_date"], action_label="大宗折价成交" if risk else "大宗成交",
+                source_label="大宗交易", value_usd=amount, delta_pct=prem, is_watchlist=is_watched,
+                sec_url=b["url"], score=86 if risk else 80, source_id=ev_id,
+            )
+            if is_watched:
+                bundle.watchlist_signals.append(sig)
+            if risk:
                 bundle.risk_signals.append(sig)
-                new_seen.add(ev_id)
-
-            elif inst_buyer and prem >= -1.0:
-                sig = SmartSignal(
-                    signal_type="OPPORTUNITY",
-                    source="CN_BLOCK",
-                    ticker=code,
-                    company=b["name"],
-                    actor="机构专用席位大宗接盘",
-                    actor_tier="cn_block_inst_buy",
-                    summary=f"机构专用席位以 **`{prem:+.2f}%`**（平/溢价）大宗接盘 **{_fmt_cny(b['amount_cny'])}**（成交价 `¥{b['deal_price']:.2f}`）",
-                    event_date=b["trade_date"],
-                    filing_date=b["trade_date"],
-                    action_label="机构大宗平溢价接盘",
-                    source_label="A股大宗交易",
-                    value_usd=b["amount_cny"],
-                    delta_pct=prem,
-                    is_watchlist=is_watched,
-                    sec_url=b["url"],
-                    score=88 if is_watched else 82,
-                )
-                if is_watched:
-                    bundle.watchlist_signals.append(sig)
+            elif not is_watched:
                 bundle.opportunity_signals.append(sig)
-                new_seen.add(ev_id)
+            new_seen.update((ev_id, rev))
 
         fetched_etfs = client.fetch_etf_snapshots(etf_cfgs)
         if fetched_etfs:
             bundle.etf_flows = diff_cn_etf_snapshots(prev_etf_snap, fetched_etfs, today_str)
-            curr_etf_snap = fetched_etfs
+            for code, snapshot in fetched_etfs.items():
+                old = prev_etf_snap.get(code, {})
+                old_source = old.get("provider", "东方财富")
+                provider = snapshot.get("provider", "东方财富")
+                by_source = dict(old.get("other_sources", {}))
+                if old and old_source != provider:
+                    by_source[old_source] = {k: v for k, v in old.items() if k != "other_sources"}
+                    old = by_source.pop(provider, {})
+                day = snapshot.get("quote_date", "")
+                if snapshot.get("shares") and day and day >= old.get("quote_date", ""):
+                    prior = old.get("prior", {}) if day == old.get("quote_date") else {
+                        k: v for k, v in old.items() if k not in ("prior", "other_sources")}
+                    curr_etf_snap[code] = dict(snapshot, prior=prior, other_sources=by_source)
 
     for lst in (
         bundle.watchlist_signals,
@@ -400,7 +375,11 @@ def run_cn_analysis(
     ):
         lst.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
 
+    if isinstance(client, CnMarketClient) and isinstance(getattr(client, "completed_dates", None), dict):
+        new_seen.update(f"watermark:feed:{source}:{day}" for source, day in client.completed_dates.items())
+    bundle.coverage = dict(getattr(client, "coverage", {}))
     bundle.stats = {
+        **bundle.stats,
         "notices_scanned": len(notices),
         "holder_rows": len(holder_rows),
         "lhb_rows": len(lhb_rows),

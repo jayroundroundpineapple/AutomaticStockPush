@@ -348,7 +348,7 @@ class PipelineTests(unittest.TestCase):
             ],
         )
         with patch("src.llm_summarizer._call_gemini", side_effect=RuntimeError("quota")), \
-             patch("src.llm_summarizer._call_deepseek", return_value="> 摘要引擎：`DeepSeek`\n\n测试摘要"):
+             patch("src.llm_summarizer._call_deepseek", return_value="[1]"):
             text, engine = summarize_with_fallback(bundle, gemini_key="g", deepseek_key="d")
             self.assertEqual(engine, "deepseek")
             self.assertIn("DeepSeek", text)
@@ -376,7 +376,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("2只ETF齐买", raw_ark_md)
         self.assertIn("3,000", raw_ark_md)
 
-        with patch("src.llm_summarizer._call_gemini", return_value="> 摘要引擎：`Gemini`\n\nARKK 买入 SPCX"):
+        with patch("src.llm_summarizer._call_gemini", return_value="[1]"):
             text, engine = summarize_with_fallback(ark_only, gemini_key="g", deepseek_key="d")
             self.assertEqual(engine, "gemini")
 
@@ -405,7 +405,7 @@ class PipelineTests(unittest.TestCase):
         ]), patch.object(client, "get_text", side_effect=[exit_13da, spec_13g]):
             bundle, _, _ = run_sec_analysis(client, cfg, set(), {}, [], [], days_back=2, mode="daily")
             self.assertEqual(len(bundle.risk_signals), 1)
-            self.assertEqual(bundle.risk_signals[0].action_label, "跌破5%撤退")
+            self.assertEqual(bundle.risk_signals[0].action_label, "持股披露低于5%")
             self.assertEqual(len(bundle.opportunity_signals), 1)
             self.assertGreaterEqual(bundle.opportunity_signals[0].score, 90)
 
@@ -518,7 +518,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(bundle.stats["vix_signals"], 1)
 
         fast_md = render_fast_alert_markdown(bundle, min_score=85)
-        self.assertIn("极速直发模板", fast_md)
+        self.assertIn("美股聪明钱极速快讯", fast_md)
         self.assertIn("NVDA", fast_md)
         self.assertIn("宏观恐慌温度计 (VIX)", render_fallback_markdown(bundle))
         self.assertTrue(send_bark("Test", fast_md, "https://example.com/bark", dry_run=True))
@@ -537,6 +537,7 @@ class PipelineTests(unittest.TestCase):
                                 "form": ["13F-HR", "13F-HR"],
                                 "filingDate": ["2026-11-17", "2026-08-15"],
                                 "accessionNumber": ["acc_q3", "acc_q2"],
+                                "reportDate": ["2026-09-30", "2026-06-30"],
                                 "primaryDocument": ["primary_doc.xml", "primary_doc.xml"],
                             }
                         }
@@ -549,7 +550,7 @@ class PipelineTests(unittest.TestCase):
             def get_text(self, url: str) -> str:
                 self.xml_calls += 1
                 sh = "150000" if "acc_q3" in url else "100000"
-                return f"<informationTable><infoTable><nameOfIssuer>NVIDIA CORP</nameOfIssuer><value>500000</value><shrsOrPrnAmt><sshPrnamt>{sh}</sshPrnamt></shrsOrPrnAmt></infoTable></informationTable>"
+                return f"<informationTable><infoTable><nameOfIssuer>NVIDIA CORP</nameOfIssuer><cusip>67066G104</cusip><titleOfClass>COM</titleOfClass><value>500000</value><shrsOrPrnAmt><sshPrnamtType>SH</sshPrnamtType><sshPrnamt>{sh}</sshPrnamt></shrsOrPrnAmt></infoTable></informationTable>"
 
         fc = Fake13FClient()
         cache: dict = {}
@@ -599,9 +600,9 @@ class PipelineTests(unittest.TestCase):
                 ]
 
             def fetch_etf_snapshots(self, etf_cfgs):
-                return {"510300": {"code": "510300", "name": "沪深300ETF", "role": "大盘蓝筹宽基", "price": 4.0, "change_pct": 1.2, "turnover_cny": 5e9, "shares": 1.05e10}}
+                return {"510300": {"code": "510300", "name": "沪深300ETF", "role": "大盘蓝筹宽基", "price": 4.0, "change_pct": 1.2, "turnover_cny": 5e9, "shares": 1.05e10, "quote_date": "2026-12-01"}}
 
-        prev_etf = {"510300": {"code": "510300", "shares": 1.0e10, "price": 3.95}}
+        prev_etf = {"510300": {"code": "510300", "shares": 1.0e10, "price": 3.95, "quote_date": "2026-11-30"}}
         bundle, seen, curr_etf = run_cn_analysis(FakeCnClient(), cn_cfg, set(), prev_etf, mode="daily")
         self.assertIn("notice:n1", seen)
         self.assertNotIn("notice:n3", seen)
@@ -609,7 +610,8 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(any(s.ticker == "600519" and s.source == "CN_HOLDER" for s in bundle.watchlist_signals))
         self.assertTrue(any(s.ticker == "002230" and s.source == "CN_LHB" for s in bundle.non_watchlist_consensus))
         self.assertTrue(any(s.ticker == "000999" and s.source == "CN_BLOCK" for s in bundle.risk_signals))
-        self.assertTrue(any(s.ticker == "300750" and s.source == "CN_BLOCK" for s in bundle.opportunity_signals))
+        self.assertTrue(any(s.ticker == "300750" and s.source == "CN_BLOCK" for s in bundle.watchlist_signals))
+        self.assertFalse(any(s.ticker == "300750" and s.source == "CN_BLOCK" for s in bundle.opportunity_signals))
         self.assertAlmostEqual(bundle.etf_flows[0].est_flow_cny, 2.0e9)
         self.assertIn("510300", curr_etf)
 

@@ -8,54 +8,57 @@ on:
     - cron: "35 7 * * 1-5"
   workflow_dispatch:
     inputs:
-      force_push:
-        description: "强制推送当前美股&A股回撤体温计到微信（手动测试建议选 true）"
+      preview:
+        description: "仅预览，保留生产状态并跳过投递"
         type: boolean
-        required: false
         default: true
+      mode:
+        description: "报告类型"
+        type: choice
+        options: [weekly, trigger]
+        default: weekly
 
 permissions:
   contents: write
 
 concurrency:
-  group: smart-money-state
+  group: autopush-dca-${{ github.ref }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
-  dca:
+  monitor:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 运行美股(QQQ/VOO) & A股(A500/沪深300/创业板/科创50)定投监控
+      - name: 采集、持久化待发记录及按分片投递
         env:
-          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_ACCESS_KEY: ${{ secrets.PUSHPLUS_ACCESS_KEY }}
+          FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
+          AUTOPUSH_DCA_CHANNELS: ${{ vars.AUTOPUSH_DCA_CHANNELS }}
+          AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}
+          AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ inputs.mode }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force_push }}" = "true" ]; then
-            python src/dca_monitor.py --mode weekly --force
-          elif [ "$(date -u +%u)" = "1" ]; then
-            python src/dca_monitor.py --mode weekly
-          else
-            python src/dca_monitor.py --mode trigger
-          fi
-
-      - name: 输出报告到 Actions Summary
-        if: always()
-        run: |
-          if [ -f reports/dca_latest.md ]; then
-            cat reports/dca_latest.md >> $GITHUB_STEP_SUMMARY
-          fi
-
-      - name: 提交价格缓存与水位状态
-        run: |
-          git config user.name "smart-money-bot"
-          git config user.email "smart-money-bot@users.noreply.github.com"
-          git add state/dca_prices.json state/dca_state.json reports/dca_latest.md || true
-          git diff --staged --quiet && echo "无状态变更" && exit 0
-          git commit -m "chore(dca): 更新美股&A股回撤监控状态 $(date -u +%F)"
-          git push
+          mode=trigger
+          if [[ "$SCHEDULE" == '35 7 * * 1-5' && "$(date -u +%u)" == '1' ]] || [[ "$MANUAL_MODE" == weekly ]]; then mode=weekly; fi
+          bash scripts/run-monitor.sh dca "$mode"
+      - name: 本市场投递回执
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
+        run: python -m src.delivery dca >> "$GITHUB_STEP_SUMMARY"

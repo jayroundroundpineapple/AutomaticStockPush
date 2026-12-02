@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -18,7 +19,8 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from src.http_utils import get_ssl_context  # noqa: E402
-from src.notifier import resolve_pushplus_token, send_pushplus  # noqa: E402
+from src.delivery import (DeliveryQueue, add_delivery_arguments, archive_report, atomic_write, exclusive, fingerprint, notification_body, preview_only, read_json)
+from src.market_sessions import latest_close_day
 
 DCA_CONFIG_PATH = os.path.join(ROOT_DIR, "config", "dca.json")
 LOCAL_CONFIG_PATH = os.path.join(ROOT_DIR, "config.local.json")
@@ -61,22 +63,17 @@ class EtfDcaMetrics:
     level_label: str
     triggered_new_level: bool
     trigger_reasons: list[str]
+    sample_count: int = 0
+    freshness: str = ""
+    weekly_changes: list[str] = field(default_factory=list)
 
 
 def _load_json(path: str, default: Any) -> Any:
-    if not os.path.exists(path):
-        return default
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:  # noqa: BLE001
-        return default
+    return read_json(path, default)
 
 
 def _save_json(path: str, data: Any) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    atomic_write(path, json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
 def fetch_tiingo_eod(ticker: str, start_date: str, token: str, timeout: int = 25) -> list[list[Any]]:
@@ -97,9 +94,7 @@ def fetch_tiingo_eod(ticker: str, start_date: str, token: str, timeout: int = 25
     for row in rows:
         dt = str(row.get("date") or "")[:10]
         adj = row.get("adjClose")
-        if adj is None:
-            adj = row.get("close")
-        if dt and adj is not None:
+        if dt and adj is not None and float(adj) > 0 and math.isfinite(float(adj)):
             out.append([dt, round(float(adj), 4)])
     return out
 
@@ -194,7 +189,7 @@ def evaluate_etf_dca(
         "3m": _window_drawdown(series, 63, "3个月"),
         "6m": _window_drawdown(series, 126, "半年"),
         "1y": _window_drawdown(series, 252, "1年"),
-        "ath": _window_drawdown(series, None, "历史/全库最高"),
+        "ath": _window_drawdown(series, None, "缓存覆盖期"),
     }
 
     ma120 = sum(closes[-120:]) / min(len(closes), 120)
@@ -233,7 +228,7 @@ def evaluate_etf_dca(
 
     if cur_level > last_alerted:
         triggered = True
-        reasons.append(f"首次下穿 Level {cur_level}（{level_label}，距{anchor_win.label}高点 -{anchor_dd_abs:.2f}%）")
+        reasons.append(f"回撤进入新档：第 {last_alerted} 档 → 第 {cur_level} 档，距{anchor_win.label}高点 -{anchor_dd_abs:.2f}%")
         new_alerted = cur_level
     elif anchor_dd_abs < reset_drawdown_pct:
         new_alerted = 0
@@ -245,7 +240,7 @@ def evaluate_etf_dca(
         reasons.append("收盘跌破 MA200 年线")
     elif ma200_cross == "CROSSED_ABOVE" and latest_date != last_date:
         triggered = True
-        reasons.append("收盘重新站回 MA200 年线")
+        reasons.append("收盘重新站上 MA200")
 
     new_state = {
         "alerted_level": new_alerted,
@@ -277,6 +272,7 @@ def evaluate_etf_dca(
         level_label=level_label,
         triggered_new_level=triggered,
         trigger_reasons=reasons,
+        sample_count=len(series),
     )
     return metrics, new_state
 
@@ -285,88 +281,71 @@ def _fmt_px(val: float, unit: str) -> str:
     return f"${val:,.2f}" if unit == "$" else f"{val:,.2f} {unit}"
 
 
-def _progress_bar(dd_pct: float, max_scale: float = 20.0, width: int = 10) -> str:
-    abs_dd = max(0.0, -dd_pct)
-    filled = min(width, int(round((abs_dd / max_scale) * width)))
-    return "█" * filled + "░" * (width - filled)
-
-
-def _rsi_tag(rsi: float) -> str:
-    if rsi < 30:
-        return f"`{rsi:.1f}`（极度超卖 🔥）"
-    if rsi < 40:
-        return f"`{rsi:.1f}`（偏冷买点 🟢）"
-    if rsi <= 65:
-        return f"`{rsi:.1f}`（中性正常）"
-    return f"`{rsi:.1f}`（偏热注意追高）"
-
-
 def _render_etf_block(m: EtfDcaMetrics) -> list[str]:
-    ath = m.windows["ath"]
-    w1m = m.windows["1m"]
-    w3m = m.windows["3m"]
-    w6m = m.windows["6m"]
-    w1y = m.windows["1y"]
-    anchor_win = m.windows.get(m.trigger_anchor, ath)
-    u = m.unit
-
-    badge = "🚨 **新触发**" if m.triggered_new_level else "📊 **当前状态**"
-    level_tag = f"Level {m.current_level}（{m.level_label}）" if m.current_level > 0 else "常态区（未触及回撤阈值）"
-    bar = _progress_bar(anchor_win.drawdown_pct)
-
-    lines = [
-        f"### {'📉' if m.current_level > 0 else '🛡️'} `{m.display_ticker}`（{m.name} · {m.role}）",
-        f"- {badge}：**{level_tag}** → 建议定投倍率：**`{m.multiplier}`**",
-    ]
-    if m.trigger_reasons:
-        lines.append(f"- 🔔 **触发原因**：{'；'.join(m.trigger_reasons)}")
-    lines.extend(
-        [
-            f"- 💵 **最新收盘**（`{m.latest_date}`）：**`{_fmt_px(m.latest_price, u)}`**（日涨跌 `{m.day_change_pct:+.2f}%`）",
-            f"- 🌡️ **触发基准（距{anchor_win.label}高点）**：`[{bar}]` **`{anchor_win.drawdown_pct:.2f}%`**（高点 `{_fmt_px(anchor_win.peak_price, u)}` @ `{anchor_win.peak_date}`）",
-            "- 🗓️ **多周期高点回撤对比**：",
-            f"  - 距 **1个月高点**：`{w1m.drawdown_pct:.2f}%`（`{_fmt_px(w1m.peak_price, u)}` @ `{w1m.peak_date}`）",
-            f"  - 距 **3个月高点**：`{w3m.drawdown_pct:.2f}%`（`{_fmt_px(w3m.peak_price, u)}` @ `{w3m.peak_date}`）",
-            f"  - 距 **半年高点**：`{w6m.drawdown_pct:.2f}%`（`{_fmt_px(w6m.peak_price, u)}` @ `{w6m.peak_date}`）",
-            f"  - 距 **1年高点**：`{w1y.drawdown_pct:.2f}%`（`{_fmt_px(w1y.peak_price, u)}` @ `{w1y.peak_date}`）",
-            f"  - 距 **历史高点**：`{ath.drawdown_pct:.2f}%`（`{_fmt_px(ath.peak_price, u)}` @ `{ath.peak_date}`）",
-            f"- 🧭 **均线与超卖**：距 `MA120` `{m.ma120_diff_pct:+.2f}%`（`{_fmt_px(m.ma120, u)}`）｜ 距 `MA200` `{m.ma200_diff_pct:+.2f}%`（`{_fmt_px(m.ma200, u)}`）｜ `RSI(14)` {_rsi_tag(m.rsi14)}",
-            "",
-        ]
+    widths = {"1m": 21, "3m": 63, "6m": 126, "1y": 252, "ath": 1}
+    horizons = " · ".join(
+        f"{w.label}高点 {w.drawdown_pct:.2f}%" if m.sample_count >= widths[key] else f"{w.label}样本不足"
+        for key, w in m.windows.items()
     )
+    averages = []
+    if m.sample_count >= 120:
+        averages.append(f"距 MA120 {m.ma120_diff_pct:+.2f}%")
+    if m.sample_count >= 200:
+        averages.append(f"距 MA200 {m.ma200_diff_pct:+.2f}%")
+    if m.sample_count >= 15:
+        averages.append(f"RSI(14) {m.rsi14:.1f}")
+    lines = [f"- **{m.display_ticker} · {m.name}**｜收盘日 {m.latest_date} · {_fmt_px(m.latest_price, m.unit)}（{m.day_change_pct:+.2f}%）",
+             f"  - {horizons}", "  - " + " · ".join(averages + [f"第 {m.current_level} 档，配置倍率 {m.multiplier}"])]
+    if m.freshness:
+        lines.append("  - " + m.freshness)
     return lines
 
 
+def dca_title(metrics: list[EtfDcaMetrics], mode: str) -> str:
+    if mode == "weekly":
+        return "指数监控｜每周汇总"
+    triggered = [m for m in metrics if m.triggered_new_level]
+    if not triggered:
+        return "指数监控｜本轮无新增触发"
+    first = triggered[0]
+    kinds = []
+    for reason in first.trigger_reasons:
+        if "回撤进入新档" in reason:
+            kinds.append("回撤进入新档")
+        elif "跌破 MA200" in reason:
+            kinds.append("跌破 MA200")
+        elif "重新站上 MA200" in reason:
+            kinds.append("重新站上 MA200")
+    tail = f"，另有 {len(triggered) - 1} 个标的触发" if len(triggered) > 1 else ""
+    return f"指数监控｜{first.display_ticker} · {'、'.join(kinds)}{tail}"
+
+
 def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger") -> str:
-    """Render mobile-friendly visual Markdown cards grouped by US and CN markets (zero tables)."""
-    now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M CST")
-    any_triggered = any(m.triggered_new_level for m in metrics_list)
-    if mode == "weekly" and not any_triggered:
-        header = "# 🌡️ 美股 & A股每周定投体温计"
-    else:
-        header = "# 🚨 美股 & A股指数回撤加仓提醒"
-
-    lines: list[str] = [
-        header,
-        f"> 更新时间：`{now_str}` ｜ 覆盖：QQQ / VOO / 中证A500 / 沪深300 / 创业板指 / 科创50",
-        "",
-    ]
-
-    us_list = [m for m in metrics_list if m.market == "US"]
-    cn_list = [m for m in metrics_list if m.market == "CN"]
-
-    if us_list:
-        lines.append("## 🇺🇸 美股核心指数（Tiingo 前复权口径）")
-        for m in us_list:
-            lines.extend(_render_etf_block(m))
-
-    if cn_list:
-        lines.append("## 🇨🇳 A股核心指数（腾讯日K线口径）")
-        for m in cn_list:
-            lines.extend(_render_etf_block(m))
-
-    lines.append("---")
-    lines.append("*防刷屏机制：同一档位触发后自动开启冷却锁，仅在跌破更深一档、或反弹至距高点 -2% 内复位后才再次弹窗。*")
+    now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M 北京时间")
+    lines = ["# " + dca_title(metrics_list, mode), "生成于 " + now_str, ""]
+    if mode == "weekly":
+        changes = [(m, text) for m in metrics_list for text in m.weekly_changes]
+        if not changes:
+            lines.append("最近七天暂无已记录的新档位或 MA200 穿越。")
+        else:
+            lines.append("## 最近七天的变化")
+            lines.extend(f"- {m.display_ticker} · {text}" for m, text in changes)
+        lines += ["", "## 收盘详情"]
+    for key, heading in (("US", "美股核心指数 · Tiingo 复权收盘"), ("CN", "A股核心指数 · 腾讯指数日线")):
+        chosen = [m for m in metrics_list if m.market == key and (mode == "weekly" or m.triggered_new_level)]
+        if chosen:
+            lines += ["", "### " + heading]
+        for m in chosen:
+            if mode == "weekly":
+                lines.extend(_render_etf_block(m))
+            else:
+                anchor = m.windows[m.trigger_anchor]
+                lines += [f"- **{m.display_ticker}** · 收盘日 {m.latest_date} · {_fmt_px(m.latest_price, m.unit)}",
+                          "  - " + "；".join(m.trigger_reasons),
+                          f"  - 距{anchor.label}高点 {anchor.drawdown_pct:.2f}% · 配置倍率 {m.multiplier}"]
+    stale = [m for m in metrics_list if m.freshness]
+    if stale and mode != "weekly":
+        lines.append("覆盖情况：" + "；".join(f"{m.display_ticker} {m.freshness}" for m in stale))
     return "\n".join(lines)
 
 
@@ -376,7 +355,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true", help="Send PushPlus even if no new level breached")
     ap.add_argument("--dry-run", action="store_true", help="Do not send PushPlus")
     ap.add_argument("--no-save-state", action="store_true", help="Do not update state/cache files")
+    add_delivery_arguments(ap)
     args = ap.parse_args(argv)
+    if preview_only(args):
+        return _run(args)
+    with exclusive(DCA_STATE_PATH):
+        return _run(args)
+
+
+def _run(args: argparse.Namespace) -> int:
+    now = datetime.now(CST)
+    preview = preview_only(args)
 
     tiingo_token = os.environ.get("TIINGO_API_KEY", "").strip()
     if not tiingo_token and os.path.exists(LOCAL_CONFIG_PATH):
@@ -391,11 +380,13 @@ def main(argv: list[str] | None = None) -> int:
     updated_cache = dict(prices_cache)
     updated_state = dict(dca_state)
 
+    missing: list[str] = []
     for etf_cfg in cfg.get("etfs", []):
         tk = etf_cfg["ticker"]
         src = str(etf_cfg.get("source") or "tiingo")
         existing = prices_cache.get(tk, [])
         series: list[list[Any]] = []
+        incoming: list[list[Any]] = []
 
         if src == "tencent":
             try:
@@ -416,13 +407,17 @@ def main(argv: list[str] | None = None) -> int:
                     incoming = fetch_tiingo_eod(tk, start_dt, tiingo_token)
                     series = merge_price_series(existing, incoming)
                 except Exception as exc:  # noqa: BLE001
-                    print(f"[DCA] Tiingo fetch failed for {tk}: {exc}", file=sys.stderr)
+                    print(f"[DCA] Tiingo fetch failed for {tk}: {type(exc).__name__}", file=sys.stderr)
                     series = existing
             else:
                 print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
                 series = existing
 
+        expected = latest_close_day(etf_cfg["market"], now)
+        # Today’s Tencent record before the close is a live quote; exclude it from both evaluation and cache.
+        series = [r for r in series if str(r[0]) <= expected and math.isfinite(float(r[1])) and float(r[1]) > 0]
         if len(series) < 2:
+            missing.append(etf_cfg.get("display_ticker", tk))
             continue
 
         updated_cache[tk] = series
@@ -432,38 +427,54 @@ def main(argv: list[str] | None = None) -> int:
             dca_state.get(tk, {}),
             reset_drawdown_pct=reset_pct,
         )
+        prior = dca_state.get(tk, {})
+        recent = (now.date() - timedelta(days=6)).isoformat()
+        history = [e for e in prior.get("events", []) if recent <= e.get("date", "")]
+        required = {"1y": 252, "6m": 126, "3m": 63, "1m": 21}.get(metrics.trigger_anchor, 2)
+        if len(series) < required:
+            metrics.freshness = f"收盘样本 {len(series)}/{required} 条，暂停触发"
+        elif expected != metrics.latest_date or not any(str(row[0]) == expected for row in incoming):
+            metrics.freshness = f"缓存截至 {metrics.latest_date}，未获取应有收盘 {expected}，暂停触发"
+        if metrics.freshness:
+            metrics.triggered_new_level = False
+            metrics.trigger_reasons = []
+        else:
+            if metrics.trigger_reasons:
+                history.append({"date": metrics.latest_date, "reasons": metrics.trigger_reasons})
+            new_st["events"] = history
+            updated_state[tk] = new_st
+        metrics.weekly_changes = [f"{e['date']} · {'；'.join(e['reasons'])}" for e in history]
         metrics_list.append(metrics)
-        updated_state[tk] = new_st
 
     if not metrics_list:
         print("[DCA] No ETF metrics evaluated (check TIINGO_API_KEY or network).", file=sys.stderr)
+        if not preview and not args.prepare_only:
+            DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH).drain()
         return 1
 
     should_push = args.force or args.mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
     md = render_dca_markdown(metrics_list, mode=args.mode)
 
-    os.makedirs(os.path.dirname(DCA_REPORT_PATH), exist_ok=True)
-    with open(DCA_REPORT_PATH, "w", encoding="utf-8") as f:
-        f.write(md + "\n")
-
-    if not args.no_save_state:
-        _save_json(PRICES_CACHE_PATH, updated_cache)
-        _save_json(DCA_STATE_PATH, updated_state)
-
-    if not should_push:
-        print("[DCA] No new drawdown threshold breached and not weekly mode; skipping PushPlus.")
+    if missing:
+        md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
+    if preview:
+        print(md)
         return 0
 
-    today_cn = datetime.now(CST).strftime("%m-%d")
-    triggered_names = [m.display_ticker for m in metrics_list if m.triggered_new_level]
-    if triggered_names:
-        title = f"🚨 {today_cn} {'/'.join(triggered_names)} 回撤加仓提醒"
-    else:
-        title = f"🌡️ {today_cn} 美股&A股每周定投体温计"
-
-    token = resolve_pushplus_token(LOCAL_CONFIG_PATH)
-    send_pushplus(title=title, markdown_content=md, token=token, dry_run=args.dry_run)
-    return 0
+    queue = DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH)
+    if should_push:
+        day = now.date().isoformat()
+        kind = args.mode
+        trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in metrics_list if m.triggered_new_level)
+        batch = f"dca:{kind}:{day}" if kind == "weekly" else "dca:" + fingerprint(day, trigger_key)
+        title = dca_title(metrics_list, kind)
+        report_dir = os.path.dirname(DCA_REPORT_PATH)
+        record = queue.enqueue(batch, title, notification_body(md, "dca", day, kind, batch), kind,
+                               metadata={"report": md})
+        archive_report(report_dir, "dca", day, kind, batch, record["metadata"]["report"])
+    _save_json(PRICES_CACHE_PATH, updated_cache)
+    _save_json(DCA_STATE_PATH, updated_state)
+    return 0 if args.prepare_only else queue.drain()
 
 
 if __name__ == "__main__":

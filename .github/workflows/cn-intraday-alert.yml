@@ -7,38 +7,48 @@ on:
     - cron: "10 7 * * 1-5"
     - cron: "*/30 10-13 * * 1-5"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "仅预览，保留生产状态并跳过投递"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: smart-money-state
+  group: autopush-cn-${{ github.ref }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
-  cn_intraday:
+  monitor:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 扫描 A 股实时重大公告并极速推送
+      - name: 采集、持久化待发记录及按分片投递
         env:
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_ACCESS_KEY: ${{ secrets.PUSHPLUS_ACCESS_KEY }}
           FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python src/cn_main.py --mode intraday
-
-      - name: 提交 A 股去重状态
+          BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
+          AUTOPUSH_CN_CHANNELS: ${{ vars.AUTOPUSH_CN_CHANNELS }}
+          AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}
+          AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
         run: |
-          git config user.name "smart-money-bot"
-          git config user.email "smart-money-bot@users.noreply.github.com"
-          git add state/cn_*.json reports/cn_latest.md || true
-          git diff --staged --quiet && echo "无新增A股公告" && exit 0
-          git commit -m "chore(cn-intraday): 更新A股已扫描公告状态 $(date -u +%FT%H:%MZ)"
-          git push
+          bash scripts/run-monitor.sh cn intraday
+      - name: 本市场投递回执
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
+        run: python -m src.delivery cn >> "$GITHUB_STEP_SUMMARY"

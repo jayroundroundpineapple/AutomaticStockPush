@@ -94,6 +94,7 @@ def parse_8k_atom_feed(atom_xml: str) -> list[dict[str, Any]]:
                 "company": company,
                 "items": items,
                 "filing_date": filing_date,
+                "updated": updated,
                 "sec_url": link,
             }
         )
@@ -147,10 +148,13 @@ def collect_8k_signals(
     seen_accessions: set[str],
     days_back: int = 2,
     mode: str = "daily",
+    coverage_notes: list[str] | None = None,
 ) -> tuple[list[SmartSignal], set[str]]:
     """Collect high-signal SEC Form 8-K events from Atom Feed (real-time) and watched CIK submissions."""
+    notes = coverage_notes if coverage_notes is not None else []
     f8k_cfg = cfg.get("form8k_config", {})
     if not f8k_cfg.get("enabled", True):
+        notes.append("SEC 8-K 来源已停用")
         return [], set()
 
     high_items = {str(x).strip() for x in f8k_cfg.get("high_signal_items", ITEM_DESCRIPTIONS.keys())}
@@ -163,8 +167,19 @@ def collect_8k_signals(
         for t in grp
     }
     watched_all = core_tickers | qqq_proxies | sector_tickers
+    watched_classes: dict[str, list[str]] = {}
+    try:
+        client.load_company_tickers()
+        for ticker in sorted(watched_all, key=lambda t: (t not in core_tickers, t)):
+            cik = client.cik_for_ticker(ticker)
+            if cik:
+                watched_classes.setdefault(cik, []).append(ticker)
+            else:
+                notes.append(f"SEC 8-K · {ticker} 缺发行人映射，定向采集不可用")
+    except Exception as exc:
+        notes.append(f"SEC 8-K 证券目录未取到（{type(exc).__name__}）")
+        return [], set()
 
-    client.load_company_tickers()
     signals: list[SmartSignal] = []
     newly_seen: set[str] = set()
 
@@ -173,12 +188,17 @@ def collect_8k_signals(
         count = int(f8k_cfg.get("atom_count", 40))
         try:
             atom_xml = client.get_text(ATOM_8K_URL.format(count=count))
-            for entry in parse_8k_atom_feed(atom_xml):
+            entries = parse_8k_atom_feed(atom_xml)
+            latest = max((e["filing_date"] for e in entries), default="")
+            status = "达到单页上限，可能有更早记录" if len(entries) >= count else "本次返回记录已扫描"
+            notes.append(f"SEC 8-K Atom · {len(entries)} 条 · 最近更新日期 {latest or '无记录'} · {status}")
+            for entry in entries:
                 adsh = entry["adsh"]
                 if not adsh or adsh in seen_accessions or adsh in newly_seen:
                     continue
                 cik = entry["cik"]
-                tk = client.ticker_for_cik(cik) if cik else None
+                classes = watched_classes.get(cik, [])
+                tk = classes[0] if classes else (client.ticker_for_cik(cik) if cik else None)
                 if not tk:
                     continue
                 is_core = tk in core_tickers
@@ -198,19 +218,22 @@ def collect_8k_signals(
                     high_signal_items=high_items,
                 )
                 if sig:
+                    sig.source_id = adsh
+                    sig.filing_at = entry["updated"]
+                    sig.filing_time_kind = "feed_update"
+                    if len(classes) > 1:
+                        sig.summary += f" ｜ 关联自选股类 {' / '.join(classes)}"
                     signals.append(sig)
                     newly_seen.add(adsh)
         except Exception as exc:  # noqa: BLE001
-            print(f"[SEC-8K] Atom feed error: {exc}", file=sys.stderr)
+            notes.append(f"SEC 8-K Atom 请求或解析失败（{type(exc).__name__}）")
+            print(notes[-1], file=sys.stderr)
 
     # 2) Targeted submissions scan for core + QQQ proxy CIKs (guarantees zero misses in daily mode)
     if mode == "daily":
         cutoff_date = (datetime.now(timezone.utc).date() - timedelta(days=max(1, days_back))).isoformat()
-        target_tickers = sorted(core_tickers | qqq_proxies)
-        for tk in target_tickers:
-            cik = client.cik_for_ticker(tk)
-            if not cik:
-                continue
+        for cik, classes in watched_classes.items():
+            tk = classes[0]
             try:
                 sub = client.get_submissions(cik)
                 company = str(sub.get("name") or tk)
@@ -229,7 +252,7 @@ def collect_8k_signals(
                     if adsh_s in seen_accessions or adsh_s in newly_seen:
                         continue
                     raw_items = items_col[idx] if idx < len(items_col) else []
-                    item_list = [str(x).strip() for x in raw_items] if isinstance(raw_items, list) else []
+                    item_list = [str(x).strip() for x in raw_items] if isinstance(raw_items, list) else re.findall(r"\d+\.\d+", str(raw_items))
                     url = client.build_human_index_url(cik, adsh_s)
                     sig = _build_8k_signal(
                         ticker=tk,
@@ -242,9 +265,15 @@ def collect_8k_signals(
                         high_signal_items=high_items,
                     )
                     if sig:
+                        sig.source_id = adsh_s
+                        accepted = recent.get("acceptanceDateTime") or []
+                        sig.filing_at = str(accepted[idx] or "") if idx < len(accepted) else ""
+                        if len(classes) > 1:
+                            sig.summary += f" ｜ 关联自选股类 {' / '.join(classes)}"
                         signals.append(sig)
                         newly_seen.add(adsh_s)
             except Exception as exc:  # noqa: BLE001
-                print(f"[SEC-8K] Submissions error for {tk}: {exc}", file=sys.stderr)
+                notes.append(f"SEC 8-K 自选 {tk} 请求或解析失败（{type(exc).__name__}）")
+                print(notes[-1], file=sys.stderr)
 
     return signals, newly_seen
