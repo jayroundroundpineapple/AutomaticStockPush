@@ -49,7 +49,13 @@ def _case(rows: list[SmartSignal]) -> Case:
                 buyer, seller = (party.strip() for party in match.groups())
         buyer, seller = buyer or "未披露", seller or "未披露"
         amount_txt = f"{len(rows)} 笔合计 {_fmt_cny(amount)}" if len(rows) > 1 else _fmt_cny(amount)
-        tag = "机构席位间换手" if buyer == seller == "机构专用" else "大宗换手"
+        is_inst_takeover = s.actor_tier == "cn_block_inst_buy" and buyer == "机构专用" and seller != "机构专用"
+        if s.actor_tier == "cn_block_discount":
+            tag = "折价出货避雷"
+        elif is_inst_takeover:
+            tag = "偏多接盘"
+        else:
+            tag = "中性换手"
         if buyer == seller == "机构专用":
             # A seat label can appear on both sides without identifying either client.
             action = f"买方和卖方都登记为机构专用席位，{amount_txt}。"
@@ -63,6 +69,8 @@ def _case(rows: list[SmartSignal]) -> Case:
         if s.actor_tier == "cn_block_discount":
             action += f"折价 {abs(s.delta_pct):.2f}%。" if len(rows) == 1 else "这些交易均大幅折价。"
             allowed, reason = NEG, "卖方接受了低于收盘价的价格；这组协议交易给出短期压力线索，席位的交易动机仍未知。"
+        elif is_inst_takeover:
+            allowed, reason = POS, "机构专用席位按平/溢价承接非机构筹码，给出偏积极的承接线索，仍需结合后续走势核对。"
         else:
             allowed = NEUTRAL
             reason = ("交易两边都是机构，合计金额衡量的是换手规模，仅凭这几笔看不出机构整体在加仓还是减仓。"

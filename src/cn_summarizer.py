@@ -124,6 +124,9 @@ def _daily_evidence(bundle, watch, market):
     invalid = bundle.stats.get("block_unverified", 0)
     if invalid:
         lines.append(f"- 有 {invalid} 条大宗交易金额或折溢价待核实，未参与阈值筛选。")
+    filtered_cross = bundle.stats.get("block_inst_cross_filtered", 0)
+    if filtered_cross:
+        lines.append(f"- 已自动过滤 {filtered_cross} 笔机构对机构平价对倒大宗交易（中性换手噪音）。")
     remaining = [s for s in market if id(s) not in top]
     if remaining:
         lines += ["", f"## 其余市场记录（{len(remaining)} 项）"]

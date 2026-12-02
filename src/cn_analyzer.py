@@ -158,6 +158,48 @@ def _institutional_seat(name: str) -> bool | None:
     return ("机构专用" in name) if name and name not in {"-", "未披露", "未知"} else None
 
 
+def _classify_block_trade(
+    buyer: str,
+    seller: str,
+    prem: float,
+    min_disc: float,
+) -> tuple[str, str, str, str, str]:
+    """Classify a block trade into (signal_type, actor_tier, action_label, tag, one_liner)."""
+    buyer_inst = bool(_institutional_seat(buyer))
+    seller_inst = bool(_institutional_seat(seller))
+    if prem <= -min_disc:
+        return (
+            "RISK",
+            "cn_block_discount",
+            "大宗交易【折价出货避雷】",
+            "折价出货避雷",
+            "卖方接受大幅折价变现，短期需警惕接盘方在二级市场形成抛压。",
+        )
+    if buyer_inst and not seller_inst and prem >= -1.0:
+        return (
+            "OPPORTUNITY",
+            "cn_block_inst_buy",
+            "大宗交易【偏多接盘】",
+            "偏多接盘",
+            "机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
+        )
+    if buyer_inst and seller_inst:
+        return (
+            "WATCHLIST_INFO",
+            "cn_block_neutral",
+            "大宗交易【中性换手】",
+            "中性换手",
+            "买卖双方均为机构专用席位，属机构间筹码换手，不代表单边看多或砸盘。",
+        )
+    return (
+        "WATCHLIST_INFO",
+        "cn_block_neutral",
+        "大宗交易【中性换手】",
+        "中性换手",
+        "席位间正常协议换手且折溢价温和，单凭此笔难以判断明确单边方向。",
+    )
+
+
 def _lhb_period(reason: str) -> str:
     if any(term in reason for term in ("连续", "累计", "三个交易日", "五个交易日")):
         return "multi_day"
@@ -344,6 +386,8 @@ def run_cn_analysis(
             (bundle.opportunity_signals if is_buy else bundle.risk_signals).append(sig)
             new_seen.update((ev_id, rev))
 
+        filter_flat_cross = bool(th.get("filter_inst_flat_cross", False))
+        flat_cross_band = float(th.get("inst_flat_cross_max_abs_pct", 0.5))
         block_rows = client.fetch_block_trades(page_size=80)
         for b in block_rows:
             code, amount, prem = b["code"], b["amount_cny"], b["premium_pct"]
@@ -351,6 +395,11 @@ def run_cn_analysis(
                 bundle.stats["block_unverified"] = bundle.stats.get("block_unverified", 0) + 1
                 continue
             if amount < min_block:
+                continue
+            buyer_inst = _institutional_seat(b["buyer"])
+            seller_inst = _institutional_seat(b["seller"])
+            if filter_flat_cross and buyer_inst and seller_inst and abs(prem) <= flat_cross_band:
+                bundle.stats["block_inst_cross_filtered"] = bundle.stats.get("block_inst_cross_filtered", 0) + 1
                 continue
             detail = b.get("daily_rank")
             if detail is None:
@@ -360,21 +409,25 @@ def run_cn_analysis(
             if rev in new_seen:
                 continue
             is_watched = code in core_codes
-            risk = prem <= -min_disc
-            if not risk and not (("机构专用" in b["buyer"] and prem >= -1.0) or is_watched):
+            sig_type, tier, action_lbl, block_tag, one_liner = _classify_block_trade(
+                b["buyer"], b["seller"], prem, min_disc
+            )
+            risk = sig_type == "RISK"
+            if not risk and sig_type != "OPPORTUNITY" and not is_watched:
                 continue
             sig = SmartSignal(
-                signal_type="RISK" if risk else ("WATCHLIST_INFO" if is_watched else "OPPORTUNITY"),
+                signal_type=sig_type,
                 source="CN_BLOCK", ticker=code, company=b["name"],
                 actor=f"买方：{b['buyer'] or '未披露'} ／ 卖方：{b['seller'] or '未披露'}",
-                actor_tier="cn_block_discount" if risk else "cn_block_inst_buy",
-                summary=f"成交金额 {_fmt_cny(amount)}，成交价 ¥{b['deal_price']:.2f}，折溢价 {prem:+.2f}%。",
-                event_date=b["trade_date"], action_label="大宗折价成交" if risk else "大宗成交",
+                actor_tier=tier,
+                summary=f"成交金额 {_fmt_cny(amount)}，成交价 ¥{b['deal_price']:.2f}，折溢价 {prem:+.2f}%。解读：{one_liner}",
+                event_date=b["trade_date"], action_label=action_lbl,
                 source_label="大宗交易", value_usd=amount, delta_pct=prem, is_watchlist=is_watched,
-                sec_url=b["url"], score=86 if risk else 80, source_id=ev_id,
+                sec_url=b["url"], score=86 if risk else (82 if sig_type == "OPPORTUNITY" else 76), source_id=ev_id,
                 evidence={"buyer": b["buyer"], "seller": b["seller"],
-                          "buyer_is_institution": _institutional_seat(b["buyer"]),
-                          "seller_is_institution": _institutional_seat(b["seller"]),
+                          "buyer_is_institution": buyer_inst,
+                          "seller_is_institution": seller_inst,
+                          "block_tag": block_tag, "one_liner": one_liner,
                           "amount_cny": amount, "deal_price": b["deal_price"],
                           "close_price": b.get("close_price"), "premium_pct": prem},
             )
@@ -382,7 +435,7 @@ def run_cn_analysis(
                 bundle.watchlist_signals.append(sig)
             if risk:
                 bundle.risk_signals.append(sig)
-            elif not is_watched:
+            elif sig_type == "OPPORTUNITY" and not is_watched:
                 bundle.opportunity_signals.append(sig)
             new_seen.update((ev_id, rev))
 

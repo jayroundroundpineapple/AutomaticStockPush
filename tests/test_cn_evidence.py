@@ -53,3 +53,39 @@ class CnEvidenceTest(TestCase):
         s = SmartSignal(signal_type="WATCHLIST_INFO", source="CN_BLOCK", ticker="300750", company="示例",
                         actor="机构专用", actor_tier="cn_block_inst_buy", summary="大宗成交")
         self.assertEqual(s.evidence, {})
+
+    def test_block_trade_direction_labels_and_flat_cross_filter(self):
+        client = Mock(spec=CnMarketClient)
+        client.coverage = {}
+        client.fetch_major_notices.return_value = []
+        client.fetch_holder_changes.return_value = []
+        client.fetch_lhb_institution_stats.return_value = []
+        client.fetch_etf_snapshots.return_value = {}
+        client.fetch_block_trades.return_value = [
+            {"code": "300750", "name": "宁德时代", "trade_date": "2026-12-01", "deal_price": 220.0,
+             "close_price": 220.0, "premium_pct": 0.0, "amount_cny": 352000000, "buyer": "机构专用",
+             "seller": "机构专用", "daily_rank": 1, "url": ""},
+            {"code": "688256", "name": "寒武纪", "trade_date": "2026-11-30", "deal_price": 1127.98,
+             "close_price": 1145.0, "premium_pct": -1.49, "amount_cny": 166000000,
+             "buyer": "瑞银证券上海花园石桥路", "seller": "机构专用", "daily_rank": 2, "url": ""},
+            {"code": "300308", "name": "中际旭创", "trade_date": "2026-12-01", "deal_price": 150.0,
+             "close_price": 150.0, "premium_pct": 0.0, "amount_cny": 90000000,
+             "buyer": "机构专用", "seller": "普通证券营业部", "daily_rank": 3, "url": ""},
+            {"code": "000999", "name": "测试折价", "trade_date": "2026-12-01", "deal_price": 40.0,
+             "close_price": 45.0, "premium_pct": -11.11, "amount_cny": 60000000,
+             "buyer": "普通证券营业部", "seller": "大股东席位", "daily_rank": 4, "url": ""},
+        ]
+        cfg = {
+            "watchlist": {"core_stocks": [{"code": "300750"}, {"code": "688256"}, {"code": "300308"}]},
+            "thresholds": {"filter_inst_flat_cross": True, "inst_flat_cross_max_abs_pct": 0.5, "min_block_discount_pct": 8.0},
+        }
+        bundle, _, _ = run_cn_analysis(client, cfg, set(), {})
+        self.assertEqual(bundle.stats["block_inst_cross_filtered"], 1)
+        by_code = {s.ticker: s for s in bundle.watchlist_signals + bundle.risk_signals}
+        self.assertNotIn("300750", by_code)
+        self.assertEqual(by_code["688256"].action_label, "大宗交易【中性换手】")
+        self.assertIn("解读：", by_code["688256"].summary)
+        self.assertEqual(by_code["300308"].action_label, "大宗交易【偏多接盘】")
+        self.assertEqual(by_code["300308"].signal_type, "OPPORTUNITY")
+        self.assertEqual(by_code["000999"].action_label, "大宗交易【折价出货避雷】")
+        self.assertEqual(by_code["000999"].signal_type, "RISK")

@@ -34,6 +34,8 @@
     "min_lhb_inst_seats": 2,
     "min_block_trade_cny": 30000000,
     "min_block_discount_pct": 8.0,
+    "filter_inst_flat_cross": true,
+    "inst_flat_cross_max_abs_pct": 0.5,
     "max_notice_pages": 40,
     "max_telegraph_items": 40
   },
