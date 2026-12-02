@@ -468,6 +468,42 @@
       "supersedes": 0
     }
   ],
+  "36fdd7ad786aba1d9a33641c": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T12:05:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b2a0a246caa1ce421761b8be",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Inversiones ASPI S.A., Holcim Ltd",
+        "actor_tier": "activist_13d",
+        "company": "CEMENTOS PACASMAYO SAA",
+        "delta_pct": 94.83,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1221029/000110465926133530/0001104659-26-133530-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-133530",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **94.83%**（`401,944,200` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby further amended by adding the following language at the end of the current Item 4 disclosure:\nOn Novemb...",
+        "ticker": "CPAC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "374af87ec76054ac98e50024": [
     {
       "daily": "us:daily:2026-12-02",
@@ -648,6 +684,42 @@
       "supersedes": 0
     }
   ],
+  "5a45a9cbc6aab5663701398b": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T12:05:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "47799751e368a6bcbdaeb59f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Daniel G. Cohen",
+        "actor_tier": "activist_13d",
+        "company": "Cohen & Co Inc.",
+        "delta_pct": 61.7,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1270436/000110465926133529/0001104659-26-133529-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-133529",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **61.70%**（`4,314,757` 股） ｜ 声明意图: Item 4 of this Schedule 13D is hereby supplemented by the information set forth in Item 3 above, which information is incorporated by refere...",
+        "ticker": "COHN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5f94a0ed2faac98c45659644": [
     {
       "daily": "us:daily:2026-12-02",
@@ -715,6 +787,78 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **5.70%**（`1,884,190` 股）",
         "ticker": "ZD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6e9ee9d12c751d6d4cd002ba": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T12:05:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6692ed4445d81eef18fcb5cf",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Forsakringsaktiebolaget Avanza Pension",
+        "actor_tier": "holder_13g",
+        "company": "SMX (Security Matters) PLC",
+        "delta_pct": 6.31,
+        "event_date": "2026-11-12",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1940674/000110465926133534/0001104659-26-133534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001104659-26-133534",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **6.31%**（`56,667` 股）",
+        "ticker": "SMX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "708023752c29d15107360029": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T12:05:39+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3c59b0003c2e6942c464c8db",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Prospero Holding Ltd",
+        "actor_tier": "activist_13d",
+        "company": "Lion Group Holding Ltd",
+        "delta_pct": 0.0,
+        "event_date": "2026-11-27",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1806524/000216348826000003/0002163488-26-000003-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0002163488-26-000003",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **0.10%**（`5,850,000` 股） ｜ 声明意图: The securities reported herein were acquired and are held by Prospero Holding Limited (the Reporting Person), a special purpose vehicle, thr...",
+        "ticker": "LGHL",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1616,6 +1760,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **14.50%**（`15,652,196` 股）",
         "ticker": "IMSR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f85bf77085a0cd61e045847e": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T12:05:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "783b4d0ef795320a04379a74",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "EVOLUTION SPONSOR HOLDINGS LLC II, M EVO GAC Holdings Pte. Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "M Evo Global Acquisition Corp II",
+        "delta_pct": 25.0,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2087361/000121390026125668/0001213900-26-125668-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-125668",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **25.00%**（`10,000,000` 股） ｜ 声明意图: Founder Shares. In connection with the organization of the Issuer, on August 22, 2025, the Sponsor paid $25,000, or approximately $0.003 per...",
+        "ticker": "MEVO",
         "value_usd": 0.0
       },
       "supersedes": 0
