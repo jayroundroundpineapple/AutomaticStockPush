@@ -1,0 +1,740 @@
+"""Dual-backend SaaS subscription store: local SQLite + cloud Supabase PostgREST (pure stdlib)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import secrets
+import sqlite3
+from typing import Any
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from src.http_utils import get_ssl_context
+from src.saas.crypto import decrypt_secret, encrypt_secret, resolve_secret_key
+
+SUPPORTED_CHANNELS: frozenset[str] = frozenset({"feishu", "wecom", "bark", "pushplus"})
+SUPPORTED_MARKETS: frozenset[str] = frozenset({"us", "cn"})
+
+PLAN_LIMITS: dict[str, dict[str, Any]] = {
+    "basic_9_9": {
+        "label": "9.9元标准版",
+        "max_watchlist": 0,
+        "max_urgent": 0,
+        "us_full_access": False,
+    },
+    "pro_19_9": {
+        "label": "19.9元美股+自选定制版",
+        "max_watchlist": 10,
+        "max_urgent": 3,
+        "us_full_access": True,
+    },
+}
+
+_SQLITE_DDL = """
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    sub_code           TEXT UNIQUE NOT NULL,
+    plan               TEXT NOT NULL CHECK (plan IN ('basic_9_9', 'pro_19_9')),
+    expires_at         TEXT NOT NULL,
+    channel_type       TEXT NOT NULL DEFAULT '',
+    channel_target_enc TEXT NOT NULL DEFAULT '',
+    status             TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'expired')),
+    created_at         TEXT NOT NULL,
+    updated_at         TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS user_watchlists (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    market     TEXT NOT NULL CHECK (market IN ('us', 'cn')),
+    symbol     TEXT NOT NULL,
+    name       TEXT NOT NULL DEFAULT '',
+    urgent     INTEGER NOT NULL DEFAULT 0 CHECK (urgent IN (0, 1)),
+    spotlight  INTEGER NOT NULL DEFAULT 0 CHECK (spotlight IN (0, 1)),
+    created_at TEXT NOT NULL,
+    UNIQUE (user_id, market, symbol)
+);
+CREATE TABLE IF NOT EXISTS redeem_codes (
+    code       TEXT PRIMARY KEY,
+    plan       TEXT NOT NULL CHECK (plan IN ('basic_9_9', 'pro_19_9')),
+    days       INTEGER NOT NULL CHECK (days > 0),
+    used_by    INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    used_at    TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS delivery_logs (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    batch_id   TEXT NOT NULL,
+    market     TEXT NOT NULL CHECK (market IN ('us', 'cn', 'dca')),
+    part_hash  TEXT NOT NULL,
+    status     TEXT NOT NULL CHECK (status IN ('sending', 'accepted', 'failed', 'retry')),
+    code       TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE (user_id, batch_id, market, part_hash)
+);
+CREATE TABLE IF NOT EXISTS heartbeats (
+    runner_role TEXT NOT NULL,
+    market      TEXT NOT NULL,
+    batch_id    TEXT NOT NULL DEFAULT '',
+    status      TEXT NOT NULL DEFAULT 'ok',
+    updated_at  TEXT NOT NULL,
+    PRIMARY KEY (runner_role, market)
+);
+CREATE INDEX IF NOT EXISTS idx_users_status_expires ON users (status, expires_at);
+CREATE INDEX IF NOT EXISTS idx_watchlists_user ON user_watchlists (user_id);
+CREATE INDEX IF NOT EXISTS idx_delivery_batch ON delivery_logs (batch_id, market);
+"""
+
+
+def _utc_now(now: datetime | None = None) -> datetime:
+    if now is None:
+        return datetime.now(timezone.utc)
+    return now.astimezone(timezone.utc) if now.tzinfo else now.replace(tzinfo=timezone.utc)
+
+
+def _iso(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _parse_iso(val: str) -> datetime:
+    dt = datetime.fromisoformat(val)
+    return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _norm_symbol(market: str, symbol: str) -> str:
+    s = str(symbol or "").strip().upper()
+    if market == "us":
+        return s.replace(".", "-")
+    return s
+
+
+def _make_token(prefix: str, groups: int = 2) -> str:
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    parts = ["".join(secrets.choice(alphabet) for _ in range(4)) for _ in range(groups)]
+    return f"{prefix}-" + "-".join(parts)
+
+
+@dataclass
+class Subscriber:
+    id: int
+    sub_code: str
+    plan: str
+    expires_at: str
+    channel_type: str
+    channel_target: str
+    status: str
+    watchlists: list[dict[str, Any]]
+
+    def is_active(self, now: datetime | None = None) -> bool:
+        return self.status == "active" and _parse_iso(self.expires_at) > _utc_now(now)
+
+    def days_remaining(self, now: datetime | None = None) -> int:
+        delta = _parse_iso(self.expires_at) - _utc_now(now)
+        return max(0, int(delta.total_seconds() // 86400))
+
+
+def _validate_watchlist_quota(plan: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Enforce combined US+CN watchlist quota (e.g. pro_19_9: max 10 total, max 3 urgent)."""
+    if plan not in PLAN_LIMITS:
+        raise ValueError(f"不支持的套餐类型: {plan}")
+    limits = PLAN_LIMITS[plan]
+    max_total = int(limits["max_watchlist"])
+    max_urgent = int(limits["max_urgent"])
+
+    cleaned: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    urgent_count = 0
+
+    for raw in items:
+        market = str(raw.get("market") or "").strip().lower()
+        if market not in SUPPORTED_MARKETS:
+            raise ValueError(f"无效市场类型: {market}（仅支持 us / cn）")
+        symbol = _norm_symbol(market, str(raw.get("symbol") or ""))
+        if not symbol:
+            raise ValueError("股票代码不能为空")
+        key = (market, symbol)
+        if key in seen:
+            continue
+        seen.add(key)
+        urgent = 1 if raw.get("urgent") else 0
+        spotlight = 1 if (market == "us" and raw.get("spotlight")) else 0
+        urgent_count += urgent
+        cleaned.append(
+            {
+                "market": market,
+                "symbol": symbol,
+                "name": str(raw.get("name") or symbol).strip(),
+                "urgent": urgent,
+                "spotlight": spotlight,
+            }
+        )
+
+    if len(cleaned) > max_total:
+        raise ValueError(f"{limits['label']}最多收藏 {max_total} 只股票（美股+A股合计），当前提交 {len(cleaned)} 只")
+    if urgent_count > max_urgent:
+        raise ValueError(f"{limits['label']}最多开启 {max_urgent} 只盘中实时提醒，当前勾选 {urgent_count} 只")
+    return cleaned
+
+
+def _validate_channel(channel_type: str, channel_target: str) -> tuple[str, str]:
+    ctype = str(channel_type or "").strip().lower()
+    target = str(channel_target or "").strip()
+    if ctype not in SUPPORTED_CHANNELS:
+        raise ValueError(f"不支持的推送通道: {ctype}（可选: {', '.join(sorted(SUPPORTED_CHANNELS))}）")
+    if not target:
+        raise ValueError("推送地址或 Token 不能为空")
+    if ctype in {"feishu", "wecom", "bark"} and not target.startswith(("https://", "http://")):
+        raise ValueError(f"{ctype} 通道需要填写完整的 http(s):// 地址")
+    return ctype, target
+
+
+def _extend_expiry(current_expires: str | None, days: int, now: datetime) -> str:
+    base = now
+    if current_expires:
+        prev = _parse_iso(current_expires)
+        if prev > base:
+            base = prev
+    return _iso(base + timedelta(days=days))
+
+
+class SqliteSaasStore:
+    """SQLite-backed SaaS store with WAL mode, strict quotas, encrypted credentials, and atomic delivery locks."""
+
+    def __init__(self, db_path: str | Path, secret_key: str | None = None) -> None:
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.secret_key = resolve_secret_key(secret_key)
+        self._init_schema()
+
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path, timeout=15.0)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.execute("PRAGMA journal_mode = WAL;")
+        return conn
+
+    def _init_schema(self) -> None:
+        with self._connect() as conn:
+            conn.executescript(_SQLITE_DDL)
+
+    def _hydrate_user(self, conn: sqlite3.Connection, row: sqlite3.Row) -> Subscriber:
+        wrows = conn.execute(
+            "SELECT market, symbol, name, urgent, spotlight FROM user_watchlists WHERE user_id = ? ORDER BY market, symbol",
+            (row["id"],),
+        ).fetchall()
+        raw_enc = row["channel_target_enc"] or ""
+        target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
+        return Subscriber(
+            id=int(row["id"]),
+            sub_code=str(row["sub_code"]),
+            plan=str(row["plan"]),
+            expires_at=str(row["expires_at"]),
+            channel_type=str(row["channel_type"] or ""),
+            channel_target=target,
+            status=str(row["status"]),
+            watchlists=[dict(w) for w in wrows],
+        )
+
+    def generate_codes(self, plan: str, days: int, count: int = 1, now: datetime | None = None) -> list[str]:
+        if plan not in PLAN_LIMITS:
+            raise ValueError(f"不支持的套餐类型: {plan}")
+        if days <= 0 or count <= 0:
+            raise ValueError("days 和 count 必须大于 0")
+        prefix = "PRO" if plan == "pro_19_9" else "STD"
+        ts = _iso(_utc_now(now))
+        created: list[str] = []
+        with self._connect() as conn:
+            while len(created) < count:
+                code = _make_token(f"{prefix}{days}D", groups=2)
+                try:
+                    conn.execute(
+                        "INSERT INTO redeem_codes (code, plan, days, created_at) VALUES (?, ?, ?, ?)",
+                        (code, plan, days, ts),
+                    )
+                    created.append(code)
+                except sqlite3.IntegrityError:
+                    continue
+        return created
+
+    def redeem_code(self, code: str, sub_code: str | None = None, now: datetime | None = None) -> Subscriber:
+        clean_code = str(code or "").strip().upper()
+        if not clean_code:
+            raise ValueError("卡密不能为空")
+        cur_dt = _utc_now(now)
+        ts = _iso(cur_dt)
+
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            crow = conn.execute("SELECT * FROM redeem_codes WHERE code = ?", (clean_code,)).fetchone()
+            if not crow:
+                raise ValueError("卡密不存在")
+            if crow["used_by"] is not None:
+                raise ValueError("该卡密已被兑换使用")
+
+            plan = str(crow["plan"])
+            days = int(crow["days"])
+
+            if sub_code and sub_code.strip():
+                urow = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+                if not urow:
+                    raise ValueError("指定的订阅码不存在")
+                new_exp = _extend_expiry(str(urow["expires_at"]), days, cur_dt)
+                # Upgrade plan if redeeming pro on a basic account; otherwise keep higher or redeemed plan
+                final_plan = "pro_19_9" if (plan == "pro_19_9" or urow["plan"] == "pro_19_9") else plan
+                conn.execute(
+                    "UPDATE users SET plan = ?, expires_at = ?, status = 'active', updated_at = ? WHERE id = ?",
+                    (final_plan, new_exp, ts, urow["id"]),
+                )
+                user_id = int(urow["id"])
+            else:
+                new_exp = _extend_expiry(None, days, cur_dt)
+                while True:
+                    new_sub = _make_token("AP", groups=2)
+                    try:
+                        cur = conn.execute(
+                            "INSERT INTO users (sub_code, plan, expires_at, status, created_at, updated_at) VALUES (?, ?, ?, 'active', ?, ?)",
+                            (new_sub, plan, new_exp, ts, ts),
+                        )
+                        user_id = int(cur.lastrowid)
+                        break
+                    except sqlite3.IntegrityError:
+                        continue
+
+            conn.execute(
+                "UPDATE redeem_codes SET used_by = ?, used_at = ? WHERE code = ?",
+                (user_id, ts, clean_code),
+            )
+            urow = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+            return self._hydrate_user(conn, urow)
+
+    def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (str(sub_code or "").strip().upper(),)).fetchone()
+            return self._hydrate_user(conn, row) if row else None
+
+    def bind_channel(self, sub_code: str, channel_type: str, channel_target: str, now: datetime | None = None) -> Subscriber:
+        ctype, target = _validate_channel(channel_type, channel_target)
+        enc = encrypt_secret(target, self.secret_key)
+        ts = _iso(_utc_now(now))
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            conn.execute(
+                "UPDATE users SET channel_type = ?, channel_target_enc = ?, updated_at = ? WHERE id = ?",
+                (ctype, enc, ts, row["id"]),
+            )
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
+        ts = _iso(_utc_now(now))
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            cleaned = _validate_watchlist_quota(str(row["plan"]), items)
+            conn.execute("DELETE FROM user_watchlists WHERE user_id = ?", (row["id"],))
+            for it in cleaned:
+                conn.execute(
+                    "INSERT INTO user_watchlists (user_id, market, symbol, name, urgent, spotlight, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (row["id"], it["market"], it["symbol"], it["name"], it["urgent"], it["spotlight"], ts),
+                )
+            conn.execute("UPDATE users SET updated_at = ? WHERE id = ?", (ts, row["id"]))
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def list_active_users(self, now: datetime | None = None) -> list[Subscriber]:
+        now_iso = _iso(_utc_now(now))
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM users WHERE status = 'active' AND expires_at > ? ORDER BY id",
+                (now_iso,),
+            ).fetchall()
+            return [self._hydrate_user(conn, r) for r in rows]
+
+    def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
+        m = market.strip().lower()
+        now_iso = _iso(_utc_now(now))
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT DISTINCT w.symbol
+                FROM user_watchlists w
+                JOIN users u ON u.id = w.user_id
+                WHERE w.market = ? AND u.status = 'active' AND u.expires_at > ?
+                """,
+                (m, now_iso),
+            ).fetchall()
+            return {str(r["symbol"]) for r in rows}
+
+    def claim_delivery_lock(
+        self,
+        user_id: int,
+        batch_id: str,
+        market: str,
+        part_hash: str,
+        now: datetime | None = None,
+    ) -> bool:
+        """Atomically claim send rights via UNIQUE(user_id, batch_id, market, part_hash). Returns True if acquired."""
+        ts = _iso(_utc_now(now))
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT OR IGNORE INTO delivery_logs (user_id, batch_id, market, part_hash, status, code, created_at, updated_at)
+                VALUES (?, ?, ?, ?, 'sending', '', ?, ?)
+                """,
+                (user_id, batch_id, market, part_hash, ts, ts),
+            )
+            return cur.rowcount == 1
+
+    def update_delivery_status(
+        self,
+        user_id: int,
+        batch_id: str,
+        market: str,
+        part_hash: str,
+        status: str,
+        code: str = "",
+        now: datetime | None = None,
+    ) -> None:
+        ts = _iso(_utc_now(now))
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE delivery_logs
+                SET status = ?, code = ?, updated_at = ?
+                WHERE user_id = ? AND batch_id = ? AND market = ? AND part_hash = ?
+                """,
+                (status, code, ts, user_id, batch_id, market, part_hash),
+            )
+
+    def record_heartbeat(
+        self,
+        runner_role: str,
+        market: str,
+        batch_id: str,
+        status: str = "ok",
+        now: datetime | None = None,
+    ) -> None:
+        ts = _iso(_utc_now(now))
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO heartbeats (runner_role, market, batch_id, status, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(runner_role, market) DO UPDATE SET
+                    batch_id = excluded.batch_id,
+                    status = excluded.status,
+                    updated_at = excluded.updated_at
+                """,
+                (runner_role, market, batch_id, status, ts),
+            )
+
+    def get_heartbeat(self, runner_role: str, market: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM heartbeats WHERE runner_role = ? AND market = ?",
+                (runner_role, market),
+            ).fetchone()
+            return dict(row) if row else None
+
+    def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
+        now_iso = _iso(_utc_now(now))
+        with self._connect() as conn:
+            total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            active_basic = conn.execute(
+                "SELECT COUNT(*) FROM users WHERE status='active' AND plan='basic_9_9' AND expires_at > ?",
+                (now_iso,),
+            ).fetchone()[0]
+            active_pro = conn.execute(
+                "SELECT COUNT(*) FROM users WHERE status='active' AND plan='pro_19_9' AND expires_at > ?",
+                (now_iso,),
+            ).fetchone()[0]
+            unused_codes = conn.execute("SELECT COUNT(*) FROM redeem_codes WHERE used_by IS NULL").fetchone()[0]
+            top_syms = conn.execute(
+                """
+                SELECT w.market, w.symbol, COUNT(*) AS cnt
+                FROM user_watchlists w
+                JOIN users u ON u.id = w.user_id
+                WHERE u.status='active' AND u.expires_at > ?
+                GROUP BY w.market, w.symbol
+                ORDER BY cnt DESC, w.symbol ASC
+                LIMIT 10
+                """,
+                (now_iso,),
+            ).fetchall()
+            return {
+                "total_users": int(total_users),
+                "active_basic_9_9": int(active_basic),
+                "active_pro_19_9": int(active_pro),
+                "unused_redeem_codes": int(unused_codes),
+                "top_watched": [dict(r) for r in top_syms],
+            }
+
+
+class SupabaseSaasStore:
+    """Zero-dependency Supabase PostgREST client implementing the exact same SaaS store interface."""
+
+    def __init__(
+        self,
+        supabase_url: str,
+        service_key: str,
+        secret_key: str | None = None,
+        timeout: int = 15,
+    ) -> None:
+        self.base_url = supabase_url.rstrip("/") + "/rest/v1"
+        self.service_key = service_key.strip()
+        if not self.base_url.startswith("https://") or not self.service_key:
+            raise ValueError("需要有效的 SUPABASE_URL 和 SUPABASE_SERVICE_KEY")
+        self.secret_key = resolve_secret_key(secret_key)
+        self.timeout = timeout
+
+    def _request(
+        self,
+        method: str,
+        table: str,
+        query: dict[str, str] | None = None,
+        payload: Any = None,
+        prefer: str = "return=representation",
+    ) -> Any:
+        url = f"{self.base_url}/{table}"
+        if query:
+            url += "?" + urllib.parse.urlencode(query)
+        headers = {
+            "apikey": self.service_key,
+            "Authorization": f"Bearer {self.service_key}",
+            "Accept": "application/json",
+            "Prefer": prefer,
+        }
+        data = None
+        if payload is not None:
+            headers["Content-Type"] = "application/json"
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout, context=get_ssl_context()) as resp:
+                raw = resp.read().decode("utf-8", errors="replace").strip()
+            return json.loads(raw) if raw else []
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            raise RuntimeError(f"Supabase {method} {table} failed ({exc.code}): {detail}") from exc
+
+    def _hydrate(self, row: dict[str, Any]) -> Subscriber:
+        wrows = self._request(
+            "GET",
+            "user_watchlists",
+            query={"user_id": f"eq.{row['id']}", "select": "market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
+        )
+        raw_enc = row.get("channel_target_enc") or ""
+        target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
+        return Subscriber(
+            id=int(row["id"]),
+            sub_code=str(row["sub_code"]),
+            plan=str(row["plan"]),
+            expires_at=str(row["expires_at"]),
+            channel_type=str(row.get("channel_type") or ""),
+            channel_target=target,
+            status=str(row["status"]),
+            watchlists=list(wrows),
+        )
+
+    def generate_codes(self, plan: str, days: int, count: int = 1, now: datetime | None = None) -> list[str]:
+        if plan not in PLAN_LIMITS:
+            raise ValueError(f"不支持的套餐类型: {plan}")
+        if days <= 0 or count <= 0:
+            raise ValueError("days 和 count 必须大于 0")
+        prefix = "PRO" if plan == "pro_19_9" else "STD"
+        ts = _iso(_utc_now(now))
+        rows = [{"code": _make_token(f"{prefix}{days}D", 2), "plan": plan, "days": days, "created_at": ts} for _ in range(count)]
+        inserted = self._request("POST", "redeem_codes", payload=rows)
+        return [str(r["code"]) for r in inserted]
+
+    def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
+        rows = self._request("GET", "users", query={"sub_code": f"eq.{sub_code.strip().upper()}", "limit": "1"})
+        return self._hydrate(rows[0]) if rows else None
+
+    def redeem_code(self, code: str, sub_code: str | None = None, now: datetime | None = None) -> Subscriber:
+        clean_code = str(code or "").strip().upper()
+        cur_dt = _utc_now(now)
+        ts = _iso(cur_dt)
+        crows = self._request("GET", "redeem_codes", query={"code": f"eq.{clean_code}", "limit": "1"})
+        if not crows:
+            raise ValueError("卡密不存在")
+        crow = crows[0]
+        if crow.get("used_by") is not None:
+            raise ValueError("该卡密已被兑换使用")
+
+        plan, days = str(crow["plan"]), int(crow["days"])
+        if sub_code and sub_code.strip():
+            existing = self.get_user_by_sub_code(sub_code)
+            if not existing:
+                raise ValueError("指定的订阅码不存在")
+            new_exp = _extend_expiry(existing.expires_at, days, cur_dt)
+            final_plan = "pro_19_9" if (plan == "pro_19_9" or existing.plan == "pro_19_9") else plan
+            updated = self._request(
+                "PATCH",
+                "users",
+                query={"id": f"eq.{existing.id}"},
+                payload={"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts},
+            )
+            user_row = updated[0]
+        else:
+            new_exp = _extend_expiry(None, days, cur_dt)
+            created = self._request(
+                "POST",
+                "users",
+                payload={
+                    "sub_code": _make_token("AP", 2),
+                    "plan": plan,
+                    "expires_at": new_exp,
+                    "status": "active",
+                    "created_at": ts,
+                    "updated_at": ts,
+                },
+            )
+            user_row = created[0]
+
+        # Conditional PATCH prevents concurrent double-redemption
+        claimed = self._request(
+            "PATCH",
+            "redeem_codes",
+            query={"code": f"eq.{clean_code}", "used_by": "is.null"},
+            payload={"used_by": user_row["id"], "used_at": ts},
+        )
+        if not claimed:
+            raise ValueError("该卡密已被兑换使用")
+        return self._hydrate(user_row)
+
+    def bind_channel(self, sub_code: str, channel_type: str, channel_target: str, now: datetime | None = None) -> Subscriber:
+        ctype, target = _validate_channel(channel_type, channel_target)
+        enc = encrypt_secret(target, self.secret_key)
+        ts = _iso(_utc_now(now))
+        rows = self._request(
+            "PATCH",
+            "users",
+            query={"sub_code": f"eq.{sub_code.strip().upper()}"},
+            payload={"channel_type": ctype, "channel_target_enc": enc, "updated_at": ts},
+        )
+        if not rows:
+            raise ValueError("订阅码不存在")
+        return self._hydrate(rows[0])
+
+    def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
+        user = self.get_user_by_sub_code(sub_code)
+        if not user:
+            raise ValueError("订阅码不存在")
+        cleaned = _validate_watchlist_quota(user.plan, items)
+        ts = _iso(_utc_now(now))
+        self._request("DELETE", "user_watchlists", query={"user_id": f"eq.{user.id}"}, prefer="return=minimal")
+        if cleaned:
+            payload = [{"user_id": user.id, **it, "created_at": ts} for it in cleaned]
+            self._request("POST", "user_watchlists", payload=payload, prefer="return=minimal")
+        rows = self._request("PATCH", "users", query={"id": f"eq.{user.id}"}, payload={"updated_at": ts})
+        return self._hydrate(rows[0])
+
+    def list_active_users(self, now: datetime | None = None) -> list[Subscriber]:
+        now_iso = _iso(_utc_now(now))
+        rows = self._request("GET", "users", query={"status": "eq.active", "expires_at": f"gt.{now_iso}", "order": "id.asc"})
+        return [self._hydrate(r) for r in rows]
+
+    def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
+        m = market.strip().lower()
+        return {w["symbol"] for u in self.list_active_users(now) for w in u.watchlists if w["market"] == m}
+
+    def claim_delivery_lock(
+        self,
+        user_id: int,
+        batch_id: str,
+        market: str,
+        part_hash: str,
+        now: datetime | None = None,
+    ) -> bool:
+        """Atomic lock via PostgREST Prefer: resolution=ignore-duplicates,return=representation."""
+        ts = _iso(_utc_now(now))
+        rows = self._request(
+            "POST",
+            "delivery_logs",
+            query={"on_conflict": "user_id,batch_id,market,part_hash"},
+            payload={
+                "user_id": user_id,
+                "batch_id": batch_id,
+                "market": market,
+                "part_hash": part_hash,
+                "status": "sending",
+                "code": "",
+                "created_at": ts,
+                "updated_at": ts,
+            },
+            prefer="resolution=ignore-duplicates,return=representation",
+        )
+        return len(rows) == 1
+
+    def update_delivery_status(
+        self,
+        user_id: int,
+        batch_id: str,
+        market: str,
+        part_hash: str,
+        status: str,
+        code: str = "",
+        now: datetime | None = None,
+    ) -> None:
+        ts = _iso(_utc_now(now))
+        self._request(
+            "PATCH",
+            "delivery_logs",
+            query={
+                "user_id": f"eq.{user_id}",
+                "batch_id": f"eq.{batch_id}",
+                "market": f"eq.{market}",
+                "part_hash": f"eq.{part_hash}",
+            },
+            payload={"status": status, "code": code, "updated_at": ts},
+            prefer="return=minimal",
+        )
+
+    def record_heartbeat(
+        self,
+        runner_role: str,
+        market: str,
+        batch_id: str,
+        status: str = "ok",
+        now: datetime | None = None,
+    ) -> None:
+        ts = _iso(_utc_now(now))
+        self._request(
+            "POST",
+            "heartbeats",
+            query={"on_conflict": "runner_role,market"},
+            payload={"runner_role": runner_role, "market": market, "batch_id": batch_id, "status": status, "updated_at": ts},
+            prefer="resolution=merge-duplicates,return=minimal",
+        )
+
+    def get_heartbeat(self, runner_role: str, market: str) -> dict[str, Any] | None:
+        rows = self._request(
+            "GET",
+            "heartbeats",
+            query={"runner_role": f"eq.{runner_role}", "market": f"eq.{market}", "limit": "1"},
+        )
+        return rows[0] if rows else None
+
+
+def open_saas_store(
+    db_path: str | Path | None = None,
+    secret_key: str | None = None,
+) -> SqliteSaasStore | SupabaseSaasStore:
+    """Auto-select Supabase when SUPABASE_URL + SUPABASE_SERVICE_KEY are set; otherwise local SQLite."""
+    supa_url = os.getenv("SUPABASE_URL", "").strip()
+    supa_key = os.getenv("SUPABASE_SERVICE_KEY", "").strip()
+    if supa_url and supa_key:
+        return SupabaseSaasStore(supa_url, supa_key, secret_key=secret_key)
+    default_path = Path(__file__).resolve().parents[2] / "state" / "saas_local.db"
+    return SqliteSaasStore(db_path or default_path, secret_key=secret_key)
