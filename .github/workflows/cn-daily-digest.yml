@@ -1,15 +1,13 @@
 name: cn-daily-digest
 
 on:
-  schedule:
-    # 北京时间周一至周五 17:30（A股盘后龙虎榜、大宗交易与第一波晚间公告落地）
-    - cron: "30 9 * * 1-5"
   workflow_dispatch:
     inputs:
-      preview:
-        description: "仅预览，保留生产状态并跳过投递"
-        type: boolean
-        default: true
+      stage:
+        description: "准备 AI 微信稿，或发送已核对的同一批次"
+        type: choice
+        options: [prepare, send]
+        default: prepare
 
 permissions:
   contents: write
@@ -32,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: 采集、持久化待发记录及按分片投递
         env:
-          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+          STAGE: ${{ inputs.stage }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           PUSHPLUS_ACCESS_KEY: ${{ secrets.PUSHPLUS_ACCESS_KEY }}
           FAST_WEBHOOK_URL: ${{ secrets.FAST_WEBHOOK_URL }}
@@ -44,11 +42,28 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
-          AUTOPUSH_CN_CHANNELS: ${{ vars.AUTOPUSH_CN_CHANNELS }}
-          AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}
+          AUTOPUSH_CN_CHANNELS: pushplus
+          AUTOPUSH_FORMAT: compact
           AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
         run: |
-          bash scripts/run-monitor.sh cn daily
-      - name: 本市场投递回执
-        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
+          if [[ "$STAGE" == prepare ]]; then
+            python -m src.cn_main --mode daily --prepare-only --require-ai
+            bash scripts/checkpoint.sh cn
+          else
+            batch=$(python - <<'RECORD'
+          import json
+          from pathlib import Path
+          paths = list(Path('state/outbox/cn').glob('*.json'))
+          if len(paths) != 1:
+              raise SystemExit('需要唯一待复核批次')
+          r = json.loads(paths[0].read_text())
+          if r['metadata'].get('summary_engine') not in ('gemini', 'deepseek') or len(r['parts']) != 1 or r['parts'][0]['channel'] != 'pushplus':
+              raise SystemExit('需要单条带真实模型解读的微信消息')
+          print(r['batch'])
+          RECORD
+            )
+            python -m src.delivery cn --send --git-checkpoint --batch "$batch" --channel pushplus
+          fi
+      - name: 本次回执
+        if: always()
         run: python -m src.delivery cn >> "$GITHUB_STEP_SUMMARY"
