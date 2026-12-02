@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
@@ -213,16 +215,34 @@ class SqliteSaasStore:
         self.secret_key = resolve_secret_key(secret_key)
         self._init_schema()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path, timeout=15.0)
+    @contextmanager
+    def _session(self, immediate: bool = False) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self.db_path, timeout=15.0, isolation_level=None)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys = ON;")
-        conn.execute("PRAGMA journal_mode = WAL;")
-        return conn
+        try:
+            conn.execute("PRAGMA foreign_keys = ON;")
+            conn.execute("PRAGMA busy_timeout = 15000;")
+            conn.execute("BEGIN IMMEDIATE" if immediate else "BEGIN")
+            yield conn
+            conn.execute("COMMIT")
+        except BaseException:
+            try:
+                conn.execute("ROLLBACK")
+            except sqlite3.Error:
+                pass
+            raise
+        finally:
+            conn.close()
 
     def _init_schema(self) -> None:
-        with self._connect() as conn:
+        conn = sqlite3.connect(self.db_path, timeout=15.0)
+        try:
+            conn.execute("PRAGMA foreign_keys = ON;")
+            conn.execute("PRAGMA journal_mode = WAL;")
             conn.executescript(_SQLITE_DDL)
+            conn.commit()
+        finally:
+            conn.close()
 
     def _hydrate_user(self, conn: sqlite3.Connection, row: sqlite3.Row) -> Subscriber:
         wrows = conn.execute(
@@ -250,7 +270,7 @@ class SqliteSaasStore:
         prefix = "PRO" if plan == "pro_19_9" else "STD"
         ts = _iso(_utc_now(now))
         created: list[str] = []
-        with self._connect() as conn:
+        with self._session(immediate=True) as conn:
             while len(created) < count:
                 code = _make_token(f"{prefix}{days}D", groups=2)
                 try:
@@ -270,8 +290,7 @@ class SqliteSaasStore:
         cur_dt = _utc_now(now)
         ts = _iso(cur_dt)
 
-        with self._connect() as conn:
-            conn.execute("BEGIN IMMEDIATE")
+        with self._session(immediate=True) as conn:
             crow = conn.execute("SELECT * FROM redeem_codes WHERE code = ?", (clean_code,)).fetchone()
             if not crow:
                 raise ValueError("卡密不存在")
@@ -315,7 +334,7 @@ class SqliteSaasStore:
             return self._hydrate_user(conn, urow)
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
-        with self._connect() as conn:
+        with self._session() as conn:
             row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (str(sub_code or "").strip().upper(),)).fetchone()
             return self._hydrate_user(conn, row) if row else None
 
@@ -323,7 +342,7 @@ class SqliteSaasStore:
         ctype, target = _validate_channel(channel_type, channel_target)
         enc = encrypt_secret(target, self.secret_key)
         ts = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session(immediate=True) as conn:
             row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
             if not row:
                 raise ValueError("订阅码不存在")
@@ -334,9 +353,25 @@ class SqliteSaasStore:
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
+    def set_user_status(self, sub_code: str, status: str, now: datetime | None = None) -> Subscriber:
+        clean_status = str(status or "").strip().lower()
+        if clean_status not in {"active", "paused"}:
+            raise ValueError("状态仅支持 active 或 paused")
+        ts = _iso(_utc_now(now))
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            conn.execute(
+                "UPDATE users SET status = ?, updated_at = ? WHERE id = ?",
+                (clean_status, ts, row["id"]),
+            )
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         ts = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session(immediate=True) as conn:
             row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
             if not row:
                 raise ValueError("订阅码不存在")
@@ -353,7 +388,7 @@ class SqliteSaasStore:
 
     def list_active_users(self, now: datetime | None = None) -> list[Subscriber]:
         now_iso = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session() as conn:
             rows = conn.execute(
                 "SELECT * FROM users WHERE status = 'active' AND expires_at > ? ORDER BY id",
                 (now_iso,),
@@ -363,7 +398,7 @@ class SqliteSaasStore:
     def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
         m = market.strip().lower()
         now_iso = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session() as conn:
             rows = conn.execute(
                 """
                 SELECT DISTINCT w.symbol
@@ -375,17 +410,37 @@ class SqliteSaasStore:
             ).fetchall()
             return {str(r["symbol"]) for r in rows}
 
+    def merged_spotlight_symbols(self, now: datetime | None = None) -> set[str]:
+        now_iso = _iso(_utc_now(now))
+        with self._session() as conn:
+            rows = conn.execute(
+                """
+                SELECT DISTINCT w.symbol
+                FROM user_watchlists w
+                JOIN users u ON u.id = w.user_id
+                WHERE w.market = 'us' AND w.spotlight = 1 AND u.status = 'active' AND u.expires_at > ?
+                """,
+                (now_iso,),
+            ).fetchall()
+            return {str(r["symbol"]) for r in rows}
+
     def claim_delivery_lock(
         self,
         user_id: int,
         batch_id: str,
         market: str,
         part_hash: str,
+        stale_minutes: int = 10,
         now: datetime | None = None,
     ) -> bool:
-        """Atomically claim send rights via UNIQUE(user_id, batch_id, market, part_hash). Returns True if acquired."""
-        ts = _iso(_utc_now(now))
-        with self._connect() as conn:
+        """Atomically claim send rights via UNIQUE(user_id, batch_id, market, part_hash).
+
+        Reclaims failed/retry or stale sending rows, while never resending accepted deliveries.
+        """
+        ref_now = _utc_now(now)
+        ts = _iso(ref_now)
+        stale_cutoff = _iso(ref_now - timedelta(minutes=stale_minutes))
+        with self._session(immediate=True) as conn:
             cur = conn.execute(
                 """
                 INSERT OR IGNORE INTO delivery_logs (user_id, batch_id, market, part_hash, status, code, created_at, updated_at)
@@ -393,7 +448,18 @@ class SqliteSaasStore:
                 """,
                 (user_id, batch_id, market, part_hash, ts, ts),
             )
-            return cur.rowcount == 1
+            if cur.rowcount == 1:
+                return True
+            reclaim = conn.execute(
+                """
+                UPDATE delivery_logs
+                SET status = 'sending', code = '', updated_at = ?
+                WHERE user_id = ? AND batch_id = ? AND market = ? AND part_hash = ?
+                  AND (status IN ('failed', 'retry') OR (status = 'sending' AND updated_at < ?))
+                """,
+                (ts, user_id, batch_id, market, part_hash, stale_cutoff),
+            )
+            return reclaim.rowcount == 1
 
     def update_delivery_status(
         self,
@@ -406,7 +472,7 @@ class SqliteSaasStore:
         now: datetime | None = None,
     ) -> None:
         ts = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session(immediate=True) as conn:
             conn.execute(
                 """
                 UPDATE delivery_logs
@@ -415,6 +481,21 @@ class SqliteSaasStore:
                 """,
                 (status, code, ts, user_id, batch_id, market, part_hash),
             )
+
+    def list_recent_deliveries(self, user_id: int | None = None, limit: int = 20) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 200))
+        with self._session() as conn:
+            if user_id is not None:
+                rows = conn.execute(
+                    "SELECT user_id, batch_id, market, part_hash, status, code, updated_at FROM delivery_logs WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT ?",
+                    (user_id, lim),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT user_id, batch_id, market, part_hash, status, code, updated_at FROM delivery_logs ORDER BY updated_at DESC, id DESC LIMIT ?",
+                    (lim,),
+                ).fetchall()
+            return [dict(r) for r in rows]
 
     def record_heartbeat(
         self,
@@ -425,7 +506,7 @@ class SqliteSaasStore:
         now: datetime | None = None,
     ) -> None:
         ts = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session(immediate=True) as conn:
             conn.execute(
                 """
                 INSERT INTO heartbeats (runner_role, market, batch_id, status, updated_at)
@@ -439,16 +520,73 @@ class SqliteSaasStore:
             )
 
     def get_heartbeat(self, runner_role: str, market: str) -> dict[str, Any] | None:
-        with self._connect() as conn:
+        with self._session() as conn:
             row = conn.execute(
                 "SELECT * FROM heartbeats WHERE runner_role = ? AND market = ?",
                 (runner_role, market),
             ).fetchone()
             return dict(row) if row else None
 
+    def get_all_heartbeats(self) -> list[dict[str, Any]]:
+        with self._session() as conn:
+            rows = conn.execute("SELECT * FROM heartbeats ORDER BY updated_at DESC").fetchall()
+            return [dict(r) for r in rows]
+
+    def list_redeem_codes(self, limit: int = 50, unused_only: bool = False) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 500))
+        where = "WHERE rc.used_by IS NULL" if unused_only else ""
+        with self._session() as conn:
+            rows = conn.execute(
+                f"""
+                SELECT rc.code, rc.plan, rc.days, rc.used_by, u.sub_code AS used_by_sub_code, rc.used_at, rc.created_at
+                FROM redeem_codes rc
+                LEFT JOIN users u ON u.id = rc.used_by
+                {where}
+                ORDER BY rc.created_at DESC, rc.code DESC
+                LIMIT ?
+                """,
+                (lim,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def list_users(self, limit: int = 100) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 500))
+        with self._session() as conn:
+            rows = conn.execute(
+                """
+                SELECT u.id, u.sub_code, u.plan, u.expires_at, u.channel_type,
+                       CASE WHEN u.channel_target_enc != '' THEN 1 ELSE 0 END AS channel_configured,
+                       u.status, u.created_at, u.updated_at,
+                       COUNT(w.id) AS watchlist_count,
+                       COALESCE(SUM(w.urgent), 0) AS urgent_count
+                FROM users u
+                LEFT JOIN user_watchlists w ON w.user_id = u.id
+                GROUP BY u.id
+                ORDER BY u.id DESC
+                LIMIT ?
+                """,
+                (lim,),
+            ).fetchall()
+            return [
+                {
+                    "id": int(r["id"]),
+                    "sub_code": str(r["sub_code"]),
+                    "plan": str(r["plan"]),
+                    "expires_at": str(r["expires_at"]),
+                    "channel_type": str(r["channel_type"] or ""),
+                    "channel_configured": bool(r["channel_configured"]),
+                    "status": str(r["status"]),
+                    "watchlist_count": int(r["watchlist_count"]),
+                    "urgent_count": int(r["urgent_count"]),
+                    "created_at": str(r["created_at"]),
+                    "updated_at": str(r["updated_at"]),
+                }
+                for r in rows
+            ]
+
     def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
         now_iso = _iso(_utc_now(now))
-        with self._connect() as conn:
+        with self._session() as conn:
             total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
             active_basic = conn.execute(
                 "SELECT COUNT(*) FROM users WHERE status='active' AND plan='basic_9_9' AND expires_at > ?",
@@ -471,12 +609,15 @@ class SqliteSaasStore:
                 """,
                 (now_iso,),
             ).fetchall()
+            hbs = conn.execute("SELECT * FROM heartbeats ORDER BY updated_at DESC").fetchall()
             return {
                 "total_users": int(total_users),
                 "active_basic_9_9": int(active_basic),
                 "active_pro_19_9": int(active_pro),
+                "est_mrr_cny": round(int(active_basic) * 9.9 + int(active_pro) * 19.9, 2),
                 "unused_redeem_codes": int(unused_codes),
                 "top_watched": [dict(r) for r in top_syms],
+                "heartbeats": [dict(r) for r in hbs],
             }
 
 
@@ -510,10 +651,13 @@ class SupabaseSaasStore:
             url += "?" + urllib.parse.urlencode(query)
         headers = {
             "apikey": self.service_key,
-            "Authorization": f"Bearer {self.service_key}",
             "Accept": "application/json",
             "Prefer": prefer,
+            "User-Agent": "AutomaticStockPush/3.1",
         }
+        # New Supabase opaque keys (sb_secret_...) are not JWTs; sending them in Authorization triggers 401.
+        if not self.service_key.startswith("sb_"):
+            headers["Authorization"] = f"Bearer {self.service_key}"
         data = None
         if payload is not None:
             headers["Content-Type"] = "application/json"
@@ -527,12 +671,7 @@ class SupabaseSaasStore:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
             raise RuntimeError(f"Supabase {method} {table} failed ({exc.code}): {detail}") from exc
 
-    def _hydrate(self, row: dict[str, Any]) -> Subscriber:
-        wrows = self._request(
-            "GET",
-            "user_watchlists",
-            query={"user_id": f"eq.{row['id']}", "select": "market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
-        )
+    def _build_subscriber(self, row: dict[str, Any], watchlists: list[dict[str, Any]]) -> Subscriber:
         raw_enc = row.get("channel_target_enc") or ""
         target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
         return Subscriber(
@@ -543,8 +682,39 @@ class SupabaseSaasStore:
             channel_type=str(row.get("channel_type") or ""),
             channel_target=target,
             status=str(row["status"]),
-            watchlists=list(wrows),
+            watchlists=watchlists,
         )
+
+    def _hydrate(self, row: dict[str, Any]) -> Subscriber:
+        wrows = self._request(
+            "GET",
+            "user_watchlists",
+            query={"user_id": f"eq.{row['id']}", "select": "market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
+        )
+        return self._build_subscriber(row, list(wrows))
+
+    def _hydrate_many(self, rows: list[dict[str, Any]]) -> list[Subscriber]:
+        if not rows:
+            return []
+        ids = ",".join(str(int(r["id"])) for r in rows)
+        wrows = self._request(
+            "GET",
+            "user_watchlists",
+            query={"user_id": f"in.({ids})", "select": "user_id,market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
+        )
+        by_uid: dict[int, list[dict[str, Any]]] = {}
+        for w in wrows:
+            uid = int(w["user_id"])
+            by_uid.setdefault(uid, []).append(
+                {
+                    "market": w["market"],
+                    "symbol": w["symbol"],
+                    "name": w.get("name", ""),
+                    "urgent": int(w.get("urgent") or 0),
+                    "spotlight": int(w.get("spotlight") or 0),
+                }
+            )
+        return [self._build_subscriber(r, by_uid.get(int(r["id"]), [])) for r in rows]
 
     def generate_codes(self, plan: str, days: int, count: int = 1, now: datetime | None = None) -> list[str]:
         if plan not in PLAN_LIMITS:
@@ -558,60 +728,91 @@ class SupabaseSaasStore:
         return [str(r["code"]) for r in inserted]
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
-        rows = self._request("GET", "users", query={"sub_code": f"eq.{sub_code.strip().upper()}", "limit": "1"})
+        clean = str(sub_code or "").strip().upper()
+        if not clean:
+            return None
+        rows = self._request("GET", "users", query={"sub_code": f"eq.{clean}", "limit": "1"})
         return self._hydrate(rows[0]) if rows else None
 
     def redeem_code(self, code: str, sub_code: str | None = None, now: datetime | None = None) -> Subscriber:
         clean_code = str(code or "").strip().upper()
+        if not clean_code:
+            raise ValueError("卡密不能为空")
         cur_dt = _utc_now(now)
         ts = _iso(cur_dt)
         crows = self._request("GET", "redeem_codes", query={"code": f"eq.{clean_code}", "limit": "1"})
         if not crows:
             raise ValueError("卡密不存在")
         crow = crows[0]
-        if crow.get("used_by") is not None:
+        if crow.get("used_by") is not None or str(crow.get("used_at") or "").startswith("CLAIM:"):
             raise ValueError("该卡密已被兑换使用")
 
         plan, days = str(crow["plan"]), int(crow["days"])
+        # Validate target subscriber before claiming the code if renewing
+        existing: Subscriber | None = None
         if sub_code and sub_code.strip():
             existing = self.get_user_by_sub_code(sub_code)
             if not existing:
                 raise ValueError("指定的订阅码不存在")
-            new_exp = _extend_expiry(existing.expires_at, days, cur_dt)
-            final_plan = "pro_19_9" if (plan == "pro_19_9" or existing.plan == "pro_19_9") else plan
-            updated = self._request(
-                "PATCH",
-                "users",
-                query={"id": f"eq.{existing.id}"},
-                payload={"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts},
-            )
-            user_row = updated[0]
-        else:
-            new_exp = _extend_expiry(None, days, cur_dt)
-            created = self._request(
-                "POST",
-                "users",
-                payload={
-                    "sub_code": _make_token("AP", 2),
-                    "plan": plan,
-                    "expires_at": new_exp,
-                    "status": "active",
-                    "created_at": ts,
-                    "updated_at": ts,
-                },
-            )
-            user_row = created[0]
 
-        # Conditional PATCH prevents concurrent double-redemption
+        # Claim-first conditional PATCH prevents concurrent double-redemption & orphan users
+        claim_tok = f"CLAIM:{secrets.token_hex(8)}"
         claimed = self._request(
             "PATCH",
             "redeem_codes",
-            query={"code": f"eq.{clean_code}", "used_by": "is.null"},
-            payload={"used_by": user_row["id"], "used_at": ts},
+            query={"code": f"eq.{clean_code}", "used_by": "is.null", "used_at": "is.null"},
+            payload={"used_at": claim_tok},
         )
         if not claimed:
             raise ValueError("该卡密已被兑换使用")
-        return self._hydrate(user_row)
+
+        try:
+            if existing is not None:
+                new_exp = _extend_expiry(existing.expires_at, days, cur_dt)
+                final_plan = "pro_19_9" if (plan == "pro_19_9" or existing.plan == "pro_19_9") else plan
+                updated = self._request(
+                    "PATCH",
+                    "users",
+                    query={"id": f"eq.{existing.id}"},
+                    payload={"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts},
+                )
+                user_row = updated[0]
+            else:
+                new_exp = _extend_expiry(None, days, cur_dt)
+                created = self._request(
+                    "POST",
+                    "users",
+                    payload={
+                        "sub_code": _make_token("AP", 2),
+                        "plan": plan,
+                        "expires_at": new_exp,
+                        "status": "active",
+                        "created_at": ts,
+                        "updated_at": ts,
+                    },
+                )
+                user_row = created[0]
+
+            self._request(
+                "PATCH",
+                "redeem_codes",
+                query={"code": f"eq.{clean_code}", "used_at": f"eq.{claim_tok}"},
+                payload={"used_by": user_row["id"], "used_at": ts},
+                prefer="return=minimal",
+            )
+            return self._hydrate(user_row)
+        except Exception:
+            try:
+                self._request(
+                    "PATCH",
+                    "redeem_codes",
+                    query={"code": f"eq.{clean_code}", "used_at": f"eq.{claim_tok}"},
+                    payload={"used_at": None},
+                    prefer="return=minimal",
+                )
+            except Exception:  # noqa: BLE001
+                pass
+            raise
 
     def bind_channel(self, sub_code: str, channel_type: str, channel_target: str, now: datetime | None = None) -> Subscriber:
         ctype, target = _validate_channel(channel_type, channel_target)
@@ -627,27 +828,70 @@ class SupabaseSaasStore:
             raise ValueError("订阅码不存在")
         return self._hydrate(rows[0])
 
+    def set_user_status(self, sub_code: str, status: str, now: datetime | None = None) -> Subscriber:
+        clean_status = str(status or "").strip().lower()
+        if clean_status not in {"active", "paused"}:
+            raise ValueError("状态仅支持 active 或 paused")
+        ts = _iso(_utc_now(now))
+        rows = self._request(
+            "PATCH",
+            "users",
+            query={"sub_code": f"eq.{sub_code.strip().upper()}"},
+            payload={"status": clean_status, "updated_at": ts},
+        )
+        if not rows:
+            raise ValueError("订阅码不存在")
+        return self._hydrate(rows[0])
+
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         user = self.get_user_by_sub_code(sub_code)
         if not user:
             raise ValueError("订阅码不存在")
         cleaned = _validate_watchlist_quota(user.plan, items)
         ts = _iso(_utc_now(now))
+        prev_payload = [
+            {
+                "user_id": user.id,
+                "market": str(w["market"]),
+                "symbol": str(w["symbol"]),
+                "name": str(w.get("name") or w["symbol"]),
+                "urgent": int(w.get("urgent") or 0),
+                "spotlight": int(w.get("spotlight") or 0),
+                "created_at": ts,
+            }
+            for w in user.watchlists
+        ]
         self._request("DELETE", "user_watchlists", query={"user_id": f"eq.{user.id}"}, prefer="return=minimal")
-        if cleaned:
-            payload = [{"user_id": user.id, **it, "created_at": ts} for it in cleaned]
-            self._request("POST", "user_watchlists", payload=payload, prefer="return=minimal")
+        try:
+            if cleaned:
+                payload = [{"user_id": user.id, **it, "created_at": ts} for it in cleaned]
+                self._request("POST", "user_watchlists", payload=payload, prefer="return=minimal")
+        except Exception:
+            if prev_payload:
+                try:
+                    self._request("POST", "user_watchlists", payload=prev_payload, prefer="return=minimal")
+                except Exception:  # noqa: BLE001
+                    pass
+            raise
         rows = self._request("PATCH", "users", query={"id": f"eq.{user.id}"}, payload={"updated_at": ts})
         return self._hydrate(rows[0])
 
     def list_active_users(self, now: datetime | None = None) -> list[Subscriber]:
         now_iso = _iso(_utc_now(now))
         rows = self._request("GET", "users", query={"status": "eq.active", "expires_at": f"gt.{now_iso}", "order": "id.asc"})
-        return [self._hydrate(r) for r in rows]
+        return self._hydrate_many(rows)
 
     def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
         m = market.strip().lower()
         return {w["symbol"] for u in self.list_active_users(now) for w in u.watchlists if w["market"] == m}
+
+    def merged_spotlight_symbols(self, now: datetime | None = None) -> set[str]:
+        return {
+            w["symbol"]
+            for u in self.list_active_users(now)
+            for w in u.watchlists
+            if w["market"] == "us" and int(w.get("spotlight") or 0) == 1
+        }
 
     def claim_delivery_lock(
         self,
@@ -655,10 +899,12 @@ class SupabaseSaasStore:
         batch_id: str,
         market: str,
         part_hash: str,
+        stale_minutes: int = 10,
         now: datetime | None = None,
     ) -> bool:
-        """Atomic lock via PostgREST Prefer: resolution=ignore-duplicates,return=representation."""
-        ts = _iso(_utc_now(now))
+        """Atomically claim send rights via PostgREST insert-ignore or conditional reclaim for failed/retry/stale."""
+        ref_now = _utc_now(now)
+        ts = _iso(ref_now)
         rows = self._request(
             "POST",
             "delivery_logs",
@@ -675,7 +921,41 @@ class SupabaseSaasStore:
             },
             prefer="resolution=ignore-duplicates,return=representation",
         )
-        return len(rows) == 1
+        if len(rows) == 1:
+            return True
+
+        reclaim = self._request(
+            "PATCH",
+            "delivery_logs",
+            query={
+                "user_id": f"eq.{user_id}",
+                "batch_id": f"eq.{batch_id}",
+                "market": f"eq.{market}",
+                "part_hash": f"eq.{part_hash}",
+                "status": "in.(failed,retry)",
+            },
+            payload={"status": "sending", "code": "", "updated_at": ts},
+            prefer="return=representation",
+        )
+        if len(reclaim) == 1:
+            return True
+
+        stale_cutoff = _iso(ref_now - timedelta(minutes=stale_minutes))
+        stale_reclaim = self._request(
+            "PATCH",
+            "delivery_logs",
+            query={
+                "user_id": f"eq.{user_id}",
+                "batch_id": f"eq.{batch_id}",
+                "market": f"eq.{market}",
+                "part_hash": f"eq.{part_hash}",
+                "status": "eq.sending",
+                "updated_at": f"lt.{stale_cutoff}",
+            },
+            payload={"status": "sending", "code": "", "updated_at": ts},
+            prefer="return=representation",
+        )
+        return len(stale_reclaim) == 1
 
     def update_delivery_status(
         self,
@@ -701,6 +981,17 @@ class SupabaseSaasStore:
             prefer="return=minimal",
         )
 
+    def list_recent_deliveries(self, user_id: int | None = None, limit: int = 20) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 200))
+        query: dict[str, str] = {
+            "select": "user_id,batch_id,market,part_hash,status,code,updated_at",
+            "order": "updated_at.desc,id.desc",
+            "limit": str(lim),
+        }
+        if user_id is not None:
+            query["user_id"] = f"eq.{user_id}"
+        return list(self._request("GET", "delivery_logs", query=query))
+
     def record_heartbeat(
         self,
         runner_role: str,
@@ -725,6 +1016,126 @@ class SupabaseSaasStore:
             query={"runner_role": f"eq.{runner_role}", "market": f"eq.{market}", "limit": "1"},
         )
         return rows[0] if rows else None
+
+    def get_all_heartbeats(self) -> list[dict[str, Any]]:
+        return list(self._request("GET", "heartbeats", query={"order": "updated_at.desc"}))
+
+    def list_redeem_codes(self, limit: int = 50, unused_only: bool = False) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 500))
+        query: dict[str, str] = {
+            "select": "code,plan,days,used_by,used_at,created_at",
+            "order": "created_at.desc,code.desc",
+            "limit": str(lim),
+        }
+        if unused_only:
+            query["used_by"] = "is.null"
+        rows = list(self._request("GET", "redeem_codes", query=query))
+        used_ids = sorted({int(r["used_by"]) for r in rows if r.get("used_by") is not None})
+        sub_map: dict[int, str] = {}
+        if used_ids:
+            urows = self._request(
+                "GET",
+                "users",
+                query={"id": f"in.({','.join(str(i) for i in used_ids)})", "select": "id,sub_code"},
+            )
+            sub_map = {int(u["id"]): str(u["sub_code"]) for u in urows}
+        for r in rows:
+            uid = r.get("used_by")
+            r["used_by_sub_code"] = sub_map.get(int(uid)) if uid is not None else None
+        return rows
+
+    def list_users(self, limit: int = 100) -> list[dict[str, Any]]:
+        lim = max(1, min(int(limit), 500))
+        urows = list(
+            self._request(
+                "GET",
+                "users",
+                query={
+                    "select": "id,sub_code,plan,expires_at,channel_type,channel_target_enc,status,created_at,updated_at",
+                    "order": "id.desc",
+                    "limit": str(lim),
+                },
+            )
+        )
+        counts: dict[int, tuple[int, int]] = {}
+        if urows:
+            ids = ",".join(str(int(u["id"])) for u in urows)
+            wrows = self._request(
+                "GET",
+                "user_watchlists",
+                query={"user_id": f"in.({ids})", "select": "user_id,urgent"},
+            )
+            for w in wrows:
+                uid = int(w["user_id"])
+                total, urg = counts.get(uid, (0, 0))
+                counts[uid] = (total + 1, urg + (1 if int(w.get("urgent") or 0) == 1 else 0))
+        return [
+            {
+                "id": int(u["id"]),
+                "sub_code": str(u["sub_code"]),
+                "plan": str(u["plan"]),
+                "expires_at": str(u["expires_at"]),
+                "channel_type": str(u.get("channel_type") or ""),
+                "channel_configured": bool(u.get("channel_target_enc")),
+                "status": str(u["status"]),
+                "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
+                "urgent_count": counts.get(int(u["id"]), (0, 0))[1],
+                "created_at": str(u["created_at"]),
+                "updated_at": str(u["updated_at"]),
+            }
+            for u in urows
+        ]
+
+    def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
+        ref_now = _utc_now(now)
+        all_users = self._request("GET", "users", query={"select": "id,plan,status,expires_at"})
+        active_users = [
+            u for u in all_users if u.get("status") == "active" and _parse_iso(str(u["expires_at"])) > ref_now
+        ]
+        active_basic = sum(1 for u in active_users if u.get("plan") == "basic_9_9")
+        active_pro = sum(1 for u in active_users if u.get("plan") == "pro_19_9")
+        unused_rows = self._request("GET", "redeem_codes", query={"used_by": "is.null", "select": "code"})
+
+        top_watched: list[dict[str, Any]] = []
+        if active_users:
+            ids = ",".join(str(int(u["id"])) for u in active_users)
+            wrows = self._request("GET", "user_watchlists", query={"user_id": f"in.({ids})", "select": "market,symbol"})
+            freq: dict[tuple[str, str], int] = {}
+            for w in wrows:
+                key = (str(w["market"]), str(w["symbol"]))
+                freq[key] = freq.get(key, 0) + 1
+            top_watched = [
+                {"market": m, "symbol": sym, "cnt": cnt}
+                for (m, sym), cnt in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0][1]))[:10]
+            ]
+        return {
+            "total_users": len(all_users),
+            "active_basic_9_9": active_basic,
+            "active_pro_19_9": active_pro,
+            "est_mrr_cny": round(active_basic * 9.9 + active_pro * 19.9, 2),
+            "unused_redeem_codes": len(unused_rows),
+            "top_watched": top_watched,
+            "heartbeats": self.get_all_heartbeats(),
+        }
+
+
+def load_local_env(root_dir: Path | None = None) -> None:
+    """Populate missing os.environ entries from gitignored .env for local CLI/portal launches."""
+    env_path = (root_dir or Path(__file__).resolve().parents[2]) / ".env"
+    if not env_path.exists():
+        return
+    try:
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            k = key.strip()
+            v = val.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+    except OSError:
+        pass
 
 
 def open_saas_store(

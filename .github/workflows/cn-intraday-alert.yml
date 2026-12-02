@@ -51,12 +51,29 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
           BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
           AUTOPUSH_CN_CHANNELS: ${{ vars.AUTOPUSH_CN_CHANNELS }}
           AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}
           AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
         run: |
           bash scripts/run-monitor.sh cn intraday
+      - name: SaaS 多用户 A 股盘中快讯分发（过渡期兜底）
+        if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.preview)"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
+          SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
+          OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
+        run: |
+          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            exit 0
+          fi
+          python -m src.saas.runner --market cn --mode intraday --role fallback
       - name: 本市场投递回执
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
         run: python -m src.delivery cn >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,71 @@
+name: saas-fallback-sentinel
+
+on:
+  schedule:
+    # 北京时间周二～周六 09:45（比美股早报晚 15 分钟检查/兜底）
+    - cron: "45 1 * * 2-6"
+    # 北京时间周一～周五 17:45（比 A 股晚报晚 15 分钟检查/兜底）
+    - cron: "45 9 * * 1-5"
+    # 北京时间周一 15:50（比每周定投体温计晚 15 分钟检查/兜底）
+    - cron: "50 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "兜底检查的市场"
+        type: choice
+        options: [us, cn, dca]
+        default: us
+      mode:
+        description: "模式"
+        type: choice
+        options: [daily, intraday, weekly, trigger]
+        default: daily
+      dry_run:
+        description: "演练模式（不实际发送）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 执行 SaaS 多用户早晚报哨兵检查与幂等补发
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
+          SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
+          OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          US_LLM_PROMPT: ${{ secrets.US_LLM_PROMPT }}
+          CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MARKET: ${{ inputs.market }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "未配置 Supabase / SAAS_SECRET_KEY，哨兵暂不激活。"
+            exit 0
+          fi
+          MARKET="${INPUT_MARKET:-us}"
+          MODE="${INPUT_MODE:-daily}"
+          if [ "$SCHEDULE" = "45 1 * * 2-6" ]; then MARKET=us; MODE=daily; fi
+          if [ "$SCHEDULE" = "45 9 * * 1-5" ]; then MARKET=cn; MODE=daily; fi
+          if [ "$SCHEDULE" = "50 7 * * 1" ]; then MARKET=dca; MODE=weekly; fi
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          python -m src.saas.runner --market "$MARKET" --mode "$MODE" --role fallback $EXTRA

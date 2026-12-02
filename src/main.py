@@ -171,7 +171,18 @@ def scan(args) -> int:
     if args.mode == "daily":
         save_json(CACHE_13F_PATH, cache_13f)
         if curr_etf_snap:
-            save_json(ETF_PREV_PATH, {"date": curr_etf_date, "holdings": curr_etf_snap})
+            prev_same = etf_prev_blob.get("previous_holdings", {})
+            prior_snap = etf_prev_snap if (etf_prev_snap and curr_etf_date > etf_prev_date) else prev_same
+            prior_date = etf_prev_date if (etf_prev_snap and curr_etf_date > etf_prev_date) else str(etf_prev_blob.get("previous_date") or "")
+            save_json(
+                ETF_PREV_PATH,
+                {
+                    "date": curr_etf_date,
+                    "holdings": curr_etf_snap,
+                    "previous_date": prior_date,
+                    "previous_holdings": prior_snap,
+                },
+            )
     if backfill:
         save_json(migrated, {"first_daily": market_day("us")})
     record_scan(ROOT_DIR, "us", cfg)

@@ -1,0 +1,298 @@
+"""Offline unit & HTTP tests for SaaS dispatcher, runner, web portal, and prompt env injection."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+import urllib.error
+import urllib.request
+
+from src.analyzer import AnalysisBundle, SmartSignal
+from src.cn_commentary import Case, model_prompt
+from src.llm_summarizer import summarize_with_fallback
+from src.notifier import Receipt
+from src.saas.dispatcher import build_user_message, dispatch_to_subscribers, merge_config_with_subscribers
+from src.saas.runner import main as runner_main, should_fallback_takeover
+from src.saas.store import SqliteSaasStore
+from src.saas.web_portal import PortalApp, make_handler
+from http.server import ThreadingHTTPServer
+
+TEST_KEY = "test-saas-secret-key-2026"
+
+
+def _sig(ticker: str = "NVDA", source: str = "FORM8K", sid: str = "acc-1", summary: str = "重大合同") -> SmartSignal:
+    return SmartSignal(
+        signal_type="OPPORTUNITY",
+        source=source,
+        ticker=ticker,
+        company=f"{ticker} Corp",
+        actor="CEO",
+        actor_tier="insider",
+        summary=summary,
+        event_date="2026-12-02",
+        filing_date="2026-12-02",
+        action_label="重大披露",
+        source_label="SEC 8-K",
+        sec_url=f"https://www.sec.gov/Archives/{sid}",
+        score=90,
+        source_id=sid,
+    )
+
+
+class SaasDispatcherAndRunnerTests(unittest.TestCase):
+    def test_tier_rendering_safe_markdown_excerpt_and_spotlight_merge(self):
+        t0 = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            c_basic = store.generate_codes("basic_9_9", 30, 1, now=t0)[0]
+            c_pro = store.generate_codes("pro_19_9", 30, 1, now=t0)[0]
+            u_basic = store.redeem_code(c_basic, now=t0)
+            u_pro = store.redeem_code(c_pro, now=t0)
+            u_pro = store.set_watchlist(
+                u_pro.sub_code,
+                [{"market": "us", "symbol": "BRK.B", "urgent": True, "spotlight": True}],
+                now=t0,
+            )
+
+            merged = merge_config_with_subscribers({"watchlist": {"core_tickers": ["NVDA"], "spotlight_tickers": ["NVDA"]}}, store, "us", now=t0)
+            self.assertIn("BRK-B", merged["watchlist"]["core_tickers"])
+            self.assertIn("BRK-B", merged["watchlist"]["spotlight_tickers"])
+
+            # Long markdown with links near character 900 must never slice a link in half
+            cards = "\n".join(
+                f"- **TICK{i}**｜事项\n  - 详情：{'内容' * 45} · [查看原文](https://sec.gov/doc/{i})"
+                for i in range(12)
+            )
+            basic_msg = build_user_message(u_basic, "us", "daily", "美股早报", [_sig("BRK-B")], cards, now=t0)
+            self.assertIsNotNone(basic_msg)
+            _, basic_body = basic_msg
+            self.assertIn("19.9元美股+自选版", basic_body)
+            # Every '[' in excerpt must be balanced by ']'
+            self.assertEqual(basic_body.count("["), basic_body.count("]"))
+            self.assertIsNone(build_user_message(u_basic, "us", "intraday", "", [_sig("BRK-B")], "", now=t0))
+
+            # Pro user matches BRK.B / BRK-B even when same signal appears twice in input list
+            dup_sigs = [_sig("BRK.B", sid="acc-brk"), _sig("BRK-B", sid="acc-brk")]
+            pro_msg = build_user_message(u_pro, "us", "daily", "美股早报", dup_sigs, "正文", renew_url="https://pay.example/renew", now=t0)
+            self.assertIsNotNone(pro_msg)
+            _, pro_body = pro_msg
+            self.assertIn("命中 1 项", pro_body)
+
+    def test_intraday_per_signal_dedup_and_failed_retry(self):
+        t0 = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            c_pro = store.generate_codes("pro_19_9", 30, 1, now=t0)[0]
+            u_pro = store.redeem_code(c_pro, now=t0)
+            store.bind_channel(u_pro.sub_code, "feishu", "https://open.feishu.cn/open-apis/bot/v2/hook/abc", now=t0)
+            store.set_watchlist(u_pro.sub_code, [{"market": "us", "symbol": "NVDA", "urgent": True}], now=t0)
+
+            s1 = _sig("NVDA", sid="s1", summary="新合同 1")
+            s2 = _sig("NVDA", sid="s2", summary="新合同 2")
+
+            sent_bodies: list[str] = []
+
+            def flaky_send(target, title, body, market):
+                sent_bodies.append(body)
+                if len(sent_bodies) == 1:
+                    return Receipt("failed", "500")
+                return Receipt("accepted", "0")
+
+            with patch("src.saas.dispatcher.send_fragment", side_effect=flaky_send):
+                # 1st attempt fails -> marks failed
+                r1 = dispatch_to_subscribers(store, "us", "intraday", "us:intraday:2026-12-02", "快讯", [s1], "", now=t0)
+                self.assertEqual(r1["failed_parts"], 1)
+                # 2nd attempt retries s1 and succeeds
+                r2 = dispatch_to_subscribers(store, "us", "intraday", "us:intraday:2026-12-02", "快讯", [s1], "", now=t0)
+                self.assertEqual(r2["sent_parts"], 1)
+                # 3rd attempt with [s1, s2]: s1 is skipped, ONLY s2 is dispatched
+                r3 = dispatch_to_subscribers(store, "us", "intraday", "us:intraday:2026-12-02", "快讯", [s1, s2], "", now=t0)
+                self.assertEqual(r3["skipped_locked"], 1)
+                self.assertEqual(r3["sent_parts"], 1)
+                self.assertNotIn("新合同 1", sent_bodies[-1])
+                self.assertIn("新合同 2", sent_bodies[-1])
+
+    def test_runner_fallback_takeover_and_dca_trigger_skip(self):
+        t0 = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "saas.db"
+            store = SqliteSaasStore(db, secret_key=TEST_KEY)
+
+            # No primary yet -> run
+            act, _ = should_fallback_takeover(store, "us", "daily", "us:daily:2026-12-02", now=t0)
+            self.assertEqual(act, "run")
+
+            # Primary completed batch -> skip
+            store.record_heartbeat("primary", "us", "us:daily:2026-12-02", "ok", now=t0)
+            act, _ = should_fallback_takeover(store, "us", "daily", "us:daily:2026-12-02", now=t0)
+            self.assertEqual(act, "skip")
+
+            # Primary intraday stale > 45m -> alert_only
+            store.record_heartbeat("primary", "cn", "cn:intraday:2026-12-02", "ok", now=t0 - timedelta(minutes=60))
+            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=45, now=t0)
+            self.assertEqual(act, "alert_only")
+
+            # Runner skips sending when DCA trigger finds no breached level
+            with patch.dict(os.environ, {"SAAS_SECRET_KEY": TEST_KEY}, clear=False):
+                os.environ.pop("SUPABASE_URL", None)
+                os.environ.pop("SUPABASE_SERVICE_KEY", None)
+                with patch("src.saas.runner.evaluate_dca_report", return_value={"title": "指数监控", "markdown": "无触发", "should_push": False}):
+                    rc = runner_main(["--market", "dca", "--mode", "trigger", "--role", "primary", "--db", str(db)])
+                    self.assertEqual(rc, 0)
+                self.assertIsNotNone(store.get_heartbeat("primary", "dca"))
+
+
+class SaasWebPortalHttpTests(unittest.TestCase):
+    def _post(self, base_url: str, path: str, payload: dict, headers: dict | None = None) -> tuple[int, dict]:
+        req_headers = {"Content-Type": "application/json", **(headers or {})}
+        req = urllib.request.Request(
+            base_url + path,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers=req_headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                return resp.status, json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    def test_full_portal_http_flow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            sent_tests: list[tuple[str, str]] = []
+
+            def fake_sender(target, title, body, market):
+                sent_tests.append((target.channel, target.url or target.token))
+                return Receipt("accepted", "200")
+
+            app = PortalApp(
+                store=store,
+                admin_token="adm-secret-token-123",
+                cache_dir=Path(tmp) / "dir_cache",
+                sender_fn=fake_sender,
+            )
+            server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            base_url = f"http://127.0.0.1:{server.server_address[1]}"
+
+            try:
+                # 1) Static & health endpoints + security headers
+                with urllib.request.urlopen(base_url + "/", timeout=5) as resp:
+                    self.assertEqual(resp.status, 200)
+                    self.assertIn("AutoPush", resp.read().decode("utf-8"))
+                    self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+                    self.assertIn("default-src 'self'", resp.headers.get("Content-Security-Policy", ""))
+
+                with urllib.request.urlopen(base_url + "/healthz", timeout=5) as resp:
+                    self.assertEqual(json.loads(resp.read().decode("utf-8")), {"ok": True, "backend": "sqlite"})
+
+                # 2) Admin auth check & code generation
+                code_401, _ = self._post(base_url, "/api/admin/overview", {})
+                self.assertEqual(code_401, 401)
+
+                code_200, gen_res = self._post(
+                    base_url,
+                    "/api/admin/gen-codes",
+                    {"plan": "pro_19_9", "days": 30, "count": 2},
+                    headers={"Authorization": "Bearer adm-secret-token-123"},
+                )
+                self.assertEqual(code_200, 200)
+                redeem_code = gen_res["codes"][0]
+
+                # 3) Buyer redeems code, checks masked channel, searches & saves 10+3 watchlist, runs test push
+                rc, r_data = self._post(base_url, "/api/redeem", {"code": redeem_code})
+                self.assertEqual(rc, 200)
+                sub_code = r_data["subscriber"]["sub_code"]
+                self.assertEqual(r_data["subscriber"]["plan"], "pro_19_9")
+
+                # Bind Feishu channel and verify response never leaks full webhook
+                rc, ch_data = self._post(
+                    base_url,
+                    "/api/channel",
+                    {
+                        "sub_code": sub_code,
+                        "channel_type": "feishu",
+                        "channel_target": "https://open.feishu.cn/open-apis/bot/v2/hook/supersecrettoken99",
+                    },
+                )
+                self.assertEqual(rc, 200)
+                self.assertTrue(ch_data["subscriber"]["channel_configured"])
+                self.assertNotIn("supersecrettoken99", json.dumps(ch_data))
+                self.assertTrue(ch_data["subscriber"]["channel_target_masked"].endswith("en99"))
+
+                # Test push using saved encrypted channel
+                rc, tp = self._post(base_url, "/api/test-push", {"sub_code": sub_code})
+                self.assertEqual(rc, 200)
+                self.assertTrue(tp["ok"])
+                self.assertEqual(sent_tests[-1][0], "feishu")
+
+                # Search stock offline fallback returns manual candidate cleanly
+                with patch("src.saas.web_portal.load_directory", side_effect=ValueError("offline")):
+                    rc, sres = self._post(base_url, "/api/search-stocks", {"market": "cn", "query": "600519"})
+                    self.assertEqual(rc, 200)
+                    self.assertEqual(sres["results"][0]["symbol"], "600519")
+
+                # Watchlist quota: 11 items rejected, 2 items accepted
+                rc, _ = self._post(
+                    base_url,
+                    "/api/watchlist",
+                    {"sub_code": sub_code, "items": [{"market": "us", "symbol": f"T{i}"} for i in range(11)]},
+                )
+                self.assertEqual(rc, 400)
+
+                rc, wres = self._post(
+                    base_url,
+                    "/api/watchlist",
+                    {
+                        "sub_code": sub_code,
+                        "items": [
+                            {"market": "us", "symbol": "NVDA", "urgent": True, "spotlight": True},
+                            {"market": "cn", "symbol": "600519", "name": "贵州茅台", "urgent": True},
+                        ],
+                    },
+                )
+                self.assertEqual(rc, 200)
+                self.assertEqual(len(wres["subscriber"]["watchlists"]), 2)
+
+                # Pause blocks test push
+                rc, p_res = self._post(base_url, "/api/status", {"sub_code": sub_code, "paused": True})
+                self.assertEqual(rc, 200)
+                self.assertEqual(p_res["subscriber"]["status"], "paused")
+                rc, _ = self._post(base_url, "/api/test-push", {"sub_code": sub_code})
+                self.assertEqual(rc, 403)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+
+class PromptEnvInjectionTests(unittest.TestCase):
+    def test_us_and_cn_llm_prompts_read_from_env(self):
+        captured: list[str] = []
+
+        def fake_gemini(prompt: str, api_key: str) -> str:
+            captured.append(prompt)
+            return "[1]"
+
+        bundle = AnalysisBundle(generated_at="2026-12-02 10:00", watchlist_signals=[_sig("NVDA")])
+        with patch.dict(os.environ, {"US_LLM_PROMPT": "SECRET_US_BUY_SIDE_GUIDANCE"}, clear=False):
+            with patch("src.llm_summarizer._call_gemini", side_effect=fake_gemini):
+                _, eng = summarize_with_fallback(bundle, gemini_key="k", enable_llm=True)
+                self.assertEqual(eng, "gemini")
+        self.assertIn("SECRET_US_BUY_SIDE_GUIDANCE", captured[0])
+
+        c = Case("600519", "贵州茅台", True, "2026-12-02", 90, 5e7, "CN_LHB", "机构净买入", "净买入", "2026-12-02", ("偏利好",), "理由", "观察")
+        with patch.dict(os.environ, {"CN_LLM_PROMPT": "SECRET_CN_BUY_SIDE_GUIDANCE"}, clear=False):
+            p = model_prompt([c])
+        self.assertIn("SECRET_CN_BUY_SIDE_GUIDANCE", p)
+
+
+if __name__ == "__main__":
+    unittest.main()

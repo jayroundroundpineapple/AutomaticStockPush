@@ -1,0 +1,398 @@
+"""Multi-tenant inverted-index router, 9.9/19.9 tier renderer, expiry reminder, and idempotent dispatcher."""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from copy import deepcopy
+from datetime import datetime
+import hashlib
+import os
+from typing import Any
+
+from src.analyzer import SmartSignal
+from src.notifier import PUSHPLUS_ENDPOINT, Receipt, Target, card_blocks, fragments, send_fragment
+from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaasStore, _utc_now
+
+DISCLAIMER_LINE = "> ⚠️ 以上内容基于公开披露数据自动整理，仅为信息效率工具，不构成任何投资建议。"
+
+
+def _part_hash(title: str, body: str) -> str:
+    raw = f"{title}\n{body}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def _norm_ticker(market: str, ticker: str) -> str:
+    sym = str(ticker or "").strip().upper()
+    return sym.replace(".", "-") if market == "us" else sym
+
+
+def _signal_part_hash(sig: SmartSignal) -> str:
+    identity_fields = (
+        sig.source,
+        _norm_ticker("us" if not str(sig.source).startswith("CN_") else "cn", sig.ticker),
+        sig.source_id,
+        sig.event_date,
+        sig.filing_date,
+        sig.actor,
+        sig.action_label,
+        sig.summary,
+    )
+    raw = "|".join(str(x or "") for x in identity_fields).encode("utf-8")
+    return "sig:" + hashlib.sha256(raw).hexdigest()[:16]
+
+
+def _safe_markdown_excerpt(body: str, max_chars: int = 900) -> str:
+    """Truncate Markdown along card/line boundaries without slicing mid-link."""
+    text = (body or "").strip()
+    if len(text) <= max_chars:
+        return text
+    acc: list[str] = []
+    used = 0
+    for block in card_blocks(text):
+        if acc and used + len(block) > max_chars:
+            break
+        if not acc and len(block) > max_chars:
+            lines = block.splitlines()
+            for ln in lines:
+                if acc and used + len(ln) + 1 > max_chars:
+                    break
+                if not acc and len(ln) > max_chars:
+                    return ln[:max_chars].rstrip()
+                acc.append(ln + "\n")
+                used += len(ln) + 1
+            break
+        acc.append(block)
+        used += len(block)
+    return "".join(acc).rstrip()
+
+
+def merge_config_with_subscribers(
+    base_cfg: dict[str, Any],
+    store: SqliteSaasStore | SupabaseSaasStore,
+    market: str,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Return a copy of scanner config whose watchlist includes the union of all active Pro users' symbols."""
+    cfg = deepcopy(base_cfg)
+    wl = cfg.setdefault("watchlist", {})
+    extra_syms = store.merged_watchlist_symbols(market, now=now)
+    extra_spotlights = store.merged_spotlight_symbols(now=now) if market == "us" and hasattr(store, "merged_spotlight_symbols") else set()
+    if not extra_syms and not extra_spotlights:
+        return cfg
+
+    if market == "us":
+        existing = [_norm_ticker("us", t) for t in wl.get("core_tickers", [])]
+        seen = set(existing)
+        for sym in sorted(extra_syms | extra_spotlights):
+            norm = _norm_ticker("us", sym)
+            if norm and norm not in seen:
+                existing.append(norm)
+                seen.add(norm)
+        wl["core_tickers"] = existing
+
+        if extra_spotlights:
+            spot_list = [_norm_ticker("us", t) for t in wl.get("spotlight_tickers", [])]
+            spot_seen = set(spot_list)
+            for sym in sorted(extra_spotlights):
+                norm = _norm_ticker("us", sym)
+                if norm and norm not in spot_seen:
+                    spot_list.append(norm)
+                    spot_seen.add(norm)
+            wl["spotlight_tickers"] = spot_list
+    elif market == "cn":
+        existing_stocks: list[dict[str, Any]] = list(wl.get("core_stocks", []))
+        seen_codes = {str(s.get("code") or "").strip() for s in existing_stocks}
+        for sym in sorted(extra_syms):
+            if sym not in seen_codes:
+                existing_stocks.append({"code": sym, "name": sym, "sector": "订阅自选"})
+                seen_codes.add(sym)
+        wl["core_stocks"] = existing_stocks
+    return cfg
+
+
+def build_target_for_user(user: Subscriber) -> Target | None:
+    """Convert a decrypted subscriber channel binding into a notifier Target."""
+    ctype = (user.channel_type or "").strip().lower()
+    val = (user.channel_target or "").strip()
+    if not ctype or not val:
+        return None
+    if ctype == "pushplus":
+        return Target("pushplus", PUSHPLUS_ENDPOINT, token=val)
+    if ctype in {"feishu", "wecom", "bark"}:
+        return Target(ctype, val)
+    return None
+
+
+def _format_personal_signal(sig: SmartSignal) -> str:
+    when = sig.event_date or sig.filing_date or "近期"
+    link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
+    label = sig.action_label or sig.source_label or sig.source
+    return f"- **{sig.ticker} {sig.company}**｜`{label}`（`{when}`）\n  - {sig.actor}：{sig.summary}{link}"
+
+
+def _expiry_footer(user: Subscriber, renew_url: str, now: datetime | None = None) -> str:
+    days_left = user.days_remaining(now=now)
+    if days_left > 3:
+        return ""
+    if days_left <= 1:
+        hint = f"⏳ **订阅即将到期提醒**：您的 `{user.sub_code}` 剩余不足 **1 天**，到期后将自动暂停推送（自选配置为您保留）。"
+    else:
+        hint = f"⏳ **续费提醒**：您的 `{user.sub_code}` 剩余 **{days_left} 天**到期。"
+    if renew_url:
+        hint += f" [点此获取续费卡密]({renew_url})"
+    return hint
+
+
+def _dedupe_signals(signals: list[SmartSignal]) -> list[SmartSignal]:
+    out: list[SmartSignal] = []
+    seen: set[str] = set()
+    for sig in signals:
+        key = _signal_part_hash(sig)
+        if key not in seen:
+            seen.add(key)
+            out.append(sig)
+    return out
+
+
+def _match_user_signals(
+    user: Subscriber,
+    market: str,
+    signals: list[SmartSignal],
+    urgent_only: bool = False,
+) -> list[SmartSignal]:
+    if market not in {"us", "cn"}:
+        return []
+    syms = {
+        _norm_ticker(market, str(w["symbol"]))
+        for w in user.watchlists
+        if w.get("market") == market and (not urgent_only or int(w.get("urgent") or 0) == 1)
+    }
+    if not syms:
+        return []
+    matched = [s for s in signals if _norm_ticker(market, s.ticker) in syms]
+    return _dedupe_signals(matched)
+
+
+def build_user_message(
+    user: Subscriber,
+    market: str,
+    mode: str,
+    base_title: str,
+    signals: list[SmartSignal],
+    public_body: str,
+    renew_url: str = "",
+    now: datetime | None = None,
+) -> tuple[str, str] | None:
+    """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send."""
+    limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
+    us_full = bool(limits.get("us_full_access", False))
+
+    # 1) Intraday fast alerts are exclusive to pro_19_9 users & only fire when their urgent=1 stocks match
+    if mode == "intraday":
+        if not us_full or user.plan != "pro_19_9":
+            return None
+        matched = _match_user_signals(user, market, signals, urgent_only=True)
+        if not matched:
+            return None
+        lines = [
+            f"# ⚡ 自选盘中提醒（{market.upper()}）",
+            "",
+            *[_format_personal_signal(s) for s in matched[:6]],
+            "",
+            DISCLAIMER_LINE,
+        ]
+        footer = _expiry_footer(user, renew_url, now=now)
+        if footer:
+            lines.extend(["", footer])
+        title = f"⚡ 自选快讯｜{matched[0].ticker} {matched[0].action_label or matched[0].source_label}"
+        if len(matched) > 1:
+            title += f" 等 {len(matched)} 项"
+        return title, "\n".join(lines)
+
+    # 2) Daily / weekly digest mode
+    sections: list[str] = []
+    if market == "us" and not us_full:
+        # 9.9 basic users receive a concise US preview + upgrade note
+        excerpt = _safe_markdown_excerpt(public_body, max_chars=900)
+        if len((public_body or "").strip()) > len(excerpt):
+            excerpt += "\n\n> 🔒 *美股完整 SEC 深度档案、30 家 13F 季报与个人自选定制属于「19.9元美股+自选版」权益。*"
+        sections.append(excerpt)
+    else:
+        if market in {"us", "cn"} and user.plan == "pro_19_9":
+            matched = _match_user_signals(user, market, signals, urgent_only=False)
+            if matched:
+                personal_block = "\n".join(
+                    [f"## 🎯 我的自选关注（命中 {len(matched)} 项）", ""]
+                    + [_format_personal_signal(s) for s in matched[:10]]
+                )
+                sections.append(personal_block)
+        sections.append(public_body.rstrip())
+
+    if DISCLAIMER_LINE not in public_body:
+        sections.append(DISCLAIMER_LINE)
+
+    footer = _expiry_footer(user, renew_url, now=now)
+    if footer:
+        sections.append(footer)
+
+    return base_title, "\n\n".join(s for s in sections if s)
+
+
+def _send_one_user(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    user: Subscriber,
+    market: str,
+    mode: str,
+    batch_id: str,
+    base_title: str,
+    signals: list[SmartSignal],
+    public_body: str,
+    renew_url: str,
+    dry_run: bool,
+    now: datetime,
+) -> dict[str, int]:
+    counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
+    target = build_target_for_user(user)
+    if target is None:
+        counts["no_channel"] = 1
+        return counts
+
+    if mode == "intraday":
+        limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
+        if not bool(limits.get("us_full_access", False)) or user.plan != "pro_19_9":
+            counts["no_match"] = 1
+            return counts
+        matched = _match_user_signals(user, market, signals, urgent_only=True)
+        if not matched:
+            counts["no_match"] = 1
+            return counts
+
+        if dry_run:
+            built = build_user_message(user, market, mode, base_title, matched, public_body, renew_url, now)
+            if built is None:
+                counts["no_match"] = 1
+                return counts
+            counts["sent_parts"] += len(fragments(target.channel, *built))
+            return counts
+
+        claimed_sigs: list[SmartSignal] = []
+        claimed_hashes: list[str] = []
+        for sig in matched:
+            shash = _signal_part_hash(sig)
+            if store.claim_delivery_lock(user.id, batch_id, market, shash, now=now):
+                if len(claimed_sigs) < 6:
+                    claimed_sigs.append(sig)
+                    claimed_hashes.append(shash)
+                else:
+                    # Keep overflow unconsumed for next window by marking retry
+                    store.update_delivery_status(user.id, batch_id, market, shash, "retry", "overflow", now=now)
+            else:
+                counts["skipped_locked"] += 1
+
+        if not claimed_sigs:
+            return counts
+
+        built = build_user_message(user, market, mode, base_title, claimed_sigs, public_body, renew_url, now)
+        assert built is not None
+        title, body = built
+        receipts = [send_fragment(target, ft, fb, market) for ft, fb in fragments(target.channel, title, body)]
+        if all(r.status == "accepted" for r in receipts):
+            final_status = "accepted"
+            counts["sent_parts"] += len(receipts)
+        elif any(r.status == "retry" for r in receipts) and not any(r.status == "failed" for r in receipts):
+            final_status = "retry"
+            counts["failed_parts"] += sum(1 for r in receipts if r.status != "accepted")
+        else:
+            final_status = "failed"
+            counts["failed_parts"] += sum(1 for r in receipts if r.status != "accepted")
+        last_code = next((r.code for r in receipts if r.status != "accepted" and r.code), receipts[-1].code if receipts else "")
+        for shash in claimed_hashes:
+            store.update_delivery_status(user.id, batch_id, market, shash, final_status, last_code, now=now)
+        return counts
+
+    built = build_user_message(
+        user=user,
+        market=market,
+        mode=mode,
+        base_title=base_title,
+        signals=signals,
+        public_body=public_body,
+        renew_url=renew_url,
+        now=now,
+    )
+    if built is None:
+        counts["no_match"] = 1
+        return counts
+
+    title, body = built
+    for frag_title, frag_body in fragments(target.channel, title, body):
+        phash = _part_hash(frag_title, frag_body)
+        if dry_run:
+            counts["sent_parts"] += 1
+            continue
+        acquired = store.claim_delivery_lock(user.id, batch_id, market, phash, now=now)
+        if not acquired:
+            counts["skipped_locked"] += 1
+            continue
+        receipt: Receipt = send_fragment(target, frag_title, frag_body, market)
+        final_status = receipt.status if receipt.status in {"accepted", "retry", "failed"} else "failed"
+        store.update_delivery_status(user.id, batch_id, market, phash, final_status, receipt.code, now=now)
+        if final_status == "accepted":
+            counts["sent_parts"] += 1
+        else:
+            counts["failed_parts"] += 1
+    return counts
+
+
+def dispatch_to_subscribers(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    market: str,
+    mode: str,
+    batch_id: str,
+    base_title: str,
+    signals: list[SmartSignal],
+    public_body: str,
+    dry_run: bool = False,
+    max_workers: int = 6,
+    renew_url: str = "",
+    now: datetime | None = None,
+) -> dict[str, int]:
+    """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
+    ref_now = _utc_now(now)
+    renew = renew_url or os.getenv("SAAS_RENEW_URL", "").strip()
+    users = store.list_active_users(now=ref_now)
+    totals = {
+        "active_users": len(users),
+        "sent_parts": 0,
+        "skipped_locked": 0,
+        "failed_parts": 0,
+        "no_match": 0,
+        "no_channel": 0,
+    }
+    if not users:
+        return totals
+
+    workers = max(1, min(max_workers, len(users)))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [
+            pool.submit(
+                _send_one_user,
+                store,
+                user,
+                market,
+                mode,
+                batch_id,
+                base_title,
+                signals,
+                public_body,
+                renew,
+                dry_run,
+                ref_now,
+            )
+            for user in users
+        ]
+        for fut in as_completed(futs):
+            res = fut.result()
+            for k in ("sent_parts", "skipped_locked", "failed_parts", "no_match", "no_channel"):
+                totals[k] += res[k]
+    return totals

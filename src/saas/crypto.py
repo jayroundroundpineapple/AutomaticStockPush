@@ -75,3 +75,18 @@ def resolve_secret_key(explicit_key: str | None = None) -> str:
     if len(key) < 8:
         raise ValueError("请设置至少 8 位的 SAAS_SECRET_KEY 环境变量以加密用户推送凭证")
     return key
+
+
+def mask_secret(plaintext: str) -> str:
+    """Return a masked display preview for a webhook URL or token without leaking secrets."""
+    val = (plaintext or "").strip()
+    if not val:
+        return ""
+    if val.startswith(("https://", "http://")):
+        scheme, _, rest = val.partition("://")
+        host, _, tail = rest.partition("/")
+        suffix = tail[-4:] if len(tail) >= 4 else tail
+        return f"{scheme}://{host}/.../****{suffix}" if tail else f"{scheme}://{host}"
+    if len(val) <= 6:
+        return "*" * max(2, len(val) - 2) + val[-2:]
+    return val[:2] + "****" + val[-4:]

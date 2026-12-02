@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from src.saas.crypto import decrypt_secret, encrypt_secret
+from src.saas.crypto import decrypt_secret, encrypt_secret, mask_secret
 from src.saas.store import SqliteSaasStore, SupabaseSaasStore
 
 
@@ -143,7 +143,20 @@ class SaasStoreTests(unittest.TestCase):
             # Atomic delivery lock prevents duplicate sends across primary & fallback
             self.assertTrue(store.claim_delivery_lock(u1.id, "us:daily:2026-12-02", "us", "hash1", now=t0))
             self.assertFalse(store.claim_delivery_lock(u1.id, "us:daily:2026-12-02", "us", "hash1", now=t0))
+            # Failed / retry fragments can be reclaimed cleanly, while accepted never resends
+            store.update_delivery_status(u1.id, "us:daily:2026-12-02", "us", "hash1", "failed", "502", now=t0)
+            self.assertTrue(store.claim_delivery_lock(u1.id, "us:daily:2026-12-02", "us", "hash1", now=t0))
             store.update_delivery_status(u1.id, "us:daily:2026-12-02", "us", "hash1", "accepted", "200", now=t0)
+            self.assertFalse(store.claim_delivery_lock(u1.id, "us:daily:2026-12-02", "us", "hash1", now=t0))
+
+            # Pause / resume & spotlight union
+            store.set_watchlist(u1.sub_code, [{"market": "us", "symbol": "NVDA", "urgent": True, "spotlight": True}], now=t0)
+            self.assertEqual(store.merged_spotlight_symbols(now=t0), {"NVDA"})
+            paused = store.set_user_status(u1.sub_code, "paused", now=t0)
+            self.assertFalse(paused.is_active(now=t0))
+            self.assertEqual(store.list_active_users(now=t0), [])
+            resumed = store.set_user_status(u1.sub_code, "active", now=t0)
+            self.assertTrue(resumed.is_active(now=t0))
 
             # Heartbeat & stats
             store.record_heartbeat("primary", "us", "us:daily:2026-12-02", "ok", now=t0)
@@ -152,7 +165,11 @@ class SaasStoreTests(unittest.TestCase):
             self.assertEqual(hb["batch_id"], "us:daily:2026-12-02")
             stats = store.stats_summary(now=t0)
             self.assertEqual(stats["active_pro_19_9"], 1)
+            self.assertEqual(stats["est_mrr_cny"], 19.9)
             self.assertEqual(stats["top_watched"][0]["symbol"], "NVDA")
+            self.assertEqual(len(store.list_recent_deliveries(user_id=u1.id)), 1)
+            self.assertEqual(mask_secret("https://open.feishu.cn/open-apis/bot/v2/hook/abc12345"), "https://open.feishu.cn/.../****2345")
+            self.assertEqual(mask_secret("pp-token-secret-999"), "pp****-999")
 
     def test_supabase_store_atomic_lock_and_encryption_offline(self):
         supa = SupabaseSaasStore("https://demo.supabase.co", "service-role-key", secret_key=TEST_KEY)
@@ -171,6 +188,51 @@ class SaasStoreTests(unittest.TestCase):
         self.assertEqual(captured[0][0], "POST")
         self.assertIn("on_conflict=user_id%2Cbatch_id%2Cmarket%2Cpart_hash", captured[0][1])
         self.assertIn("resolution=ignore-duplicates", captured[0][2].get("Prefer", ""))
+
+        # New sb_secret_... format must send apikey without Authorization: Bearer
+        supa_new = SupabaseSaasStore("https://demo.supabase.co", "sb_secret_abc123", secret_key=TEST_KEY)
+        new_headers: list[dict[str, str]] = []
+
+        def fake_new(req, timeout=15, context=None):
+            new_headers.append({k.lower(): v for k, v in req.header_items()})
+            return _FakeHttpResponse("[]")
+
+        with patch("urllib.request.urlopen", side_effect=fake_new):
+            supa_new.get_all_heartbeats()
+        self.assertEqual(new_headers[0].get("apikey"), "sb_secret_abc123")
+        self.assertNotIn("authorization", new_headers[0])
+
+    def test_supabase_redeem_claim_first_rollback_and_stats(self):
+        supa = SupabaseSaasStore("https://demo.supabase.co", "service-role-key", secret_key=TEST_KEY)
+        calls: list[tuple[str, str]] = []
+
+        def fake_urlopen(req, timeout=15, context=None):
+            calls.append((req.get_method(), req.full_url))
+            if req.get_method() == "GET" and "/redeem_codes" in req.full_url and "used_by=is.null" in req.full_url:
+                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB"}]))
+            if req.get_method() == "GET" and "/redeem_codes" in req.full_url:
+                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB", "plan": "pro_19_9", "days": 30, "used_by": None, "used_at": None}]))
+            if req.get_method() == "PATCH" and "/redeem_codes" in req.full_url and "used_at=is.null" in req.full_url:
+                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB"}]))
+            if req.get_method() == "POST" and "/users" in req.full_url:
+                raise RuntimeError("transient db error")
+            if req.get_method() == "GET" and "/users" in req.full_url:
+                return _FakeHttpResponse(json.dumps([{"id": 1, "plan": "pro_19_9", "status": "active", "expires_at": "2099-01-01T00:00:00+00:00"}]))
+            if req.get_method() == "GET" and "/user_watchlists" in req.full_url:
+                return _FakeHttpResponse(json.dumps([{"market": "us", "symbol": "NVDA"}]))
+            if req.get_method() == "GET" and "/heartbeats" in req.full_url:
+                return _FakeHttpResponse("[]")
+            return _FakeHttpResponse("[]")
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            with self.assertRaises(RuntimeError):
+                supa.redeem_code("PRO30D-AAAA-BBBB")
+            # Verify claim lock was released on error
+            self.assertTrue(any(m == "PATCH" and "/redeem_codes" in u and "used_at=eq.CLAIM" in u for m, u in calls))
+            stats = supa.stats_summary()
+            self.assertEqual(stats["active_pro_19_9"], 1)
+            self.assertEqual(stats["est_mrr_cny"], 19.9)
+            self.assertEqual(stats["top_watched"][0]["symbol"], "NVDA")
 
 
 if __name__ == "__main__":

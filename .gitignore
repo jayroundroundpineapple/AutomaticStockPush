@@ -14,3 +14,9 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local SaaS SQLite databases
+*.db
+*.db-wal
+*.db-shm
+state/saas_*.db*

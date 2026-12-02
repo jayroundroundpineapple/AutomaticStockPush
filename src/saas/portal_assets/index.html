@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoPush SaaS · 订阅自助台</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/portal.js" defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand">AutoPush</span>
+        <span class="subtitle">美股 &amp; A股 公开公告降噪订阅中心</span>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button id="tabAuth" type="button" aria-pressed="true">激活 / 登录</button>
+        <button id="tabWorkspace" type="button" aria-pressed="false" hidden>我的工作台</button>
+        <button id="tabAdmin" type="button" aria-pressed="false" hidden>站长发卡台</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <p id="flash" role="status" aria-live="polite" hidden></p>
+
+    <!-- View 1: Redeem & Login -->
+    <section id="viewAuth" class="view">
+      <div class="hero-note">
+        <strong>1 对 1 加密直推 · 纯信息效率工具</strong>
+        <span>全程自动化推送至您的飞书 / 企业微信 / Bark / 个人 PushPlus，无微信群炸群风险。</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>新用户卡密激活 / 老用户续期</h2>
+          <label for="redeemCode">输入卡密（如 STD30D-XXXX-XXXX 或 PRO30D-XXXX-XXXX）</label>
+          <input id="redeemCode" type="text" placeholder="请输入 16 位卡密" autocomplete="off">
+          <label for="renewSubCode">已有订阅码续期 / 升级（新用户留空即可）</label>
+          <input id="renewSubCode" type="text" placeholder="可选：输入 AP-XXXX-XXXX" autocomplete="off">
+          <div class="actions">
+            <button id="btnRedeem" type="button" class="primary">立即兑换并进入工作台</button>
+          </div>
+          <p class="hint">老用户用 19.9 元卡密续期 9.9 元账号时，自动升级为专业版并叠加全部剩余天数。</p>
+        </article>
+
+        <article class="card">
+          <h2>订阅码登录工作台</h2>
+          <label for="loginSubCode">输入您的专属订阅码</label>
+          <input id="loginSubCode" type="text" placeholder="例如 AP-8K2M-9Q4Z" autocomplete="off">
+          <div class="actions">
+            <button id="btnLogin" type="button" class="primary">登录配置自选与推送通道</button>
+          </div>
+          <p class="hint">忘记订阅码请联系发卡站长核实，或查看上次测试推送消息中的订阅码备份。</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>套餐权益对照（公开披露数据自动整理，不构成投资建议）</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>套餐</th>
+                <th>A 股完整晚报 + 6 大宽基定投</th>
+                <th>美股完整早报 + 30 家 13F</th>
+                <th>自定义自选池</th>
+                <th>盘中实时预警</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>9.9 元标准版</strong> (<code>basic_9_9</code>)</td>
+                <td>全部包含</td>
+                <td>精选摘要预览</td>
+                <td>跟随官方精选池</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>19.9 元美股+自选版</strong> (<code>pro_19_9</code>)</td>
+                <td>全部包含</td>
+                <td>完整早报 + 重点画像</td>
+                <td>美股+A股 合计 <strong>10 只</strong></td>
+                <td>最多开启 <strong>3 只</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- View 2: Subscriber Workspace -->
+    <section id="viewWorkspace" class="view" hidden>
+      <article class="card summary-card">
+        <div class="summary-top">
+          <div>
+            <div class="badge-row">
+              <span id="wsPlanBadge" class="badge"></span>
+              <span id="wsStatusBadge" class="badge"></span>
+            </div>
+            <h1 id="wsSubCode">AP-XXXX-XXXX</h1>
+            <p id="wsExpiry" class="muted"></p>
+          </div>
+          <div class="summary-actions">
+            <button id="btnTogglePause" type="button"></button>
+            <button id="btnToggleRenew" type="button">卡密续期</button>
+            <button id="btnLogout" type="button">切换账号</button>
+          </div>
+        </div>
+        <div id="inlineRenewBox" class="inline-box" hidden>
+          <input id="inlineRenewCode" type="text" placeholder="输入续期卡密（如 PRO30D-XXXX-XXXX）" autocomplete="off">
+          <button id="btnInlineRedeem" type="button" class="primary">确认续期</button>
+        </div>
+      </article>
+
+      <!-- Channel Binding -->
+      <article class="card">
+        <div class="section-head">
+          <h2>1. 绑定 1 对 1 接收通道（字段级加密存储）</h2>
+          <span id="channelStatus" class="muted"></span>
+        </div>
+        <div class="channel-grid" role="radiogroup" aria-label="接收通道">
+          <label class="radio-card"><input type="radio" name="channelType" value="feishu"> 飞书机器人 Webhook（免费）</label>
+          <label class="radio-card"><input type="radio" name="channelType" value="wecom"> 企业微信群机器人（免费）</label>
+          <label class="radio-card"><input type="radio" name="channelType" value="bark"> iPhone Bark（免费强提醒）</label>
+          <label class="radio-card"><input type="radio" name="channelType" value="pushplus"> 个人 PushPlus（微信）</label>
+        </div>
+        <p id="channelGuide" class="hint"></p>
+        <label for="channelTarget">Webhook 地址 / Bark 链接 / PushPlus Token</label>
+        <div class="input-row">
+          <input id="channelTarget" type="text" placeholder="粘贴完整 URL 或 Token（留空可直接使用已保存凭证测试推送）" autocomplete="off">
+          <button id="btnSaveChannel" type="button" class="primary">保存通道</button>
+          <button id="btnTestPush" type="button">一键测试推送</button>
+        </div>
+      </article>
+
+      <!-- Watchlist Manager -->
+      <article class="card">
+        <div class="section-head">
+          <h2>2. 自选股与盘中预警配置</h2>
+          <div id="quotaCounters" class="quota-pills"></div>
+        </div>
+
+        <div id="basicUpgradeNotice" class="upgrade-box" hidden>
+          <p>当前为 <strong>9.9 元标准版</strong>，默认接收官方精选池的 A 股完整晚报、定投体温计与美股摘要。</p>
+          <p>使用 19.9 元专业版卡密续期即可立即解锁 <strong>美股+A股 10 只自选收藏 + 3 只盘中实时预警</strong>。</p>
+        </div>
+
+        <div id="proWatchlistPanel">
+          <div class="search-bar">
+            <div class="tabs">
+              <button id="searchMarketUs" type="button" aria-pressed="true">美股 (US)</button>
+              <button id="searchMarketCn" type="button" aria-pressed="false">A 股 (CN)</button>
+            </div>
+            <input id="stockQuery" type="text" placeholder="输入美股 Ticker（如 NVDA、BRK.B）或 A 股代码/简称（如 600519、茅台）">
+            <button id="btnSearchStock" type="button">查询添加</button>
+          </div>
+          <div id="searchResults" class="search-results"></div>
+
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>市场</th>
+                  <th>代码与名称</th>
+                  <th>盘中实时预警 (限3)</th>
+                  <th>美股重点画像</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistRows"></tbody>
+            </table>
+          </div>
+
+          <div class="actions between">
+            <span id="watchlistDirtyHint" class="muted"></span>
+            <button id="btnSaveWatchlist" type="button" class="primary">保存自选配置</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recent Delivery Logs -->
+      <article class="card">
+        <div class="section-head">
+          <h2>3. 最近投递回执</h2>
+          <button id="btnRefreshUser" type="button">刷新状态</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>市场</th>
+                <th>批次</th>
+                <th>状态</th>
+                <th>回执码</th>
+                <th>更新时间 (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="deliveryRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- View 3: Operator Admin Console -->
+    <section id="viewAdmin" class="view" hidden>
+      <article id="adminAuthCard" class="card">
+        <h2>站长身份验证</h2>
+        <label for="adminTokenInput">输入管理员口令（本地启动终端会自动生成并打印）</label>
+        <div class="input-row">
+          <input id="adminTokenInput" type="password" placeholder="SAAS_ADMIN_TOKEN" autocomplete="off">
+          <button id="btnAdminUnlock" type="button" class="primary">解锁运营后台</button>
+        </div>
+      </article>
+
+      <div id="adminBody" hidden>
+        <article class="card">
+          <div class="section-head">
+            <h2>运营总览</h2>
+            <div class="actions">
+              <button id="btnAdminRefresh" type="button">刷新数据</button>
+              <button id="btnAdminLock" type="button">退出管理</button>
+            </div>
+          </div>
+          <div id="adminStatsGrid" class="stats-grid"></div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <h2>批量生成卡密（本地发卡）</h2>
+            <div class="form-row">
+              <div>
+                <label for="genPlan">套餐</label>
+                <select id="genPlan">
+                  <option value="pro_19_9">19.9 元美股+自选版 (pro_19_9)</option>
+                  <option value="basic_9_9">9.9 元标准版 (basic_9_9)</option>
+                </select>
+              </div>
+              <div>
+                <label for="genDays">有效天数</label>
+                <input id="genDays" type="number" min="1" max="3650" value="30">
+              </div>
+              <div>
+                <label for="genCount">数量</label>
+                <input id="genCount" type="number" min="1" max="200" value="10">
+              </div>
+            </div>
+            <div class="actions">
+              <button id="btnGenCodes" type="button" class="primary">生成卡密</button>
+              <button id="btnCopyCodes" type="button" hidden>复制全部卡密</button>
+            </div>
+            <textarea id="generatedCodesBox" rows="5" readonly hidden></textarea>
+          </article>
+
+          <article class="card">
+            <h2>热门自选 Top 10 &amp; 调度心跳</h2>
+            <div id="adminTopWatched"></div>
+            <h3>节点心跳 (heartbeats)</h3>
+            <div id="adminHeartbeats"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>最近卡密记录</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>卡密</th>
+                  <th>套餐</th>
+                  <th>天数</th>
+                  <th>状态</th>
+                  <th>使用者订阅码</th>
+                  <th>创建时间</th>
+                </tr>
+              </thead>
+              <tbody id="adminCodesRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>订阅用户列表（凭证已脱敏）</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>订阅码</th>
+                  <th>套餐</th>
+                  <th>状态</th>
+                  <th>通道</th>
+                  <th>自选/预警</th>
+                  <th>到期时间 (UTC)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>AutoPush · 公开披露信息自动化提醒工具（不构成投资建议）</span>
+    <button id="btnFooterAdmin" type="button" class="link-btn">站长管理入口</button>
+  </footer>
+</body>
+</html>

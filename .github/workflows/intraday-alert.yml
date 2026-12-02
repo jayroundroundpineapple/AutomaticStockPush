@@ -54,6 +54,21 @@ jobs:
           LOOKBACK_DAYS: ${{ inputs.lookback_days || 1 }}
         run: |
           bash scripts/run-monitor.sh us intraday
+      - name: SaaS 多用户美股盘中快讯分发（过渡期兜底）
+        if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.preview)"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
+          SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
+          OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || 1 }}
+        run: |
+          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            exit 0
+          fi
+          python -m src.saas.runner --market us --mode intraday --role fallback --lookback-days "$LOOKBACK_DAYS"
       - name: 本市场投递回执
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
         run: python -m src.delivery us >> "$GITHUB_STEP_SUMMARY"

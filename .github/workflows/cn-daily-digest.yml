@@ -43,6 +43,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
           BARK_TIME_SENSITIVE: ${{ vars.BARK_TIME_SENSITIVE }}
           AUTOPUSH_CN_CHANNELS: ${{ vars.AUTOPUSH_CN_CHANNELS }}
           AUTOPUSH_FORMAT: ${{ vars.AUTOPUSH_FORMAT }}

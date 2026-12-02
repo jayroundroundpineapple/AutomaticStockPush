@@ -363,10 +363,13 @@ def main(argv: list[str] | None = None) -> int:
         return _run(args)
 
 
-def _run(args: argparse.Namespace) -> int:
-    now = datetime.now(CST)
-    preview = preview_only(args)
-
+def evaluate_dca_report(
+    mode: str = "weekly",
+    force: bool = False,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
+    """Evaluate all configured index/ETF DCA rules without writing disk state."""
+    ref_now = now or datetime.now(CST)
     tiingo_token = os.environ.get("TIINGO_API_KEY", "").strip()
     if not tiingo_token and os.path.exists(LOCAL_CONFIG_PATH):
         tiingo_token = str(_load_json(LOCAL_CONFIG_PATH, {}).get("tiingo_api_key") or "").strip()
@@ -413,7 +416,7 @@ def _run(args: argparse.Namespace) -> int:
                 print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
                 series = existing
 
-        expected = latest_close_day(etf_cfg["market"], now)
+        expected = latest_close_day(etf_cfg["market"], ref_now)
         # Today’s Tencent record before the close is a live quote; exclude it from both evaluation and cache.
         series = [r for r in series if str(r[0]) <= expected and math.isfinite(float(r[1])) and float(r[1]) > 0]
         if len(series) < 2:
@@ -428,7 +431,7 @@ def _run(args: argparse.Namespace) -> int:
             reset_drawdown_pct=reset_pct,
         )
         prior = dca_state.get(tk, {})
-        recent = (now.date() - timedelta(days=6)).isoformat()
+        recent = (ref_now.date() - timedelta(days=6)).isoformat()
         history = [e for e in prior.get("events", []) if recent <= e.get("date", "")]
         required = {"1y": 252, "6m": 126, "3m": 63, "1m": 21}.get(metrics.trigger_anchor, 2)
         if len(series) < required:
@@ -447,33 +450,53 @@ def _run(args: argparse.Namespace) -> int:
         metrics_list.append(metrics)
 
     if not metrics_list:
+        return None
+
+    should_push = force or mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
+    md = render_dca_markdown(metrics_list, mode=mode)
+    if missing:
+        md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
+
+    return {
+        "now": ref_now,
+        "metrics_list": metrics_list,
+        "should_push": should_push,
+        "title": dca_title(metrics_list, mode),
+        "markdown": md,
+        "updated_cache": updated_cache,
+        "updated_state": updated_state,
+    }
+
+
+def _run(args: argparse.Namespace) -> int:
+    now = datetime.now(CST)
+    preview = preview_only(args)
+    result = evaluate_dca_report(mode=args.mode, force=args.force, now=now)
+    if result is None:
         print("[DCA] No ETF metrics evaluated (check TIINGO_API_KEY or network).", file=sys.stderr)
         if not preview and not args.prepare_only:
             DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH).drain()
         return 1
 
-    should_push = args.force or args.mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
-    md = render_dca_markdown(metrics_list, mode=args.mode)
-
-    if missing:
-        md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
+    md = result["markdown"]
     if preview:
         print(md)
         return 0
 
     queue = DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH)
-    if should_push:
+    if result["should_push"]:
         day = now.date().isoformat()
         kind = args.mode
+        metrics_list = result["metrics_list"]
         trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in metrics_list if m.triggered_new_level)
         batch = f"dca:{kind}:{day}" if kind == "weekly" else "dca:" + fingerprint(day, trigger_key)
-        title = dca_title(metrics_list, kind)
+        title = result["title"]
         report_dir = os.path.dirname(DCA_REPORT_PATH)
         record = queue.enqueue(batch, title, notification_body(md, "dca", day, kind, batch), kind,
                                metadata={"report": md})
         archive_report(report_dir, "dca", day, kind, batch, record["metadata"]["report"])
-    _save_json(PRICES_CACHE_PATH, updated_cache)
-    _save_json(DCA_STATE_PATH, updated_state)
+    _save_json(PRICES_CACHE_PATH, result["updated_cache"])
+    _save_json(DCA_STATE_PATH, result["updated_state"])
     return 0 if args.prepare_only else queue.drain()
 
 

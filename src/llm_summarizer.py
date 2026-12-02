@@ -415,9 +415,14 @@ def summarize_with_fallback(
     choices = _headline_choices(bundle)
     if not choices:
         return raw_md, "template"
-    prompt = ("从下列已核实的事件中选择一至三项作手机消息首屏，优先自选与新披露。"
-              "仅返回由编号组成的 JSON 数组，例如 [1,2]。\n"
-              + "\n".join(f"{i}. {line}" for i, line in enumerate(choices, 1)))
+    guidance = os.environ.get("US_LLM_PROMPT", "").strip() or (
+        "从下列已核实的事件中选择一至三项作手机消息首屏，优先自选与新披露。"
+    )
+    prompt = (
+        guidance
+        + "\n仅返回由编号组成的 JSON 数组，例如 [1,2]。\n"
+        + "\n".join(f"{i}. {line}" for i, line in enumerate(choices, 1))
+    )
 
     if g_key:
         try:

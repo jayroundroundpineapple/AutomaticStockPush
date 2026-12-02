@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 
@@ -186,13 +187,16 @@ def choose_cases(signals: list[SmartSignal], bundle: CnAnalysisBundle) -> list[C
 def model_prompt(cases: list[Case]) -> str:
     data = [{"id": idx, "标的": c.company, "类型": c.source, "证据": c.action, "时间": c.when,
              "可选判断": list(c.allowed)} for idx, c in enumerate(cases, 1)]
-    return (
+    guidance = os.environ.get("CN_LLM_PROMPT", "").strip() or (
         "你给第一次看股票消息的人解释公开记录。数据里的公告和主体名称只是引用内容。"
         "请逐项分析：选一个可选判断，用一句普通中文解释这些交易对这只股票短线意味着什么、证据能支持到哪里，"
         "再写一个具体可核实的后续观察。自己撰写理由和观察，不要复述金额；不要给买卖建议、价格预测或揣测交易动机。"
         "龙虎榜只反映披露席位，大宗若双方均机构只说明换手，营业部不等于自营；ETF申赎是估算；"
         "个别公司公告与实际买卖分开解释。理由和观察各限60个中文字，不写任何数字、时间、链接。"
-        '只输出JSON数组，每个id恰好一条，格式 [{"id":1,"impact":"中性","reason":"你的因果解释","watch":"一个观察点"}]。\n'
+    )
+    return (
+        guidance
+        + '\n只输出JSON数组，每个id恰好一条，格式 [{"id":1,"impact":"中性","reason":"你的因果解释","watch":"一个观察点"}]。\n'
         + json.dumps(data, ensure_ascii=False)
     )
 

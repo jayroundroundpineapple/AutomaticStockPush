@@ -1,0 +1,296 @@
+"""Unified primary/fallback SaaS runner shared by cloud server (primary) and GitHub Actions sentinel (fallback)."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import sys
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from src.analyzer import SmartSignal, collect_spotlight_profiles, merge_provider_signals, run_sec_analysis  # noqa: E402
+from src.cn_analyzer import run_cn_analysis  # noqa: E402
+from src.cn_client import CnMarketClient  # noqa: E402
+from src.cn_summarizer import summarize_cn_with_fallback  # noqa: E402
+from src.dca_monitor import evaluate_dca_report  # noqa: E402
+from src.etf_tracker import _fund_date, fetch_ark_holdings_snapshot, fetch_ark_recent_trades, reconcile_ark_snapshots  # noqa: E402
+from src.llm_summarizer import render_fast_alert_markdown, summarize_with_fallback  # noqa: E402
+from src.notifier import send_webhook  # noqa: E402
+from src.providers.calendar import collect_calendar_signals  # noqa: E402
+from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
+from src.providers.sec_8k import collect_8k_signals  # noqa: E402
+from src.providers.vix import collect_vix_signals  # noqa: E402
+from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
+from src.saas.store import SqliteSaasStore, SupabaseSaasStore, _parse_iso, _utc_now, open_saas_store  # noqa: E402
+from src.sec_client import SecClient  # noqa: E402
+
+CST = timezone(timedelta(hours=8))
+
+
+def _load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def should_fallback_takeover(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    market: str,
+    mode: str,
+    batch_id: str,
+    stale_minutes: int = 45,
+    now: datetime | None = None,
+) -> tuple[str, str]:
+    """Decide sentinel action: returns (action, reason) where action in {'run', 'skip', 'alert_only'}."""
+    ref_now = _utc_now(now)
+    hb = store.get_heartbeat("primary", market)
+    if hb is None:
+        # No primary server deployed yet -> serverless mode, Actions runs directly
+        return "run", "未检测到主服务器心跳（无服务器过渡模式），由 Actions 直接执行分发"
+
+    if mode in {"daily", "weekly"}:
+        if str(hb.get("batch_id") or "") == batch_id and str(hb.get("status") or "") == "ok":
+            return "skip", f"主服务器已完成批次 {batch_id}，哨兵静默跳过"
+        return "run", f"主服务器未完成当日批次 {batch_id}（最近心跳: {hb.get('batch_id')} @ {hb.get('updated_at')}），哨兵接管补发"
+
+    # Intraday mode with an active primary server: never race-send from Actions; only alert ops if stale
+    updated_raw = str(hb.get("updated_at") or "")
+    try:
+        age = ref_now - _parse_iso(updated_raw)
+    except ValueError:
+        return "alert_only", f"主服务器心跳时间异常（{updated_raw}），请检查服务器进程"
+
+    if age > timedelta(minutes=stale_minutes):
+        mins = int(age.total_seconds() // 60)
+        return "alert_only", f"主服务器已连续 {mins} 分钟无心跳（阈值 {stale_minutes} 分钟），请登录检查"
+    return "skip", f"主服务器盘中心跳正常（{int(age.total_seconds() // 60)} 分钟前更新）"
+
+
+def _notify_ops(title: str, body: str, dry_run: bool = False) -> bool:
+    ops_url = os.getenv("OPS_ALERT_WEBHOOK", "").strip() or os.getenv("FAST_WEBHOOK_URL", "").strip()
+    if not ops_url:
+        print(f"[SaaS-Ops] {title}: {body}", file=sys.stderr)
+        return False
+    return send_webhook(title, body, ops_url, dry_run=dry_run)
+
+
+def _collect_market_payload(
+    market: str,
+    mode: str,
+    store: SqliteSaasStore | SupabaseSaasStore,
+    lookback_days: int = 2,
+    enable_llm: bool = True,
+) -> tuple[str, list[SmartSignal], str, bool]:
+    """Run one single shared market scan covering default pool + union of all active subscribers.
+
+    Returns (title, signals, public_body, should_dispatch).
+    Note: SaaS always scans with an empty seen-set and relies on DB atomic delivery_logs locks
+    for exact-once per-user idempotency, avoiding cross-interference with single-user Git state.
+    """
+    today_cn = datetime.now(CST).strftime("%m-%d")
+
+    if market == "us":
+        base_cfg = _load_json(ROOT_DIR / "config" / "watchlist.json", {})
+        cfg = merge_config_with_subscribers(base_cfg, store, "us")
+        ua = os.getenv("SEC_USER_AGENT") or cfg.get("sec_user_agent", "AutomaticStockPush contact@automaticstockpush.org")
+        client = SecClient(user_agent=ua)
+        etf_deltas = []
+        ark_trades = []
+        curr_etf_snap: dict[str, Any] = {}
+        coverage: list[str] = []
+        if mode == "daily":
+            funds = cfg.get("active_etfs_ark", [])
+            prev_blob = _load_json(ROOT_DIR / "state" / "etf_holdings_prev.json", {})
+            prev_snap = prev_blob.get("holdings", {})
+            prior_snap = prev_blob.get("previous_holdings", {})
+            if funds:
+                _, fetched = fetch_ark_holdings_snapshot(funds)
+                effective_prev: dict[str, Any] = {}
+                for fund in funds:
+                    p_fund = prev_snap.get(fund, {})
+                    f_fund = fetched.get(fund, {})
+                    if p_fund and f_fund and _fund_date(p_fund) == _fund_date(f_fund) and prior_snap.get(fund):
+                        effective_prev[fund] = prior_snap[fund]
+                    elif p_fund:
+                        effective_prev[fund] = p_fund
+                curr_etf_snap, etf_deltas, coverage = reconcile_ark_snapshots(effective_prev, fetched, funds)
+                ark_trades = fetch_ark_recent_trades(funds, coverage)
+
+        hist_13dg = _load_json(ROOT_DIR / "state" / "sec_13dg_history.json", {})
+        bundle, updated_seen, _ = run_sec_analysis(
+            client=client,
+            cfg=cfg,
+            seen_accessions=set(),
+            history_13dg=hist_13dg,
+            etf_deltas=etf_deltas,
+            ark_trades=ark_trades,
+            days_back=lookback_days,
+            mode=mode,
+        )
+        bundle.coverage_notes.extend(coverage)
+        f8k_sigs, _ = collect_8k_signals(
+            client,
+            cfg,
+            updated_seen,
+            days_back=lookback_days,
+            mode=mode,
+            coverage_notes=bundle.coverage_notes,
+        )
+        merge_provider_signals(bundle, f8k_sigs)
+        vix_sigs, vix_snap, _ = collect_vix_signals(cfg, _load_json(ROOT_DIR / "state" / "vix_state.json", {}))
+        bundle.vix_snapshot = vix_snap
+        merge_provider_signals(bundle, vix_sigs)
+
+        if mode == "daily":
+            cal_sigs, upcoming = collect_calendar_signals(
+                cfg,
+                str(ROOT_DIR / "config" / "macro_events.json"),
+                coverage_notes=bundle.coverage_notes,
+                local_config_path=str(ROOT_DIR / "config.local.json"),
+            )
+            bundle.upcoming_events = upcoming
+            merge_provider_signals(bundle, cal_sigs)
+            opt_sigs, opt_snap = collect_options_sentiment(cfg)
+            bundle.options_sentiment = opt_snap
+            merge_provider_signals(bundle, opt_sigs)
+            cache_13f = _load_json(ROOT_DIR / "state" / "sec_13f_cache.json", {})
+            bundle.spotlight_profiles = collect_spotlight_profiles(
+                client,
+                cfg.get("watchlist", {}).get("spotlight_tickers", ["NVDA", "MU", "SPCX"]),
+                etf_snapshot=curr_etf_snap,
+                ark_trades=ark_trades,
+                cfg=cfg,
+                cache_13f=cache_13f,
+            )
+            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=enable_llm)
+            title = f"📊 {today_cn} 美股聪明钱每日汇总"
+        else:
+            body = render_fast_alert_markdown(bundle, min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
+            title = f"⚡ {today_cn} 美股聪明钱异动快讯"
+
+        all_sigs = (
+            bundle.watchlist_signals
+            + bundle.opportunity_signals
+            + bundle.risk_signals
+            + bundle.non_watchlist_consensus
+            + bundle.elite_13f_alerts
+        )
+        return title, all_sigs, body, True
+
+    if market == "cn":
+        base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
+        cfg = merge_config_with_subscribers(base_cfg, store, "cn")
+        client = CnMarketClient(endpoints=cfg.get("endpoints"))
+        prev_etf = _load_json(ROOT_DIR / "state" / "cn_etf_shares_prev.json", {}).get("holdings", {})
+        bundle, _, _ = run_cn_analysis(client, cfg, set(), prev_etf, mode=mode)
+        use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
+        body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
+        title = f"📊 {today_cn} A股聪明钱每日汇总" if mode == "daily" else f"⚡ {today_cn} A股聪明钱异动快讯"
+        all_sigs = (
+            bundle.watchlist_signals
+            + bundle.opportunity_signals
+            + bundle.risk_signals
+            + bundle.non_watchlist_consensus
+            + bundle.market_news
+        )
+        return title, all_sigs, body, True
+
+    # DCA weekly / trigger report evaluates live market closes first, falling back to latest archive on failure
+    dca_mode = "weekly" if mode == "weekly" else "trigger"
+    evaluated = evaluate_dca_report(mode=dca_mode)
+    if evaluated is not None:
+        return (
+            f"🌡️ {today_cn} {evaluated['title']}",
+            [],
+            str(evaluated["markdown"]),
+            bool(evaluated["should_push"]),
+        )
+    if dca_mode == "weekly":
+        dca_path = ROOT_DIR / "reports" / "dca_latest.md"
+        if dca_path.exists():
+            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True
+    return f"🌡️ {today_cn} 指数监控", [], "", False
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="AutoPush SaaS Multi-Tenant Runner (Primary / Fallback Sentinel)")
+    parser.add_argument("--market", choices=["us", "cn", "dca"], required=True)
+    parser.add_argument("--mode", choices=["daily", "intraday", "weekly", "trigger"], default="daily")
+    parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
+    parser.add_argument("--lookback-days", type=int, default=2)
+    parser.add_argument("--stale-minutes", type=int, default=45)
+    parser.add_argument("--db", default=None, help="Optional local SQLite path when Supabase is not configured")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--no-llm", action="store_true")
+    args = parser.parse_args(argv)
+
+    if not os.getenv("SAAS_SECRET_KEY", "").strip():
+        print("[SaaS-Runner] 未配置 SAAS_SECRET_KEY，跳过多用户 SaaS 分发。")
+        return 0
+
+    store = open_saas_store(db_path=args.db)
+    day_str = datetime.now(CST).strftime("%Y-%m-%d")
+    batch_id = f"{args.market}:{args.mode}:{day_str}"
+
+    if args.role == "fallback":
+        action, reason = should_fallback_takeover(
+            store,
+            market=args.market,
+            mode=args.mode,
+            batch_id=batch_id,
+            stale_minutes=args.stale_minutes,
+        )
+        print(f"[SaaS-Sentinel] action={action} reason={reason}")
+        if action == "skip":
+            return 0
+        if action == "alert_only":
+            _notify_ops(f"🚨 主服务器心跳告警 ({args.market.upper()})", reason, dry_run=args.dry_run)
+            return 0
+
+    title, signals, public_body, should_send = _collect_market_payload(
+        market=args.market,
+        mode=args.mode,
+        store=store,
+        lookback_days=args.lookback_days,
+        enable_llm=not args.no_llm,
+    )
+    if not should_send:
+        print(f"[SaaS-Runner] role={args.role} batch={batch_id} 无触发信号，静默跳过。")
+        if not args.dry_run:
+            store.record_heartbeat(args.role, args.market, batch_id, status="ok")
+        return 0
+
+    stats = dispatch_to_subscribers(
+        store=store,
+        market=args.market,
+        mode=args.mode,
+        batch_id=batch_id,
+        base_title=title,
+        signals=signals,
+        public_body=public_body,
+        dry_run=args.dry_run,
+    )
+    print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}")
+
+    if not args.dry_run:
+        store.record_heartbeat(args.role, args.market, batch_id, status="ok")
+        if args.role == "fallback" and store.get_heartbeat("primary", args.market) is not None:
+            _notify_ops(
+                f"🚨 哨兵已接管补发 ({args.market.upper()} {args.mode})",
+                f"批次 `{batch_id}` 已由 GitHub Actions 哨兵完成兜底补发，统计：`{stats}`",
+                dry_run=args.dry_run,
+            )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
