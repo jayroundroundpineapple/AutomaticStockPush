@@ -1,4 +1,40 @@
 {
+  "000bd56c1171495c85f2f201": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "29976deb8874f4126464b706",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "SoftVest Advisors, LLC, SoftVest GP I, LLC",
+        "actor_tier": "activist_13d",
+        "company": "PERMIAN BASIN ROYALTY TRUST",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/319654/000121390026126002/0001213900-26-126002-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001213900-26-126002",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.00%**（`0` 股） ｜ 声明意图: Item 4 of the Original Schedule 13D is hereby amended and supplemented by adding the following to the end thereof:\n\nOn November 23, 2026, at...",
+        "ticker": "PERMIAN BASI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "020e0743edbaf368a301b32b": [
     {
       "daily": "us:daily:2026-12-02",
@@ -251,6 +287,42 @@
       "supersedes": 0
     }
   ],
+  "20c2d2cdf17193428c1a6ead": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7e08f247ceb3f902914b2915",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.9239538033306791,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:12",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **2,827 股** @ $22.85（金额 **$64,606**，持仓变动 **+1.9%**，交易后持 `149,764` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 64605.7137
+      },
+      "supersedes": 0
+    }
+  ],
   "268db6c0a0e46e6913fa473d": [
     {
       "daily": "",
@@ -359,6 +431,42 @@
       "supersedes": 0
     }
   ],
+  "2c335512b2bd655c2f56f636": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d719c6ab85fa7b965bf80039",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 0.1228878648233487,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:9",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **16 股** @ $21.93（金额 **$351**，持仓变动 **+0.1%**，交易后持 `13,036` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 350.8064
+      },
+      "supersedes": 0
+    }
+  ],
   "2cbc60fd5eb06aa4fe0c1f0d": [
     {
       "daily": "us:daily:2026-12-02",
@@ -426,6 +534,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.64%**（`2,007,600` 股） ｜ 声明意图: The Reporting Person, formerly the sponsor of Black Hawk and currently a shareholder of the Issuer, holds the securities reported herein for...",
         "ticker": "VESI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3134efe2582336f189a70c2d": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f1c6da09ab06cd99aea32330",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Access Industries Holdings LLC, Access Industries, LLC",
+        "actor_tier": "activist_13d",
+        "company": "MediWound Ltd.",
+        "delta_pct": 8.97,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1593984/000119312526485238/0001193125-26-485238-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-485238",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.97%**（`1,418,205` 股）",
+        "ticker": "MDWD",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -648,6 +792,42 @@
       "supersedes": 0
     }
   ],
+  "51d5f2c9789d5a8da0063b0a": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "04953ab7b25771eae6467b49",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.5287639472540213,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:4",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **2,110 股** @ $18.92（金额 **$39,928**，持仓变动 **+1.5%**，交易后持 `140,130` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 39927.952000000005
+      },
+      "supersedes": 0
+    }
+  ],
   "54172787d5790c9d15823eaa": [
     {
       "daily": "us:daily:2026-12-02",
@@ -720,6 +900,78 @@
       "supersedes": 0
     }
   ],
+  "57a21535fe40878cddcbf912": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a73c0e346cb343beb0c61a67",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Ryan D. Moore, 1001336241 Ontario Incorporated",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": 29.1,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226054972/0001493152-26-054972-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-054972",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **29.10%**（`44,996,673` 股） ｜ 声明意图: The purchase was made for investment and to provide capital to support the Issuer's reporting, compliance and working-capital requirements. ...",
+        "ticker": "RAKR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "58f8e048ec77e5c09feb172e": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "1ea8715183d03a8037556229",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Michael A. Skinner",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": 4.2,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226054974/0001493152-26-054974-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001493152-26-054974",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.20%**（`6,128,162` 股） ｜ 声明意图: This Amendment No. 1 amends the Schedule 13D filed September 11, 2026 (Accession No. 0001493152-26-042451). On December 1, 2026, the Issuer ...",
+        "ticker": "RAKR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5a45a9cbc6aab5663701398b": [
     {
       "daily": "",
@@ -752,6 +1004,42 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **61.70%**（`4,314,757` 股） ｜ 声明意图: Item 4 of this Schedule 13D is hereby supplemented by the information set forth in Item 3 above, which information is incorporated by refere...",
         "ticker": "COHN",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5ef77838f1cc0e5f5a70cdd6": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "faac4c570120de53f6f0a1c6",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 4.667808463569543,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:6",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **6,541 股** @ $19.75（金额 **$129,178**，持仓变动 **+4.7%**，交易后持 `146,671` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 129177.55489999999
       },
       "supersedes": 0
     }
@@ -900,6 +1188,42 @@
       "supersedes": 0
     }
   ],
+  "709ceead04e2bfd63f03c318": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dcc1344b68e55f0ee05bc359",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.3117520711874808,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:11",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **171 股** @ $22.85（金额 **$3,908**，持仓变动 **+1.3%**，交易后持 `13,207` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 3907.8801000000003
+      },
+      "supersedes": 0
+    }
+  ],
   "72ab6814cdd61ddc3583669e": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1044,6 +1368,42 @@
       "supersedes": 0
     }
   ],
+  "81d07b1758dc3b58ee9df1a5": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0a5a0eac83800e508848a12f",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.5256057552263398,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:2",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **2,074 股** @ $17.89（金额 **$37,114**，持仓变动 **+1.5%**，交易后持 `138,020` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 37114.229999999996
+      },
+      "supersedes": 0
+    }
+  ],
   "825f284991d970b4c18115c7": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1111,6 +1471,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持仓微调至 **10.70%**（`751,514` 股）",
         "ticker": "VanEck ETF T",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8e9b37d413b9d4b2a42dfa5e": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4e5752d4f7e91fc438c4d54f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Kelly M. White, 2752128 Ontario Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": 23.5,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226054964/0001493152-26-054964-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-054964",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **23.50%**（`35,243,135` 股） ｜ 声明意图: This Amendment No. 2 amends the joint Schedule 13D filed September 21, 2026 (Accession No. 0001493152-26-043552), as amended October 22, 202...",
+        "ticker": "RAKR",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1260,6 +1656,42 @@
       "supersedes": 0
     }
   ],
+  "9a0ccedf7aba4a82b258d8af": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a013eade0f364de9322af9ba",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Orca Capital AG",
+        "actor_tier": "holder_13g",
+        "company": "60 Degrees Pharmaceuticals, Inc.",
+        "delta_pct": 4.9,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1946563/000149315226055041/0001493152-26-055041-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001493152-26-055041",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.90%**（`231,068` 股）",
+        "ticker": "SXTP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9a590c34d7d6a1f3cb2b4aa1": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1296,6 +1728,78 @@
       "supersedes": 0
     }
   ],
+  "a8b064cf7edec7c0d46958a0": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3f982c3a5876ceccf9500a05",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Partner Colorado Credit Union",
+        "actor_tier": "activist_13d",
+        "company": "SHF Holdings, Inc.",
+        "delta_pct": 0.3,
+        "event_date": "2026-10-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1854963/000194975126000003/0001949751-26-000003-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001949751-26-000003",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.30%**（`450,600` 股） ｜ 声明意图: The information furnished in Item 3 is incorporated into this Item 4 by reference. The Reporting Person acquired the Series B Preferred and ...",
+        "ticker": "SHFS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a98c9aaf4e16d39fb7b8ed28": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1b2bc097d86c95b41af964f8",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.0244917560429005,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:3",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **128 股** @ $18.92（金额 **$2,422**，持仓变动 **+1.0%**，交易后持 `12,622` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 2422.1696
+      },
+      "supersedes": 0
+    }
+  ],
   "abac83a21d84d530014fb6fc": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1328,6 +1832,114 @@
         "summary": "非10b5-1临时卖出 **198,790 股** @ $10.06（套现 **$1,999,827**，占其个人持股 **-5.0%**，剩余 `3,781,170` 股）",
         "ticker": "CX",
         "value_usd": 1999827.4000000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "aff78fff780229d887d6d931": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b64e0960f4350f25bf66c277",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 1.01875808538163,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **126 股** @ $17.89（金额 **$2,255**，持仓变动 **+1.0%**，交易后持 `12,494` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 2254.77
+      },
+      "supersedes": 0
+    }
+  ],
+  "b1a6abe0332820e3ec218808": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bc44fec960c61a2162f06915",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 0.17452839836106926,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:10",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **256 股** @ $21.93（金额 **$5,613**，持仓变动 **+0.2%**，交易后持 `146,937` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 5612.9024
+      },
+      "supersedes": 0
+    }
+  ],
+  "b1a7e2649137310e6bad9e6d": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f706398ee108f0758d1dbb7d",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Armistice Capital, LLC, Steven Boyd",
+        "actor_tier": "holder_13g",
+        "company": "Rekor Systems, Inc.",
+        "delta_pct": 2.05,
+        "event_date": "2025-12-31",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1697851/000091957426008334/0000919574-26-008334-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000919574-26-008334",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **2.05%**（`2,850,000` 股）",
+        "ticker": "REKR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1512,6 +2124,42 @@
       "supersedes": 0
     }
   ],
+  "bd1fb7521a3fa35fc0edaa9d": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "069e05e6a43b3f23bd92a18d",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Michael John O'Connor, Larchwood Management Partners Inc.",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": 5.5,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226054970/0001493152-26-054970-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-054970",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.50%**（`8,174,483` 股） ｜ 声明意图: This Amendment No. 3 supplements the joint Schedule 13D filed September 18, 2026 (Accession No. 0001493152-26-043321), Amendment No. 1 filed...",
+        "ticker": "RAKR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c5774c8ac17c876a524a00cd": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1620,6 +2268,114 @@
       "supersedes": 0
     }
   ],
+  "d02dffbc2fb919de5bb503c7": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e6f1da1b04da0009efb225d7",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 3.1453018539058784,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:5",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **397 股** @ $19.75（金额 **$7,840**，持仓变动 **+3.1%**，交易后持 `13,019` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 7840.3133
+      },
+      "supersedes": 0
+    }
+  ],
+  "d374305a52912bad947f6993": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dbeeb69c8f661bb42e1ec9e1",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 0.006817980377852472,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:8",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **10 股** @ $20.55（金额 **$205**，持仓变动 **+0.0%**，交易后持 `146,681` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 205.45000000000002
+      },
+      "supersedes": 0
+    }
+  ],
+  "d5eba93c93ba81fe75d195c4": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "79741e2e38e7fba9769274b4",
+      "signal": {
+        "action_label": "明日重磅宏观",
+        "actor": "宏观日历雷达",
+        "actor_tier": "macro_calendar",
+        "company": "美国宏观经济日历",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 76,
+        "sec_url": "",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "MACRO_CAL",
+        "source_id": "",
+        "source_label": "宏观经济日历",
+        "summary": "**明日重磅宏观**：美国11月非农就业报告 (NFP)（`2026-12-04` 21:30 CST，就业与薪资增速直接影响降息预期）",
+        "ticker": "MACRO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d773b558c1b779a04fd4086f": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1689,6 +2445,42 @@
         "summary": "非10b5-1临时卖出 **55,000 股** @ $356.26（套现 **$19,594,300**，占其个人持股 **-5.2%**，剩余 `1,010,919` 股）",
         "ticker": "AAPL",
         "value_usd": 19594300.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e425833721bb85abe0aec4fc": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "d71aa36edcef3ea1c9ff20b5",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "3 家大股东同步（Kelly M. White(23.50%)，Michael John O'Connor(5.50%)，Ryan D. Moore(29.10%)）",
+        "actor_tier": "multi_13dg",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226054964/0001493152-26-054964-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0001493152-26-054964:0001493152-26-054970:0001493152-26-054972",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：Kelly M. White(23.50%) ； Michael John O'Connor(5.50%) ； Ryan D. Moore(29.10%)",
+        "ticker": "RAKR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1801,6 +2593,114 @@
       "supersedes": 0
     }
   ],
+  "f1eb5b6b2289f2b51a473765": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1d1bf091e971ccc23b4f5a37",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Grupo ADO, S.A. de C.V., Inversiones Productivas Kierke, S.A. de C.V.",
+        "actor_tier": "activist_13d",
+        "company": "SOUTHEAST AIRPORT GROUP",
+        "delta_pct": 20.7,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1123452/000114036126046639/0001140361-26-046639-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-046639",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **20.70%**（`61,213,158` 股） ｜ 声明意图: Item 4 of the Amended Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 30, 2026, the Issuer completed a merger with ...",
+        "ticker": "ASR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f2cbeab819de3104fdd42da8": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e2b98d46988ee31eedda2ca0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Hyperscale Data, Inc., Alpha Structured Finance LP",
+        "actor_tier": "activist_13d",
+        "company": "Powell Max Ltd",
+        "delta_pct": 18.2,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2012096/000092189526003289/0000921895-26-003289-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003289",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **18.20%**（`513,368` 股）",
+        "ticker": "PMAX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f311621cf65f16050f27bc9f": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "720dae5e75e02c75bca5d23b",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "New Enterprise Associates 15, L.P., NEA Partners 15, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Senti Biosciences Holdings, Inc.",
+        "delta_pct": 4.3,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1854270/000107261326000942/0001072613-26-000942-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001072613-26-000942",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.30%**（`3,706,243` 股） ｜ 声明意图: Schedule A attached hereto as Exhibit 2 describes all transactions in the Issuer's Common Stock that were effected by the Reporting Persons ...",
+        "ticker": "SNTI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f6869451efd768daf7d56fc2": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1869,6 +2769,42 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **25.00%**（`10,000,000` 股） ｜ 声明意图: Founder Shares. In connection with the organization of the Issuer, on August 22, 2025, the Sponsor paid $25,000, or approximately $0.003 per...",
         "ticker": "MEVO",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fa5ac9685ea97c0cad006ac7": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-02T23:00:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a962eecfc9774817ab72da50",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "vTv Therapeutics Inc.",
+        "delta_pct": 0.007681081496274676,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-02T22:26:09.000Z",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526485487/0001193125-26-485487-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-485487:7",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **1 股** @ $20.55（金额 **$21**，持仓变动 **+0.0%**，交易后持 `13,020` 股，非计划主动买入）",
+        "ticker": "VTVT",
+        "value_usd": 20.545
       },
       "supersedes": 0
     }
