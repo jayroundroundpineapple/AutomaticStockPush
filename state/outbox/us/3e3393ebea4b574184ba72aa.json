@@ -59,15 +59,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-02T07:35:12+00:00",
           "id": "06ed213ff568426ca00a19ed1b903250",
+          "reference": "4b85eb8445b04660bca57cab316f196c",
           "started_at": "2026-12-02T07:35:09+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n**今日速览**\n- ZSTK · 多方同步举牌 · 2 家大股东同步（Reis-Faria Daniel(31.20%)，Heinrich Michael(25.50%)） · SEC 披露日 2026-12-01｜逐笔买卖时间未知\n- PHVS · 首次披露 · Point72 Asset Management · 权益披露触发日 2026-11-30｜SEC 申报日 2026-12-01｜EDGAR 受理 2026-12-01 16:10:13 EST｜逐笔买卖时间未知\n- KYMR · 买入 · Baker Bros. Advisors · 买入日 2026-11-25（具体时刻未披露）｜SEC 申报日 2026-11-30｜EDGAR 受理 2026-11-30 16:59:21 EST\n\n> 报告生成 2026-12-02 15:33:24 CST\n\n### 我的关注\n- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`AAPL`（苹果 · 消费电子）**\n  - 👤 **主体**：Khan Sabih (COO)\n  - 📅 **时间**：非计划卖出日 2026-11-27（具体时刻未披露）｜SEC 申报日 2026-11-30｜EDGAR 受理 2026-11-30 18:30:38 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **55,000 股** @ $356.26（套现 **$19,594,300**，占其个人持股 **-5.2%**，剩余 `1,010,919` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/0001140361-26-046128-index.htm)\n- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`AAPL`（苹果 · 消费电子）**\n  - 👤 **主体**：Khan Sabih (COO)\n  - 📅 **时间**：非计划卖出日 2026-11-25（具体时刻未披露）｜SEC 申报日 2026-11-30｜EDGAR 受理 2026-11-30 18:30:38 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **55,000 股** @ $349.38（套现 **$19,215,900**，占其个人持股 **-4.9%**，剩余 `1,065,919` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/0001140361-26-046128-index.htm)\n\n### 市场重要变化 · 多方披露\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-02/daily-3e3393ebea4b574184ba72aa.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 2 项更新 · 2026-12-02"
     },
     {
