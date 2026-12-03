@@ -143,6 +143,42 @@
       "supersedes": 0
     }
   ],
+  "0bd74d9cc57bb77a7c59f6bc": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5fd03716947d2cf37cea6d11",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Keri Findley, Tacora Capital, LP",
+        "actor_tier": "specialist_fund",
+        "company": "Range Impact, Inc.",
+        "delta_pct": 11.0,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1438943/000149315226055079/0001493152-26-055079-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001493152-26-055079",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **11.00%**（`14,211,573` 股）",
+        "ticker": "RNGE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0dba04b9203178b14823ce3a": [
     {
       "daily": "us:daily:2026-12-02",
@@ -792,6 +828,114 @@
       "supersedes": 0
     }
   ],
+  "3c7fc93f8a1afc43991a44c4": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "df3049d537351df098b90bda",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Avshalom Ofer Vicus",
+        "actor_tier": "activist_13d",
+        "company": "Aduro Clean Technologies Inc.",
+        "delta_pct": 24.9,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1863934/000106299326006376/0001062993-26-006376-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006376",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **24.90%**（`8,934,568` 股） ｜ 声明意图: As described in Item 3 above, the Reporting Person entered into the Pledge Arrangement. The Pledge Arrangement does not constitute a sale, t...",
+        "ticker": "ADUR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4b6839783d53b3e1ef9d7921": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8a4a11d89f39c15d8c4edb8f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Tiga Investments Eighty-Eight Pte Ltd, Tiga Investments Pte. Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Grindr Inc.",
+        "delta_pct": 52.3,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1820144/000114036126046698/0001140361-26-046698-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-046698",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **52.30%**（`92,439,583` 股） ｜ 声明意图: Item 4 of this Schedule 13D is hereby amended and supplemented by adding the following text:\n\nOn November 30, 2026, Mr. Zage entered into a ...",
+        "ticker": "GRND",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4d8f960e4cf75c674e0e2bd8": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "336c36a08be5ef987a3c0bcc",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "General Atlantic Singapore Fund Pte. Ltd., General Atlantic Singapore Interholdco Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Fang Holdings Ltd",
+        "delta_pct": 9.8,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1294404/000095014226003190/0000950142-26-003190-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003190",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.80%**（`6,498,143` 股） ｜ 声明意图: Item 4 is hereby amended by adding the following:\n\nOn November 30, 2026, GASF entered into a Share Purchase Agreement with ACE Smart Investm...",
+        "ticker": "Fang Holding",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "51d5f2c9789d5a8da0063b0a": [
     {
       "daily": "",
@@ -1008,6 +1152,42 @@
       "supersedes": 0
     }
   ],
+  "5ee7dd69d12718d2393982af": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4a97378e2686e2dd26b2f7a9",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Motive GM Holdings II LLC, MAGNESS GARY D",
+        "actor_tier": "activist_13d",
+        "company": "Workhorse Group Inc.",
+        "delta_pct": 1.2000000000000028,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1425287/000209739026000010/0002097390-26-000010-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0002097390-26-000010",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **1.20 个百分点** → 持股 **76.30%**（`8,340,800` 股） ｜ 声明意图: Item 4 of the Original Schedule 13D is hereby amended to add the following after the last paragraph: The 134,880.00 shares reported herein w...",
+        "ticker": "WKHS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5ef77838f1cc0e5f5a70cdd6": [
     {
       "daily": "",
@@ -1111,6 +1291,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **5.70%**（`1,884,190` 股）",
         "ticker": "ZD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6633d5112ad7f53328086838": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2a3615d1377ddb65dcda4ae5",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "Neuberger Berman Next Generation Connectivity Fund Inc.",
+        "delta_pct": 8.4,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1843181/000106299326006374/0001062993-26-006374-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006374",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.40%**（`6,619,592` 股） ｜ 声明意图: The Reporting Persons acquired the Common Shares to which this Schedule 13D/A relates in the ordinary course of business for investment purp...",
+        "ticker": "NBXG",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1476,6 +1692,42 @@
       "supersedes": 0
     }
   ],
+  "88bf63631de484dda27b3073": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "80b898309c483ef47da7c06f",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Live Oak Ventures, LLC, The Charles & Helen Schwab Living Trust U/A DTD 11/22/1985",
+        "actor_tier": "activist_13d",
+        "company": "Local Bounti Corporation",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1840780/000090266426004737/0000902664-26-004737-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000902664-26-004737",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **87.10%**（`39,792,534` 股）",
+        "ticker": "LOCL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8e9b37d413b9d4b2a42dfa5e": [
     {
       "daily": "",
@@ -1723,6 +1975,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **3.20%**（`1,800,100` 股）",
         "ticker": "SEER",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9cfb8c910fa2f310e79cfacf": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f02862dd68380d766de7417f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Weinzierl John A, Katla Energy Holdings LLC",
+        "actor_tier": "activist_13d",
+        "company": "BIG SKY INDUSTRIAL INC.",
+        "delta_pct": 18.7,
+        "event_date": "2026-11-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/101594/000143774926038720/0001437749-26-038720-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001437749-26-038720",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **18.70%**（`9,773,045` 股） ｜ 声明意图: The information set forth in Item 3 is hereby incorporated by reference into this Item 4.\n\nThe Reporting Persons acquired the securities for...",
+        "ticker": "BSIN",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2119,6 +2407,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.10%**（`2,740,065` 股）",
         "ticker": "TGEN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "bb25841f01830ae1caac1a74": [
+    {
+      "daily": "",
+      "day": "2026-12-02",
+      "fast": "",
+      "first_seen": "2026-12-03T02:12:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "2d48b2f20b1613dba4c7a118",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "683 Capital Partners, LP, 683 Capital GP, LLC",
+        "actor_tier": "activist_13d",
+        "company": "KNOT Offshore Partners LP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1564180/000108514626000962/0001085146-26-000962-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001085146-26-000962",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **4.80%**（`1,606,000` 股） ｜ 声明意图: On December 2, 2026, the Reporting Persons issued the press release attached as Exhibit 99.6 hereto....",
+        "ticker": "KNOP",
         "value_usd": 0.0
       },
       "supersedes": 0
