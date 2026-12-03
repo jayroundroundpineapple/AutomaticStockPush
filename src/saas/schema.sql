@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     us_dca_enabled      INTEGER NOT NULL DEFAULT 0 CHECK (us_dca_enabled IN (0, 1)),
     vol_monitor_enabled INTEGER NOT NULL DEFAULT 0 CHECK (vol_monitor_enabled IN (0, 1)),
     policy_alert_enabled INTEGER NOT NULL DEFAULT 0 CHECK (policy_alert_enabled IN (0, 1)),
+    ai_analysis_enabled  INTEGER NOT NULL DEFAULT 0 CHECK (ai_analysis_enabled IN (0, 1)),
     created_at          TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
@@ -44,6 +45,7 @@ CREATE TABLE IF NOT EXISTS redeem_codes (
 -- ALTER TABLE users ADD COLUMN IF NOT EXISTS us_dca_enabled INTEGER NOT NULL DEFAULT 0;
 -- ALTER TABLE users ADD COLUMN IF NOT EXISTS vol_monitor_enabled INTEGER NOT NULL DEFAULT 0;
 -- ALTER TABLE users ADD COLUMN IF NOT EXISTS policy_alert_enabled INTEGER NOT NULL DEFAULT 0;
+-- ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_analysis_enabled INTEGER NOT NULL DEFAULT 0;
 -- ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS delivery_logs (

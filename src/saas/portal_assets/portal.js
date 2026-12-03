@@ -17,6 +17,7 @@
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS us_dca_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS vol_monitor_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS policy_alert_enabled INTEGER NOT NULL DEFAULT 0;\n" +
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_analysis_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';";
 
   function toast(msg, type = "ok") {
@@ -90,7 +91,7 @@
   }
 
   function planLabel(plan) {
-    return plan === "pro_19_9" ? "19.9 专业版" : "9.9 标准版";
+    return plan === "pro_19_9" ? "19.9 专业版" : "9.9 A股版";
   }
 
   function switchTab(tab) {
@@ -267,7 +268,7 @@
             ${noteDisplay}
             <div class="mono muted">${esc(u.sub_code)}</div>
           </td>
-          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span>${u.policy_alert_enabled ? ` <span class="badge badge-brand">+政策速报</span>` : ""}${u.us_dca_enabled ? ` <span class="badge badge-ok">+美股回撤</span>` : ""}${u.vol_monitor_enabled ? ` <span class="badge badge-warn">+VIX/VXN</span>` : ""}</td>
+          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span>${u.policy_alert_enabled ? ` <span class="badge badge-brand">+政策速报</span>` : ""}${u.us_dca_enabled ? ` <span class="badge badge-ok">+美股回撤</span>` : ""}${u.vol_monitor_enabled ? ` <span class="badge badge-warn">+VIX/VXN</span>` : ""}${u.ai_analysis_enabled ? ` <span class="badge badge-ok">+AI解读</span>` : ""}</td>
           <td>${statusBadge}</td>
           <td>${chanText}</td>
           <td>${u.watchlist_count ?? 0} 只 / 预警 ${u.urgent_count ?? 0} 只</td>
@@ -327,6 +328,7 @@
     $("drawerPolicyCheck").checked = Boolean(u.policy_alert_enabled);
     $("drawerUsDcaCheck").checked = Boolean(u.us_dca_enabled);
     $("drawerVolCheck").checked = Boolean(u.vol_monitor_enabled);
+    $("drawerAiCheck").checked = Boolean(u.ai_analysis_enabled);
     $("drawerBasicHint").hidden = isPro;
     $("drawerProWatchlist").hidden = !isPro;
     renderDrawerWatchlists();
@@ -683,6 +685,28 @@
       if (row) row.vol_monitor_enabled = state.drawerUser.vol_monitor_enabled;
       renderUsersTable();
       toast(res.message || "已更新 VIX & VXN 波动率监测权益");
+    } catch (err) {
+      e.target.checked = !checked;
+      toast(err.message, "err");
+    } finally {
+      e.target.disabled = false;
+    }
+  });
+
+  $("drawerAiCheck").addEventListener("change", async (e) => {
+    if (!state.drawerUser) return;
+    const checked = Boolean(e.target.checked);
+    e.target.disabled = true;
+    try {
+      const res = await api("/api/admin/user-entitlements", {
+        sub_code: state.drawerUser.sub_code,
+        ai_analysis_enabled: checked,
+      });
+      state.drawerUser.ai_analysis_enabled = Boolean(res.subscriber.ai_analysis_enabled);
+      const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+      if (row) row.ai_analysis_enabled = state.drawerUser.ai_analysis_enabled;
+      renderUsersTable();
+      toast(res.message || "已更新 AI 深度解读权益");
     } catch (err) {
       e.target.checked = !checked;
       toast(err.message, "err");

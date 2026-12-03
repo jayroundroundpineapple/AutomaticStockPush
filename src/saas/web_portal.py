@@ -93,6 +93,7 @@ def _serialize_subscriber(
         "us_dca_enabled": bool(user.us_dca_enabled),
         "vol_monitor_enabled": bool(user.vol_monitor_enabled),
         "policy_alert_enabled": bool(user.policy_alert_enabled),
+        "ai_analysis_enabled": bool(user.ai_analysis_enabled),
         "plan": user.plan,
         "plan_label": limits["label"],
         "limits": {
@@ -381,6 +382,9 @@ class PortalApp:
                     if "policy_alert_enabled" in payload:
                         updated = self.store.set_policy_alert_enabled(updated.sub_code, bool(payload.get("policy_alert_enabled")))
                         msgs.append("已开启政策速报与资金确认" if updated.policy_alert_enabled else "已关闭政策速报与资金确认")
+                    if "ai_analysis_enabled" in payload:
+                        updated = self.store.set_ai_analysis_enabled(updated.sub_code, bool(payload.get("ai_analysis_enabled")))
+                        msgs.append("已开启 AI 深度解读（付费加购）" if updated.ai_analysis_enabled else "已关闭 AI 深度解读")
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {

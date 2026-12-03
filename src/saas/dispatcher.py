@@ -185,10 +185,17 @@ def build_user_message(
     now: datetime | None = None,
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
+    alt_body: str = "",
 ) -> tuple[str, str] | None:
-    """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send."""
+    """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send.
+
+    `alt_body` is the AI-enhanced version of the same digest; only users who paid for
+    `ai_analysis_enabled` get it, everyone else keeps the deterministic rule-based body.
+    """
     limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
     us_full = bool(limits.get("us_full_access", False))
+    if alt_body and bool(user.ai_analysis_enabled):
+        public_body = alt_body
 
     # 0) Index drawdown DCA alerts: CN is gifted to BOTH 9.9 and 19.9; US is opt-in for 19.9 via us_dca_enabled
     if market == "dca" and dca_payload is not None:
@@ -268,11 +275,8 @@ def build_user_message(
         vol_md, vol_red = render_volatility_card(volatility_snapshots)
 
     if market == "us" and not us_full:
-        # 9.9 basic users receive a concise US preview + upgrade note
-        excerpt = _safe_markdown_excerpt(public_body, max_chars=900)
-        if len((public_body or "").strip()) > len(excerpt):
-            excerpt += "\n\n> 🔒 *美股完整 SEC 深度档案、30 家 13F 季报与个人自选定制属于「19.9元美股+自选版」权益。*"
-        sections.append(excerpt)
+        # 9.9 标准版不再包含任何美股内容（连摘要也不发），美股仅 19.9 专业版可见
+        return None
     else:
         if market in {"us", "cn"} and user.plan == "pro_19_9":
             market_syms = [
@@ -336,6 +340,7 @@ def _send_one_user(
     now: datetime,
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
+    alt_body: str = "",
 ) -> dict[str, int]:
     counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
     target = build_target_for_user(user)
@@ -407,6 +412,7 @@ def _send_one_user(
         now=now,
         dca_payload=dca_payload,
         volatility_snapshots=volatility_snapshots,
+        alt_body=alt_body,
     )
     if built is None:
         counts["no_match"] = 1
@@ -446,6 +452,7 @@ def dispatch_to_subscribers(
     now: datetime | None = None,
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
+    alt_body: str = "",
 ) -> dict[str, int]:
     """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
     ref_now = _utc_now(now)
@@ -480,6 +487,7 @@ def dispatch_to_subscribers(
                 ref_now,
                 dca_payload,
                 volatility_snapshots,
+                alt_body,
             )
             for user in users
         ]

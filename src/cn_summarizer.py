@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 import os
+import re
 import sys
 
 from src.analyzer import SmartSignal
@@ -163,9 +164,131 @@ def compact_cn_intraday(signals: list[SmartSignal], *, enable_llm: bool = True) 
     return intro + "\n\n## 逐项证据\n\n" + details, engine
 
 
+_STANCE_WEIGHTS: dict[str, float] = {
+    "cn_holder_buy": 2.0,
+    "cn_holder_sell": -2.0,
+    "cn_block_inst_buy": 1.5,
+    "cn_block_discount": -1.5,
+}
+
+
+def _stance(signals: list[SmartSignal]) -> tuple[str, list[str]]:
+    """Rule-based buy-side stance per stock: 偏多 / 偏谨慎 / 分歧·中性."""
+    score = 0.0
+    reasons: list[str] = []
+    for sig in signals:
+        weight = _STANCE_WEIGHTS.get(str(sig.actor_tier or ""), 0.0)
+        if not weight:
+            label = str(sig.action_label or "")
+            if sig.source == "CN_LHB" and "净买入" in label:
+                weight = 1.5
+            elif sig.source == "CN_LHB" and "净卖出" in label:
+                weight = -1.5
+            elif sig.signal_type == "RISK":
+                weight = -1.5
+            elif sig.signal_type == "OPPORTUNITY":
+                weight = 1.5
+        score += weight
+        if weight and sig.action_label:
+            reasons.append(str(sig.action_label))
+    if score >= 1.5:
+        return "偏多", reasons
+    if score <= -1.5:
+        return "偏谨慎", reasons
+    return "分歧/中性", reasons
+
+
+def _deep_dive(watch: list[SmartSignal], market: list[SmartSignal]) -> str:
+    """逐股证据链 + 买方定性，对应美股版的「自选池现状深度解读」。"""
+    groups: dict[str, list[SmartSignal]] = {}
+    for sig in watch:
+        groups.setdefault(sig.ticker, []).append(sig)
+    extra: dict[str, list[SmartSignal]] = {}
+    if len(groups) < 2:
+        # 自选证据太少时补 1-2 只全市场焦点，避免「深度解读」变成一句话
+        for sig in market:
+            if sig.ticker not in groups:
+                extra.setdefault(sig.ticker, []).append(sig)
+    lines = ["## 一、自选池现状深度解读（买方版）", ""]
+    if not groups and not extra:
+        lines.append("本周期自选池与全市场均无新增证据，可结合下方覆盖说明判断。")
+        return "\n".join(lines)
+    ordered = sorted(groups.items(), key=lambda kv: -max(s.score for s in kv[1]))
+    ordered += sorted(extra.items(), key=lambda kv: -max(s.score for s in kv[1]))[: 3 - min(len(groups), 3)]
+    for ticker, rows in ordered[:8]:
+        rows = sorted(rows, key=lambda s: s.score, reverse=True)
+        label, reasons = _stance(rows)
+        name = rows[0].company or ticker
+        lines.append(f"### {ticker} {name}（{len(rows)} 条证据 · 定性：**{label}**）")
+        for sig in rows[:5]:
+            when = sig.event_date or sig.filing_date or "近期"
+            lines.append(f"- {sig.source_label or sig.source}｜{sig.action_label}｜{when}｜{sig.actor}")
+        tail = "、".join(dict.fromkeys(reasons))[:80] if reasons else "本周期只有中性信息"
+        lines.append(f"> 买方视角：{tail}，综合定性 **{label}**（规则判定，非投资建议）。")
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+def _top_picks(bundle: CnAnalysisBundle, kind: str, limit: int = 3) -> str:
+    pool = bundle.risk_signals if kind == "risk" else bundle.opportunity_signals
+    rows = sorted(_unique(pool), key=lambda s: (s.score, s.value_usd), reverse=True)[:limit]
+    head = "## 二、今日避雷 Top3" if kind == "risk" else "## 三、今日机会 Top3"
+    lines = [head, ""]
+    if not rows:
+        lines.append("本周期没有达到入选阈值的标的。")
+        return "\n".join(lines)
+    for sig in rows:
+        when = sig.event_date or sig.filing_date or ""
+        lines.append(f"- **{sig.ticker} {sig.company}**｜{sig.action_label}｜{sig.actor}（{when}）")
+    lines.append("")
+    lines.append("> 入选口径：风险＝折价大宗/立案/减持类，机会＝机构席位净买/增持/举牌类；排序按信号分与涉及金额。")
+    return "\n".join(lines)
+
+
+def _ai_buy_side(
+    groups: list[tuple[str, str, str, list[str]]],
+    gemini_key: str | None = None,
+    deepseek_key: str | None = None,
+) -> tuple[str, str]:
+    """AI 版买方行动总结；失败或数字不可溯源时回退到规则版。"""
+    rule_lines = [f"- **{ticker} {name}**（{label}）：{'、'.join(dict.fromkeys(reasons))[:60] or '无新增证据'}"
+                  for ticker, name, label, reasons in groups]
+    if not groups:
+        return "## 买方行动总结\n\n本周期没有可总结的记录。", "template"
+    prompt = (
+        "你是 A 股信息披露的整理助手。下面每行是「代码 名称（规则定性）：证据标签」。\n"
+        "请输出 3-6 条中文要点，每条一句话、不超过 60 字，只做中性描述与观察提示，"
+        "禁止给出买入/卖出指令、目标价、收益率、仓位比例，禁止引入未提供的新数字。\n\n"
+        + "\n".join(f"{t} {n}（{l}）：{'、'.join(dict.fromkeys(r)) or '无'}" for t, n, l, r in groups)
+    )
+    for engine, key, fn in (
+        ("gemini", gemini_key if gemini_key is not None else os.getenv("GEMINI_API_KEY"), _call_gemini),
+        ("deepseek", deepseek_key if deepseek_key is not None else os.getenv("DEEPSEEK_API_KEY"), _call_deepseek),
+    ):
+        if not key or not key.strip():
+            continue
+        try:
+            raw = (fn(prompt, key) or "").strip()
+        except Exception as exc:  # noqa: BLE001
+            print(f"[CN-AI] {engine} action summary unavailable: {type(exc).__name__}", file=sys.stderr)
+            continue
+        nums = set(re.findall(r"\d+(?:\.\d+)?", raw))
+        if not raw or len(raw) > 1200 or not nums.issubset(set(re.findall(r"\d+(?:\.\d+)?", prompt))):
+            print(f"[CN-AI] {engine} action summary rejected (numbers not traceable)")
+            continue
+        bullets = [ln.strip() for ln in raw.splitlines() if ln.strip().startswith(("-", "*", "·"))]
+        body = "\n".join(bullets or [raw])
+        return (
+            f"## 买方行动总结（AI · { {'gemini': 'Gemini', 'deepseek': 'DeepSeek'}[engine] }）\n\n"
+            f"{body}\n\n> AI 仅对公开披露做归纳，不构成投资建议。",
+            engine,
+        )
+    return "## 买方行动总结（规则版）\n\n" + "\n".join(rule_lines) + "\n\n> 规则版仅罗列证据定性，不构成投资建议。", "template"
+
+
 def summarize_cn_with_fallback(
     bundle: CnAnalysisBundle, mode: str = "daily", gemini_key: str | None = None,
-    deepseek_key: str | None = None, enable_llm: bool = True,
+    deepseek_key: str | None = None, enable_llm: bool = True, deep: bool = False,
 ) -> tuple[str, str]:
     if mode == "intraday":
         return compact_cn_intraday(cn_fast_candidates(bundle), enable_llm=enable_llm)
@@ -175,7 +298,27 @@ def summarize_cn_with_fallback(
     cases = choose_cases(watch + market, bundle)
     intro, engine = _write_intro(cases, enable_llm, gemini_key, deepseek_key)
     heading = f"# A股聪明钱每日汇总晚报\n自选 {len(watch)} 项 · 市场 {len(market)} 项 · 扫描完成 {bundle.generated_at}"
-    return "\n\n".join([heading, intro, _daily_evidence(bundle, watch, market)]), engine
+    parts = [heading, intro]
+    if deep:
+        parts.append(_deep_dive(watch, market))
+        parts.append(_top_picks(bundle, "risk"))
+        parts.append(_top_picks(bundle, "opp"))
+    parts.append(_daily_evidence(bundle, watch, market))
+    if deep:
+        groups: list[tuple[str, str, str, list[str]]] = []
+        merged: dict[str, list[SmartSignal]] = {}
+        for sig in watch + market:
+            merged.setdefault(sig.ticker, []).append(sig)
+        for ticker, rows in sorted(merged.items(), key=lambda kv: -max(s.score for s in kv[1]))[:8]:
+            label, reasons = _stance(rows)
+            groups.append((ticker, rows[0].company or ticker, label, reasons))
+        summary, _engine = _ai_buy_side(groups, gemini_key, deepseek_key) if enable_llm else ("", "template")
+        if not summary:
+            summary = "## 买方行动总结（规则版）\n\n" + "\n".join(
+                f"- **{t} {n}**（{l}）：{'、'.join(dict.fromkeys(r))[:60] or '无新增证据'}" for t, n, l, r in groups
+            )
+        parts.append(summary)
+    return "\n\n".join(parts), engine
 
 
 def render_cn_fallback_markdown(bundle: CnAnalysisBundle, mode: str = "daily", engine_tag: str = "") -> str:

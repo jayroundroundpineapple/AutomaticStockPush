@@ -98,7 +98,9 @@ def _collect_market_payload(
 ) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None]:
     """Run one single shared market scan covering default pool + union of all active subscribers.
 
-    Returns (title, signals, public_body, should_dispatch).
+    Returns (title, signals, public_body, should_dispatch, dca_payload, alt_body).
+
+    `alt_body` is the AI-enhanced CN digest; only users with `ai_analysis_enabled` receive it.
     Note: SaaS always scans with an empty seen-set and relies on DB atomic delivery_logs locks
     for exact-once per-user idempotency, avoiding cross-interference with single-user Git state.
     """
@@ -200,7 +202,7 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.elite_13f_alerts
         )
-        return title, all_sigs, body, True, None
+        return title, all_sigs, body, True, None, ""
 
     if market == "cn":
         base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
@@ -247,7 +249,14 @@ def _collect_market_payload(
                         collect_price_anomaly_signals("cn", all_cn, cfg=cfg, allow_closed=True),
                     )
             use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
-        body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
+        alt_body = ""
+        if mode == "daily":
+            # 默认发规则版（确定性、零成本）；AI 深度解读是付费加购项，只有开通的用户拿 alt_body
+            body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False, deep=True)
+            if use_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
+                alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True)
+        else:
+            body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
         title = f"📊 {today_cn} A股聪明钱每日汇总" if mode == "daily" else f"⚡ {today_cn} A股聪明钱异动快讯"
         all_sigs = (
             bundle.watchlist_signals
@@ -256,7 +265,7 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.market_news
         )
-        return title, all_sigs, body, True, None
+        return title, all_sigs, body, True, None, alt_body
 
     # DCA weekly / trigger report evaluates live market closes first, falling back to latest archive on failure
     dca_mode = "weekly" if mode == "weekly" else "trigger"
@@ -277,12 +286,13 @@ def _collect_market_payload(
             str(evaluated["markdown"]),
             bool(evaluated["should_push"]),
             dca_payload,
+            "",
         )
     if dca_mode == "weekly":
         dca_path = ROOT_DIR / "reports" / "dca_latest.md"
         if dca_path.exists():
-            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True, None
-    return f"🌡️ {today_cn} 指数监控", [], "", False, None
+            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True, None, ""
+    return f"🌡️ {today_cn} 指数监控", [], "", False, None, ""
 
 
 def _run_policy_once(
@@ -505,7 +515,7 @@ def _run_market_cycle(
     notice_pages: int | None = None,
 ) -> int:
     """One full scan + dispatch cycle. Shared by single-shot and --daemon modes."""
-    title, signals, public_body, should_send, dca_payload = _collect_market_payload(
+    title, signals, public_body, should_send, dca_payload, alt_body = _collect_market_payload(
         market=args.market,
         mode=args.mode,
         store=store,
@@ -536,6 +546,7 @@ def _run_market_cycle(
         dry_run=args.dry_run,
         dca_payload=dca_payload,
         volatility_snapshots=vol_snaps,
+        alt_body=alt_body,
     )
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}", flush=True)
 

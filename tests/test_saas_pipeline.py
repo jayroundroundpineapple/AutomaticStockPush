@@ -69,13 +69,13 @@ class SaasDispatcherAndRunnerTests(unittest.TestCase):
                 f"- **TICK{i}**｜事项\n  - 详情：{'内容' * 45} · [查看原文](https://sec.gov/doc/{i})"
                 for i in range(12)
             )
-            basic_msg = build_user_message(u_basic, "us", "daily", "美股早报", [_sig("BRK-B")], cards, now=t0)
-            self.assertIsNotNone(basic_msg)
-            _, basic_body = basic_msg
-            self.assertIn("19.9元美股+自选版", basic_body)
-            # Every '[' in excerpt must be balanced by ']'
-            self.assertEqual(basic_body.count("["), basic_body.count("]"))
+            # 9.9 标准版不再收到任何美股内容（连摘要也不发）
+            self.assertIsNone(build_user_message(u_basic, "us", "daily", "美股早报", [_sig("BRK-B")], cards, now=t0))
             self.assertIsNone(build_user_message(u_basic, "us", "intraday", "", [_sig("BRK-B")], "", now=t0))
+            # A 股日报仍然发，且不带美股升级提示
+            cn_msg = build_user_message(u_basic, "cn", "daily", "A股晚汇", [], "正文", now=t0)
+            self.assertIsNotNone(cn_msg)
+            self.assertNotIn("19.9元美股+自选版", cn_msg[1])
 
             # Pro user matches BRK.B / BRK-B even when same signal appears twice in input list
             dup_sigs = [_sig("BRK.B", sid="acc-brk"), _sig("BRK-B", sid="acc-brk")]

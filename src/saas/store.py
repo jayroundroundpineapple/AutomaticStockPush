@@ -26,13 +26,13 @@ SUPPORTED_MARKETS: frozenset[str] = frozenset({"us", "cn"})
 
 PLAN_LIMITS: dict[str, dict[str, Any]] = {
     "basic_9_9": {
-        "label": "9.9元标准版",
+        "label": "9.9元A股标准版",
         "max_watchlist": 0,
         "max_urgent": 0,
         "us_full_access": False,
     },
     "pro_19_9": {
-        "label": "19.9元美股+自选定制版",
+        "label": "19.9元A股+美股专业版",
         "max_watchlist": 10,
         "max_urgent": 3,
         "us_full_access": True,
@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS users (
     us_dca_enabled      INTEGER NOT NULL DEFAULT 0 CHECK (us_dca_enabled IN (0, 1)),
     vol_monitor_enabled INTEGER NOT NULL DEFAULT 0 CHECK (vol_monitor_enabled IN (0, 1)),
     policy_alert_enabled INTEGER NOT NULL DEFAULT 0 CHECK (policy_alert_enabled IN (0, 1)),
+    ai_analysis_enabled  INTEGER NOT NULL DEFAULT 0 CHECK (ai_analysis_enabled IN (0, 1)),
     created_at          TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
@@ -144,6 +145,7 @@ class Subscriber:
     us_dca_enabled: bool = False
     vol_monitor_enabled: bool = False
     policy_alert_enabled: bool = False
+    ai_analysis_enabled: bool = False
 
     def is_active(self, now: datetime | None = None) -> bool:
         return self.status == "active" and _parse_iso(self.expires_at) > _utc_now(now)
@@ -261,6 +263,8 @@ class SqliteSaasStore:
                     conn.execute("ALTER TABLE users ADD COLUMN vol_monitor_enabled INTEGER NOT NULL DEFAULT 0")
                 if tbl == "users" and "policy_alert_enabled" not in cols:
                     conn.execute("ALTER TABLE users ADD COLUMN policy_alert_enabled INTEGER NOT NULL DEFAULT 0")
+                if tbl == "users" and "ai_analysis_enabled" not in cols:
+                    conn.execute("ALTER TABLE users ADD COLUMN ai_analysis_enabled INTEGER NOT NULL DEFAULT 0")
             conn.commit()
         finally:
             conn.close()
@@ -286,6 +290,7 @@ class SqliteSaasStore:
             us_dca_enabled=bool(int(row["us_dca_enabled"] or 0)) if "us_dca_enabled" in keys else False,
             vol_monitor_enabled=bool(int(row["vol_monitor_enabled"] or 0)) if "vol_monitor_enabled" in keys else False,
             policy_alert_enabled=bool(int(row["policy_alert_enabled"] or 0)) if "policy_alert_enabled" in keys else False,
+            ai_analysis_enabled=bool(int(row["ai_analysis_enabled"] or 0)) if "ai_analysis_enabled" in keys else False,
         )
 
     def generate_codes(
@@ -372,6 +377,18 @@ class SqliteSaasStore:
             if not row:
                 raise ValueError("订阅码不存在")
             conn.execute("UPDATE users SET policy_alert_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def set_ai_analysis_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
+        """AI 深度解读是付费加购项，与档位解耦：9.9 也可单独开通。"""
+        ts = _iso(_utc_now(now))
+        flag = 1 if enabled else 0
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            conn.execute("UPDATE users SET ai_analysis_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
@@ -788,7 +805,13 @@ class SupabaseSaasStore:
     @staticmethod
     def _is_missing_note_col(exc: Exception) -> bool:
         msg = str(exc).lower()
-        return ("note" in msg or "us_dca_enabled" in msg or "vol_monitor_enabled" in msg or "policy_alert_enabled" in msg) and (
+        return (
+            "note" in msg
+            or "us_dca_enabled" in msg
+            or "vol_monitor_enabled" in msg
+            or "policy_alert_enabled" in msg
+            or "ai_analysis_enabled" in msg
+        ) and (
             "pgrst204" in msg or "42703" in msg or "does not exist" in msg or "could not find" in msg
         )
 
@@ -862,7 +885,13 @@ class SupabaseSaasStore:
         raw_enc = row.get("channel_target_enc") or ""
         target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
         sub_code = str(row["sub_code"])
-        fb = self._load_fallback_notes() if ("note" not in row or "us_dca_enabled" not in row or "vol_monitor_enabled" not in row or "policy_alert_enabled" not in row) else None
+        fb = self._load_fallback_notes() if (
+            "note" not in row
+            or "us_dca_enabled" not in row
+            or "vol_monitor_enabled" not in row
+            or "policy_alert_enabled" not in row
+            or "ai_analysis_enabled" not in row
+        ) else None
         note = str(row.get("note") or "") if "note" in row else str((fb or {}).get("users", {}).get(sub_code, ""))
         us_dca = (
             bool(int(row.get("us_dca_enabled") or 0))
@@ -879,6 +908,11 @@ class SupabaseSaasStore:
             if "policy_alert_enabled" in row
             else bool((fb or {}).get("policy_alert", {}).get(sub_code, False))
         )
+        ai_analysis = (
+            bool(int(row.get("ai_analysis_enabled") or 0))
+            if "ai_analysis_enabled" in row
+            else bool((fb or {}).get("ai_analysis", {}).get(sub_code, False))
+        )
         return Subscriber(
             id=int(row["id"]),
             sub_code=sub_code,
@@ -892,6 +926,7 @@ class SupabaseSaasStore:
             us_dca_enabled=us_dca,
             vol_monitor_enabled=vol_mon,
             policy_alert_enabled=pol_alert,
+            ai_analysis_enabled=ai_analysis,
         )
 
     def _hydrate(self, row: dict[str, Any]) -> Subscriber:
@@ -1057,6 +1092,32 @@ class SupabaseSaasStore:
             self._note_schema_ready = False
             self._save_fallback_note("vol_monitor", clean_sub, "1" if flag else "")
             user.vol_monitor_enabled = bool(flag)
+            return user
+
+    def set_ai_analysis_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
+        """AI 深度解读是付费加购项，与档位解耦：9.9 也可单独开通。"""
+        clean_sub = str(sub_code or "").strip().upper()
+        flag = 1 if enabled else 0
+        user = self.get_user_by_sub_code(clean_sub)
+        if not user:
+            raise ValueError("订阅码不存在")
+        ts = _iso(_utc_now(now))
+        try:
+            rows = self._request(
+                "PATCH",
+                "users",
+                query={"sub_code": f"eq.{clean_sub}"},
+                payload={"ai_analysis_enabled": flag, "updated_at": ts},
+            )
+            if not rows:
+                raise ValueError("订阅码不存在")
+            return self._hydrate(rows[0])
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            self._save_fallback_note("ai_analysis", clean_sub, "1" if flag else "")
+            user.ai_analysis_enabled = bool(flag)
             return user
 
     def set_policy_alert_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
