@@ -12,7 +12,13 @@ from unittest.mock import patch
 
 from src.notifier import Receipt
 from src.providers.policy_wire import PolicyWireItem, run_policy_cycle
-from src.providers.price_anomaly import collect_price_anomaly_signals, evaluate_price_anomaly
+from src.providers.price_anomaly import (
+    collect_price_anomaly_signals,
+    evaluate_price_anomaly,
+    market_is_open,
+    market_session,
+    quote_age_minutes,
+)
 from src.providers.volatility import classify_volatility, render_volatility_card
 from src.saas.cli import main as saas_cli_main
 from src.saas.dispatcher import build_user_message
@@ -67,13 +73,110 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertIsNone(us_flat)
 
         fake_cn = {
-            "300750": {"symbol": "300750", "name": "宁德时代", "price": 210.0, "prev_close": 200.0, "change_pct": 5.0, "quote_day": "2026-12-03", "url": "https://quote.eastmoney.com/sz300750.html"},
-            "600519": {"symbol": "600519", "name": "贵州茅台", "price": 1420.0, "prev_close": 1500.0, "change_pct": -5.33, "quote_day": "2026-12-03", "url": "https://quote.eastmoney.com/sh600519.html"},
+            "300750": {"symbol": "300750", "name": "宁德时代", "price": 210.0, "prev_close": 200.0, "change_pct": 5.0, "quote_day": "2026-12-03", "quote_at": "2026-12-03 10:29 CST", "url": "https://quote.eastmoney.com/sz300750.html"},
+            "600519": {"symbol": "600519", "name": "贵州茅台", "price": 1420.0, "prev_close": 1500.0, "change_pct": -5.33, "quote_day": "2026-12-03", "quote_at": "2026-12-03 10:29 CST", "url": "https://quote.eastmoney.com/sh600519.html"},
         }
-        cn_sigs = collect_price_anomaly_signals("cn", ["300750", "600519"], cn_fetcher=lambda codes: fake_cn)
+        session_now = datetime(2026, 12, 3, 10, 30, tzinfo=timezone(timedelta(hours=8)))
+        cn_sigs = collect_price_anomaly_signals(
+            "cn", ["300750", "600519"], cn_fetcher=lambda codes: fake_cn, now=session_now
+        )
         self.assertEqual(len(cn_sigs), 1)
         self.assertEqual(cn_sigs[0].ticker, "600519")
         self.assertEqual(cn_sigs[0].source_id, "price_move:cn:600519:2026-12-03:DOWN")
+        self.assertIn("盘中急跌", cn_sigs[0].action_label)
+
+    def test_market_session_gate_cn_and_us(self) -> None:
+        cst = timezone(timedelta(hours=8))
+
+        def at(day: int, hour: int, minute: int) -> datetime:
+            return datetime(2026, 12, day, hour, minute, tzinfo=cst)
+
+        # A 股：09:30-11:30、13:00-15:00；午休与收盘后一律 closed
+        self.assertFalse(market_is_open("cn", at(3, 9, 29)))
+        self.assertTrue(market_is_open("cn", at(3, 9, 30)))
+        self.assertTrue(market_is_open("cn", at(3, 11, 30)))
+        self.assertFalse(market_is_open("cn", at(3, 11, 31)))
+        self.assertFalse(market_is_open("cn", at(3, 12, 0)))
+        self.assertTrue(market_is_open("cn", at(3, 13, 0)))
+        self.assertTrue(market_is_open("cn", at(3, 15, 0)))
+        self.assertFalse(market_is_open("cn", at(3, 15, 1)))
+        self.assertFalse(market_is_open("cn", at(3, 16, 18)))
+        self.assertFalse(market_is_open("cn", at(5, 10, 30)))  # 周六
+
+        # 美股：09:30-16:00 美东（冬令时 ET = CST - 13h）
+        self.assertFalse(market_is_open("us", at(3, 21, 0)))   # 08:00 ET 盘前
+        self.assertTrue(market_is_open("us", at(3, 22, 30)))   # 09:30 ET 开盘
+        self.assertTrue(market_is_open("us", at(4, 4, 59)))    # 15:59 ET 收盘前
+        self.assertFalse(market_is_open("us", at(4, 5, 1)))    # 16:01 ET 收盘后
+        self.assertEqual(market_session("cn", at(3, 16, 18)), "closed")
+
+    def test_closed_session_never_emits_intraday_alert(self) -> None:
+        cst = timezone(timedelta(hours=8))
+        after_close = datetime(2026, 12, 3, 16, 18, tzinfo=cst)
+        quotes = {
+            "603893": {
+                "symbol": "603893",
+                "name": "瑞芯微",
+                "price": 220.0,
+                "prev_close": 233.0,
+                "change_pct": -5.58,
+                "quote_day": "2026-12-03",
+                "quote_at": "2026-12-03 16:15 CST",
+                "url": "https://quote.eastmoney.com/sh603893.html",
+            }
+        }
+
+        # 盘中模式：收盘后一律静默，不把收盘价冒充成盘中急跌
+        self.assertEqual(
+            collect_price_anomaly_signals("cn", ["603893"], cn_fetcher=lambda c: quotes, now=after_close),
+            [],
+        )
+
+        # 日报模式：允许并入，但必须改称「收盘异动」
+        closed_sigs = collect_price_anomaly_signals(
+            "cn", ["603893"], cn_fetcher=lambda c: quotes, now=after_close, allow_closed=True
+        )
+        self.assertEqual(len(closed_sigs), 1)
+        self.assertIn("收盘异动", closed_sigs[0].action_label)
+        self.assertIn("收盘价", closed_sigs[0].summary)
+        self.assertNotIn("盘中", closed_sigs[0].action_label)
+        self.assertEqual(closed_sigs[0].source_label, "收盘价格异动")
+
+    def test_quote_freshness_gate_drops_stale_snapshot(self) -> None:
+        cst = timezone(timedelta(hours=8))
+        now = datetime(2026, 12, 3, 10, 40, tzinfo=cst)
+
+        def quote(quote_at: str) -> dict:
+            return {
+                "symbol": "603893",
+                "name": "瑞芯微",
+                "price": 220.0,
+                "prev_close": 233.0,
+                "change_pct": -5.58,
+                "quote_day": "2026-12-03",
+                "quote_at": quote_at,
+            }
+
+        self.assertGreater(quote_age_minutes(quote("2026-12-03 10:00 CST"), now), 10)
+        self.assertEqual(
+            collect_price_anomaly_signals(
+                "cn", ["603893"], cn_fetcher=lambda c: {"603893": quote("2026-12-03 10:00 CST")}, now=now
+            ),
+            [],
+        )
+        fresh = collect_price_anomaly_signals(
+            "cn", ["603893"], cn_fetcher=lambda c: {"603893": quote("2026-12-03 10:35 CST")}, now=now
+        )
+        self.assertEqual(len(fresh), 1)
+
+        # 无法解析行情时间 -> 视为过期丢弃，避免拿未知新鲜度的数据推给付费用户
+        self.assertIsNone(quote_age_minutes(quote("2026-12-03")))
+        self.assertEqual(
+            collect_price_anomaly_signals(
+                "cn", ["603893"], cn_fetcher=lambda c: {"603893": quote("2026-12-03")}, now=now
+            ),
+            [],
+        )
 
     def test_daily_all_clear_receipt_for_pro_user_with_zero_matches(self) -> None:
         code = self.store.generate_codes(plan="pro_19_9", days=30, count=1)[0]

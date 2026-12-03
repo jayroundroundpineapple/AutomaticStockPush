@@ -16,7 +16,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.analyzer import SmartSignal, collect_spotlight_profiles, merge_provider_signals, run_sec_analysis  # noqa: E402
-from src.cn_analyzer import run_cn_analysis  # noqa: E402
+from src.cn_analyzer import CnAnalysisBundle, run_cn_analysis  # noqa: E402
 from src.cn_client import CnMarketClient  # noqa: E402
 from src.cn_summarizer import summarize_cn_with_fallback  # noqa: E402
 from src.dca_monitor import evaluate_dca_report  # noqa: E402
@@ -26,7 +26,7 @@ from src.notifier import send_webhook  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
 from src.providers.policy_wire import run_policy_cycle  # noqa: E402
-from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
+from src.providers.price_anomaly import collect_price_anomaly_signals, market_is_open  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
@@ -93,6 +93,8 @@ def _collect_market_payload(
     store: SqliteSaasStore | SupabaseSaasStore,
     lookback_days: int = 2,
     enable_llm: bool = True,
+    price_only: bool = False,
+    notice_pages: int | None = None,
 ) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None]:
     """Run one single shared market scan covering default pool + union of all active subscribers.
 
@@ -203,21 +205,48 @@ def _collect_market_payload(
     if market == "cn":
         base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
         cfg = merge_config_with_subscribers(base_cfg, store, "cn")
-        client = CnMarketClient(endpoints=cfg.get("endpoints"))
-        prev_etf = _load_json(ROOT_DIR / "state" / "cn_etf_shares_prev.json", {}).get("holdings", {})
-        bundle, _, _ = run_cn_analysis(client, cfg, set(), prev_etf, mode=mode)
-        if mode == "intraday":
-            urgent_cn = sorted(
-                {
-                    str(w.get("symbol") or "").strip()
-                    for u in store.list_active_users()
-                    for w in u.watchlists
-                    if w.get("market") == "cn" and int(w.get("urgent") or 0) == 1
-                }
+        if notice_pages is not None:
+            cfg.setdefault("thresholds", {})["max_notice_pages"] = int(notice_pages)
+        urgent_cn = sorted(
+            {
+                str(w.get("symbol") or "").strip()
+                for u in store.list_active_users()
+                for w in u.watchlists
+                if w.get("market") == "cn" and int(w.get("urgent") or 0) == 1
+            }
+        )
+        if price_only:
+            # 轻量轮询：只打一次批量行情接口，不扫公告，供 60-90 秒级的价格异动使用
+            bundle = CnAnalysisBundle(
+                generated_at=datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST"),
+                lookback_window=datetime.now(CST).strftime("%Y-%m-%d"),
+                core_stocks=list((cfg.get("watchlist") or {}).get("core_stocks") or []),
             )
             if urgent_cn:
                 merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
-        use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
+            use_llm = False
+        else:
+            client = CnMarketClient(endpoints=cfg.get("endpoints"))
+            prev_etf = _load_json(ROOT_DIR / "state" / "cn_etf_shares_prev.json", {}).get("holdings", {})
+            bundle, _, _ = run_cn_analysis(client, cfg, set(), prev_etf, mode=mode)
+            if mode == "intraday":
+                if urgent_cn:
+                    merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
+            else:
+                all_cn = sorted(
+                    {
+                        str(w.get("symbol") or "").strip()
+                        for u in store.list_active_users()
+                        for w in u.watchlists
+                        if w.get("market") == "cn"
+                    }
+                )
+                if all_cn:
+                    merge_provider_signals(
+                        bundle,
+                        collect_price_anomaly_signals("cn", all_cn, cfg=cfg, allow_closed=True),
+                    )
+            use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
         body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
         title = f"📊 {today_cn} A股聪明钱每日汇总" if mode == "daily" else f"⚡ {today_cn} A股聪明钱异动快讯"
         all_sigs = (
@@ -302,8 +331,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--stale-minutes", type=int, default=45)
-    parser.add_argument("--daemon", action="store_true", help="Keep polling continuously (for policy wire on local/VPS)")
+    parser.add_argument(
+        "--daemon",
+        action="store_true",
+        help="常驻轮询：policy 政策线，或 cn/us 盘中快讯（放本机或云服务器，替代 Actions 定时）",
+    )
     parser.add_argument("--interval", type=int, default=90, help="Polling interval in seconds when --daemon is set")
+    parser.add_argument(
+        "--full-interval",
+        type=int,
+        default=300,
+        help="--daemon 下每隔多少秒做一次全量公告扫描（其余轮次只扫行情，省接口额度）",
+    )
     parser.add_argument(
         "--trading-hours-only",
         action="store_true",
@@ -367,12 +406,29 @@ def main(argv: list[str] | None = None) -> int:
             _notify_ops(f"🚨 主服务器心跳告警 ({args.market.upper()})", reason, dry_run=args.dry_run)
             return 0
 
+    if args.daemon and args.market in {"cn", "us"}:
+        args.mode = "intraday"
+        return _run_intraday_daemon(store, args)
+
+    return _run_market_cycle(store, args, batch_id)
+
+
+def _run_market_cycle(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    args: Any,
+    batch_id: str,
+    price_only: bool = False,
+    notice_pages: int | None = None,
+) -> int:
+    """One full scan + dispatch cycle. Shared by single-shot and --daemon modes."""
     title, signals, public_body, should_send, dca_payload = _collect_market_payload(
         market=args.market,
         mode=args.mode,
         store=store,
         lookback_days=args.lookback_days,
         enable_llm=not args.no_llm,
+        price_only=price_only,
+        notice_pages=notice_pages,
     )
     if not should_send:
         print(f"[SaaS-Runner] role={args.role} batch={batch_id} 无触发信号，静默跳过。")
@@ -397,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
         dca_payload=dca_payload,
         volatility_snapshots=vol_snaps,
     )
-    print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}")
+    print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}", flush=True)
 
     if not args.dry_run:
         store.record_heartbeat(args.role, args.market, batch_id, status="ok")
@@ -408,6 +464,46 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
             )
     return 0
+
+
+def _run_intraday_daemon(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    args: Any,
+) -> int:
+    """Resident intraday loop for a machine that is always on (Mac mini / laptop / VPS).
+
+    GitHub Actions cron is minute-granular only and drops most triggers, so time-sensitive
+    intraday alerts must come from a local process. The loop is a no-op outside trading
+    hours and keeps the daily batch_id, relying on delivery_logs for exactly-once per signal.
+    """
+    interval = max(30, int(args.interval))
+    full_interval = max(interval, int(getattr(args, "full_interval", 300)))
+    print(
+        f"[SaaS-Daemon] {args.market.upper()} 盘中常驻启动：行情轮询 {interval}s，"
+        f"全量公告扫描 {full_interval}s，仅在交易时段运行（Ctrl+C 退出）",
+        flush=True,
+    )
+    last_full = 0.0
+    while True:
+        try:
+            current_day = datetime.now(CST).strftime("%Y-%m-%d")
+            cycle_batch = f"{args.market}:intraday:{current_day}"
+            if not market_is_open(args.market):
+                time.sleep(60)
+                continue
+            price_only = (time.time() - last_full) < full_interval
+            _run_market_cycle(
+                store,
+                args,
+                cycle_batch,
+                price_only=price_only,
+                notice_pages=None if price_only else 3,
+            )
+            if not price_only:
+                last_full = time.time()
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SaaS-Daemon] 本轮异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        time.sleep(interval)
 
 
 if __name__ == "__main__":

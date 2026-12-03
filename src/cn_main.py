@@ -87,10 +87,14 @@ def scan(args) -> int:
         prev_etf_snap=prev_etf_snap,
         mode=args.mode,
     )
+    cn_codes = [str(s.get("code") or "").strip() for s in cfg.get("watchlist", {}).get("core_stocks", []) if s.get("code")]
     if args.mode == "intraday":
-        cn_codes = [str(s.get("code") or "").strip() for s in cfg.get("watchlist", {}).get("core_stocks", []) if s.get("code")]
         price_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg)
         merge_provider_signals(bundle, price_signals)
+    elif cn_codes:
+        # 日报是收盘后的复盘，允许把当日收盘价异动并入正文，文案为「收盘异动」而非「盘中急跌」
+        closed_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg, allow_closed=True)
+        merge_provider_signals(bundle, closed_signals)
 
     queue = process_bundle("cn", args.mode, cfg, bundle, STATE_DIR, REPORTS_DIR,
                            LOCAL_CONFIG_PATH, summarize_cn_with_fallback,

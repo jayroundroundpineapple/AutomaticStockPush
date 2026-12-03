@@ -34,10 +34,15 @@ for attempt in 1 2 3 4; do
     dca) domain+=(reports/dca_latest.md) ;;
   esac
   if ! git diff --quiet "$base" FETCH_HEAD -- "${domain[@]}"; then
+    echo "::error::同一市场（$market）的远端状态已更新，本轮结果不写回以免重复投递；请等下一轮重新采集" >&2
     echo "同一市场的远端状态已更新，请从最新版本重新采集或恢复投递" >&2
     exit 1
   fi
-  git -c user.name=autopush-bot -c user.email=autopush-bot@users.noreply.github.com rebase FETCH_HEAD
+  if ! git -c user.name=autopush-bot -c user.email=autopush-bot@users.noreply.github.com rebase FETCH_HEAD; then
+    echo "::error::本地状态与远端发生冲突，rebase 失败；请检查 state/outbox/$market 是否有并发写入" >&2
+    git rebase --abort >/dev/null 2>&1 || true
+    exit 1
+  fi
   if git push --quiet origin "HEAD:refs/heads/$branch"; then exit 0; fi
   sleep "$attempt"
 done

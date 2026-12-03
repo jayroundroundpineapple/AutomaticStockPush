@@ -15,12 +15,72 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 from src.analyzer import SmartSignal
 from src.http_utils import get_ssl_context
 
 CST = timezone(timedelta(hours=8))
+US_EASTERN = ZoneInfo("America/New_York")
 DEFAULT_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+SESSION_OPEN = "open"
+SESSION_CLOSED = "closed"
+
+CN_MORNING = (9 * 60 + 30, 11 * 60 + 30)
+CN_AFTERNOON = (13 * 60, 15 * 60)
+US_TRADING = (9 * 60 + 30, 16 * 60)
+DEFAULT_MAX_QUOTE_AGE_MINUTES = 10
+
+
+def market_session(market: str, now: datetime | None = None) -> str:
+    """Return SESSION_OPEN only when the exchange is in continuous trading.
+
+    A-share: Mon-Fri 09:30-11:30 and 13:00-15:00 CST.
+    US: Mon-Fri 09:30-16:00 ET (DST handled by zoneinfo).
+    Everything else (pre-open, lunch break, after close, weekends) is SESSION_CLOSED,
+    so post-close runs can never emit an "intraday move" alert.
+    """
+    mkt = str(market or "").strip().lower()
+    if mkt == "cn":
+        ref = (now or datetime.now(CST)).astimezone(CST)
+        if ref.weekday() >= 5:
+            return SESSION_CLOSED
+        mins = ref.hour * 60 + ref.minute
+        if CN_MORNING[0] <= mins <= CN_MORNING[1] or CN_AFTERNOON[0] <= mins <= CN_AFTERNOON[1]:
+            return SESSION_OPEN
+        return SESSION_CLOSED
+    if mkt == "us":
+        ref = (now or datetime.now(CST)).astimezone(US_EASTERN)
+        if ref.weekday() >= 5:
+            return SESSION_CLOSED
+        mins = ref.hour * 60 + ref.minute
+        return SESSION_OPEN if US_TRADING[0] <= mins <= US_TRADING[1] else SESSION_CLOSED
+    return SESSION_CLOSED
+
+
+def market_is_open(market: str, now: datetime | None = None) -> bool:
+    return market_session(market, now) == SESSION_OPEN
+
+
+def parse_quote_at(value: Any) -> datetime | None:
+    """Parse the provider quote timestamp ('2026-12-03 16:15 CST'). Returns None if unknown."""
+    raw = str(value or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M CST", "%Y-%m-%d %H:%M"):
+        try:
+            return datetime.strptime(raw, fmt).replace(tzinfo=CST)
+        except ValueError:
+            continue
+    return None
+
+
+def quote_age_minutes(quote: dict[str, Any], now: datetime | None = None) -> float | None:
+    """Age of the quote in minutes, or None when the timestamp cannot be parsed."""
+    ts = parse_quote_at(quote.get("quote_at"))
+    if ts is None:
+        return None
+    ref = (now or datetime.now(CST)).astimezone(CST)
+    return (ref - ts).total_seconds() / 60.0
 
 
 def _finite_float(val: Any) -> float | None:
@@ -148,8 +208,16 @@ def evaluate_price_anomaly(
     threshold_pct: float = 4.0,
     strong_threshold_pct: float = 7.0,
     is_watchlist: bool = True,
+    now: datetime | None = None,
+    closed_session: bool = False,
+    max_quote_age_minutes: float | None = None,
 ) -> SmartSignal | None:
-    """Convert a single quote snapshot into a SmartSignal if |change_pct| >= threshold_pct."""
+    """Convert a single quote snapshot into a SmartSignal if |change_pct| >= threshold_pct.
+
+    closed_session=True renders the closing-snapshot wording ("收盘异动") instead of
+    the intraday wording ("盘中急跌/急涨"). max_quote_age_minutes drops quotes whose
+    provider timestamp is older than the allowed window.
+    """
     mkt = market.strip().lower()
     chg = _finite_float(quote.get("change_pct"))
     price = _finite_float(quote.get("price"))
@@ -158,6 +226,21 @@ def evaluate_price_anomaly(
         return None
     if abs(chg) < threshold_pct:
         return None
+    if max_quote_age_minutes is not None:
+        age = quote_age_minutes(quote, now)
+        if age is None:
+            print(
+                f"[PriceAnomaly:{mkt.upper()}] {quote.get('symbol')} 行情时间无法解析，视为过期丢弃",
+                file=sys.stderr,
+            )
+            return None
+        if age > max_quote_age_minutes:
+            print(
+                f"[PriceAnomaly:{mkt.upper()}] {quote.get('symbol')} 行情已过期 {age:.0f} 分钟"
+                f"（阈值 {max_quote_age_minutes:.0f}），丢弃",
+                file=sys.stderr,
+            )
+            return None
 
     sym = str(quote.get("symbol") or "").strip().upper()
     name = str(quote.get("name") or sym).strip()
@@ -166,7 +249,14 @@ def evaluate_price_anomaly(
     provider = str(quote.get("provider") or "行情雷达")
     direction = "UP" if chg > 0 else "DOWN"
     ccy = "$" if mkt == "us" else "¥"
-    action_word = "盘中急涨" if chg > 0 else "盘中急跌"
+    if closed_session:
+        action_word = "收盘异动"
+        price_word = "收盘价"
+        source_label = "收盘价格异动"
+    else:
+        action_word = "盘中急涨" if chg > 0 else "盘中急跌"
+        price_word = "最新价"
+        source_label = "盘中价格异动"
     score = 92 if abs(chg) >= strong_threshold_pct else 86
     source_name = "PRICE_ANOMALY" if mkt == "us" else "CN_PRICE_ANOMALY"
 
@@ -178,13 +268,13 @@ def evaluate_price_anomaly(
         actor=f"盘中行情雷达（{provider}）",
         actor_tier="price_anomaly",
         summary=(
-            f"最新价 **{ccy}{price:.2f}**（昨收 {ccy}{prev_close:.2f}，涨跌幅 **`{chg:+.2f}%`**，"
+            f"{price_word} **{ccy}{price:.2f}**（昨收 {ccy}{prev_close:.2f}，涨跌幅 **`{chg:+.2f}%`**，"
             f"触发 ±{threshold_pct:.1f}% 异动阈值；行情时间 {quote_at}）"
         ),
         event_date=quote_day,
         filing_date=quote_day,
         action_label=f"{action_word} {chg:+.2f}%",
-        source_label="盘中价格异动",
+        source_label=source_label,
         delta_pct=chg,
         is_watchlist=is_watchlist,
         sec_url=str(quote.get("url") or ""),
@@ -199,12 +289,37 @@ def collect_price_anomaly_signals(
     cfg: dict[str, Any] | None = None,
     us_fetcher: Callable[[str], dict[str, Any] | None] = fetch_us_quote,
     cn_fetcher: Callable[[list[str]], dict[str, dict[str, Any]]] = fetch_cn_quotes,
+    now: datetime | None = None,
+    allow_closed: bool = False,
 ) -> list[SmartSignal]:
-    """Scan watchlist symbols for intraday price anomalies; returns objective SmartSignal list."""
+    """Scan watchlist symbols for price anomalies; returns objective SmartSignal list.
+
+    Two hard gates:
+    1) Session gate - outside continuous trading hours nothing is emitted, so a delayed
+       GitHub Actions run can never push a post-close snapshot as an "intraday move".
+    2) Freshness gate - during the session a quote older than max_quote_age_minutes is dropped.
+
+    allow_closed=True is only for the daily digest, which legitimately reports the closing
+    snapshot; those signals are rendered as "收盘异动" instead of "盘中急跌/急涨".
+    """
     mkt = market.strip().lower()
     p_cfg = (cfg or {}).get("price_anomaly_config") or {}
     if not p_cfg.get("enabled", True):
         return []
+    session = market_session(mkt, now)
+    closed = session != SESSION_OPEN
+    if closed and not allow_closed:
+        print(
+            f"[PriceAnomaly:{mkt.upper()}] 当前非交易时段（{session}），跳过价格异动扫描",
+            file=sys.stderr,
+        )
+        return []
+    if closed and p_cfg.get("include_in_daily", True) is False:
+        return []
+    max_age: float | None = None if closed else float(
+        p_cfg.get("max_quote_age_minutes", DEFAULT_MAX_QUOTE_AGE_MINUTES)
+    )
+    today = (now or datetime.now(CST)).astimezone(CST).date().isoformat()
     clean_syms = list(dict.fromkeys(str(s).strip().upper() for s in symbols if str(s).strip()))
     if not clean_syms:
         return []
@@ -217,7 +332,17 @@ def collect_price_anomaly_signals(
             quote = us_fetcher(sym)
             if not quote:
                 continue
-            sig = evaluate_price_anomaly("us", quote, threshold_pct=base_th, strong_threshold_pct=strong_th)
+            if closed and str(quote.get("quote_day") or "") != today:
+                continue
+            sig = evaluate_price_anomaly(
+                "us",
+                quote,
+                threshold_pct=base_th,
+                strong_threshold_pct=strong_th,
+                now=now,
+                closed_session=closed,
+                max_quote_age_minutes=max_age,
+            )
             if sig is not None:
                 signals.append(sig)
         return signals
@@ -231,8 +356,18 @@ def collect_price_anomaly_signals(
             quote = quotes.get(sym)
             if not quote:
                 continue
+            if closed and str(quote.get("quote_day") or "") != today:
+                continue
             th = cm20_th if sym.startswith(("30", "68")) else base_th
-            sig = evaluate_price_anomaly("cn", quote, threshold_pct=th, strong_threshold_pct=max(strong_th, th + 2.0))
+            sig = evaluate_price_anomaly(
+                "cn",
+                quote,
+                threshold_pct=th,
+                strong_threshold_pct=max(strong_th, th + 2.0),
+                now=now,
+                closed_session=closed,
+                max_quote_age_minutes=max_age,
+            )
             if sig is not None:
                 signals.append(sig)
         return signals
