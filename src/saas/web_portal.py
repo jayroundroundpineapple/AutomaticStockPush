@@ -93,6 +93,7 @@ def _serialize_subscriber(
         "note": user.note,
         "us_dca_enabled": bool(user.us_dca_enabled),
         "vol_monitor_enabled": bool(user.vol_monitor_enabled),
+        "policy_alert_enabled": bool(user.policy_alert_enabled),
         "plan": user.plan,
         "plan_label": limits["label"],
         "limits": {
@@ -541,6 +542,9 @@ class PortalApp:
                     if "vol_monitor_enabled" in payload:
                         updated = self.store.set_vol_monitor_enabled(updated.sub_code, bool(payload.get("vol_monitor_enabled")))
                         msgs.append("已开启 VIX & VXN 波动率监测" if updated.vol_monitor_enabled else "已关闭 VIX & VXN 波动率监测")
+                    if "policy_alert_enabled" in payload:
+                        updated = self.store.set_policy_alert_enabled(updated.sub_code, bool(payload.get("policy_alert_enabled")))
+                        msgs.append("已开启政策速报与资金确认" if updated.policy_alert_enabled else "已关闭政策速报与资金确认")
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {

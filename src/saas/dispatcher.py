@@ -216,6 +216,21 @@ def build_user_message(
             sections.append(footer)
         return chosen_title, "\n\n".join(sections)
 
+    # 0.5) Top-level policy flash & capital confirmation broadcast (admin opt-in per user)
+    if mode == "policy":
+        if not bool(user.policy_alert_enabled):
+            return None
+        body_clean = (public_body or "").strip()
+        if not body_clean:
+            return None
+        sections = [body_clean]
+        if DISCLAIMER_LINE not in body_clean and "不构成任何投资建议" not in body_clean:
+            sections.append(DISCLAIMER_LINE)
+        footer = _expiry_footer(user, renew_url, now=now)
+        if footer:
+            sections.append(footer)
+        return base_title, "\n\n".join(sections)
+
     # 1) Intraday fast alerts are exclusive to pro_19_9 users & only fire when their urgent=1 stocks match
     if mode == "intraday":
         if not us_full or user.plan != "pro_19_9":

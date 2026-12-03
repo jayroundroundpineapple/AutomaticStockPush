@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -24,12 +25,13 @@ from src.llm_summarizer import render_fast_alert_markdown, summarize_with_fallba
 from src.notifier import send_webhook  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
+from src.providers.policy_wire import run_policy_cycle  # noqa: E402
 from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
 from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
-from src.saas.store import SqliteSaasStore, SupabaseSaasStore, _parse_iso, _utc_now, open_saas_store  # noqa: E402
+from src.saas.store import SqliteSaasStore, SupabaseSaasStore, _parse_iso, _utc_now, load_local_env, open_saas_store  # noqa: E402
 from src.sec_client import SecClient  # noqa: E402
 
 CST = timezone(timedelta(hours=8))
@@ -254,13 +256,45 @@ def _collect_market_payload(
     return f"🌡️ {today_cn} 指数监控", [], "", False, None
 
 
+def _run_policy_once(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    role: str,
+    dry_run: bool = False,
+) -> int:
+    day_str = datetime.now(CST).strftime("%Y-%m-%d")
+    rules_path = ROOT_DIR / "config" / "policy_rules.json"
+    state_path = ROOT_DIR / "state" / "policy_state.json"
+    events = run_policy_cycle(rules_path=rules_path, state_path=state_path, save_state=not dry_run)
+    if not events:
+        print(f"[SaaS-Policy] role={role} 无新顶层政策或待确认资金信号")
+    for ev in events:
+        ev_batch = f"policy:{ev['event_key']}"
+        stats = dispatch_to_subscribers(
+            store=store,
+            market="cn",
+            mode="policy",
+            batch_id=ev_batch,
+            base_title=str(ev["title"]),
+            signals=[],
+            public_body=str(ev["markdown"]),
+            dry_run=dry_run,
+        )
+        print(f"[SaaS-Policy] role={role} stage={ev['stage']} batch={ev_batch} stats={stats}")
+    if not dry_run:
+        store.record_heartbeat(role, "policy", f"policy:wire:{day_str}", status="ok")
+    return len(events)
+
+
 def main(argv: list[str] | None = None) -> int:
+    load_local_env(ROOT_DIR)
     parser = argparse.ArgumentParser(description="AutoPush SaaS Multi-Tenant Runner (Primary / Fallback Sentinel)")
-    parser.add_argument("--market", choices=["us", "cn", "dca"], required=True)
-    parser.add_argument("--mode", choices=["daily", "intraday", "weekly", "trigger"], default="daily")
+    parser.add_argument("--market", choices=["us", "cn", "dca", "policy"], required=True)
+    parser.add_argument("--mode", choices=["daily", "intraday", "weekly", "trigger", "policy"], default="daily")
     parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--stale-minutes", type=int, default=45)
+    parser.add_argument("--daemon", action="store_true", help="Keep polling continuously (for policy wire on local/VPS)")
+    parser.add_argument("--interval", type=int, default=90, help="Polling interval in seconds when --daemon is set")
     parser.add_argument("--db", default=None, help="Optional local SQLite path when Supabase is not configured")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-llm", action="store_true")
@@ -273,6 +307,32 @@ def main(argv: list[str] | None = None) -> int:
     store = open_saas_store(db_path=args.db)
     day_str = datetime.now(CST).strftime("%Y-%m-%d")
     batch_id = f"{args.market}:{args.mode}:{day_str}"
+
+    if args.market == "policy":
+        if args.role == "fallback":
+            action, reason = should_fallback_takeover(
+                store, market="policy", mode="intraday", batch_id=batch_id, stale_minutes=args.stale_minutes
+            )
+            print(f"[SaaS-Sentinel] action={action} reason={reason}")
+            if action == "skip":
+                return 0
+            if action == "alert_only":
+                _notify_ops("🚨 政策监听主节点心跳告警", reason, dry_run=args.dry_run)
+                return 0
+        if args.daemon:
+            interval = max(30, int(args.interval))
+            print(f"[SaaS-Policy] 常驻监听已启动（间隔 {interval}s，按 Ctrl+C 退出）", flush=True)
+            try:
+                while True:
+                    try:
+                        _run_policy_once(store, role=args.role, dry_run=args.dry_run)
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"[SaaS-Policy] 轮询异常: {exc}", file=sys.stderr)
+                    time.sleep(interval)
+            except KeyboardInterrupt:
+                return 0
+        _run_policy_once(store, role=args.role, dry_run=args.dry_run)
+        return 0
 
     if args.role == "fallback":
         action, reason = should_fallback_takeover(

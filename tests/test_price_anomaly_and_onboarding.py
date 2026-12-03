@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -9,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from src.notifier import Receipt
+from src.providers.policy_wire import PolicyWireItem, run_policy_cycle
 from src.providers.price_anomaly import collect_price_anomaly_signals, evaluate_price_anomaly
 from src.providers.volatility import classify_volatility, render_volatility_card
 from src.saas.cli import main as saas_cli_main
@@ -375,6 +378,85 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         assert built_red is not None
         self.assertTrue(built_red[0].startswith("🔴 "))
         self.assertTrue(built_red[1].startswith("## 🔴 VIX & VXN 波动率标红提醒"))
+
+    def test_policy_wire_two_stage_and_admin_entitlement_toggle(self) -> None:
+        cst = timezone(timedelta(hours=8))
+        rules_path = Path(__file__).resolve().parents[1] / "config" / "policy_rules.json"
+        state_path = self.tmp_path / "policy_state.json"
+
+        midday = datetime(2026, 11, 27, 11, 52, tzinfo=cst)
+        sample_item = PolicyWireItem(
+            source="eastmoney",
+            source_id="em-1127",
+            title="中央金融办与证监会部署五条稳市举措",
+            body="完善稳市机制，实施存量政策、谋划增量政策；加力发挥国家队稳市作用，优化中央汇金类平准基金功能；完善保险、企业年金、社保基金入市支持政策；推动加大分红回购力度；查处财务造假、违规减持。",
+            published_at="2026-11-27 11:50:00",
+        )
+
+        # Stage 1 at 11:52 CST -> triggers flash & schedules Stage 2 for 13:30 CST
+        evs1 = run_policy_cycle(rules_path, state_path, now=midday, wire_items=[sample_item])
+        self.assertEqual(len(evs1), 1)
+        self.assertEqual(evs1[0]["stage"], "flash")
+        self.assertIn("券商 / 大金融", evs1[0]["markdown"])
+        self.assertIn("13:30 CST", evs1[0]["markdown"])
+
+        # Same-day dedupe: repeating at 12:10 produces 0 events
+        evs_dup = run_policy_cycle(rules_path, state_path, now=datetime(2026, 11, 27, 12, 10, tzinfo=cst), wire_items=[sample_item])
+        self.assertEqual(evs_dup, [])
+
+        # Stage 2 at 13:32 CST -> fires capital confirmation with ETF volume ratio & breadth
+        def fake_etf(_url: str) -> str:
+            def row(code: str, name: str, price: str, prev: str, chg: str, amt_wan: str, vr: str) -> str:
+                fields = ["0"] * 55
+                fields[1], fields[2], fields[3], fields[4] = name, code, price, prev
+                fields[32], fields[37], fields[49] = chg, amt_wan, vr
+                return f'v_sh{code}="' + "~".join(fields) + '";'
+            return "\n".join([
+                row("512000", "券商ETF", "1.150", "1.105", "4.07", "320000", "5.7"),
+                row("510300", "沪深300ETF", "4.120", "4.047", "1.80", "580000", "3.2"),
+            ])
+
+        def fake_breadth(_url: str) -> str:
+            return json.dumps({"data": {"diff": [{"f104": 1800, "f105": 400, "f106": 50}, {"f104": 2012, "f105": 494, "f106": 60}]}})
+
+        evs2 = run_policy_cycle(
+            rules_path,
+            state_path,
+            now=datetime(2026, 11, 27, 13, 32, tzinfo=cst),
+            wire_items=[],
+            etf_fetcher=fake_etf,
+            breadth_fetcher=fake_breadth,
+        )
+        self.assertEqual(len(evs2), 1)
+        self.assertEqual(evs2[0]["stage"], "confirm")
+        self.assertIn("券商ETF", evs2[0]["markdown"])
+        self.assertIn("5.7×", evs2[0]["markdown"])
+        self.assertIn("3812", evs2[0]["markdown"])
+
+        # Admin can toggle policy_alert_enabled for BOTH 9.9 and 19.9 users
+        app = PortalApp(store=self.store, admin_token="secret-admin-tok")
+        auth = "Bearer secret-admin-tok"
+        basic_user = self.store.redeem_code(self.store.generate_codes(plan="basic_9_9", days=30, count=1)[0])
+        pro_user = self.store.redeem_code(self.store.generate_codes(plan="pro_19_9", days=30, count=1)[0])
+
+        # Disabled by default -> neither receives
+        self.assertIsNone(build_user_message(basic_user, "cn", "policy", evs1[0]["title"], [], evs1[0]["markdown"]))
+        self.assertIsNone(build_user_message(pro_user, "cn", "policy", evs1[0]["title"], [], evs1[0]["markdown"]))
+
+        st_b, res_b = app.handle_post(
+            "/api/admin/user-entitlements",
+            {"sub_code": basic_user.sub_code, "policy_alert_enabled": True},
+            auth_header=auth,
+        )
+        self.assertEqual(st_b, 200)
+        self.assertTrue(res_b["subscriber"]["policy_alert_enabled"])
+
+        basic_on = self.store.get_user_by_sub_code(basic_user.sub_code)
+        assert basic_on is not None
+        built_pol = build_user_message(basic_on, "cn", "policy", evs1[0]["title"], [], evs1[0]["markdown"])
+        self.assertIsNotNone(built_pol)
+        assert built_pol is not None
+        self.assertIn("政策速报", built_pol[0])
 
 
 if __name__ == "__main__":
