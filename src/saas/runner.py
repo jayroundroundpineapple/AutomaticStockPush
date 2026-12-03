@@ -115,6 +115,7 @@ def _collect_market_payload(
         ark_trades = []
         curr_etf_snap: dict[str, Any] = {}
         coverage: list[str] = []
+        alt_body = ""
         if mode == "daily":
             funds = cfg.get("active_etfs_ark", [])
             prev_blob = _load_json(ROOT_DIR / "state" / "etf_holdings_prev.json", {})
@@ -179,8 +180,12 @@ def _collect_market_payload(
                 cfg=cfg,
                 cache_13f=cache_13f,
             )
-            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=enable_llm)
-            title = f"📊 {today_cn} 美股聪明钱每日汇总"
+            # 规则版给所有人（确定性、零成本）；AI 版只给开通 ai_analysis 的用户。
+            # 无任何用户开通时整轮不调 LLM，避免拿不到收益的 token 消耗。
+            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=False)
+            if enable_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
+                alt_body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=True)
+            title = f"📊 {today_cn} 美股早报"
         else:
             urgent_us = sorted(
                 {
@@ -202,7 +207,7 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.elite_13f_alerts
         )
-        return title, all_sigs, body, True, None, ""
+        return title, all_sigs, body, True, None, alt_body
 
     if market == "cn":
         base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
@@ -271,7 +276,7 @@ def _collect_market_payload(
                 alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True)
         else:
             body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
-        title = f"📊 {today_cn} A股聪明钱每日汇总" if mode == "daily" else f"⚡ {today_cn} A股聪明钱异动快讯"
+        title = f"📊 {today_cn} A股晚报" if mode == "daily" else f"⚡ {today_cn} A股异动快讯"
         all_sigs = (
             bundle.watchlist_signals
             + bundle.opportunity_signals

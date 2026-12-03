@@ -328,6 +328,14 @@ def build_user_message(
                 sections.append(vol_md)
         sections.append(public_body.rstrip())
 
+    # 标题钩子：把「自选命中几项」写进标题，比中性标题更容易被点开。
+    # 只在真命中时追加，没命中就保持干净标题，不硬凑数字。
+    if market in {"us", "cn"} and mode in {"daily", "weekly"}:
+        hits = len(_match_user_signals(user, market, signals, urgent_only=False))
+        if hits:
+            word = "更新" if market == "us" else "命中"
+            final_title = f"{final_title}｜自选 {hits} 项{word}"
+
     if DISCLAIMER_LINE not in public_body:
         sections.append(DISCLAIMER_LINE)
 

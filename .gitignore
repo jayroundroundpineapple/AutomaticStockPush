@@ -23,3 +23,6 @@ state/saas_*.db*
 
 # 常驻进程日志（launchd 输出，含运行细节，不入库）
 logs/
+
+# SaaS 开关的降级记录（缺列时的本机兜底，不入库）
+state/saas_notes_fallback.json
