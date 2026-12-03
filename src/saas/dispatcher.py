@@ -37,16 +37,23 @@ def _norm_ticker(market: str, ticker: str) -> str:
 
 
 def _signal_part_hash(sig: SmartSignal) -> str:
-    identity_fields = (
-        sig.source,
-        _norm_ticker("us" if not str(sig.source).startswith("CN_") else "cn", sig.ticker),
-        sig.source_id,
-        sig.event_date,
-        sig.filing_date,
-        sig.actor,
-        sig.action_label,
-        sig.summary,
-    )
+    mkt = "cn" if str(sig.source).startswith("CN_") else "us"
+    norm_sym = _norm_ticker(mkt, sig.ticker)
+    if sig.source in {"PRICE_ANOMALY", "CN_PRICE_ANOMALY"} and sig.source_id:
+        # 盘中价格异动的 price/summary 每 90 秒都会跳动，必须只按 source_id（含标的+交易日+方向）去重，
+        # 否则每轮报价微调都会算出新 hash，导致 90 秒循环刷屏。
+        identity_fields: tuple[str, ...] = (sig.source, norm_sym, sig.source_id)
+    else:
+        identity_fields = (
+            sig.source,
+            norm_sym,
+            sig.source_id,
+            sig.event_date,
+            sig.filing_date,
+            sig.actor,
+            sig.action_label,
+            sig.summary,
+        )
     raw = "|".join(str(x or "") for x in identity_fields).encode("utf-8")
     return "sig:" + hashlib.sha256(raw).hexdigest()[:16]
 

@@ -15,6 +15,7 @@ from src.providers.policy_wire import PolicyWireItem, run_policy_cycle
 from src.providers.price_anomaly import (
     collect_price_anomaly_signals,
     evaluate_price_anomaly,
+    fetch_us_quotes_tencent,
     market_is_open,
     market_session,
     quote_age_minutes,
@@ -179,6 +180,44 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
             ),
             [],
         )
+
+    def test_us_tencent_batch_quote_parsing_and_fallback(self) -> None:
+        raw_payload = (
+            'v_usWYFI="200~Whitefiber~WYFI.OQ~10.34~9.75~9.67~358252~'
+            + "~" * 23
+            + '2026-12-03 10:28:57~0.59~6.00~10.37~9.60~USD";\n'
+            'v_usBRK.B="200~伯克希尔B~BRK.B.N~569.49~575.96~571.40~673763~'
+            + "~" * 23
+            + '2026-12-03 10:28:57~-6.47~-1.12~573.30~568.80~USD";\n'
+        ).encode("gbk")
+
+        class _Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return raw_payload
+
+        with patch("src.providers.price_anomaly.urllib.request.urlopen", return_value=_Resp()):
+            quotes = fetch_us_quotes_tencent(["WYFI", "BRK-B"])
+        self.assertIn("WYFI", quotes)
+        self.assertIn("BRK-B", quotes)
+        # 2026-12-03 10:28:57 EST = 2026-12-03 23:28 CST
+        self.assertEqual(quotes["WYFI"]["quote_at"], "2026-12-03 23:28 CST")
+        self.assertEqual(quotes["WYFI"]["change_pct"], 6.0)
+        self.assertEqual(quotes["BRK-B"]["price"], 569.49)
+
+        # In-session collection converts Tencent batch quote into SmartSignal without hitting Yahoo
+        now_cst = datetime(2026, 12, 3, 23, 30, tzinfo=timezone(timedelta(hours=8)))
+        with patch("src.providers.price_anomaly.fetch_us_quotes_tencent", return_value=quotes), \
+                patch("src.providers.price_anomaly.fetch_us_quote", side_effect=AssertionError("should not call Yahoo")):
+            sigs = collect_price_anomaly_signals("us", ["WYFI", "BRK-B"], now=now_cst)
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0].ticker, "WYFI")
+        self.assertIn("盘中急涨", sigs[0].action_label)
 
     def test_daily_all_clear_receipt_for_pro_user_with_zero_matches(self) -> None:
         code = self.store.generate_codes(plan="pro_19_9", days=30, count=1)[0]

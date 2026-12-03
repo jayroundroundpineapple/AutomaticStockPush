@@ -15,7 +15,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.analyzer import SmartSignal, collect_spotlight_profiles, merge_provider_signals, run_sec_analysis  # noqa: E402
+from src.analyzer import AnalysisBundle, SmartSignal, collect_spotlight_profiles, merge_provider_signals, run_sec_analysis  # noqa: E402
 from src.cn_analyzer import CnAnalysisBundle, run_cn_analysis  # noqa: E402
 from src.cn_client import CnMarketClient  # noqa: E402
 from src.cn_summarizer import summarize_cn_with_fallback  # noqa: E402
@@ -109,6 +109,25 @@ def _collect_market_payload(
     if market == "us":
         base_cfg = _load_json(ROOT_DIR / "config" / "watchlist.json", {})
         cfg = merge_config_with_subscribers(base_cfg, store, "us")
+        if mode == "intraday" and price_only:
+            urgent_us = sorted(
+                {
+                    str(w.get("symbol") or "").strip().upper()
+                    for u in store.list_active_users()
+                    for w in u.watchlists
+                    if w.get("market") == "us" and int(w.get("urgent") or 0) == 1
+                }
+            )
+            bundle = AnalysisBundle(
+                generated_at=datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST"),
+                lookback_window=datetime.now(CST).strftime("%Y-%m-%d"),
+            )
+            if urgent_us:
+                merge_provider_signals(bundle, collect_price_anomaly_signals("us", urgent_us, cfg=cfg))
+            body = render_fast_alert_markdown(bundle, min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
+            title = f"⚡ {today_cn} 美股聪明钱异动快讯"
+            all_sigs = list(bundle.watchlist_signals)
+            return title, all_sigs, body, bool(all_sigs), None, ""
         ua = os.getenv("SEC_USER_AGENT") or cfg.get("sec_user_agent", "AutomaticStockPush contact@automaticstockpush.org")
         client = SecClient(user_agent=ua)
         etf_deltas = []
@@ -496,6 +515,11 @@ def main(argv: list[str] | None = None) -> int:
         help="When --daemon is set, only poll during Mon-Fri 09:00-15:30 CST (sleeps quietly off-hours)",
     )
     parser.add_argument("--db", default=None, help="Optional local SQLite path when Supabase is not configured")
+    parser.add_argument(
+        "--price-only",
+        action="store_true",
+        help="仅扫描实时行情价格异动（跳过 SEC/公告全量扫描，适合美股本地极速行情预警）",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-llm", action="store_true")
     args = parser.parse_args(argv)
@@ -587,19 +611,22 @@ def _run_market_cycle(
     notice_pages: int | None = None,
 ) -> int:
     """One full scan + dispatch cycle. Shared by single-shot and --daemon modes."""
+    arg_price_only = bool(getattr(args, "price_only", False))
+    eff_price_only = arg_price_only or price_only
+    hb_market = f"{args.market}:price" if arg_price_only else args.market
     title, signals, public_body, should_send, dca_payload, alt_body = _collect_market_payload(
         market=args.market,
         mode=args.mode,
         store=store,
         lookback_days=args.lookback_days,
         enable_llm=not args.no_llm,
-        price_only=price_only,
+        price_only=eff_price_only,
         notice_pages=notice_pages,
     )
     if not should_send:
         print(f"[SaaS-Runner] role={args.role} batch={batch_id} 无触发信号，静默跳过。")
         if not args.dry_run:
-            store.record_heartbeat(args.role, args.market, batch_id, status="ok")
+            store.record_heartbeat(args.role, hb_market, batch_id, status="ok")
         return 0
 
     vol_snaps: dict[str, dict[str, Any]] | None = None
@@ -623,7 +650,7 @@ def _run_market_cycle(
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}", flush=True)
 
     if not args.dry_run:
-        store.record_heartbeat(args.role, args.market, batch_id, status="ok")
+        store.record_heartbeat(args.role, hb_market, batch_id, status="ok")
         if args.role == "fallback" and store.get_heartbeat("primary", args.market) is not None:
             _notify_ops(
                 f"🚨 哨兵已接管补发 ({args.market.upper()} {args.mode})",
@@ -663,7 +690,7 @@ def _run_intraday_daemon(
                     _maybe_cn_weekly(store, args.role, args.dry_run)
                 time.sleep(60)
                 continue
-            price_only = (time.time() - last_full) < full_interval
+            price_only = bool(getattr(args, "price_only", False)) or ((time.time() - last_full) < full_interval)
             _run_market_cycle(
                 store,
                 args,

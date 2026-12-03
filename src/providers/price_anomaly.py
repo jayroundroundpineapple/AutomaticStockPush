@@ -137,6 +137,70 @@ def fetch_us_quote(symbol: str, timeout: int = 10) -> dict[str, Any] | None:
     }
 
 
+def _us_tencent_code(symbol: str) -> str:
+    sym = str(symbol or "").strip().upper().replace("-", ".")
+    return f"us{sym}"
+
+
+def fetch_us_quotes_tencent(symbols: list[str], timeout: int = 12) -> dict[str, dict[str, Any]]:
+    """Batch-fetch real-time US stock quotes via Tencent public quote API (single HTTP call)."""
+    clean_syms = list(dict.fromkeys(str(s).strip().upper() for s in symbols if str(s).strip()))
+    if not clean_syms:
+        return {}
+    query_to_canon = {_us_tencent_code(s): s for s in clean_syms}
+    url = f"https://qt.gtimg.cn/q={','.join(query_to_canon.keys())}"
+    req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
+            lines = resp.read().decode("gbk", errors="replace").splitlines()
+    except (OSError, UnicodeError) as exc:
+        print(f"[PriceAnomaly:US] Tencent batch quote failed: {type(exc).__name__}", file=sys.stderr)
+        return {}
+
+    out: dict[str, dict[str, Any]] = {}
+    for line in lines:
+        if "=" not in line or '"' not in line:
+            continue
+        var_key = line.split("=", 1)[0].strip().removeprefix("v_")
+        canon = query_to_canon.get(var_key)
+        if not canon:
+            continue
+        parts = line.split('"')
+        cells = parts[1].split("~") if len(parts) >= 3 else []
+        if len(cells) < 35:
+            continue
+        price = _finite_float(cells[3])
+        prev_close = _finite_float(cells[4])
+        change_pct = _finite_float(cells[32])
+        if not price or not prev_close or prev_close <= 0:
+            continue
+        if change_pct is None:
+            change_pct = (price - prev_close) / prev_close * 100.0
+        raw_time = str(cells[30]).strip()
+        quote_day = ""
+        quote_at = ""
+        try:
+            dt_et = datetime.strptime(raw_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=US_EASTERN)
+            dt_cst = dt_et.astimezone(CST)
+            quote_day = dt_cst.date().isoformat()
+            quote_at = dt_cst.strftime("%Y-%m-%d %H:%M CST")
+        except ValueError:
+            pass
+        out[canon] = {
+            "symbol": canon,
+            "name": str(cells[1] or canon).strip(),
+            "price": round(price, 4),
+            "prev_close": round(prev_close, 4),
+            "change_pct": round(change_pct, 2),
+            "volume": _finite_float(cells[6]),
+            "quote_day": quote_day,
+            "quote_at": quote_at,
+            "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(canon)}",
+            "provider": "腾讯美股行情",
+        }
+    return out
+
+
 def _cn_tencent_code(code: str) -> str:
     c = str(code or "").strip()
     if c.startswith(("5", "6", "9")):
@@ -287,7 +351,7 @@ def collect_price_anomaly_signals(
     market: str,
     symbols: list[str],
     cfg: dict[str, Any] | None = None,
-    us_fetcher: Callable[[str], dict[str, Any] | None] = fetch_us_quote,
+    us_fetcher: Callable[[str], dict[str, Any] | None] | None = None,
     cn_fetcher: Callable[[list[str]], dict[str, dict[str, Any]]] = fetch_cn_quotes,
     now: datetime | None = None,
     allow_closed: bool = False,
@@ -328,8 +392,10 @@ def collect_price_anomaly_signals(
     if mkt == "us":
         base_th = float(p_cfg.get("us_threshold_pct", 4.0))
         strong_th = float(p_cfg.get("us_strong_threshold_pct", 7.0))
+        batch_quotes = fetch_us_quotes_tencent(clean_syms[:30]) if us_fetcher is None else {}
+        fallback_fetcher = fetch_us_quote if us_fetcher is None else us_fetcher
         for sym in clean_syms[:30]:
-            quote = us_fetcher(sym)
+            quote = batch_quotes.get(sym) or fallback_fetcher(sym)
             if not quote:
                 continue
             if closed and str(quote.get("quote_day") or "") != today:

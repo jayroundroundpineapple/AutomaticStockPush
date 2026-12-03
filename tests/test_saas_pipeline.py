@@ -148,7 +148,108 @@ class SaasDispatcherAndRunnerTests(unittest.TestCase):
                               return_value={"title": "指数监控", "markdown": "无触发", "should_push": False}):
                     rc = runner_main(["--market", "dca", "--mode", "trigger", "--role", "primary", "--db", str(db)])
                     self.assertEqual(rc, 0)
-                self.assertIsNotNone(store.get_heartbeat("primary", "dca"))
+                    self.assertIsNotNone(store.get_heartbeat("primary", "dca"))
+
+    def test_runner_us_price_only_skips_sec_and_separates_heartbeat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "saas.db"
+            store = SqliteSaasStore(db, secret_key=TEST_KEY)
+            c_pro = store.generate_codes("pro_19_9", 30, 1)[0]
+            u_pro = store.redeem_code(c_pro)
+            store.bind_channel(u_pro.sub_code, "feishu", "https://open.feishu.cn/open-apis/bot/v2/hook/abc")
+            store.set_watchlist(u_pro.sub_code, [{"market": "us", "symbol": "NVDA", "urgent": True}])
+
+            move_sig = SmartSignal(
+                signal_type="OPPORTUNITY",
+                source="PRICE_ANOMALY",
+                ticker="NVDA",
+                company="NVIDIA",
+                actor="盘中行情雷达（Yahoo Finance）",
+                actor_tier="price_anomaly",
+                summary="最新价 **$142.50**（昨收 $134.94，涨跌幅 **`+5.60%`**）",
+                event_date="2026-12-03",
+                filing_date="2026-12-03",
+                action_label="盘中急涨 +5.60%",
+                source_label="盘中价格异动",
+                is_watchlist=True,
+                score=86,
+                source_id="price_move:us:NVDA:2026-12-03:UP",
+            )
+            sent: list[str] = []
+
+            def fake_send(target, title, body, market):
+                sent.append(title)
+                return Receipt("accepted", "0")
+
+            with patch.dict(os.environ, {"SAAS_SECRET_KEY": TEST_KEY}, clear=False), \
+                    patch("src.saas.runner.load_local_env", lambda *a, **k: None), \
+                    patch("src.saas.runner.open_saas_store", return_value=store), \
+                    patch("src.saas.runner.SecClient", side_effect=AssertionError("price-only 不应访问 SEC")), \
+                    patch("src.saas.runner.collect_price_anomaly_signals", return_value=[move_sig]) as mock_pa, \
+                    patch("src.saas.dispatcher.send_fragment", side_effect=fake_send):
+                rc = runner_main(["--market", "us", "--mode", "intraday", "--role", "primary", "--price-only", "--db", str(db)])
+                self.assertEqual(rc, 0)
+                mock_pa.assert_called_once()
+                self.assertEqual(len(sent), 1)
+                self.assertIn("NVDA", sent[0])
+                # Separate heartbeat so Actions fallback keeps scanning SEC filings
+                self.assertIsNotNone(store.get_heartbeat("primary", "us:price"))
+                self.assertIsNone(store.get_heartbeat("primary", "us"))
+
+                # Empty anomaly run still records us:price heartbeat cleanly
+                with patch("src.saas.runner.collect_price_anomaly_signals", return_value=[]):
+                    rc2 = runner_main(["--market", "us", "--mode", "intraday", "--role", "primary", "--price-only", "--db", str(db)])
+                    self.assertEqual(rc2, 0)
+                self.assertIsNotNone(store.get_heartbeat("primary", "us:price"))
+                self.assertIsNone(store.get_heartbeat("primary", "us"))
+
+    def test_price_anomaly_intraday_dedupes_across_price_ticks(self):
+        t0 = datetime(2026, 12, 3, 15, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            c_pro = store.generate_codes("pro_19_9", 30, 1, now=t0)[0]
+            u_pro = store.redeem_code(c_pro, now=t0)
+            store.bind_channel(u_pro.sub_code, "wecom", "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=k1", now=t0)
+            store.set_watchlist(u_pro.sub_code, [{"market": "us", "symbol": "WYFI", "urgent": True}], now=t0)
+
+            tick1 = SmartSignal(
+                signal_type="OPPORTUNITY",
+                source="PRICE_ANOMALY",
+                ticker="WYFI",
+                company="Whitefiber, Inc.",
+                actor="盘中行情雷达（腾讯美股行情）",
+                actor_tier="price_anomaly",
+                summary="最新价 **$10.34**（昨收 $9.75，涨跌幅 **`+6.00%`**；行情时间 2026-12-03 23:30 CST）",
+                event_date="2026-12-03",
+                filing_date="2026-12-03",
+                action_label="盘中急涨 +6.00%",
+                source_label="盘中价格异动",
+                is_watchlist=True,
+                score=86,
+                source_id="price_move:us:WYFI:2026-12-03:UP",
+            )
+            tick2 = SmartSignal(
+                signal_type="OPPORTUNITY",
+                source="PRICE_ANOMALY",
+                ticker="WYFI",
+                company="Whitefiber, Inc.",
+                actor="盘中行情雷达（腾讯美股行情）",
+                actor_tier="price_anomaly",
+                summary="最新价 **$10.26**（昨收 $9.75，涨跌幅 **`+5.23%`**；行情时间 2026-12-03 23:39 CST）",
+                event_date="2026-12-03",
+                filing_date="2026-12-03",
+                action_label="盘中急涨 +5.23%",
+                source_label="盘中价格异动",
+                is_watchlist=True,
+                score=86,
+                source_id="price_move:us:WYFI:2026-12-03:UP",
+            )
+            with patch("src.saas.dispatcher.send_fragment", return_value=Receipt("accepted", "0")):
+                r1 = dispatch_to_subscribers(store, "us", "intraday", "us:intraday:2026-12-03", "快讯", [tick1], "", now=t0)
+                r2 = dispatch_to_subscribers(store, "us", "intraday", "us:intraday:2026-12-03", "快讯", [tick2], "", now=t0 + timedelta(seconds=90))
+            self.assertEqual(r1["sent_parts"], 1)
+            self.assertEqual(r2["sent_parts"], 0)
+            self.assertEqual(r2["skipped_locked"], 1)
 
 
 class SaasWebPortalHttpTests(unittest.TestCase):
