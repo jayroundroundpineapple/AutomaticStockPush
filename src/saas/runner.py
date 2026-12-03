@@ -353,22 +353,31 @@ def _maybe_policy_receipt(
     role: str,
     dry_run: bool = False,
 ) -> None:
-    """Send the daily "no tier-1 policy" receipt after the policy window closes at 15:30."""
-    from src.saas.receipts import dispatch_quiet_receipts, in_policy_receipt_window, receipt_batch_id
+    """Send the "no policy" receipt once per policy window (day 15:30 / night 21:30 close)."""
+    from src.saas.receipts import (
+        dispatch_quiet_receipts,
+        in_policy_night_receipt_window,
+        in_policy_receipt_window,
+        receipt_batch_id,
+    )
 
-    if not in_policy_receipt_window():
-        return
-    batch = receipt_batch_id("policy_day")
-    hb = store.get_heartbeat(role, "policy:receipt")
-    if hb and str(hb.get("batch_id") or "") == batch:
-        return
-    try:
-        stats = dispatch_quiet_receipts(store, "policy_day", dry_run=dry_run)
-        print(f"[SaaS-Receipt] policy_day 政策线无事回执 stats={stats}", flush=True)
-        if not dry_run:
-            store.record_heartbeat(role, "policy:receipt", batch, status="ok")
-    except Exception as exc:  # noqa: BLE001
-        print(f"[SaaS-Receipt] policy_day 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    for kind, window_open in (
+        ("policy_day", in_policy_receipt_window),
+        ("policy_night", in_policy_night_receipt_window),
+    ):
+        if not window_open():
+            continue
+        batch = receipt_batch_id(kind)
+        hb = store.get_heartbeat(role, f"policy:{kind}")
+        if hb and str(hb.get("batch_id") or "") == batch:
+            continue
+        try:
+            stats = dispatch_quiet_receipts(store, kind, dry_run=dry_run)
+            print(f"[SaaS-Receipt] {kind} 政策线无事回执 stats={stats}", flush=True)
+            if not dry_run:
+                store.record_heartbeat(role, f"policy:{kind}", batch, status="ok")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
 
@@ -383,9 +392,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--kind",
-        choices=["close_cn", "close_us", "policy_day"],
+        choices=["close_cn", "close_us", "policy_day", "policy_night"],
         default="",
-        help="--mode receipt 时指定回执类型：收盘无事回执 / 政策线无事回执",
+        help="--mode receipt 时指定回执类型：收盘无事回执 / 政策线日间、夜间无事回执",
     )
     parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
     parser.add_argument("--lookback-days", type=int, default=2)
@@ -459,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
                         _run_policy_once(store, role=args.role, dry_run=args.dry_run)
                     except Exception as exc:  # noqa: BLE001
                         print(f"[SaaS-Policy] 轮询异常: {exc}", file=sys.stderr)
+                    _maybe_policy_receipt(store, args.role, args.dry_run)
                     time.sleep(interval)
             except KeyboardInterrupt:
                 return 0

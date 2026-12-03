@@ -12,6 +12,7 @@ from src.notifier import Receipt
 from src.saas.receipts import (
     build_quiet_receipt,
     dispatch_quiet_receipts,
+    in_policy_night_receipt_window,
     in_policy_receipt_window,
     in_receipt_window,
     session_close_cst,
@@ -91,7 +92,7 @@ class QuietReceiptTests(unittest.TestCase):
             self.assertNotIn("600312", us_body)
 
             p_title, p_body = build_quiet_receipt(user, "policy_day", now=t0)
-            self.assertIn("今日无一级政策", p_title)
+            self.assertIn("日间无一级政策", p_title)
             self.assertIn("没有需要提醒你的政策", p_body)
 
             no_watch = _pro_user(store, t0, watchlists=[])
@@ -139,6 +140,44 @@ class QuietReceiptTests(unittest.TestCase):
                 )
             )
             self.assertTrue(store.has_delivery_since(notified.id, "cn", _iso(t0.replace(hour=0, minute=0, second=0, microsecond=0))))
+
+    def test_policy_night_receipt_once_per_window(self):
+        # 晚间 18:00-21:30 有七个检查点，但「没有新政策」只在 21:40 后发一次
+        self.assertTrue(in_policy_night_receipt_window(datetime(2026, 12, 3, 21, 45, tzinfo=CST)))
+        self.assertFalse(in_policy_night_receipt_window(datetime(2026, 12, 3, 19, 0, tzinfo=CST)))
+
+        t0 = datetime(2026, 12, 3, 21, 45, tzinfo=CST)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = _store(tmp)
+            morning_policy = _pro_user(store, t0)  # 早间收到过政策快讯，晚间仍应收到夜间回执
+            evening_policy = _pro_user(store, t0)  # 晚间已收到政策，不应再说「今晚无政策」
+
+            for user, when, batch in (
+                (morning_policy, t0.replace(hour=10), "policy:evt-morning"),
+                (evening_policy, t0.replace(hour=19, minute=5), "policy:evt-evening"),
+            ):
+                store.claim_delivery_lock(user.id, batch, "cn", "p:1", now=when)
+                store.update_delivery_status(user.id, batch, "cn", "p:1", "accepted", "0", now=when)
+
+            sent: list[str] = []
+
+            def fake_send(target, title, body, market):
+                sent.append(title)
+                return Receipt(status="accepted", code="0")
+
+            with patch("src.saas.receipts.send_fragment", side_effect=fake_send):
+                stats = dispatch_quiet_receipts(store, "policy_night", now=t0)
+                self.assertEqual(stats["sent_parts"], 1)
+                self.assertEqual(len(sent), 1)
+                self.assertIn("今晚无重大政策", sent[0])
+
+                # 重复触发（22:10 重试）不得再发
+                again = dispatch_quiet_receipts(store, "policy_night", now=t0.replace(minute=50))
+                self.assertEqual(again["sent_parts"], 0)
+
+            title, body = build_quiet_receipt(morning_policy, "policy_night", now=t0)
+            self.assertIn("18:00–21:30", body)
+            self.assertIn("今晚没有值得打扰你的政策", body)
 
     def test_no_channel_counts(self):
         t0 = datetime(2026, 12, 3, 15, 10, tzinfo=CST)

@@ -28,8 +28,11 @@ US_EASTERN = ZoneInfo("America/New_York")
 KINDS: dict[str, dict[str, str]] = {
     "close_cn": {"market": "cn", "prefix": "cn:receipt", "label": "A股收盘回执"},
     "close_us": {"market": "us", "prefix": "us:receipt", "label": "美股收盘回执"},
-    "policy_day": {"market": "cn", "prefix": "policy:receipt", "label": "政策线回执"},
+    "policy_day": {"market": "cn", "prefix": "policy:receipt", "label": "政策线日间回执"},
+    "policy_night": {"market": "cn", "prefix": "policy:night:receipt", "label": "政策线夜间回执"},
 }
+
+POLICY_KINDS = ("policy_day", "policy_night")
 
 # 收盘后多久之内允许补发回执（分钟）：太早没意义，太晚就成了第二天的噪音
 RECEIPT_WINDOW_START_MIN = 2
@@ -85,6 +88,25 @@ def in_policy_receipt_window(now: datetime | None = None) -> bool:
     return 15 * 60 + 32 <= mins <= 16 * 60 + 30
 
 
+def in_policy_night_receipt_window(now: datetime | None = None) -> bool:
+    """晚间政策窗口 21:30 收尾之后的补发窗口（21:32-22:30，仅工作日）。"""
+    ref = (now or datetime.now(CST)).astimezone(CST)
+    if ref.weekday() >= 5:
+        return False
+    mins = ref.hour * 60 + ref.minute
+    return 21 * 60 + 32 <= mins <= 22 * 60 + 30
+
+
+def policy_window_start(kind: str, now: datetime | None = None) -> datetime:
+    """回执所覆盖窗口的起点（回执只反映这个窗口内「有没有事」）。"""
+    ref = (now or datetime.now(CST)).astimezone(CST)
+    if kind == "policy_night":
+        return ref.replace(hour=18, minute=0, second=0, microsecond=0)
+    if kind == "policy_day":
+        return ref.replace(hour=9, minute=30, second=0, microsecond=0)
+    return ref.replace(hour=0, minute=0, second=0, microsecond=0)
+
+
 def build_quiet_receipt(
     user: Subscriber,
     kind: str,
@@ -100,20 +122,33 @@ def build_quiet_receipt(
     day = ref.strftime("%m-%d")
     date_full = ref.strftime("%Y-%m-%d")
 
-    if kind == "policy_day":
+    if kind in POLICY_KINDS:
         if not bool(user.policy_alert_enabled):
             return None
-        title = f"🏛️ {day} 政策线回执｜今日无一级政策"
-        lines = [
-            f"# 🏛️ 政策线回执（{date_full}）",
-            "",
-            f"- **监听时段**：{date_full} 09:30–15:30，东方财富 + 新浪财经双源，5 分钟一轮",
-            "- **今日结论**：没有出现**一级政策**（重要会议、部委发文）或资金确认信号，"
-            "**没有需要提醒你的政策**。",
-            "- **下一个窗口**：下个交易日 09:30 继续监听，晚间重大政策另发快讯。",
-            "",
-            "> 这条是「无事回执」：政策线在正常跑，只是今天没有值得打扰你的政策。",
-        ]
+        if kind == "policy_day":
+            title = f"🏛️ {day} 政策线回执｜日间无一级政策"
+            lines = [
+                f"# 🏛️ 政策线回执（{date_full} 日间）",
+                "",
+                f"- **监听时段**：{date_full} 09:30–15:30，东方财富 + 新浪财经双源，5 分钟一轮",
+                "- **日间结论**：没有出现**一级政策**（重要会议、部委发文）或资金确认信号，"
+                "**没有需要提醒你的政策**。",
+                "- **下一个窗口**：今晚 18:00–21:30 继续监听，出现重大政策立即快讯。",
+                "",
+                "> 这条是「无事回执」：政策线在正常跑，只是日间没有值得打扰你的政策。",
+            ]
+        else:
+            title = f"🏛️ {day} 政策线回执｜今晚无重大政策"
+            lines = [
+                f"# 🏛️ 政策线回执（{date_full} 夜间）",
+                "",
+                f"- **监听时段**：{date_full} 18:00–21:30，东方财富 + 新浪财经双源，5 分钟一轮",
+                "- **今晚结论**：没有出现**重大政策**（会议通稿、部委发文、央地新政）或资金确认信号，"
+                "**没有需要提醒你的政策**。",
+                "- **下一个窗口**：明日 09:30 继续监听。",
+                "",
+                "> 这条是「无事回执」：政策线在正常跑，只是今晚没有值得打扰你的政策，可以安心休息。",
+            ]
     else:
         syms = _market_symbols(user, market)
         if not user.is_active(now=ref):
@@ -171,7 +206,7 @@ def _already_notified(
 ) -> bool:
     """本时段是否已经收到过真实消息（回执自身不计入）。"""
     market = KINDS[kind]["market"]
-    if kind == "policy_day":
+    if kind in POLICY_KINDS:
         return store.has_delivery_since(user.id, market, since_iso, batch_like="policy:*")
     return store.has_delivery_since(user.id, market, since_iso, batch_not_like="*:receipt*")
 
@@ -194,7 +229,8 @@ def dispatch_quiet_receipts(
     cst_now = ref_now.astimezone(CST)
     day = cst_now.strftime("%Y-%m-%d")
     batch_id = f"{spec['prefix']}:{day}"
-    since_iso = _iso(cst_now.replace(hour=0, minute=0, second=0, microsecond=0))
+    # 政策回执只反映「本窗口内」有没有政策，不能用当天 0 点当起点，否则早间政策会吞掉晚间回执
+    since_iso = _iso(policy_window_start(kind, cst_now) if kind in POLICY_KINDS else cst_now.replace(hour=0, minute=0, second=0, microsecond=0))
     renew = renew_url or os.getenv("SAAS_RENEW_URL", "").strip()
 
     totals = {
@@ -211,7 +247,7 @@ def dispatch_quiet_receipts(
         if target is None:
             totals["no_channel"] += 1
             continue
-        if kind == "policy_day":
+        if kind in POLICY_KINDS:
             if not bool(user.policy_alert_enabled):
                 totals["skipped_quiet"] += 1
                 continue
