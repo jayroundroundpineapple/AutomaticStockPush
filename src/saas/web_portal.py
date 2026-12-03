@@ -335,6 +335,17 @@ class PortalApp:
                     "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
                 }
 
+            if path == "/api/admin/user-delete":
+                user = self._require_user(payload.get("sub_code"))
+                try:
+                    res = self.store.delete_user(user.sub_code)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {
+                    "message": f"已彻底删除用户 {user.sub_code} 及其全部数据",
+                    **res,
+                }
+
             if path == "/api/admin/user-channel":
                 user = self._require_user(payload.get("sub_code"))
                 was_unbound = not bool(user.channel_target)

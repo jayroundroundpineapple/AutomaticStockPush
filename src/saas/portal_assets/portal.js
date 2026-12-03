@@ -275,6 +275,7 @@
           <td class="col-actions">
             <button type="button" class="btn btn-primary btn-xs" data-act="open-drawer" data-sub="${esc(u.sub_code)}">管理</button>
             <button type="button" class="btn btn-secondary btn-xs" data-act="toggle-status" data-sub="${esc(u.sub_code)}" data-next="${isPaused ? "active" : "paused"}">${isPaused ? "恢复" : "暂停"}</button>
+            <button type="button" class="btn btn-danger btn-xs" data-act="delete-user" data-sub="${esc(u.sub_code)}" data-note="${esc(u.note || "")}">删除</button>
           </td>
         </tr>
       `;
@@ -540,8 +541,33 @@
           toast(err.message, "err");
         }
       });
+      return;
+    }
+
+    if (act === "delete-user") {
+      await deleteUserWithConfirm(sub, btn.dataset.note || "", btn);
     }
   });
+
+  async function deleteUserWithConfirm(subCode, note, btn) {
+    const label = note ? `${note}（${subCode}）` : subCode;
+    const ok = window.confirm(
+      `确认彻底删除用户 ${label} 吗？\n\n将同时清除其账号、加密推送通道、自选股配置、投递回执及已使用的卡密记录，此操作不可恢复！`
+    );
+    if (!ok) return;
+    await withBtn(btn, "删除中...", async () => {
+      try {
+        const res = await api("/api/admin/user-delete", { sub_code: subCode });
+        if (state.drawerUser && state.drawerUser.sub_code === subCode) {
+          closeDrawer();
+        }
+        await loadOverview(true);
+        toast(res.message || "用户已彻底删除");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  }
 
   // Drawer interactions
   $("btnCloseDrawer").addEventListener("click", closeDrawer);
@@ -581,6 +607,11 @@
         toast(err.message, "err");
       }
     });
+  });
+
+  $("btnDrawerDeleteUser").addEventListener("click", async () => {
+    if (!state.drawerUser) return;
+    await deleteUserWithConfirm(state.drawerUser.sub_code, state.drawerUser.note || "", $("btnDrawerDeleteUser"));
   });
 
   $("btnSaveUserChannel").addEventListener("click", async () => {

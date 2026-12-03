@@ -491,6 +491,26 @@ class SqliteSaasStore:
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
+    def delete_user(self, sub_code: str) -> dict[str, Any]:
+        clean_sub = str(sub_code or "").strip().upper()
+        if not clean_sub:
+            raise ValueError("订阅码不能为空")
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT id, sub_code FROM users WHERE sub_code = ?", (clean_sub,)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            uid = int(row["id"])
+            del_wl = conn.execute("DELETE FROM user_watchlists WHERE user_id = ?", (uid,)).rowcount
+            del_logs = conn.execute("DELETE FROM delivery_logs WHERE user_id = ?", (uid,)).rowcount
+            del_codes = conn.execute("DELETE FROM redeem_codes WHERE used_by = ?", (uid,)).rowcount
+            conn.execute("DELETE FROM users WHERE id = ?", (uid,))
+            return {
+                "sub_code": clean_sub,
+                "deleted_watchlists": int(del_wl),
+                "deleted_deliveries": int(del_logs),
+                "deleted_codes": int(del_codes),
+            }
+
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         ts = _iso(_utc_now(now))
         with self._session(immediate=True) as conn:
@@ -1289,6 +1309,29 @@ class SupabaseSaasStore:
         if not rows:
             raise ValueError("订阅码不存在")
         return self._hydrate(rows[0])
+
+    def delete_user(self, sub_code: str) -> dict[str, Any]:
+        clean_sub = str(sub_code or "").strip().upper()
+        if not clean_sub:
+            raise ValueError("订阅码不能为空")
+        user = self.get_user_by_sub_code(clean_sub)
+        if not user:
+            raise ValueError("订阅码不存在")
+        uid = user.id
+        used_codes = self._request("GET", "redeem_codes", query={"used_by": f"eq.{uid}", "select": "code"})
+        self._request("DELETE", "user_watchlists", query={"user_id": f"eq.{uid}"}, prefer="return=minimal")
+        self._request("DELETE", "delivery_logs", query={"user_id": f"eq.{uid}"}, prefer="return=minimal")
+        self._request("DELETE", "redeem_codes", query={"used_by": f"eq.{uid}"}, prefer="return=minimal")
+        self._request("DELETE", "users", query={"id": f"eq.{uid}"}, prefer="return=minimal")
+        for kind in ("users", "us_dca", "vol_monitor", "policy_alert", "ai_analysis"):
+            self._save_fallback_note(kind, clean_sub, "")
+        for c in used_codes:
+            self._save_fallback_note("codes", str(c.get("code") or ""), "")
+        return {
+            "sub_code": clean_sub,
+            "deleted_watchlists": len(user.watchlists),
+            "deleted_codes": len(used_codes),
+        }
 
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         user = self.get_user_by_sub_code(sub_code)

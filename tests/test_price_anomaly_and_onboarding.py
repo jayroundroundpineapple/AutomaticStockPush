@@ -571,5 +571,35 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 28, 11, 50, tzinfo=cst)))
 
 
+    def test_admin_delete_user_cascades_all_data(self) -> None:
+        app = PortalApp(store=self.store, admin_token="secret-admin-tok")
+        auth = "Bearer secret-admin-tok"
+
+        code1 = self.store.generate_codes(plan="pro_19_9", days=30, count=1, note="待删测试号")[0]
+        code2 = self.store.generate_codes(plan="basic_9_9", days=30, count=1, note="保留号")[0]
+        u1 = self.store.redeem_code(code1)
+        u2 = self.store.redeem_code(code2)
+        self.store.bind_channel(u1.sub_code, "pushplus", "1111111111abcdef1111111111abcdef")
+        self.store.set_watchlist(u1.sub_code, [{"market": "us", "symbol": "NVDA", "urgent": 1}])
+        self.store.claim_delivery_lock(u1.id, "us:daily:2026-12-03", "us", "hash-u1")
+        self.store.claim_delivery_lock(u2.id, "us:daily:2026-12-03", "us", "hash-u2")
+
+        st, res = app.handle_post("/api/admin/user-delete", {"sub_code": u1.sub_code}, auth_header=auth)
+        self.assertEqual(st, 200)
+        self.assertEqual(res["sub_code"], u1.sub_code)
+        self.assertEqual(res["deleted_watchlists"], 1)
+        self.assertEqual(res["deleted_deliveries"], 1)
+        self.assertEqual(res["deleted_codes"], 1)
+
+        # User 1 and all their data are completely gone; User 2 remains intact
+        self.assertIsNone(self.store.get_user_by_sub_code(u1.sub_code))
+        self.assertEqual(self.store.list_recent_deliveries(user_id=u1.id), [])
+        remaining_codes = {c["code"] for c in self.store.list_redeem_codes()}
+        self.assertNotIn(code1, remaining_codes)
+        self.assertIn(code2, remaining_codes)
+        self.assertIsNotNone(self.store.get_user_by_sub_code(u2.sub_code))
+        self.assertEqual(len(self.store.list_recent_deliveries(user_id=u2.id)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
