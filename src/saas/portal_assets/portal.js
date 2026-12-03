@@ -325,12 +325,16 @@
     const isPro = u.plan === "pro_19_9";
     $("drawerUsDcaWrap").hidden = !isPro;
     $("drawerUsDcaBasicHint").hidden = isPro;
+    // 9.9 也送 3 只 A 股自选，自选区一律可见，只是额度与市场受限
+    $("drawerProWatchlist").hidden = false;
+    const usOption = document.querySelector('#drawerStockMarket option[value="us"]');
+    if (usOption) usOption.disabled = !u.limits.us_full_access;
+    if (!u.limits.us_full_access) $("drawerStockMarket").value = "cn";
     $("drawerPolicyCheck").checked = Boolean(u.policy_alert_enabled);
     $("drawerUsDcaCheck").checked = Boolean(u.us_dca_enabled);
     $("drawerVolCheck").checked = Boolean(u.vol_monitor_enabled);
     $("drawerAiCheck").checked = Boolean(u.ai_analysis_enabled);
     $("drawerBasicHint").hidden = isPro;
-    $("drawerProWatchlist").hidden = !isPro;
     renderDrawerWatchlists();
 
     const dels = u.recent_deliveries || [];
@@ -360,7 +364,7 @@
       <div class="wl-item">
         <span><strong>${esc(w.market.toUpperCase())}</strong> · <span class="mono">${esc(w.symbol)}</span></span>
         <div class="wl-opts">
-          <label><input type="checkbox" data-wl-urg="${idx}" ${Number(w.urgent) === 1 ? "checked" : ""}> 实时预警</label>
+          ${u.limits.max_urgent > 0 ? `<label><input type="checkbox" data-wl-urg="${idx}" ${Number(w.urgent) === 1 ? "checked" : ""}> 实时预警</label>` : ""}
           <button type="button" class="btn btn-ghost btn-xs" data-wl-del="${idx}">移除</button>
         </div>
       </div>

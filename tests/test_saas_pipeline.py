@@ -138,11 +138,14 @@ class SaasDispatcherAndRunnerTests(unittest.TestCase):
             act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=45, now=t0)
             self.assertEqual(act, "alert_only")
 
-            # Runner skips sending when DCA trigger finds no breached level
+            # Runner skips sending when DCA trigger finds no breached level.
+            # 说明：main() 会先 load_local_env() 读 .env，本机配了 Supabase 时会绕过 --db 直连生产库，
+            # 所以这里把取库入口也一并 patch 成临时 SQLite，保证测试离线且不写生产心跳。
             with patch.dict(os.environ, {"SAAS_SECRET_KEY": TEST_KEY}, clear=False):
-                os.environ.pop("SUPABASE_URL", None)
-                os.environ.pop("SUPABASE_SERVICE_KEY", None)
-                with patch("src.saas.runner.evaluate_dca_report", return_value={"title": "指数监控", "markdown": "无触发", "should_push": False}):
+                with patch("src.saas.runner.load_local_env", lambda *a, **k: None), \
+                        patch("src.saas.runner.open_saas_store", return_value=store), \
+                        patch("src.saas.runner.evaluate_dca_report",
+                              return_value={"title": "指数监控", "markdown": "无触发", "should_push": False}):
                     rc = runner_main(["--market", "dca", "--mode", "trigger", "--role", "primary", "--db", str(db)])
                     self.assertEqual(rc, 0)
                 self.assertIsNotNone(store.get_heartbeat("primary", "dca"))

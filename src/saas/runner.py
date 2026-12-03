@@ -209,6 +209,20 @@ def _collect_market_payload(
         cfg = merge_config_with_subscribers(base_cfg, store, "cn")
         if notice_pages is not None:
             cfg.setdefault("thresholds", {})["max_notice_pages"] = int(notice_pages)
+        if mode == "weekly":
+            # 周报：把一周的龙虎榜/大宗/增减持/风险公告聚合成复盘，确定性渲染、不调 LLM
+            from src.cn_weekly import build_cn_weekly
+
+            watch_symbols = sorted(
+                {
+                    str(w.get("symbol") or "").strip()
+                    for u in store.list_active_users()
+                    for w in u.watchlists
+                    if w.get("market") == "cn"
+                }
+            )
+            digest = build_cn_weekly(cfg=cfg, watch_symbols=watch_symbols)
+            return digest.title, digest.signals, digest.markdown, True, None, ""
         urgent_cn = sorted(
             {
                 str(w.get("symbol") or "").strip()
@@ -356,6 +370,51 @@ def _maybe_quiet_receipt(
             store.record_heartbeat(role, f"{market}:receipt", batch, status="ok")
     except Exception as exc:  # noqa: BLE001
         print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
+def _in_cn_weekly_window(now: datetime | None = None) -> bool:
+    """A 股周报窗口：周五 18:00 之后发布，周六中午 12:00 前允许补发。"""
+    cst = (now or datetime.now(CST)).astimezone(CST)
+    if cst.weekday() == 4 and cst.hour >= 18:
+        return True
+    return cst.weekday() == 5 and cst.hour < 12
+
+
+def _maybe_cn_weekly(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    role: str,
+    dry_run: bool = False,
+    now: datetime | None = None,
+) -> None:
+    """周五收盘后发一次 A 股周报（周末窗口内只发一次，靠心跳去重）。"""
+    from src.cn_weekly import week_range
+
+    if not _in_cn_weekly_window(now):
+        return
+    _, week_end = week_range(now)
+    batch = f"cn:weekly:{week_end.isoformat()}"
+    hb = store.get_heartbeat(role, "cn:weekly")
+    if hb and str(hb.get("batch_id") or "") == batch:
+        return
+    try:
+        title, signals, body, should_send, _, _ = _collect_market_payload("cn", "weekly", store)
+        if not should_send:
+            return
+        stats = dispatch_to_subscribers(
+            store=store,
+            market="cn",
+            mode="weekly",
+            batch_id=batch,
+            base_title=title,
+            signals=signals,
+            public_body=body,
+            dry_run=dry_run,
+        )
+        print(f"[SaaS-Weekly] {batch} stats={stats}", flush=True)
+        if not dry_run:
+            store.record_heartbeat(role, "cn:weekly", batch, status="ok")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[SaaS-Weekly] 周报异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
 def _maybe_policy_receipt(
@@ -586,6 +645,9 @@ def _run_intraday_daemon(
             if not market_is_open(args.market):
                 # 收盘后 2 小时内补一条「今天没有信号」回执，避免用户以为订阅被坑。
                 _maybe_quiet_receipt(store, args.market, args.role, args.dry_run)
+                if args.market == "cn":
+                    # 周五收盘后补一份周报（周末窗口内只发一次）
+                    _maybe_cn_weekly(store, args.role, args.dry_run)
                 time.sleep(60)
                 continue
             price_only = (time.time() - last_full) < full_interval

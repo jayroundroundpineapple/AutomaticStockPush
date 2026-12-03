@@ -27,7 +27,8 @@ SUPPORTED_MARKETS: frozenset[str] = frozenset({"us", "cn"})
 PLAN_LIMITS: dict[str, dict[str, Any]] = {
     "basic_9_9": {
         "label": "9.9元A股标准版",
-        "max_watchlist": 0,
+        # 9.9 送 3 只 A 股自选（不含美股、不含盘中预警），用于日报/周报个性化
+        "max_watchlist": 3,
         "max_urgent": 0,
         "us_full_access": False,
     },
@@ -171,6 +172,8 @@ def _validate_watchlist_quota(plan: str, items: list[dict[str, Any]]) -> list[di
         market = str(raw.get("market") or "").strip().lower()
         if market not in SUPPORTED_MARKETS:
             raise ValueError(f"无效市场类型: {market}（仅支持 us / cn）")
+        if market == "us" and not limits.get("us_full_access", False):
+            raise ValueError(f"{limits['label']}仅支持 A 股自选，美股自选属于「19.9元A股+美股专业版」权益")
         symbol = _norm_symbol(market, str(raw.get("symbol") or ""))
         if not symbol:
             raise ValueError("股票代码不能为空")
@@ -192,7 +195,8 @@ def _validate_watchlist_quota(plan: str, items: list[dict[str, Any]]) -> list[di
         )
 
     if len(cleaned) > max_total:
-        raise ValueError(f"{limits['label']}最多收藏 {max_total} 只股票（美股+A股合计），当前提交 {len(cleaned)} 只")
+        scope = "美股+A股合计" if limits.get("us_full_access", False) else "A 股"
+        raise ValueError(f"{limits['label']}最多收藏 {max_total} 只股票（{scope}），当前提交 {len(cleaned)} 只")
     if urgent_count > max_urgent:
         raise ValueError(f"{limits['label']}最多开启 {max_urgent} 只盘中实时提醒，当前勾选 {urgent_count} 只")
     return cleaned

@@ -278,7 +278,13 @@ def build_user_message(
         # 9.9 标准版不再包含任何美股内容（连摘要也不发），美股仅 19.9 专业版可见
         return None
     else:
-        if market in {"us", "cn"} and user.plan == "pro_19_9":
+        # 9.9 档也送 3 只 A 股自选，命中同样要置顶；没有自选才降级成提示
+        market_syms_now = [
+            str(w.get("symbol") or "").strip()
+            for w in user.watchlists
+            if w.get("market") == market and str(w.get("symbol") or "").strip()
+        ]
+        if market in {"us", "cn"} and (user.plan == "pro_19_9" or market_syms_now):
             market_syms = [
                 _norm_ticker(market, str(w["symbol"]))
                 for w in user.watchlists
@@ -302,10 +308,16 @@ def build_user_message(
                         ]
                     )
                 )
-            else:
+        elif market in {"us", "cn"}:
+            if user.plan == "pro_19_9":
                 mkt_name = "美股" if market == "us" else "A股"
                 sections.append(
                     f"> 💡 提示：您尚未在控制台添加{mkt_name}自选，绑定后可获得专属异动置顶与盘中预警。"
+                )
+            else:
+                sections.append(
+                    "> 💡 提示：9.9 元 A 股标准版含 **3 只 A 股自选**额度，添加后日报会置顶命中项；"
+                    "美股自选与盘中预警属于 19.9 专业版。"
                 )
         if vol_md:
             if vol_red:
