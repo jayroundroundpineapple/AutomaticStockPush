@@ -71,6 +71,42 @@
       "supersedes": 0
     }
   ],
+  "042dd7994f450b3c86ffe364": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "91a42731a71a39b5c66d630a",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Icahn Enterprises L.P., Carl C. Icahn",
+        "actor_tier": "activist_13d",
+        "company": "Centuri Holdings, Inc.",
+        "delta_pct": 9.45,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1981599/000153949726003146/0001539497-26-003146-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001539497-26-003146",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.45%**（`9,540,353` 股） ｜ 声明意图: On November 27, 2026, Dustin DeMaria, who served as a designee of the Reporting Persons, notified the Issuer of his resignation from the Boa...",
+        "ticker": "CTRI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0884040673e4b1809da64b82": [
     {
       "daily": "us:daily:2026-12-02",
@@ -138,6 +174,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **22.86%**（`20,013,857` 股） ｜ 声明意图: The Reporting Persons purchased the shares of Common Stock for investment purposes, and such purchases have been made in the ordinary course...",
         "ticker": "LOOP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0993a890e10568738c79a7a9": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "afb8f2a9a1fa88ff119259a6",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "SUN LIFE FINANCIAL INC, Sun Life Hong Kong Ltd",
+        "actor_tier": "holder_13g",
+        "company": "Crescent Capital BDC, Inc.",
+        "delta_pct": 12.9,
+        "event_date": "2026-11-20",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1633336/000109736226000042/0001097362-26-000042-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001097362-26-000042",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **12.90%**（`4,746,469` 股）",
+        "ticker": "CCAP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1332,6 +1404,43 @@
       "supersedes": 0
     }
   ],
+  "661641ce17fcfe479678348a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:2fbb10e49fcda527b1899591",
+      "fast_at": "2026-12-03T16:11:58+00:00",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7dae9b72081c94d10e7ef5c9",
+      "signal": {
+        "action_label": "破产或托管程序",
+        "actor": "公司公告 (INV)",
+        "actor_tier": "issuer_8k",
+        "company": "Innventure, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {},
+        "filing_at": "2026-12-03T08:35:35-05:00",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0002001557-26-000209",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序）",
+        "ticker": "INV",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6633d5112ad7f53328086838": [
     {
       "daily": "us:daily:2026-12-03",
@@ -1584,6 +1693,42 @@
       "supersedes": 0
     }
   ],
+  "7b7e0d787b2bb157975ca9f3": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "abcde33bdc357618d841bb49",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Tether Global Investments Fund, S.I.C.A.F., S.A., Tether International, S.A. de C.V.",
+        "actor_tier": "activist_13d",
+        "company": "Elemental Royalty Corporation",
+        "delta_pct": 29.1,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2086771/000110465926134022/0001104659-26-134022-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-134022",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **29.10%**（`22,247,924` 股）",
+        "ticker": "ELE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7d817c0b0fa7e9ac2c81466d": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1615,6 +1760,44 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G`] 持股 **5.00%**（`3,568,389` 股）",
         "ticker": "PHVS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "81401d2d2d9324368091b16a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:cc43b610252319c40841c8e5",
+      "fast_at": "2026-12-03T16:11:58+00:00",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "b4ec814628372213adc9a282",
+      "signal": {
+        "action_label": "盘中急涨 +11.34%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "闪迪",
+        "delta_pct": 11.34,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://finance.yahoo.com/quote/SNDK",
+        "signal_type": "OPPORTUNITY",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:SNDK:2026-12-04:UP",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$100.28**（昨收 $90.07，涨跌幅 **`+11.34%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-04 00:11 CST）",
+        "ticker": "SNDK",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2484,6 +2667,42 @@
       "supersedes": 0
     }
   ],
+  "bc10103b2b2d388f821ad6de": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2e711e79c4a1b6883022bf36",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Fernando Chico Pardo, CHPAF Holdings, S.A.P.I. de C.V.",
+        "actor_tier": "activist_13d",
+        "company": "Grupo Aeroportuario del Sureste, S.A.B. de C.V.",
+        "delta_pct": 23.45,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1123452/000114036126046708/0001140361-26-046708-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-046708",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **23.45%**（`66,525,000` 股） ｜ 声明意图: Item 4 is hereby amended by adding at the end of the Item the following paragraph:\n\nOn November 30, 2026, Inversiones y Tecnicas Aeroportuar...",
+        "ticker": "ASR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bd1fb7521a3fa35fc0edaa9d": [
     {
       "daily": "us:daily:2026-12-03",
@@ -2592,6 +2811,44 @@
       "supersedes": 0
     }
   ],
+  "ca899ffe95a119bdb15b60fb": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:c4a7693387f49ee58d3443d6",
+      "fast_at": "2026-12-03T16:11:58+00:00",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "2b7c99645f3250ec45c2c04f",
+      "signal": {
+        "action_label": "盘中急涨 +7.17%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "美光科技",
+        "delta_pct": 7.17,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "OPPORTUNITY",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:MU:2026-12-04:UP",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$771.11**（昨收 $719.51，涨跌幅 **`+7.17%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-04 00:11 CST）",
+        "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cefced3fa67a60d9c880ba5a": [
     {
       "daily": "us:daily:2026-12-02",
@@ -2664,6 +2921,42 @@
       "supersedes": 0
     }
   ],
+  "d34f08102995292a93941512": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b2250f3470a4a5ca3ee62d2a",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Cambridge Equities, LP, MP 13 Ventures, LLC",
+        "actor_tier": "activist_13d",
+        "company": "ImmunityBio, Inc.",
+        "delta_pct": 64.6,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526485721/0001193125-26-485721-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-485721",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **64.60%**（`745,518,285` 股）",
+        "ticker": "IBRX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d374305a52912bad947f6993": [
     {
       "daily": "us:daily:2026-12-03",
@@ -2731,6 +3024,42 @@
         "source_label": "宏观经济日历",
         "summary": "**明日重磅宏观**：美国11月非农就业报告 (NFP)（`2026-12-04` 21:30 CST，就业与薪资增速直接影响降息预期）",
         "ticker": "MACRO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d6aa1b91840d87f0b6573593": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-03T16:11:58+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f41d65afa5bb94ae1f602c1a",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Comstock MultiChain Fund, L.P., Comstock Multichain GP LLC",
+        "actor_tier": "activist_13d",
+        "company": "BNB PLUS CORP.",
+        "delta_pct": 9.9,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/744452/000189261326000010/0001892613-26-000010-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001892613-26-000010",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.90%**（`687,815` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following:\n\nChange in Business Model.  The strategic review of the Issuer's business...",
+        "ticker": "BNBX",
         "value_usd": 0.0
       },
       "supersedes": 0

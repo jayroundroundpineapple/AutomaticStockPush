@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:2fbb10e49fcda527b1899591",
+  "created_at": "2026-12-03T16:11:58+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "661641ce17fcfe479678348a/7dae9b72081c94d10e7ef5c9"
+    ],
+    "report": "- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`INV`（Innventure, Inc.）**\n  - 👤 **主体**：公司公告 (INV)\n  - 📅 **时间**：SEC 动态更新 2026-12-03 08:35:35 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`INV`（Innventure, Inc.）**\n  - 👤 **主体**：公司公告 (INV)\n  - 📅 **时间**：SEC 动态更新 2026-12-03 08:35:35 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Innventure, Inc. 破产或托管程序"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`INV`（Innventure, Inc.）**\n  - 👤 **主体**：公司公告 (INV)\n  - 📅 **时间**：SEC 动态更新 2026-12-03 08:35:35 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Innventure, Inc. 破产或托管程序"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [破产或托管程序 · SEC Form 8-K 重大事项] INV（Innventure, Inc.）\n  - 👤 主体：公司公告 (INV)\n  - 📅 时间：SEC 动态更新 2026-12-03 08:35:35 EST\n  - 📦 变动详情：发布 SEC Form 8-K 重大事项：Item 1.03（破产或托管程序） · 查看原文 https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Innventure, Inc. 破产或托管程序"
+    }
+  ]
+}
