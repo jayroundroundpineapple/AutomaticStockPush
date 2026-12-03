@@ -24,7 +24,6 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.admin_directory import directory as load_directory, find as find_directory  # noqa: E402
 from src.notifier import PUSHPLUS_ENDPOINT, Target, fragments, send_fragment  # noqa: E402
 from src.saas.crypto import mask_secret  # noqa: E402
 from src.saas.dispatcher import DISCLAIMER_LINE, build_user_message  # noqa: E402
@@ -181,48 +180,6 @@ class PortalApp:
             raise PortalError(404, "未找到该订阅码，请核对是否输入有误")
         return user
 
-    def _search_market(self, market: str, query: str) -> dict[str, Any]:
-        m = str(market or "").strip().lower()
-        if m not in {"us", "cn"}:
-            raise PortalError(400, "market 仅支持 us 或 cn")
-        term = str(query or "").strip()
-        if not term:
-            return {"market": m, "results": [], "warning": ""}
-
-        now_ts = time.monotonic()
-        cached_blob: dict[str, Any] | None = None
-        with self._dir_lock:
-            entry = self._dir_cache.get(m)
-            if entry and now_ts - entry[0] < 6 * 3600:
-                cached_blob = entry[1]
-
-        warning = ""
-        if cached_blob is None:
-            try:
-                cached_blob = load_directory(self.cache_dir, m, self.sec_user_agent)
-                with self._dir_lock:
-                    self._dir_cache[m] = (now_ts, cached_blob)
-                warning = str(cached_blob.get("warning") or "")
-            except Exception as exc:  # noqa: BLE001
-                cached_blob = {"rows": []}
-                warning = f"证券目录在线加载失败（{exc}），可直接输入标准代码添加。"
-
-        rows = cached_blob.get("rows", [])
-        matches = find_directory(rows, term) if rows else []
-        results = [
-            {
-                "market": m,
-                "symbol": str(r["symbol"]),
-                "name": str(r.get("name") or r["symbol"]),
-                "exchange": str(r.get("exchange") or ""),
-                "kind": str(r.get("kind") or ""),
-            }
-            for r in matches[:15]
-        ]
-        if not results:
-            results = _format_manual_candidate(m, term)
-        return {"market": m, "results": results, "warning": warning}
-
     def _send_welcome_digest(self, user: Subscriber) -> dict[str, Any]:
         """Auto-send latest archived daily digest(s) on first channel bind so new subscribers hear immediately."""
         if not user.channel_type or not user.channel_target:
@@ -306,127 +263,6 @@ class PortalApp:
     ) -> tuple[int, dict[str, Any]]:
         if not isinstance(payload, dict):
             raise PortalError(400, "请求体必须是 JSON 对象")
-
-        if path == "/api/redeem":
-            self._require_rate(client_ip, "auth", limit=20)
-            code = str(payload.get("code") or "").strip()
-            sub_code = str(payload.get("sub_code") or "").strip() or None
-            try:
-                user = self.store.redeem_code(code, sub_code=sub_code)
-            except ValueError as exc:
-                raise PortalError(400, str(exc)) from exc
-            return 200, {
-                "message": "续期升级成功！" if sub_code else f"激活成功！请务必妥善保存您的专属订阅码：{user.sub_code}",
-                "subscriber": _serialize_subscriber(self.store, user),
-            }
-
-        if path == "/api/login":
-            self._require_rate(client_ip, "auth", limit=30)
-            user = self._require_user(payload.get("sub_code"))
-            return 200, {"subscriber": _serialize_subscriber(self.store, user)}
-
-        if path == "/api/search-stocks":
-            self._require_rate(client_ip, "search", limit=60)
-            return 200, self._search_market(str(payload.get("market") or ""), str(payload.get("query") or ""))
-
-        if path == "/api/watchlist":
-            self._require_rate(client_ip, "write", limit=30)
-            user = self._require_user(payload.get("sub_code"))
-            items = payload.get("items")
-            if not isinstance(items, list):
-                raise PortalError(400, "items 必须是数组")
-            try:
-                updated = self.store.set_watchlist(user.sub_code, items)
-            except ValueError as exc:
-                raise PortalError(400, str(exc)) from exc
-            return 200, {
-                "message": "自选股配置已保存，将在下次扫描自动生效。",
-                "subscriber": _serialize_subscriber(self.store, updated),
-            }
-
-        if path == "/api/channel":
-            self._require_rate(client_ip, "write", limit=20)
-            user = self._require_user(payload.get("sub_code"))
-            was_unbound = not bool(user.channel_target)
-            ctype = str(payload.get("channel_type") or "").strip()
-            ctarget = str(payload.get("channel_target") or "").strip()
-            try:
-                updated = self.store.bind_channel(user.sub_code, ctype, ctarget)
-            except ValueError as exc:
-                raise PortalError(400, str(exc)) from exc
-            welcome_info: dict[str, Any] = {"attempted": False, "ok": False, "sent_markets": [], "message": ""}
-            if (was_unbound or bool(payload.get("send_welcome"))) and updated.is_active():
-                welcome_info = self._send_welcome_digest(updated)
-            msg = "接收通道已加密保存。"
-            if welcome_info["attempted"]:
-                msg += " " + welcome_info["message"]
-            return 200, {
-                "message": msg,
-                "welcome_push": welcome_info,
-                "subscriber": _serialize_subscriber(self.store, updated),
-            }
-
-        if path == "/api/status":
-            self._require_rate(client_ip, "write", limit=20)
-            user = self._require_user(payload.get("sub_code"))
-            paused = bool(payload.get("paused"))
-            target_status = "paused" if paused else "active"
-            try:
-                updated = self.store.set_user_status(user.sub_code, target_status)
-            except ValueError as exc:
-                raise PortalError(400, str(exc)) from exc
-            msg = "已暂停推送（到期时间仍按周期计算，自选配置已为您保留）。" if paused else "已恢复正常推送。"
-            return 200, {"message": msg, "subscriber": _serialize_subscriber(self.store, updated)}
-
-        if path == "/api/test-push":
-            self._require_rate(client_ip, "push", limit=6)
-            user = self._require_user(payload.get("sub_code"))
-            if not user.is_active():
-                if user.status == "paused":
-                    raise PortalError(403, "当前订阅处于暂停状态，请先恢复接收后再测试推送")
-                raise PortalError(403, "当前订阅已到期，请先使用卡密续期后再测试推送")
-
-            ctype = str(payload.get("channel_type") or "").strip()
-            ctarget = str(payload.get("channel_target") or "").strip()
-            if ctarget:
-                try:
-                    target = _build_target(ctype or user.channel_type, ctarget)
-                except ValueError as exc:
-                    raise PortalError(400, str(exc)) from exc
-                unsaved_hint = "\n> ℹ️ 本次使用的是输入框临时凭证，若测试成功请记得点击「保存通道」。"
-            else:
-                if not user.channel_type or not user.channel_target:
-                    raise PortalError(400, "尚未绑定接收通道，请先填写 Webhook / Key / Token")
-                target = _build_target(user.channel_type, user.channel_target)
-                unsaved_hint = ""
-
-            limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
-            urgent_n = sum(int(w.get("urgent") or 0) for w in user.watchlists)
-            title = "✅ AutoPush 订阅通道测试推送"
-            body = "\n".join(
-                [
-                    f"- **订阅码**：`{user.sub_code}`",
-                    f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
-                    f"- **接收通道**：`{target.channel}`",
-                    f"- **自选配置**：收藏 {len(user.watchlists)} 只 / 盘中实时预警 {urgent_n} 只",
-                    "",
-                    DISCLAIMER_LINE + unsaved_hint,
-                ]
-            )
-            receipt = self.sender_fn(target, title, body, "saas-test")
-            ok = receipt.status == "accepted"
-            status_text = {
-                "accepted": "测试推送成功，通道接口已受理！请查看手机/群消息。",
-                "retry": f"通道暂时限流（状态码: {receipt.code}），请稍后重试。",
-                "unknown": f"推送响应超时或格式未识别（{receipt.code}），请核实是否收到消息。",
-                "failed": f"通道拒绝或地址无效（状态码: {receipt.code}），请核对凭证是否正确。",
-            }.get(receipt.status, f"推送返回状态 {receipt.status}")
-            return (200 if ok else 502), {
-                "ok": ok,
-                "status": receipt.status,
-                "code": receipt.code,
-                "message": status_text,
-            }
 
         # Admin endpoints (strict Bearer admin_token required)
         if path.startswith("/api/admin/"):
@@ -723,7 +559,7 @@ def create_server(
 
 def main(argv: list[str] | None = None) -> int:
     load_local_env(ROOT_DIR)
-    parser = argparse.ArgumentParser(description="AutoPush SaaS 用户自助控制台与站长发卡后台")
+    parser = argparse.ArgumentParser(description="AutoPush 站长管理后台（发卡、订阅管理、通道与自选配置、测试推送）")
     parser.add_argument("--host", default=os.getenv("SAAS_PORTAL_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8787")))
     parser.add_argument("--db", default=None, help="本地 SQLite 数据库路径（未配置 Supabase 时生效）")
@@ -747,14 +583,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     bound_host, bound_port = server.server_address[:2]
     display_host = "127.0.0.1" if bound_host in {"0.0.0.0", "::"} else bound_host
-    buyer_url = f"http://{display_host}:{bound_port}/"
     admin_url = f"http://{display_host}:{bound_port}/#admin={app.admin_token}"
     backend = "Supabase 云端数据库" if isinstance(app.store, SupabaseSaasStore) else f"本地 SQLite ({app.store.db_path})"
 
-    print("AutoPush SaaS 自助控制台已启动", flush=True)
+    print("AutoPush 站长管理后台已启动（仅站长使用，无用户自助入口）", flush=True)
     print(f"存储后端：{backend}", flush=True)
-    print(f"买家入口：{buyer_url}", flush=True)
-    print(f"站长后台：{admin_url}", flush=True)
+    print(f"后台地址：{admin_url}", flush=True)
 
     if not args.no_browser and bound_host in {"127.0.0.1", "localhost"}:
         webbrowser.open(admin_url)

@@ -25,6 +25,8 @@ from src.saas.dispatcher import build_user_message
 from src.saas.store import SqliteSaasStore
 from src.saas.web_portal import PortalApp, PortalError
 
+ADMIN_TOKEN = "test-admin-token-for-unit-tests"
+
 
 class PriceAnomalyAndOnboardingTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -216,14 +218,15 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         user = self.store.redeem_code(code)
         self.store.set_watchlist(user.sub_code, [{"market": "us", "symbol": "NVDA", "urgent": 1}])
 
-        app = PortalApp(store=self.store, sender_fn=fake_sender, reports_dir=reports_dir)
+        app = PortalApp(store=self.store, admin_token=ADMIN_TOKEN, sender_fn=fake_sender, reports_dir=reports_dir)
         status, resp = app.handle_post(
-            "/api/channel",
+            "/api/admin/user-channel",
             {
                 "sub_code": user.sub_code,
                 "channel_type": "pushplus",
                 "channel_target": "1111111111abcdef1111111111abcdef",
             },
+            auth_header=f"Bearer {ADMIN_TOKEN}",
         )
         self.assertEqual(status, 200)
         self.assertTrue(resp["welcome_push"]["attempted"])
@@ -234,12 +237,13 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         # Re-saving channel should not spam welcome push again unless explicitly requested
         sent.clear()
         status2, resp2 = app.handle_post(
-            "/api/channel",
+            "/api/admin/user-channel",
             {
                 "sub_code": user.sub_code,
                 "channel_type": "pushplus",
                 "channel_target": "2222222222abcdef2222222222abcdef",
             },
+            auth_header=f"Bearer {ADMIN_TOKEN}",
         )
         self.assertEqual(status2, 200)
         self.assertFalse(resp2["welcome_push"]["attempted"])

@@ -207,8 +207,28 @@ class SaasWebPortalHttpTests(unittest.TestCase):
                 self.assertEqual(code_200, 200)
                 redeem_code = gen_res["codes"][0]
 
-                # 3) Buyer redeems code, checks masked channel, searches & saves 10+3 watchlist, runs test push
-                rc, r_data = self._post(base_url, "/api/redeem", {"code": redeem_code})
+                auth = {"Authorization": "Bearer adm-secret-token-123"}
+
+                # 3) Buyer self-service endpoints must no longer exist (admin-only portal)
+                for legacy in (
+                    "/api/redeem",
+                    "/api/login",
+                    "/api/search-stocks",
+                    "/api/watchlist",
+                    "/api/channel",
+                    "/api/status",
+                    "/api/test-push",
+                ):
+                    rc_legacy, _ = self._post(base_url, legacy, {"code": redeem_code})
+                    self.assertEqual(rc_legacy, 404, f"{legacy} 仍可访问，买家入口未彻底关闭")
+
+                # 4) Admin activates the code on the customer's behalf
+                rc, r_data = self._post(
+                    base_url,
+                    "/api/admin/activate-code",
+                    {"code": redeem_code, "note": "张三-公司测试"},
+                    headers=auth,
+                )
                 self.assertEqual(rc, 200)
                 sub_code = r_data["subscriber"]["sub_code"]
                 self.assertEqual(r_data["subscriber"]["plan"], "pro_19_9")
@@ -216,41 +236,37 @@ class SaasWebPortalHttpTests(unittest.TestCase):
                 # Bind Feishu channel and verify response never leaks full webhook
                 rc, ch_data = self._post(
                     base_url,
-                    "/api/channel",
+                    "/api/admin/user-channel",
                     {
                         "sub_code": sub_code,
                         "channel_type": "feishu",
                         "channel_target": "https://open.feishu.cn/open-apis/bot/v2/hook/supersecrettoken99",
                     },
+                    headers=auth,
                 )
                 self.assertEqual(rc, 200)
                 self.assertTrue(ch_data["subscriber"]["channel_configured"])
                 self.assertNotIn("supersecrettoken99", json.dumps(ch_data))
                 self.assertTrue(ch_data["subscriber"]["channel_target_masked"].endswith("en99"))
 
-                # Test push using saved encrypted channel
-                rc, tp = self._post(base_url, "/api/test-push", {"sub_code": sub_code})
+                # Admin test push uses the saved encrypted channel
+                rc, tp = self._post(base_url, "/api/admin/user-test-push", {"sub_code": sub_code}, headers=auth)
                 self.assertEqual(rc, 200)
                 self.assertTrue(tp["ok"])
                 self.assertEqual(sent_tests[-1][0], "feishu")
 
-                # Search stock offline fallback returns manual candidate cleanly
-                with patch("src.saas.web_portal.load_directory", side_effect=ValueError("offline")):
-                    rc, sres = self._post(base_url, "/api/search-stocks", {"market": "cn", "query": "600519"})
-                    self.assertEqual(rc, 200)
-                    self.assertEqual(sres["results"][0]["symbol"], "600519")
-
                 # Watchlist quota: 11 items rejected, 2 items accepted
                 rc, _ = self._post(
                     base_url,
-                    "/api/watchlist",
+                    "/api/admin/user-watchlist",
                     {"sub_code": sub_code, "items": [{"market": "us", "symbol": f"T{i}"} for i in range(11)]},
+                    headers=auth,
                 )
                 self.assertEqual(rc, 400)
 
                 rc, wres = self._post(
                     base_url,
-                    "/api/watchlist",
+                    "/api/admin/user-watchlist",
                     {
                         "sub_code": sub_code,
                         "items": [
@@ -258,16 +274,20 @@ class SaasWebPortalHttpTests(unittest.TestCase):
                             {"market": "cn", "symbol": "600519", "name": "贵州茅台", "urgent": True},
                         ],
                     },
+                    headers=auth,
                 )
                 self.assertEqual(rc, 200)
                 self.assertEqual(len(wres["subscriber"]["watchlists"]), 2)
 
-                # Pause blocks test push
-                rc, p_res = self._post(base_url, "/api/status", {"sub_code": sub_code, "paused": True})
+                # Pause via admin status endpoint
+                rc, p_res = self._post(
+                    base_url,
+                    "/api/admin/user-status",
+                    {"sub_code": sub_code, "status": "paused"},
+                    headers=auth,
+                )
                 self.assertEqual(rc, 200)
                 self.assertEqual(p_res["subscriber"]["status"], "paused")
-                rc, _ = self._post(base_url, "/api/test-push", {"sub_code": sub_code})
-                self.assertEqual(rc, 403)
             finally:
                 server.shutdown()
                 server.server_close()

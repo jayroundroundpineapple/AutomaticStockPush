@@ -70,12 +70,16 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
+          # 主节点（本机/服务器 --daemon）轮询间隔 60-90 秒，心跳超过该值即视为失联。
+          # 45 分钟默认值对盘中太松（等于连续 30 轮没跑才告警），这里收紧到 15 分钟。
+          STALE_MINUTES: ${{ vars.AUTOPUSH_STALE_MINUTES || 15 }}
         run: |
           if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
             exit 0
           fi
-          python -m src.saas.runner --market cn --mode intraday --role fallback
-          python -m src.saas.runner --market policy --mode policy --role fallback
+          echo "主节点心跳超时阈值：${STALE_MINUTES} 分钟"
+          python -m src.saas.runner --market cn --mode intraday --role fallback --stale-minutes "$STALE_MINUTES"
+          python -m src.saas.runner --market policy --mode policy --role fallback --stale-minutes "$STALE_MINUTES"
       - name: 本市场投递回执
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
         run: python -m src.delivery cn >> "$GITHUB_STEP_SUMMARY"

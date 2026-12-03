@@ -20,3 +20,6 @@ Thumbs.db
 *.db-wal
 *.db-shm
 state/saas_*.db*
+
+# 常驻进程日志（launchd 输出，含运行细节，不入库）
+logs/
