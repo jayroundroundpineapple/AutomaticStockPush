@@ -2,12 +2,24 @@ name: saas-fallback-sentinel
 
 on:
   schedule:
-    # 北京时间周二～周六 09:45（比美股早报晚 15 分钟检查/兜底）
+    # GitHub 对定时任务只做尽力而为调度，实测公开仓库的低频 cron 丢触发率很高
+    # （cn-intraday 两天应有 72 轮，实际只落地 3 轮）。日报是付费用户的核心承诺，
+    # 因此每个批次给出多个冗余时间点：第一轮发完会写 heartbeat，后续轮次检测到
+    # batch_id 已完成即 skip，不会重复推送（幂等由 should_fallback_takeover 保证）。
+    #
+    # ⚠️ 新增 cron 必须同步加进下方 run 块的 case 映射，否则会落到默认 market/mode。
+    #
+    # 美股日报：北京时间 09:45 起，每 30 分钟重试，共 4 次（跨到 11:15）
     - cron: "45 1 * * 2-6"
-    # 北京时间周一～周五 17:45（比 A 股晚报晚 15 分钟检查/兜底）
+    - cron: "15,45 2 * * 2-6"
+    - cron: "15 3 * * 2-6"
+    # A 股日报：北京时间 17:45 起，每 30 分钟重试，共 4 次（跨到 19:15）
     - cron: "45 9 * * 1-5"
-    # 北京时间周一 15:50（比每周定投体温计晚 15 分钟检查/兜底）
+    - cron: "15,45 10 * * 1-5"
+    - cron: "15 11 * * 1-5"
+    # 定投体温计：周一 15:50 起，每 30 分钟重试，共 3 次（跨到 16:50）
     - cron: "50 7 * * 1"
+    - cron: "20,50 8 * * 1"
   workflow_dispatch:
     inputs:
       market:
@@ -61,9 +73,16 @@ jobs:
           fi
           MARKET="${INPUT_MARKET:-us}"
           MODE="${INPUT_MODE:-daily}"
-          if [ "$SCHEDULE" = "45 1 * * 2-6" ]; then MARKET=us; MODE=daily; fi
-          if [ "$SCHEDULE" = "45 9 * * 1-5" ]; then MARKET=cn; MODE=daily; fi
-          if [ "$SCHEDULE" = "50 7 * * 1" ]; then MARKET=dca; MODE=weekly; fi
+          # 按 schedule 表达式精确映射；新增 cron 时必须在此登记，否则会落到上面的默认值。
+          case "$SCHEDULE" in
+            "45 1 * * 2-6"|"15,45 2 * * 2-6"|"15 3 * * 2-6")
+              MARKET=us; MODE=daily;;
+            "45 9 * * 1-5"|"15,45 10 * * 1-5"|"15 11 * * 1-5")
+              MARKET=cn; MODE=daily;;
+            "50 7 * * 1"|"20,50 8 * * 1")
+              MARKET=dca; MODE=weekly;;
+          esac
+          echo "EVENT=${{ github.event_name }} SCHEDULE=[$SCHEDULE] -> MARKET=$MARKET MODE=$MODE"
           EXTRA=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
             EXTRA="--dry-run"
