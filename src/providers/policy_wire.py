@@ -13,10 +13,13 @@ from typing import Any, Callable
 from urllib.parse import urlunsplit
 import urllib.request
 
+from src.http_utils import get_ssl_context
+
 CST = timezone(timedelta(hours=8))
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
 }
 DEFAULT_ENDPOINTS = {
     "eastmoney_724": urlunsplit((
@@ -62,7 +65,7 @@ class PolicyAlert:
 
 def _http_get_text(url: str, timeout: int = 10, encoding: str = "utf-8") -> str:
     req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context()) as resp:
         raw = resp.read()
     try:
         return raw.decode(encoding, errors="replace")
@@ -514,7 +517,7 @@ def run_policy_cycle(
             try:
                 wire_items.extend(fn(url))
             except Exception as exc:  # noqa: BLE001
-                print(f"[PolicyWire] {key} fetch failed: {type(exc).__name__}", file=sys.stderr)
+                print(f"[PolicyWire] {key} fetch failed: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     alerts = evaluate_policy_items(wire_items, rules, seen_set, now=ref_now)
     for alert in alerts:
