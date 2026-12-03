@@ -398,6 +398,8 @@ class PortalApp:
                         updated = self.store.set_dca_targets(updated.sub_code, [str(x) for x in picked])
                         picked_n = len(updated.dca_selected())
                         msgs.append(f"指数回撤提醒已选 {picked_n} 项" if picked_n else "已关闭全部指数回撤提醒")
+                        if getattr(self.store, "_note_schema_ready", None) is False:
+                            msgs.append("云端缺 dca_targets 列，本次先存本机兜底，请按顶部横幅执行建列 SQL")
                     if "us_dca_enabled" in payload:
                         updated = self.store.set_us_dca_enabled(updated.sub_code, bool(payload.get("us_dca_enabled")))
                         msgs.append("已开启美股指数回撤提醒" if updated.us_dca_enabled else "已关闭美股指数回撤提醒")
