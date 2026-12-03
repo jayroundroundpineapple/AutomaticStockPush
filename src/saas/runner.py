@@ -517,6 +517,146 @@ def _maybe_policy_receipt(
             print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
+_BRIEF_SCHEDULE = (
+    ("cn", "pre_open", "Asia/Shanghai", 9 * 60 + 15, 9 * 60 + 30),
+    ("cn", "post_close", "Asia/Shanghai", 15 * 60 + 30, 15 * 60 + 45),
+    ("us", "pre_open", "America/New_York", 9 * 60 + 15, 9 * 60 + 30),
+    ("us", "post_close", "America/New_York", 16 * 60 + 30, 16 * 60 + 45),
+)
+
+
+def _due_index_brief_slots(now: datetime | None = None) -> list[tuple[str, str, str]]:
+    """Return scheduled ``(session, slot, local_day)`` entries currently in their 15m dispatch window."""
+    from zoneinfo import ZoneInfo
+
+    from src.market_sessions import is_trading_day
+
+    ref = now or datetime.now(CST)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=CST)
+    due: list[tuple[str, str, str]] = []
+    for session, slot, tz_name, start_m, end_m in _BRIEF_SCHEDULE:
+        local_dt = ref.astimezone(ZoneInfo(tz_name))
+        if not is_trading_day(session, local_dt):
+            continue
+        mins = local_dt.hour * 60 + local_dt.minute
+        if start_m <= mins < end_m:
+            due.append((session, slot, local_dt.strftime("%Y-%m-%d")))
+    return due
+
+
+def _infer_index_brief_slot(
+    session: str = "",
+    slot: str = "",
+    now: datetime | None = None,
+) -> tuple[str, str]:
+    """Resolve ``(session, slot)`` for single-shot brief runs when CLI flags are omitted."""
+    due = _due_index_brief_slots(now)
+    eff_session = session.strip().lower()
+    eff_slot = slot.strip().lower()
+    if due and not eff_session and not eff_slot:
+        return due[0][0], due[0][1]
+    ref_cst = (now or datetime.now(CST))
+    if ref_cst.tzinfo is None:
+        ref_cst = ref_cst.replace(tzinfo=CST)
+    ref_cst = ref_cst.astimezone(CST)
+    if not eff_session:
+        if 8 <= ref_cst.hour < 19:
+            eff_session = "cn"
+        else:
+            eff_session = "us"
+    if not eff_slot:
+        if eff_session == "cn":
+            eff_slot = "pre_open" if ref_cst.hour < 12 else "post_close"
+        else:
+            eff_slot = "pre_open" if ref_cst.hour >= 18 else "post_close"
+    return eff_session, eff_slot
+
+
+def _run_index_brief_once(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    role: str,
+    session: str,
+    slot: str,
+    dry_run: bool = False,
+    now: datetime | None = None,
+) -> int:
+    """Evaluate indices + VIX/VXN and dispatch one scheduled pre-open / post-close brief."""
+    from zoneinfo import ZoneInfo
+
+    ref = now or datetime.now(CST)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=CST)
+    tz_name = "Asia/Shanghai" if session == "cn" else "America/New_York"
+    local_day = ref.astimezone(ZoneInfo(tz_name)).strftime("%Y-%m-%d")
+    batch_id = f"dca:brief:{session}:{slot}:{local_day}"
+
+    evaluated = evaluate_dca_report(mode="weekly", ignore_state=True, now=ref)
+    metrics = list(evaluated.get("metrics_list") or []) if evaluated is not None else []
+
+    vol_snaps: dict[str, dict[str, Any]] | None = None
+    if session == "us" and any(u.plan == "pro_19_9" and u.vol_monitor_enabled for u in store.list_active_users()):
+        vol_snaps = collect_vix_vxn_snapshots(now=ref)
+
+    if not metrics and not vol_snaps:
+        print(f"[SaaS-Brief] role={role} batch={batch_id} 无可用指数与恐慌指数数据，跳过。", flush=True)
+        return 1
+
+    dca_payload = {
+        "metrics": metrics,
+        "day": local_day,
+        "session": session,
+        "slot": slot,
+    }
+    stats = dispatch_to_subscribers(
+        store=store,
+        market="dca",
+        mode="brief",
+        batch_id=batch_id,
+        base_title=f"📊 {local_day} 宽基指数简报",
+        signals=[],
+        public_body="",
+        dry_run=dry_run,
+        dca_payload=dca_payload,
+        volatility_snapshots=vol_snaps,
+    )
+    print(f"[SaaS-Brief] role={role} session={session} slot={slot} batch={batch_id} stats={stats}", flush=True)
+    if not dry_run and (stats.get("sent", 0) > 0 or stats.get("failed", 0) == 0):
+        store.record_heartbeat(role, f"dca:brief:{session}:{slot}", batch_id, status="ok")
+    return 0
+
+
+def _run_index_brief_daemon(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    args: Any,
+) -> int:
+    """Resident scheduler for fixed CN (09:15/15:30 CST) & US (09:15/16:30 ET) index + VIX briefs."""
+    interval = max(15, int(getattr(args, "interval", 30)))
+    print(
+        f"[SaaS-Brief] 宽基指数 & VIX 定时简报常驻已启动：轮询 {interval}s，"
+        f"A股 09:15/15:30 CST，美股 09:15/16:30 ET（仅交易日触发，Ctrl+C 退出）",
+        flush=True,
+    )
+    while True:
+        try:
+            for session, slot, local_day in _due_index_brief_slots():
+                batch_id = f"dca:brief:{session}:{slot}:{local_day}"
+                hb_key = f"dca:brief:{session}:{slot}"
+                hb = store.get_heartbeat(args.role, hb_key)
+                if hb and str(hb.get("batch_id") or "") == batch_id:
+                    continue
+                _run_index_brief_once(
+                    store=store,
+                    role=args.role,
+                    session=session,
+                    slot=slot,
+                    dry_run=bool(args.dry_run),
+                )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SaaS-Brief] 轮询异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        time.sleep(interval)
+
+
 
 def main(argv: list[str] | None = None) -> int:
     load_local_env(ROOT_DIR)
@@ -524,8 +664,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--market", choices=["us", "cn", "dca", "policy"], required=True)
     parser.add_argument(
         "--mode",
-        choices=["daily", "intraday", "weekly", "trigger", "policy", "receipt"],
+        choices=["daily", "intraday", "weekly", "trigger", "policy", "receipt", "brief"],
         default="daily",
+    )
+    parser.add_argument(
+        "--session",
+        choices=["cn", "us", ""],
+        default="",
+        help="--mode brief 时指定市场会话：cn / us",
+    )
+    parser.add_argument(
+        "--slot",
+        choices=["pre_open", "post_close", ""],
+        default="",
+        help="--mode brief 时指定时段：pre_open（开盘前15分钟）/ post_close（收盘后30分钟）",
     )
     parser.add_argument(
         "--kind",
@@ -638,6 +790,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.daemon and args.market in {"cn", "us"}:
         args.mode = "intraday"
         return _run_intraday_daemon(store, args)
+
+    if args.market == "dca" and args.mode == "brief":
+        if args.daemon:
+            return _run_index_brief_daemon(store, args)
+        eff_session, eff_slot = _infer_index_brief_slot(session=args.session, slot=args.slot)
+        return _run_index_brief_once(
+            store=store,
+            role=args.role,
+            session=eff_session,
+            slot=eff_slot,
+            dry_run=args.dry_run,
+        )
 
     return _run_market_cycle(store, args, batch_id)
 

@@ -21,6 +21,7 @@ if ROOT_DIR not in sys.path:
 from src.http_utils import get_ssl_context  # noqa: E402
 from src.delivery import (DeliveryQueue, add_delivery_arguments, archive_report, atomic_write, exclusive, fingerprint, notification_body, preview_only, read_json)
 from src.market_sessions import latest_close_day
+from src.providers.price_anomaly import fetch_us_quotes_tencent  # noqa: E402
 
 DCA_CONFIG_PATH = os.path.join(ROOT_DIR, "config", "dca.json")
 LOCAL_CONFIG_PATH = os.path.join(ROOT_DIR, "config.local.json")
@@ -349,6 +350,23 @@ def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger"
     return "\n".join(lines)
 
 
+def render_dca_brief_markdown(metrics_list: list[EtfDcaMetrics], session: str, slot: str) -> str:
+    """Render scheduled pre-open / post-close index status card (always shows every selected index)."""
+    now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M 北京时间")
+    mkt = session.strip().upper()
+    mkt_label = "A股宽基" if mkt == "CN" else "美股宽基"
+    slot_label = "开盘前 15 分钟参考" if slot == "pre_open" else "收盘后半小时复盘"
+    heading = f"# {'🌡️' if slot == 'pre_open' else '📊'} {mkt_label} · {slot_label}"
+    lines = [heading, f"生成于 {now_str}", ""]
+    chosen = [m for m in metrics_list if m.market.upper() == mkt]
+    if not chosen:
+        lines.append("暂无可展示的指数数据。")
+        return "\n".join(lines)
+    for m in chosen:
+        lines.extend(_render_etf_block(m))
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="US & China Index Drawdown DCA Monitor")
     ap.add_argument("--mode", choices=["trigger", "weekly"], default="trigger")
@@ -361,6 +379,31 @@ def main(argv: list[str] | None = None) -> int:
         return _run(args)
     with exclusive(DCA_STATE_PATH):
         return _run(args)
+
+
+def _fetch_us_close_fallback(ticker: str, expected: str, existing: list[list[Any]]) -> list[list[Any]]:
+    """Zero-key US daily close fallback via Tencent US kline + real-time quote when Tiingo is unavailable."""
+    rows: list[list[Any]] = []
+    for suffix in (".OQ", ".AM", ".N", ""):
+        try:
+            krows = fetch_tencent_kline(f"us{ticker}{suffix}", count=15)
+            if krows:
+                rows = [r for r in krows if str(r[0]) <= expected]
+                if rows:
+                    break
+        except Exception:  # noqa: BLE001
+            continue
+    try:
+        qmap = fetch_us_quotes_tencent([ticker])
+    except Exception:  # noqa: BLE001
+        qmap = {}
+    q = qmap.get(ticker)
+    if q and q.get("quote_day_et") and str(q["quote_day_et"]) <= expected:
+        q_day = str(q["quote_day_et"])
+        rows = merge_price_series(rows, [[q_day, float(q["price"])]])
+    if not rows and existing:
+        return []
+    return rows
 
 
 def evaluate_dca_report(
@@ -396,6 +439,7 @@ def evaluate_dca_report(
         series: list[list[Any]] = []
         incoming: list[list[Any]] = []
 
+        expected = latest_close_day(etf_cfg["market"], ref_now)
         if src == "tencent":
             try:
                 count = 30 if len(existing) >= 300 else 2000
@@ -420,8 +464,12 @@ def evaluate_dca_report(
             else:
                 print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
                 series = existing
+            if not any(str(row[0]) == expected for row in incoming):
+                fb_rows = _fetch_us_close_fallback(tk, expected, existing)
+                if fb_rows:
+                    incoming = merge_price_series(incoming, fb_rows)
+                    series = merge_price_series(series, incoming)
 
-        expected = latest_close_day(etf_cfg["market"], ref_now)
         # Today’s Tencent record before the close is a live quote; exclude it from both evaluation and cache.
         series = [r for r in series if str(r[0]) <= expected and math.isfinite(float(r[1])) and float(r[1]) > 0]
         if len(series) < 2:

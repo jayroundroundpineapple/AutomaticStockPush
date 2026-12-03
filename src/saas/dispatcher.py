@@ -213,44 +213,89 @@ def build_user_message(
     if alt_body and bool(user.ai_analysis_enabled):
         public_body = alt_body
 
-    # 0) Index drawdown DCA alerts: per-user index selection (CN for both plans; QQQ/VOO only 19.9)
+    # 0) Index drawdown DCA alerts & scheduled index briefs
     if market == "dca" and dca_payload is not None:
-        metrics = dca_payload.get("metrics") or []
-        if metrics:
+        if mode == "brief":
+            session = str(dca_payload.get("session") or "").upper()
+            slot = str(dca_payload.get("slot") or "").strip() or "pre_open"
+            day = str(dca_payload.get("day") or "").strip()
+            if session == "US" and user.plan != "pro_19_9":
+                return None
+            metrics = dca_payload.get("metrics") or []
             selected = set(user.dca_selected())
             mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
+            if session in {"US", "CN"}:
+                mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
             if user.plan != "pro_19_9":
                 mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
-            weekly = mode == "weekly"
-            session = str(dca_payload.get("session") or "").upper()
-            if not weekly and session in {"US", "CN"}:
-                mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
-            if not mine:
-                return None
-            if not weekly and not any(bool(getattr(m, "triggered_new_level", False)) for m in mine):
-                return None
-            from src.dca_monitor import dca_title, render_dca_markdown
 
-            slot = "weekly" if weekly else "trigger"
-            mark = "🌡️" if weekly else "🚨"
-            day = str(dca_payload.get("day") or "").strip()
-            chosen_title = f"{mark} {day} {dca_title(mine, slot)}".replace("  ", " ").strip()
-            chosen_body = render_dca_markdown(mine, mode=slot)
-        else:
-            allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
-            cn_push = bool(dca_payload.get("cn_should_push"))
-            us_push = allow_us and bool(dca_payload.get("us_should_push"))
-            if not cn_push and not us_push:
+            parts: list[str] = []
+            if mine:
+                from src.dca_monitor import render_dca_brief_markdown
+
+                rendered = render_dca_brief_markdown(mine, session=session, slot=slot).rstrip()
+                if rendered:
+                    parts.append(rendered)
+
+            vol_red = False
+            if session == "US" and user.vol_monitor_enabled and volatility_snapshots:
+                vol_card, vol_red = render_volatility_card(volatility_snapshots)
+                if vol_card.strip():
+                    parts.append(vol_card.strip())
+
+            if not parts:
                 return None
-            if cn_push and us_push:
-                chosen_title = base_title
-                chosen_body = str(dca_payload.get("markdown") or public_body)
-            elif us_push:
-                chosen_title = str(dca_payload.get("us_title") or base_title)
-                chosen_body = str(dca_payload.get("us_markdown") or public_body)
+
+            chosen_body = "\n\n---\n\n".join(parts)
+            slot_label = "开盘前 15 分钟" if slot == "pre_open" else "收盘后 30 分钟"
+            if session == "US":
+                if mine and len(parts) > 1:
+                    scope_label = "美股宽基 & VIX/VXN"
+                elif mine:
+                    scope_label = "美股宽基"
+                else:
+                    scope_label = "VIX/VXN 恐慌指数"
             else:
-                chosen_title = str(dca_payload.get("cn_title") or base_title)
-                chosen_body = str(dca_payload.get("cn_markdown") or public_body)
+                scope_label = "A股宽基指数"
+            mark = "🔴" if vol_red else ("🔔" if slot == "pre_open" else "📊")
+            chosen_title = f"{mark} {day} {scope_label}·{slot_label}简报".replace("  ", " ").strip()
+        else:
+            metrics = dca_payload.get("metrics") or []
+            if metrics:
+                selected = set(user.dca_selected())
+                mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
+                if user.plan != "pro_19_9":
+                    mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
+                weekly = mode == "weekly"
+                session = str(dca_payload.get("session") or "").upper()
+                if not weekly and session in {"US", "CN"}:
+                    mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
+                if not mine:
+                    return None
+                if not weekly and not any(bool(getattr(m, "triggered_new_level", False)) for m in mine):
+                    return None
+                from src.dca_monitor import dca_title, render_dca_markdown
+
+                slot = "weekly" if weekly else "trigger"
+                mark = "🌡️" if weekly else "🚨"
+                day = str(dca_payload.get("day") or "").strip()
+                chosen_title = f"{mark} {day} {dca_title(mine, slot)}".replace("  ", " ").strip()
+                chosen_body = render_dca_markdown(mine, mode=slot)
+            else:
+                allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
+                cn_push = bool(dca_payload.get("cn_should_push"))
+                us_push = allow_us and bool(dca_payload.get("us_should_push"))
+                if not cn_push and not us_push:
+                    return None
+                if cn_push and us_push:
+                    chosen_title = base_title
+                    chosen_body = str(dca_payload.get("markdown") or public_body)
+                elif us_push:
+                    chosen_title = str(dca_payload.get("us_title") or base_title)
+                    chosen_body = str(dca_payload.get("us_markdown") or public_body)
+                else:
+                    chosen_title = str(dca_payload.get("cn_title") or base_title)
+                    chosen_body = str(dca_payload.get("cn_markdown") or public_body)
         if not chosen_body.strip():
             return None
         sections = [chosen_body.rstrip()]
@@ -407,10 +452,13 @@ def _send_one_user(
         return counts
 
     # DCA 正文含"生成于 HH:MM"，同一批次重跑会算出不同 part_hash，因此按"当日该用户已投递过"去重，
-    # 保证 08:30 / 15:35 的多轮兜底只会让用户收到一条指数回撤提醒。
+    # 保证 08:30 / 15:35 的多轮兜底只会让用户收到一条指数回撤提醒；定时简报(brief)则按精准 batch_id 去重。
     if market == "dca" and not dry_run:
         since_iso, day_tag = _cst_day_tag(now)
-        tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:%:{day_tag}"
+        if mode == "brief":
+            tag = batch_id
+        else:
+            tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:%:{day_tag}"
         if store.has_delivery_since(user.id, "dca", since_iso, batch_like=tag):
             counts["skipped_locked"] = 1
             return counts

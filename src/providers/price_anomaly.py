@@ -178,11 +178,13 @@ def fetch_us_quotes_tencent(symbols: list[str], timeout: int = 12) -> dict[str, 
             change_pct = (price - prev_close) / prev_close * 100.0
         raw_time = str(cells[30]).strip()
         quote_day = ""
+        quote_day_et = ""
         quote_at = ""
         try:
             dt_et = datetime.strptime(raw_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=US_EASTERN)
             dt_cst = dt_et.astimezone(CST)
             quote_day = dt_cst.date().isoformat()
+            quote_day_et = dt_et.date().isoformat()
             quote_at = dt_cst.strftime("%Y-%m-%d %H:%M CST")
         except ValueError:
             pass
@@ -194,6 +196,7 @@ def fetch_us_quotes_tencent(symbols: list[str], timeout: int = 12) -> dict[str, 
             "change_pct": round(change_pct, 2),
             "volume": _finite_float(cells[6]),
             "quote_day": quote_day,
+            "quote_day_et": quote_day_et,
             "quote_at": quote_at,
             "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(canon)}",
             "provider": "腾讯美股行情",

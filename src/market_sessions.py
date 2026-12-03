@@ -18,6 +18,16 @@ _CLOSED = {
 _EARLY = {"2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}
 
 
+def is_trading_day(market: str, now: datetime) -> bool:
+    """Return True if the exchange is scheduled to trade on `now`'s local calendar date."""
+    mkt = str(market or "").strip().upper()
+    local = now.astimezone(ZoneInfo("Asia/Shanghai" if mkt == "CN" else "America/New_York"))
+    day = local.date()
+    if day.weekday() >= 5:
+        return False
+    return day.strftime("%m-%d") not in _CLOSED.get(mkt, {}).get(day.year, "").split()
+
+
 def latest_close_day(market: str, now: datetime) -> str:
     local = now.astimezone(ZoneInfo("Asia/Shanghai" if market == "CN" else "America/New_York"))
     day = local.date()
