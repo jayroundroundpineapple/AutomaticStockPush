@@ -24,6 +24,7 @@ from src.llm_summarizer import render_fast_alert_markdown, summarize_with_fallba
 from src.notifier import send_webhook  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
+from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
@@ -174,6 +175,16 @@ def _collect_market_payload(
             body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=enable_llm)
             title = f"📊 {today_cn} 美股聪明钱每日汇总"
         else:
+            urgent_us = sorted(
+                {
+                    str(w.get("symbol") or "").strip().upper()
+                    for u in store.list_active_users()
+                    for w in u.watchlists
+                    if w.get("market") == "us" and int(w.get("urgent") or 0) == 1
+                }
+            )
+            if urgent_us:
+                merge_provider_signals(bundle, collect_price_anomaly_signals("us", urgent_us, cfg=cfg))
             body = render_fast_alert_markdown(bundle, min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
             title = f"⚡ {today_cn} 美股聪明钱异动快讯"
 
@@ -192,6 +203,17 @@ def _collect_market_payload(
         client = CnMarketClient(endpoints=cfg.get("endpoints"))
         prev_etf = _load_json(ROOT_DIR / "state" / "cn_etf_shares_prev.json", {}).get("holdings", {})
         bundle, _, _ = run_cn_analysis(client, cfg, set(), prev_etf, mode=mode)
+        if mode == "intraday":
+            urgent_cn = sorted(
+                {
+                    str(w.get("symbol") or "").strip()
+                    for u in store.list_active_users()
+                    for w in u.watchlists
+                    if w.get("market") == "cn" and int(w.get("urgent") or 0) == 1
+                }
+            )
+            if urgent_cn:
+                merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
         use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
         body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
         title = f"📊 {today_cn} A股聪明钱每日汇总" if mode == "daily" else f"⚡ {today_cn} A股聪明钱异动快讯"

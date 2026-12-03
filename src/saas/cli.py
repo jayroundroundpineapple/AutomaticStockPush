@@ -6,12 +6,109 @@ import argparse
 import json
 import sys
 
-from src.saas.store import PLAN_LIMITS, load_local_env, open_saas_store
+from src.analyzer import SmartSignal
+from src.notifier import send_fragment
+from src.saas.dispatcher import build_target_for_user, build_user_message
+from src.saas.store import PLAN_LIMITS, SqliteSaasStore, load_local_env, open_saas_store
+
+
+def _run_test_intraday(
+    store,
+    sub_code: str,
+    market: str,
+    ticker: str | None,
+    change_pct: float,
+    dry_run: bool,
+) -> int:
+    user = store.get_user_by_sub_code(sub_code.strip().upper())
+    if not user:
+        print(f"错误：未找到订阅码 {sub_code}", file=sys.stderr)
+        return 1
+    target = build_target_for_user(user)
+    if target is None:
+        print(f"错误：订阅码 {user.sub_code} 尚未绑定接收通道，请先在控制台绑定。", file=sys.stderr)
+        return 1
+
+    mkt = market.strip().lower()
+    urgent_syms = [
+        str(w["symbol"]).strip().upper()
+        for w in user.watchlists
+        if w.get("market") == mkt and int(w.get("urgent") or 0) == 1
+    ]
+    sym = (ticker or (urgent_syms[0] if urgent_syms else ("NVDA" if mkt == "us" else "600519"))).strip().upper()
+    if mkt == "us":
+        sym = sym.replace(".", "-")
+    direction = "盘中急涨" if change_pct >= 0 else "盘中急跌"
+    ccy = "$" if mkt == "us" else "¥"
+    ref_price = 142.50 if mkt == "us" else 1520.00
+    prev_price = round(ref_price / (1.0 + change_pct / 100.0), 2)
+    url = (
+        f"https://finance.yahoo.com/quote/{sym}"
+        if mkt == "us"
+        else f"https://quote.eastmoney.com/{'sh' if sym.startswith(('5', '6', '9')) else 'sz'}{sym}.html"
+    )
+    sig = SmartSignal(
+        signal_type="OPPORTUNITY" if change_pct >= 0 else "RISK",
+        source="PRICE_ANOMALY" if mkt == "us" else "CN_PRICE_ANOMALY",
+        ticker=sym,
+        company=f"{sym}（模拟测试标的）",
+        actor="盘中行情雷达（模拟测试）",
+        actor_tier="price_anomaly",
+        summary=(
+            f"[模拟测试] 最新价 **{ccy}{ref_price:.2f}**（模拟昨收 {ccy}{prev_price:.2f}，"
+            f"涨跌幅 **`{change_pct:+.2f}%`**；用于验证盘中快讯排版与通道触达）"
+        ),
+        event_date="模拟测试",
+        filing_date="模拟测试",
+        action_label=f"[模拟]{direction} {change_pct:+.2f}%",
+        source_label="盘中价格异动",
+        delta_pct=change_pct,
+        is_watchlist=True,
+        sec_url=url,
+        source_id=f"sim:{mkt}:{sym}:{change_pct:+.2f}",
+        score=90,
+    )
+    # Construct a temporary user copy with sym marked urgent=1 so test works even before user adds watchlists
+    from dataclasses import replace
+
+    test_watchlists = list(user.watchlists)
+    if not any(w.get("market") == mkt and str(w.get("symbol") or "").strip().upper() == sym and int(w.get("urgent") or 0) == 1 for w in test_watchlists):
+        test_watchlists.append({"market": mkt, "symbol": sym, "urgent": 1})
+    sim_user = replace(user, plan="pro_19_9", watchlists=test_watchlists)
+    built = build_user_message(
+        user=sim_user,
+        market=mkt,
+        mode="intraday",
+        base_title=f"⚡ [模拟测试] {sym} 盘中异动快讯",
+        signals=[sig],
+        public_body="",
+    )
+    assert built is not None
+    title, body = built
+    title = "[模拟测试] " + title
+    if dry_run:
+        print(f"=== DRY-RUN ({target.channel}) ===\n{title}\n\n{body}")
+        return 0
+    receipt = send_fragment(target, title, body, f"saas-sim-{mkt}")
+    print(
+        json.dumps(
+            {
+                "sub_code": user.sub_code,
+                "channel": target.channel,
+                "market": mkt,
+                "ticker": sym,
+                "status": receipt.status,
+                "code": receipt.code,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0 if receipt.status == "accepted" else 1
 
 
 def main(argv: list[str] | None = None) -> int:
     load_local_env()
-    parser = argparse.ArgumentParser(description="AutoPush SaaS 运营管理工具（发卡 / 统计）")
+    parser = argparse.ArgumentParser(description="AutoPush SaaS 运营管理工具（发卡 / 统计 / 模拟盘中测试）")
     parser.add_argument("--db", default=None, help="本地 SQLite 路径（未配置 Supabase 时生效）")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -33,8 +130,15 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("stats", help="查看当前有效订阅与热门自选统计（支持 SQLite / Supabase）")
 
+    p_sim = sub.add_parser("test-intraday", help="向指定订阅码发送一条模拟盘中异动快讯，验证卡片与通道")
+    p_sim.add_argument("--sub-code", required=True, help="目标订阅码（如 AP-XXXX-XXXX）")
+    p_sim.add_argument("--market", choices=["us", "cn"], default="us")
+    p_sim.add_argument("--ticker", default=None, help="模拟标的（默认取该用户第一只实时自选）")
+    p_sim.add_argument("--change-pct", type=float, default=5.6, help="模拟涨跌幅百分比（正涨负跌，默认 +5.6）")
+    p_sim.add_argument("--dry-run", action="store_true", help="仅打印模拟卡片，不实际发网络请求")
+
     args = parser.parse_args(argv)
-    store = open_saas_store(db_path=args.db)
+    store = SqliteSaasStore(args.db) if args.db else open_saas_store()
 
     if args.cmd == "gen-codes":
         codes = store.generate_codes(plan=args.plan, days=args.days, count=args.count)
@@ -55,6 +159,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "stats":
         print(json.dumps(store.stats_summary(), ensure_ascii=False, indent=2))
         return 0
+    if args.cmd == "test-intraday":
+        return _run_test_intraday(
+            store=store,
+            sub_code=args.sub_code,
+            market=args.market,
+            ticker=args.ticker,
+            change_pct=args.change_pct,
+            dry_run=args.dry_run,
+        )
     return 0
 
 

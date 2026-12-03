@@ -219,6 +219,11 @@ def build_user_message(
         sections.append(excerpt)
     else:
         if market in {"us", "cn"} and user.plan == "pro_19_9":
+            market_syms = [
+                _norm_ticker(market, str(w["symbol"]))
+                for w in user.watchlists
+                if w.get("market") == market and str(w.get("symbol") or "").strip()
+            ]
             matched = _match_user_signals(user, market, signals, urgent_only=False)
             if matched:
                 personal_block = "\n".join(
@@ -226,6 +231,22 @@ def build_user_message(
                     + [_format_personal_signal(s) for s in matched[:10]]
                 )
                 sections.append(personal_block)
+            elif market_syms:
+                shown = "、".join(f"`{sym}`" for sym in market_syms[:10])
+                sections.append(
+                    "\n".join(
+                        [
+                            "## ✅ 我的自选平安回执（今日无重大异动）",
+                            "",
+                            f"- 已完成扫描：{shown}（共 {len(market_syms)} 只），本周期暂未触发重大公告或机构异动，可安心关注下方全市场精选。",
+                        ]
+                    )
+                )
+            else:
+                mkt_name = "美股" if market == "us" else "A股"
+                sections.append(
+                    f"> 💡 提示：您尚未在控制台添加{mkt_name}自选，绑定后可获得专属异动置顶与盘中预警。"
+                )
         sections.append(public_body.rstrip())
 
     if DISCLAIMER_LINE not in public_body:

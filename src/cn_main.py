@@ -11,9 +11,11 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+from src.analyzer import merge_provider_signals  # noqa: E402
 from src.cn_analyzer import run_cn_analysis  # noqa: E402
 from src.cn_client import CnMarketClient  # noqa: E402
 from src.cn_summarizer import summarize_cn_with_fallback  # noqa: E402
+from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.delivery import (add_delivery_arguments, exclusive, preview_only, read_json, save_json)  # noqa: E402
 from src.report_pipeline import market_day, process_bundle  # noqa: E402
 from src.watchlist_config import record_scan  # noqa: E402
@@ -85,6 +87,10 @@ def scan(args) -> int:
         prev_etf_snap=prev_etf_snap,
         mode=args.mode,
     )
+    if args.mode == "intraday":
+        cn_codes = [str(s.get("code") or "").strip() for s in cfg.get("watchlist", {}).get("core_stocks", []) if s.get("code")]
+        price_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg)
+        merge_provider_signals(bundle, price_signals)
 
     queue = process_bundle("cn", args.mode, cfg, bundle, STATE_DIR, REPORTS_DIR,
                            LOCAL_CONFIG_PATH, summarize_cn_with_fallback,

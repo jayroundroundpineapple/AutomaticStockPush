@@ -24,6 +24,7 @@ from src.report_pipeline import market_day, process_bundle  # noqa: E402
 from src.watchlist_config import record_scan  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
+from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.sec_client import SecClient  # noqa: E402
@@ -129,6 +130,11 @@ def scan(args) -> int:
         bundle.coverage_notes.append("VIX 未取得有效收盘序列")
     bundle.vix_snapshot = vix_snapshot
     merge_provider_signals(bundle, vix_signals)
+
+    if args.mode == "intraday":
+        core_tickers = list(cfg.get("watchlist", {}).get("core_tickers", []))
+        price_signals = collect_price_anomaly_signals("us", core_tickers, cfg=cfg)
+        merge_provider_signals(bundle, price_signals)
 
     if args.mode == "daily":
         cal_signals, upcoming_events = collect_calendar_signals(

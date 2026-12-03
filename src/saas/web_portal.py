@@ -25,9 +25,9 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.admin_directory import directory as load_directory, find as find_directory  # noqa: E402
-from src.notifier import PUSHPLUS_ENDPOINT, Target, send_fragment  # noqa: E402
+from src.notifier import PUSHPLUS_ENDPOINT, Target, fragments, send_fragment  # noqa: E402
 from src.saas.crypto import mask_secret  # noqa: E402
-from src.saas.dispatcher import DISCLAIMER_LINE  # noqa: E402
+from src.saas.dispatcher import DISCLAIMER_LINE, build_user_message  # noqa: E402
 from src.saas.store import (  # noqa: E402
     PLAN_LIMITS,
     SqliteSaasStore,
@@ -141,6 +141,7 @@ class PortalApp:
         cache_dir: Path | None = None,
         sec_user_agent: str | None = None,
         sender_fn: Any = send_fragment,
+        reports_dir: Path | None = None,
     ) -> None:
         self.store = store
         self.admin_token = (admin_token or os.getenv("SAAS_ADMIN_TOKEN", "")).strip() or secrets.token_urlsafe(24)
@@ -151,6 +152,7 @@ class PortalApp:
             or "AutomaticStockPush contact@automaticstockpush.org"
         )
         self.sender_fn = sender_fn
+        self.reports_dir = reports_dir or (ROOT_DIR / "reports")
         self.limiter = SlidingRateLimiter()
         self._dir_lock = threading.Lock()
         self._dir_cache: dict[str, tuple[float, dict[str, Any]]] = {}
@@ -217,6 +219,80 @@ class PortalApp:
             results = _format_manual_candidate(m, term)
         return {"market": m, "results": results, "warning": warning}
 
+    def _send_welcome_digest(self, user: Subscriber) -> dict[str, Any]:
+        """Auto-send latest archived daily digest(s) on first channel bind so new subscribers hear immediately."""
+        if not user.channel_type or not user.channel_target:
+            return {"attempted": False, "ok": False, "sent_markets": [], "message": ""}
+        try:
+            target = _build_target(user.channel_type, user.channel_target)
+        except ValueError as exc:
+            return {"attempted": True, "ok": False, "sent_markets": [], "message": f"首期欢迎日报发送跳过：{exc}"}
+
+        limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
+        us_full = bool(limits.get("us_full_access", False))
+        # Prioritize US for 19.9 pro users and CN for 9.9 basic users
+        candidates = (
+            [("us", "latest.md", "📊 欢迎订阅 · 最新一期美股聪明钱早报"), ("cn", "cn_latest.md", "📊 欢迎订阅 · 最新一期A股聪明钱晚报")]
+            if us_full
+            else [("cn", "cn_latest.md", "📊 欢迎订阅 · 最新一期A股聪明钱晚报"), ("us", "latest.md", "📊 欢迎订阅 · 最新一期美股精选预览")]
+        )
+        sent_markets: list[str] = []
+        any_failed = False
+        for market, filename, base_title in candidates:
+            report_path = self.reports_dir / filename
+            if not report_path.exists():
+                continue
+            raw_md = report_path.read_text(encoding="utf-8").strip()
+            if not raw_md:
+                continue
+            built = build_user_message(
+                user=user,
+                market=market,
+                mode="daily",
+                base_title=base_title,
+                signals=[],
+                public_body=raw_md,
+            )
+            if not built:
+                continue
+            title, body = built
+            # Keep onboarding push crisp: send first fragment only so we never flood a new user's chat
+            frags = list(fragments(target.channel, title, body))
+            if not frags:
+                continue
+            receipt = self.sender_fn(target, frags[0][0], frags[0][1], f"saas-welcome-{market}")
+            if receipt.status == "accepted":
+                sent_markets.append(market.upper())
+            else:
+                any_failed = True
+
+        if not sent_markets and not any_failed:
+            # No archived report exists yet -> send a concise onboarding card
+            title = "✅ 欢迎订阅 AutoPush · 通道已激活"
+            body = "\n".join(
+                [
+                    f"- **订阅码**：`{user.sub_code}`",
+                    f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
+                    "- **推送节奏**：每个交易日美股早报（09:17 CST）、A股晚报（17:30 CST），以及自选盘中异动提醒。",
+                    "",
+                    DISCLAIMER_LINE,
+                ]
+            )
+            receipt = self.sender_fn(target, title, body, "saas-welcome")
+            if receipt.status == "accepted":
+                return {"attempted": True, "ok": True, "sent_markets": ["WELCOME"], "message": "已自动发送激活欢迎卡，请查看手机/群消息。"}
+            return {"attempted": True, "ok": False, "sent_markets": [], "message": f"通道已保存，但欢迎卡发送失败（{receipt.code}），可点击「测试推送」核对。"}
+
+        if sent_markets:
+            mkt_text = " / ".join(sent_markets)
+            return {
+                "attempted": True,
+                "ok": not any_failed,
+                "sent_markets": sent_markets,
+                "message": f"已自动补发最新一期 {mkt_text} 日报，请查收！",
+            }
+        return {"attempted": True, "ok": False, "sent_markets": [], "message": "通道已保存，但自动补发首期日报失败，请点击「测试推送」检查凭证。"}
+
     def handle_post(
         self,
         path: str,
@@ -267,14 +343,22 @@ class PortalApp:
         if path == "/api/channel":
             self._require_rate(client_ip, "write", limit=20)
             user = self._require_user(payload.get("sub_code"))
+            was_unbound = not bool(user.channel_target)
             ctype = str(payload.get("channel_type") or "").strip()
             ctarget = str(payload.get("channel_target") or "").strip()
             try:
                 updated = self.store.bind_channel(user.sub_code, ctype, ctarget)
             except ValueError as exc:
                 raise PortalError(400, str(exc)) from exc
+            welcome_info: dict[str, Any] = {"attempted": False, "ok": False, "sent_markets": [], "message": ""}
+            if (was_unbound or bool(payload.get("send_welcome"))) and updated.is_active():
+                welcome_info = self._send_welcome_digest(updated)
+            msg = "接收通道已加密保存。"
+            if welcome_info["attempted"]:
+                msg += " " + welcome_info["message"]
             return 200, {
-                "message": "接收通道已加密保存。",
+                "message": msg,
+                "welcome_push": welcome_info,
                 "subscriber": _serialize_subscriber(self.store, updated),
             }
 
