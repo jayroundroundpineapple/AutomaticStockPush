@@ -91,6 +91,7 @@ def _serialize_subscriber(
     return {
         "sub_code": user.sub_code,
         "note": user.note,
+        "us_dca_enabled": bool(user.us_dca_enabled),
         "plan": user.plan,
         "plan_label": limits["label"],
         "limits": {
@@ -525,6 +526,18 @@ class PortalApp:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {
                     "message": "自选股配置已保存",
+                    "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
+                }
+
+            if path == "/api/admin/user-entitlements":
+                user = self._require_user(payload.get("sub_code"))
+                enabled = bool(payload.get("us_dca_enabled"))
+                try:
+                    updated = self.store.set_us_dca_enabled(user.sub_code, enabled)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {
+                    "message": "已开启美股指数回撤加仓提醒" if updated.us_dca_enabled else "已关闭美股指数回撤加仓提醒",
                     "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
                 }
 

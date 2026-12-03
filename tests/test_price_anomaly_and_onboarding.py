@@ -13,7 +13,7 @@ from src.providers.price_anomaly import collect_price_anomaly_signals, evaluate_
 from src.saas.cli import main as saas_cli_main
 from src.saas.dispatcher import build_user_message
 from src.saas.store import SqliteSaasStore
-from src.saas.web_portal import PortalApp
+from src.saas.web_portal import PortalApp, PortalError
 
 
 class PriceAnomalyAndOnboardingTests(unittest.TestCase):
@@ -239,6 +239,62 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertEqual(ov["codes"][0]["note"], "张三-VIP")
         self.assertEqual(ov["users"][0]["note"], "张三-美股老客")
         self.assertTrue(ov["note_schema_ready"])
+
+    def test_dca_entitlements_cn_gifted_and_us_pro_opt_in(self) -> None:
+        app = PortalApp(store=self.store, admin_token="secret-admin-tok")
+        auth = "Bearer secret-admin-tok"
+
+        basic_code = self.store.generate_codes(plan="basic_9_9", days=30, count=1)[0]
+        pro_code = self.store.generate_codes(plan="pro_19_9", days=30, count=1)[0]
+        basic_user = self.store.redeem_code(basic_code)
+        pro_user = self.store.redeem_code(pro_code)
+
+        # Basic user cannot enable US DCA
+        with self.assertRaises(PortalError) as ctx:
+            app.handle_post(
+                "/api/admin/user-entitlements",
+                {"sub_code": basic_user.sub_code, "us_dca_enabled": True},
+                auth_header=auth,
+            )
+        self.assertEqual(ctx.exception.status, 400)
+
+        # Before enabling US DCA: CN-only payload goes to both, US-only payload goes to neither
+        cn_only_payload = {
+            "markdown": "# 全市场",
+            "cn_should_push": True,
+            "cn_title": "A股回撤触发",
+            "cn_markdown": "# A股核心指数\n- 中证A500 回撤 -8%",
+            "us_should_push": False,
+            "us_title": "",
+            "us_markdown": "",
+        }
+        us_only_payload = {
+            "markdown": "# 全市场",
+            "cn_should_push": False,
+            "cn_title": "",
+            "cn_markdown": "",
+            "us_should_push": True,
+            "us_title": "美股回撤触发",
+            "us_markdown": "# 美股核心指数\n- QQQ 回撤 -10%",
+        }
+        self.assertIn("中证A500", build_user_message(basic_user, "dca", "trigger", "指数监控", [], "", dca_payload=cn_only_payload)[1])
+        self.assertIn("中证A500", build_user_message(pro_user, "dca", "trigger", "指数监控", [], "", dca_payload=cn_only_payload)[1])
+        self.assertIsNone(build_user_message(basic_user, "dca", "trigger", "指数监控", [], "", dca_payload=us_only_payload))
+        self.assertIsNone(build_user_message(pro_user, "dca", "trigger", "指数监控", [], "", dca_payload=us_only_payload))
+
+        # Admin enables US DCA for pro user -> now pro user receives US drawdown alerts
+        st_ok, res = app.handle_post(
+            "/api/admin/user-entitlements",
+            {"sub_code": pro_user.sub_code, "us_dca_enabled": True},
+            auth_header=auth,
+        )
+        self.assertEqual(st_ok, 200)
+        self.assertTrue(res["subscriber"]["us_dca_enabled"])
+        pro_updated = self.store.get_user_by_sub_code(pro_user.sub_code)
+        assert pro_updated is not None
+        built_us = build_user_message(pro_updated, "dca", "trigger", "指数监控", [], "", dca_payload=us_only_payload)
+        self.assertIsNotNone(built_us)
+        self.assertIn("QQQ", built_us[1])
 
 
 if __name__ == "__main__":

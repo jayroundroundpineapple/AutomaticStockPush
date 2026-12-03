@@ -452,8 +452,14 @@ def evaluate_dca_report(
     if not metrics_list:
         return None
 
+    cn_metrics = [m for m in metrics_list if m.market == "CN"]
+    us_metrics = [m for m in metrics_list if m.market == "US"]
+    cn_should_push = force or (mode == "weekly" and bool(cn_metrics)) or any(m.triggered_new_level for m in cn_metrics)
+    us_should_push = force or (mode == "weekly" and bool(us_metrics)) or any(m.triggered_new_level for m in us_metrics)
     should_push = force or mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
     md = render_dca_markdown(metrics_list, mode=mode)
+    cn_md = render_dca_markdown(cn_metrics, mode=mode) if cn_metrics else ""
+    us_md = render_dca_markdown(us_metrics, mode=mode) if us_metrics else ""
     if missing:
         md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
 
@@ -463,6 +469,12 @@ def evaluate_dca_report(
         "should_push": should_push,
         "title": dca_title(metrics_list, mode),
         "markdown": md,
+        "cn_should_push": cn_should_push,
+        "cn_title": dca_title(cn_metrics, mode) if cn_metrics else "",
+        "cn_markdown": cn_md,
+        "us_should_push": us_should_push,
+        "us_title": dca_title(us_metrics, mode) if us_metrics else "",
+        "us_markdown": us_md,
         "updated_cache": updated_cache,
         "updated_state": updated_state,
     }

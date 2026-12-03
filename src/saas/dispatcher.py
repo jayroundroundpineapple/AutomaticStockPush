@@ -182,10 +182,37 @@ def build_user_message(
     public_body: str,
     renew_url: str = "",
     now: datetime | None = None,
+    dca_payload: dict[str, Any] | None = None,
 ) -> tuple[str, str] | None:
     """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send."""
     limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
     us_full = bool(limits.get("us_full_access", False))
+
+    # 0) Index drawdown DCA alerts: CN is gifted to BOTH 9.9 and 19.9; US is opt-in for 19.9 via us_dca_enabled
+    if market == "dca" and dca_payload is not None:
+        allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
+        cn_push = bool(dca_payload.get("cn_should_push"))
+        us_push = allow_us and bool(dca_payload.get("us_should_push"))
+        if not cn_push and not us_push:
+            return None
+        if cn_push and us_push:
+            chosen_title = base_title
+            chosen_body = str(dca_payload.get("markdown") or public_body)
+        elif us_push:
+            chosen_title = str(dca_payload.get("us_title") or base_title)
+            chosen_body = str(dca_payload.get("us_markdown") or public_body)
+        else:
+            chosen_title = str(dca_payload.get("cn_title") or base_title)
+            chosen_body = str(dca_payload.get("cn_markdown") or public_body)
+        if not chosen_body.strip():
+            return None
+        sections = [chosen_body.rstrip()]
+        if DISCLAIMER_LINE not in chosen_body:
+            sections.append(DISCLAIMER_LINE)
+        footer = _expiry_footer(user, renew_url, now=now)
+        if footer:
+            sections.append(footer)
+        return chosen_title, "\n\n".join(sections)
 
     # 1) Intraday fast alerts are exclusive to pro_19_9 users & only fire when their urgent=1 stocks match
     if mode == "intraday":
@@ -271,6 +298,7 @@ def _send_one_user(
     renew_url: str,
     dry_run: bool,
     now: datetime,
+    dca_payload: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
     target = build_target_for_user(user)
@@ -340,6 +368,7 @@ def _send_one_user(
         public_body=public_body,
         renew_url=renew_url,
         now=now,
+        dca_payload=dca_payload,
     )
     if built is None:
         counts["no_match"] = 1
@@ -377,6 +406,7 @@ def dispatch_to_subscribers(
     max_workers: int = 6,
     renew_url: str = "",
     now: datetime | None = None,
+    dca_payload: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
     ref_now = _utc_now(now)
@@ -409,6 +439,7 @@ def dispatch_to_subscribers(
                 renew,
                 dry_run,
                 ref_now,
+                dca_payload,
             )
             for user in users
         ]

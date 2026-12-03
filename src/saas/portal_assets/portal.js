@@ -14,6 +14,7 @@
 
   const MIGRATION_SQL =
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';\n" +
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS us_dca_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';";
 
   function toast(msg, type = "ok") {
@@ -264,7 +265,7 @@
             ${noteDisplay}
             <div class="mono muted">${esc(u.sub_code)}</div>
           </td>
-          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span></td>
+          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span>${u.us_dca_enabled ? ` <span class="badge badge-ok">+美股回撤</span>` : ""}</td>
           <td>${statusBadge}</td>
           <td>${chanText}</td>
           <td>${u.watchlist_count ?? 0} 只 / 预警 ${u.urgent_count ?? 0} 只</td>
@@ -319,6 +320,9 @@
     $("drawerChannelTarget").value = "";
 
     const isPro = u.plan === "pro_19_9";
+    $("drawerUsDcaWrap").hidden = !isPro;
+    $("drawerUsDcaBasicHint").hidden = isPro;
+    $("drawerUsDcaCheck").checked = Boolean(u.us_dca_enabled);
     $("drawerBasicHint").hidden = isPro;
     $("drawerProWatchlist").hidden = !isPro;
     renderDrawerWatchlists();
@@ -616,6 +620,28 @@
   $("btnAdminPingPush").addEventListener("click", () => runAdminTestPush($("btnAdminPingPush"), "ping", "us"));
   $("btnAdminSimUs").addEventListener("click", () => runAdminTestPush($("btnAdminSimUs"), "intraday", "us"));
   $("btnAdminSimCn").addEventListener("click", () => runAdminTestPush($("btnAdminSimCn"), "intraday", "cn"));
+
+  $("drawerUsDcaCheck").addEventListener("change", async (e) => {
+    if (!state.drawerUser) return;
+    const checked = Boolean(e.target.checked);
+    e.target.disabled = true;
+    try {
+      const res = await api("/api/admin/user-entitlements", {
+        sub_code: state.drawerUser.sub_code,
+        us_dca_enabled: checked,
+      });
+      state.drawerUser.us_dca_enabled = Boolean(res.subscriber.us_dca_enabled);
+      const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+      if (row) row.us_dca_enabled = state.drawerUser.us_dca_enabled;
+      renderUsersTable();
+      toast(res.message || "已更新美股指数回撤权益");
+    } catch (err) {
+      e.target.checked = !checked;
+      toast(err.message, "err");
+    } finally {
+      e.target.disabled = false;
+    }
+  });
 
   $("btnDrawerAddStock").addEventListener("click", () => {
     const mkt = $("drawerStockMarket").value;

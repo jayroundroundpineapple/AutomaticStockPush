@@ -90,7 +90,7 @@ def _collect_market_payload(
     store: SqliteSaasStore | SupabaseSaasStore,
     lookback_days: int = 2,
     enable_llm: bool = True,
-) -> tuple[str, list[SmartSignal], str, bool]:
+) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None]:
     """Run one single shared market scan covering default pool + union of all active subscribers.
 
     Returns (title, signals, public_body, should_dispatch).
@@ -195,7 +195,7 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.elite_13f_alerts
         )
-        return title, all_sigs, body, True
+        return title, all_sigs, body, True, None
 
     if market == "cn":
         base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
@@ -224,23 +224,33 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.market_news
         )
-        return title, all_sigs, body, True
+        return title, all_sigs, body, True, None
 
     # DCA weekly / trigger report evaluates live market closes first, falling back to latest archive on failure
     dca_mode = "weekly" if mode == "weekly" else "trigger"
     evaluated = evaluate_dca_report(mode=dca_mode)
     if evaluated is not None:
+        dca_payload = {
+            "markdown": str(evaluated.get("markdown") or ""),
+            "cn_should_push": bool(evaluated.get("cn_should_push", evaluated.get("should_push"))),
+            "cn_title": f"🌡️ {today_cn} {evaluated.get('cn_title') or evaluated['title']}",
+            "cn_markdown": str(evaluated.get("cn_markdown") or evaluated.get("markdown") or ""),
+            "us_should_push": bool(evaluated.get("us_should_push", False)),
+            "us_title": f"🌡️ {today_cn} {evaluated.get('us_title') or evaluated['title']}",
+            "us_markdown": str(evaluated.get("us_markdown") or ""),
+        }
         return (
             f"🌡️ {today_cn} {evaluated['title']}",
             [],
             str(evaluated["markdown"]),
             bool(evaluated["should_push"]),
+            dca_payload,
         )
     if dca_mode == "weekly":
         dca_path = ROOT_DIR / "reports" / "dca_latest.md"
         if dca_path.exists():
-            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True
-    return f"🌡️ {today_cn} 指数监控", [], "", False
+            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True, None
+    return f"🌡️ {today_cn} 指数监控", [], "", False, None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -278,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
             _notify_ops(f"🚨 主服务器心跳告警 ({args.market.upper()})", reason, dry_run=args.dry_run)
             return 0
 
-    title, signals, public_body, should_send = _collect_market_payload(
+    title, signals, public_body, should_send, dca_payload = _collect_market_payload(
         market=args.market,
         mode=args.mode,
         store=store,
@@ -300,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         signals=signals,
         public_body=public_body,
         dry_run=args.dry_run,
+        dca_payload=dca_payload,
     )
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}")
 
