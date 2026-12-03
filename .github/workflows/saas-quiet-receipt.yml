@@ -1,0 +1,74 @@
+name: saas-quiet-receipt
+
+# 「今天没有信号」也要告诉用户。
+# 付费用户最容易流失的时刻是一整天没收到消息——分不清是管线断了还是市场真没事。
+# 这个工作流在每个时段收尾补一条「无事回执」，只发给本时段一条真实消息都没收到的用户，
+# 幂等由 delivery_logs UNIQUE(user_id, batch_id, market, part_hash) 保证，多个时间点重试不会重复。
+
+on:
+  schedule:
+    # A 股收盘回执：北京时间 15:05 起，15:35 重试一次
+    - cron: "5 7 * * 1-5"
+    - cron: "35 7 * * 1-5"
+    # 美股收盘回执：北京时间 05:05 / 05:35（UTC 前一交易日 21:05/21:35）
+    - cron: "5 21 * * 1-5"
+    - cron: "35 21 * * 1-5"
+    # 政策线回执：北京时间 15:40 起，16:10 重试一次（政策窗口 15:30 收尾后）
+    - cron: "40 7 * * 1-5"
+    - cron: "10 8 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "回执类型"
+        type: choice
+        options: [close_cn, close_us, policy_day]
+        default: close_cn
+      dry_run:
+        description: "演练模式（不实际发送）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autopush-receipt-${{ github.ref }}
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 发送无事回执
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
+          SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_KIND: ${{ inputs.kind }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "未配置 Supabase / SAAS_SECRET_KEY，跳过无事回执。"
+            exit 0
+          fi
+          MARKET="cn"
+          KIND="${INPUT_KIND:-close_cn}"
+          # 按 schedule 表达式精确映射；新增 cron 必须在此登记。
+          case "$SCHEDULE" in
+            "5 7 * * 1-5"|"35 7 * * 1-5") MARKET=cn; KIND=close_cn;;
+            "5 21 * * 1-5"|"35 21 * * 1-5") MARKET=us; KIND=close_us;;
+            "40 7 * * 1-5"|"10 8 * * 1-5") MARKET=cn; KIND=policy_day;;
+          esac
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          echo "EVENT=${{ github.event_name }} SCHEDULE=[$SCHEDULE] -> MARKET=$MARKET KIND=$KIND"
+          python -m src.saas.runner --market "$MARKET" --mode receipt --kind "$KIND" --role fallback $EXTRA

@@ -323,11 +323,70 @@ def _in_policy_trading_window(now: datetime | None = None) -> bool:
     return 9 * 60 <= mins <= 15 * 60 + 30
 
 
+def _maybe_quiet_receipt(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    market: str,
+    role: str,
+    dry_run: bool = False,
+) -> None:
+    """Send the post-close "nothing happened" receipt once per day when the session just ended."""
+    from src.saas.receipts import dispatch_quiet_receipts, in_receipt_window, receipt_batch_id
+
+    kind = {"cn": "close_cn", "us": "close_us"}.get(market)
+    if not kind or not in_receipt_window(market):
+        return
+    batch = receipt_batch_id(kind)
+    hb = store.get_heartbeat(role, f"{market}:receipt")
+    if hb and str(hb.get("batch_id") or "") == batch:
+        return
+    try:
+        stats = dispatch_quiet_receipts(store, kind, dry_run=dry_run)
+        print(f"[SaaS-Receipt] {kind} 收盘无事回执 stats={stats}", flush=True)
+        if not dry_run:
+            store.record_heartbeat(role, f"{market}:receipt", batch, status="ok")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
+def _maybe_policy_receipt(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    role: str,
+    dry_run: bool = False,
+) -> None:
+    """Send the daily "no tier-1 policy" receipt after the policy window closes at 15:30."""
+    from src.saas.receipts import dispatch_quiet_receipts, in_policy_receipt_window, receipt_batch_id
+
+    if not in_policy_receipt_window():
+        return
+    batch = receipt_batch_id("policy_day")
+    hb = store.get_heartbeat(role, "policy:receipt")
+    if hb and str(hb.get("batch_id") or "") == batch:
+        return
+    try:
+        stats = dispatch_quiet_receipts(store, "policy_day", dry_run=dry_run)
+        print(f"[SaaS-Receipt] policy_day 政策线无事回执 stats={stats}", flush=True)
+        if not dry_run:
+            store.record_heartbeat(role, "policy:receipt", batch, status="ok")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[SaaS-Receipt] policy_day 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+
+
+
 def main(argv: list[str] | None = None) -> int:
     load_local_env(ROOT_DIR)
     parser = argparse.ArgumentParser(description="AutoPush SaaS Multi-Tenant Runner (Primary / Fallback Sentinel)")
     parser.add_argument("--market", choices=["us", "cn", "dca", "policy"], required=True)
-    parser.add_argument("--mode", choices=["daily", "intraday", "weekly", "trigger", "policy"], default="daily")
+    parser.add_argument(
+        "--mode",
+        choices=["daily", "intraday", "weekly", "trigger", "policy", "receipt"],
+        default="daily",
+    )
+    parser.add_argument(
+        "--kind",
+        choices=["close_cn", "close_us", "policy_day"],
+        default="",
+        help="--mode receipt 时指定回执类型：收盘无事回执 / 政策线无事回执",
+    )
     parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--stale-minutes", type=int, default=45)
@@ -361,6 +420,20 @@ def main(argv: list[str] | None = None) -> int:
     day_str = datetime.now(CST).strftime("%Y-%m-%d")
     batch_id = f"{args.market}:{args.mode}:{day_str}"
 
+    # 无事回执（"今天没有信号"）走独立批次，先于心跳/兜底判断处理，避免被 intraday 语义误伤。
+    if args.mode == "receipt":
+        from src.saas.receipts import dispatch_quiet_receipts, receipt_batch_id
+
+        kind = args.kind or {"cn": "close_cn", "us": "close_us"}.get(args.market, "")
+        if not kind:
+            print(f"[SaaS-Receipt] 未指定 --kind（market={args.market}），跳过。")
+            return 0
+        stats = dispatch_quiet_receipts(store, kind, dry_run=args.dry_run)
+        print(f"[SaaS-Receipt] role={args.role} kind={kind} stats={stats}", flush=True)
+        if not args.dry_run:
+            store.record_heartbeat(args.role, f"{args.market}:receipt", receipt_batch_id(kind), status="ok")
+        return 0
+
     if args.market == "policy":
         if args.role == "fallback":
             action, reason = should_fallback_takeover(
@@ -379,6 +452,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 while True:
                     if args.trading_hours_only and not _in_policy_trading_window():
+                        _maybe_policy_receipt(store, args.role, args.dry_run)
                         time.sleep(300)
                         continue
                     try:
@@ -489,6 +563,8 @@ def _run_intraday_daemon(
             current_day = datetime.now(CST).strftime("%Y-%m-%d")
             cycle_batch = f"{args.market}:intraday:{current_day}"
             if not market_is_open(args.market):
+                # 收盘后 2 小时内补一条「今天没有信号」回执，避免用户以为订阅被坑。
+                _maybe_quiet_receipt(store, args.market, args.role, args.dry_run)
                 time.sleep(60)
                 continue
             price_only = (time.time() - last_full) < full_interval

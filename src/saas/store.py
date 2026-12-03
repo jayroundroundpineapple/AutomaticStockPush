@@ -598,6 +598,34 @@ class SqliteSaasStore:
                 ).fetchall()
             return [dict(r) for r in rows]
 
+    def has_delivery_since(
+        self,
+        user_id: int,
+        market: str,
+        since_iso: str,
+        batch_like: str = "",
+        batch_not_like: str = "",
+    ) -> bool:
+        """Whether this user already received (or is sending) anything in this market since `since_iso`.
+
+        Used by quiet receipts to avoid sending "nothing happened" right after a real alert.
+        `*` works as the SQL wildcard here so callers can stay backend-agnostic.
+        """
+        sql = (
+            "SELECT 1 FROM delivery_logs WHERE user_id = ? AND market = ? AND created_at >= ?"
+            " AND status IN ('accepted', 'sending')"
+        )
+        params: list[Any] = [user_id, market, since_iso]
+        if batch_like:
+            sql += " AND batch_id LIKE ?"
+            params.append(batch_like.replace("*", "%"))
+        if batch_not_like:
+            sql += " AND batch_id NOT LIKE ?"
+            params.append(batch_not_like.replace("*", "%"))
+        sql += " LIMIT 1"
+        with self._session() as conn:
+            return conn.execute(sql, params).fetchone() is not None
+
     def record_heartbeat(
         self,
         runner_role: str,
@@ -1345,6 +1373,29 @@ class SupabaseSaasStore:
         if user_id is not None:
             query["user_id"] = f"eq.{user_id}"
         return list(self._request("GET", "delivery_logs", query=query))
+
+    def has_delivery_since(
+        self,
+        user_id: int,
+        market: str,
+        since_iso: str,
+        batch_like: str = "",
+        batch_not_like: str = "",
+    ) -> bool:
+        """PostgREST counterpart of the SQLite helper (see above for semantics)."""
+        query: dict[str, str] = {
+            "select": "id",
+            "user_id": f"eq.{user_id}",
+            "market": f"eq.{market}",
+            "created_at": f"gte.{since_iso}",
+            "status": "in.(accepted,sending)",
+            "limit": "1",
+        }
+        if batch_like:
+            query["batch_id"] = f"like.{batch_like}"
+        if batch_not_like:
+            query["batch_id"] = f"not.like.{batch_not_like}"
+        return bool(list(self._request("GET", "delivery_logs", query=query)))
 
     def record_heartbeat(
         self,
