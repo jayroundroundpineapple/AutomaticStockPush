@@ -285,6 +285,15 @@ def _run_policy_once(
     return len(events)
 
 
+def _in_policy_trading_window(now: datetime | None = None) -> bool:
+    """Return True during A-share weekday policy window: Mon-Fri 09:00-15:30 CST."""
+    cst = (now or datetime.now(CST)).astimezone(CST)
+    if cst.weekday() >= 5:
+        return False
+    mins = cst.hour * 60 + cst.minute
+    return 9 * 60 <= mins <= 15 * 60 + 30
+
+
 def main(argv: list[str] | None = None) -> int:
     load_local_env(ROOT_DIR)
     parser = argparse.ArgumentParser(description="AutoPush SaaS Multi-Tenant Runner (Primary / Fallback Sentinel)")
@@ -295,6 +304,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stale-minutes", type=int, default=45)
     parser.add_argument("--daemon", action="store_true", help="Keep polling continuously (for policy wire on local/VPS)")
     parser.add_argument("--interval", type=int, default=90, help="Polling interval in seconds when --daemon is set")
+    parser.add_argument(
+        "--trading-hours-only",
+        action="store_true",
+        help="When --daemon is set, only poll during Mon-Fri 09:00-15:30 CST (sleeps quietly off-hours)",
+    )
     parser.add_argument("--db", default=None, help="Optional local SQLite path when Supabase is not configured")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-llm", action="store_true")
@@ -321,9 +335,13 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         if args.daemon:
             interval = max(30, int(args.interval))
-            print(f"[SaaS-Policy] 常驻监听已启动（间隔 {interval}s，按 Ctrl+C 退出）", flush=True)
+            window_note = "（仅工作日 09:00-15:30 CST 轮询）" if args.trading_hours_only else "（7×24 全天轮询）"
+            print(f"[SaaS-Policy] 常驻监听已启动：间隔 {interval}s {window_note}，按 Ctrl+C 退出", flush=True)
             try:
                 while True:
+                    if args.trading_hours_only and not _in_policy_trading_window():
+                        time.sleep(300)
+                        continue
                     try:
                         _run_policy_once(store, role=args.role, dry_run=args.dry_run)
                     except Exception as exc:  # noqa: BLE001

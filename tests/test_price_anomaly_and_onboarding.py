@@ -458,6 +458,11 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         assert built_pol is not None
         self.assertIn("政策速报", built_pol[0])
 
+        from src.saas.runner import _in_policy_trading_window
+        self.assertTrue(_in_policy_trading_window(datetime(2026, 11, 27, 11, 50, tzinfo=cst)))
+        self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 27, 20, 0, tzinfo=cst)))
+        self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 28, 11, 50, tzinfo=cst)))
+
 
 if __name__ == "__main__":
     unittest.main()
