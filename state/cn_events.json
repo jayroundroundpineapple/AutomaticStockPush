@@ -82,6 +82,50 @@
       "supersedes": 0
     }
   ],
+  "01f06234d87e7f5ac5d082ef": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "465d5057ebba7a71e0e916f6",
+      "signal": {
+        "action_label": "机构席位净卖出",
+        "actor": "买方 3 个机构席位、卖方 4 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "歌尔股份",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 134518236.84,
+          "buy_seats": 3.0,
+          "net_buy_cny": -314963559.42,
+          "period_kind": "day",
+          "reason": "日跌幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 449481796.26,
+          "sell_seats": 4.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,002241.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb:002241:2026-12-02:日跌幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净卖出 3.15 亿元。买入 1.35 亿元，卖出 4.49 亿元。上榜日涨跌 -7.75%。上榜原因：日跌幅偏离值达到7%的前5只证券。",
+        "ticker": "002241",
+        "value_usd": 314963559.42
+      },
+      "supersedes": 0
+    }
+  ],
   "05d22d951ff0643331b21959": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -160,7 +204,7 @@
   ],
   "0765a3386b56ae287180d396": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -236,7 +280,7 @@
   ],
   "08d9fe52590b47ffc7d451a1": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -274,7 +318,7 @@
   ],
   "0983e2b7da8cb3021431e859": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -312,7 +356,7 @@
   ],
   "09a28a286a2d1a4432618436": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -430,9 +474,47 @@
       "supersedes": 0
     }
   ],
+  "0a7bf7951ea9bb43d109c6af": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "27b026782fd4590d8b2ba92f",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "京源转债",
+        "actor_tier": "cn_notice",
+        "company": "京源转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:58:49 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/118016/AN202612031832346956.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346956",
+        "source_label": "上市公司公告",
+        "summary": "京源环保:关于签订日常经营重大合同的公告",
+        "ticker": "118016",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0a9c0c1f66332af9bd9e5b69": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -470,7 +552,7 @@
   ],
   "0ad6d99905beec321afe63aa": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -584,7 +666,7 @@
   ],
   "0c9b12d5c2ee1281c255d01f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -707,7 +789,7 @@
   ],
   "1036c6cf7cdcf8316b17e5fe": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -783,7 +865,7 @@
   ],
   "10d2a3286c06dfafaf858b53": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -815,6 +897,51 @@
         "summary": "华懋科技:华懋科技关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603306",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "10da47d5af278c99a8964d40": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "7e8624832e024d985d740699",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 3 个机构席位、卖方 1 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "拓维信息",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 598680596.04,
+          "buy_seats": 3.0,
+          "net_buy_cny": 159180261.94,
+          "period_kind": "day",
+          "reason": "日涨幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 439500334.1,
+          "sell_seats": 1.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,002261.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:002261:2026-12-02:日涨幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 1.59 亿元。买入 5.99 亿元，卖出 4.40 亿元。上榜日涨跌 +10.00%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
+        "ticker": "002261",
+        "value_usd": 159180261.94
       },
       "supersedes": 0
     }
@@ -853,6 +980,50 @@
         "summary": "华远控股:华远控股简式权益变动报告书(北京市华远集团有限公司)",
         "ticker": "600743",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1266fe524b647f3db916138e": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "fd72e02068e741e0b85703db",
+      "signal": {
+        "action_label": "机构席位净卖出",
+        "actor": "买方 0 个机构席位、卖方 3 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "多氟多",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "buy_amt_cny": 82753590.49,
+          "buy_seats": 0.0,
+          "net_buy_cny": -154719819.31,
+          "period_kind": "day",
+          "reason": "日涨幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 237473409.8,
+          "sell_seats": 3.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-03,002407.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb:002407:2026-12-03:日涨幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净卖出 1.55 亿元。买入 8,275 万元，卖出 2.37 亿元。上榜日涨跌 +10.01%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
+        "ticker": "002407",
+        "value_usd": 154719819.31
       },
       "supersedes": 0
     }
@@ -979,7 +1150,7 @@
   ],
   "13154dd2f63631821c6d6ab7": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -1093,7 +1264,7 @@
   ],
   "160685f9caec75e38144664c": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -1251,7 +1422,7 @@
   ],
   "187abcbd3af2eb40ecc46899": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -1289,7 +1460,7 @@
   ],
   "19160da8523c0cdf26479c4f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -1410,7 +1581,7 @@
   ],
   "199e669e0448a4914efb30b1": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -1600,7 +1771,7 @@
   ],
   "1c7a519d03f19b39dba332cd": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -1638,7 +1809,7 @@
   ],
   "1cc89d8722a866232cb1c6c5": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -1676,7 +1847,7 @@
   ],
   "1cca610caf519d01b9d03cee": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -1707,6 +1878,44 @@
         "source_label": "上市公司公告",
         "summary": "九号公司:九号有限公司关于以集中竞价交易方式回购公司股份比例达到存托凭证总数1%暨回购进展公告",
         "ticker": "689009",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1cdef4d99cc0f4fee278ca0b": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "703eba22335419b772de40ed",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 19:43:08 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612031832348146.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832348146",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "002146",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1746,6 +1955,91 @@
         "summary": "中炬高新:中炬高新关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "600872",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1d851e97095caee45e1bdaef": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4c36316ef4e6714a20d2905c",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "川恒股份",
+        "actor_tier": "cn_notice",
+        "company": "川恒股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:46:09 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002895/AN202612031832346649.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346649",
+        "source_label": "上市公司公告",
+        "summary": "川恒股份:简式权益变动报告书(什邡恒曜昌)",
+        "ticker": "002895",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1da113943a4ade54fbd3a0fb": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "41fa5274fc71d187267f92ad",
+      "signal": {
+        "action_label": "大宗交易【偏多接盘】",
+        "actor": "买方：机构专用 ／ 卖方：中国银河证券股份有限公司北京安贞门证券营业部",
+        "actor_tier": "cn_block_inst_buy",
+        "company": "香农芯创",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "amount_cny": 52212700.0,
+          "block_tag": "偏多接盘",
+          "buyer": "机构专用",
+          "buyer_is_institution": true,
+          "close_price": 97.96,
+          "deal_price": 97.96,
+          "one_liner": "机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
+          "premium_pct": 0.0,
+          "seller": "中国银河证券股份有限公司北京安贞门证券营业部",
+          "seller_is_institution": false
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/dzjy/detail/300475.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_BLOCK",
+        "source_id": "block:300475:2026-12-03:6",
+        "source_label": "大宗交易",
+        "summary": "成交金额 5,221 万元，成交价 ¥97.96，折溢价 +0.00%。解读：机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
+        "ticker": "300475",
+        "value_usd": 52212700.0
       },
       "supersedes": 0
     }
@@ -1872,7 +2166,7 @@
   ],
   "2002ba459cef05633353f8ec": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -2150,6 +2444,44 @@
       "supersedes": 0
     }
   ],
+  "26abe239d5f50f4bbdea4762": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6e03f0cb9a40b0bce3daa679",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "能科科技",
+        "actor_tier": "cn_notice",
+        "company": "能科科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:32:47 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603859/AN202612031832344063.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832344063",
+        "source_label": "上市公司公告",
+        "summary": "能科科技:关于以集中竞价交易方式回购公司股份方案的公告",
+        "ticker": "603859",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "279c8d2e488e84804fa460b7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -2190,7 +2522,7 @@
   ],
   "28479c728a6fe6bbf7d719de": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -2304,7 +2636,7 @@
   ],
   "294675d981b1811d432fec15": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -2374,6 +2706,50 @@
         "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
         "ticker": "000826",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "29be056a0e85193bb13bc2f1": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3e5a4b41e999bdb8d9135e11",
+      "signal": {
+        "action_label": "机构席位净卖出",
+        "actor": "买方 4 个机构席位、卖方 5 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "凡拓数创",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 198168616.9,
+          "buy_seats": 4.0,
+          "net_buy_cny": -260316213.04,
+          "period_kind": "day",
+          "reason": "日换手率达到30%的前5只证券",
+          "sell_amt_cny": 458484829.94,
+          "sell_seats": 5.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,301313.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb:301313:2026-12-02:日换手率达到30%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净卖出 2.60 亿元。买入 1.98 亿元，卖出 4.58 亿元。上榜日涨跌 +7.76%。上榜原因：日换手率达到30%的前5只证券。",
+        "ticker": "301313",
+        "value_usd": 260316213.04
       },
       "supersedes": 0
     }
@@ -2462,7 +2838,7 @@
   ],
   "2b43e8e9968e3052dcc65970": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:7ba8b5505209e767bc89ff60",
       "fast_at": "2026-12-03T08:20:32+00:00",
@@ -2539,7 +2915,7 @@
   ],
   "2dc4a63f7f52d7943ebf9c0d": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -2618,7 +2994,7 @@
   ],
   "2ff4c016c5c0dfde5c526d77": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -2656,7 +3032,7 @@
   ],
   "30100ad233e2259624eec531": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -2963,7 +3339,7 @@
   ],
   "3404906c82b45e0aaa5c03d7": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3083,7 +3459,7 @@
   ],
   "364415046ddafcf2bb7f0aeb": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3235,7 +3611,7 @@
   ],
   "3bdd3e410dd5abe7ebd70a80": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3311,7 +3687,7 @@
   ],
   "3c62bc9e5361a8e08b5903d0": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -3393,7 +3769,7 @@
   ],
   "3dd74708d83acbdb086cefdb": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3472,7 +3848,7 @@
   ],
   "3fd58797f221ef412a44513d": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -3624,7 +4000,7 @@
   ],
   "421b06e02b59f95a692cece1": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -3736,6 +4112,44 @@
       "supersedes": 0
     }
   ],
+  "432e2a0029a88408235b230d": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e5e4a01f3f2c94e1458d33e3",
+      "signal": {
+        "action_label": "风险公告（立案告知书）",
+        "actor": "*ST瑞茂",
+        "actor_tier": "cn_notice",
+        "company": "*ST瑞茂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-29 15:30:39 北京时间",
+        "filing_date": "2026-11-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600180/AN202611291832155099.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611291832155099",
+        "source_label": "上市公司公告",
+        "summary": "*ST瑞茂:关于收到中国证券监督管理委员会立案告知书的公告",
+        "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "44be2ce147070ef2d8ba581b": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -3814,7 +4228,7 @@
   ],
   "44e3fda93ad0843076ab6923": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3852,7 +4266,7 @@
   ],
   "4608320f56c0ddb90f613c00": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -3890,7 +4304,7 @@
   ],
   "477dffe3909d280e61d53841": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:90cfda3a9ccf3de83623dc95",
       "fast_at": "2026-12-02T08:31:03+00:00",
@@ -3968,9 +4382,47 @@
       "supersedes": 0
     }
   ],
+  "4abf9bdb78e83b68f4519e0f": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "7ff2ac116a00aa0ec394da0c",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "高测股份",
+        "actor_tier": "cn_notice",
+        "company": "高测股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-03 17:04:13 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688556/AN202612031832342993.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832342993",
+        "source_label": "上市公司公告",
+        "summary": "高测股份:关于以集中竞价交易方式回购公司股份比例达到总股本1%暨回购进展公告",
+        "ticker": "688556",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4adea5bfafb98ee7e8a220a8": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4008,7 +4460,7 @@
   ],
   "4ae1af40ff59ead1646ef4db": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -4160,7 +4612,7 @@
   ],
   "4beae18801fcb81cdf44fe25": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4319,7 +4771,7 @@
   ],
   "4c41ad1276aec61bbc029ea6": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4395,7 +4847,7 @@
   ],
   "4d4c93c3cc4cd81f38ebdec4": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -4433,7 +4885,7 @@
   ],
   "4da59ec5fa123d154f63e60f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4588,7 +5040,7 @@
   ],
   "4fc813f4f4d4b02ff018af90": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -4703,9 +5155,53 @@
       "supersedes": 0
     }
   ],
+  "51ecd68f86a17fe84c5732e3": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "41907cdfbaefb36c7f2fc0b1",
+      "signal": {
+        "action_label": "机构席位净卖出",
+        "actor": "买方 2 个机构席位、卖方 4 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "兴森科技",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 276248755.84,
+          "buy_seats": 2.0,
+          "net_buy_cny": -87475645.61,
+          "period_kind": "day",
+          "reason": "日涨幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 363724401.45,
+          "sell_seats": 4.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,002436.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb:002436:2026-12-02:日涨幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净卖出 8,748 万元。买入 2.76 亿元，卖出 3.64 亿元。上榜日涨跌 +9.99%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
+        "ticker": "002436",
+        "value_usd": 87475645.61
+      },
+      "supersedes": 0
+    }
+  ],
   "52bad73e0d22de48a02d8347": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4743,7 +5239,7 @@
   ],
   "5322a3369c8c056fbf477213": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4819,7 +5315,7 @@
   ],
   "5353230a48b6f57ee6bea324": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4895,7 +5391,7 @@
   ],
   "54d47f6e3f76c347ae11fae4": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -4971,7 +5467,7 @@
   ],
   "563b6ce03a3aee6f0b2df9c5": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -5002,6 +5498,44 @@
         "source_label": "上市公司公告",
         "summary": "星球石墨:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "688633",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "567db838516f4b1764db57fc": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2201f2e14e5f6d4bcd316ee4",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "正川股份",
+        "actor_tier": "cn_notice",
+        "company": "正川股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:51:43 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603976/AN202612031832344910.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832344910",
+        "source_label": "上市公司公告",
+        "summary": "正川股份:关于以集中竞价交易方式回购股份的预案",
+        "ticker": "603976",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5085,7 +5619,7 @@
   ],
   "588d9c40cc4212a3eabae11a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -5123,7 +5657,7 @@
   ],
   "59c8d464b6ebf5de45e04b0e": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:00657375f144af0e1cdbe8b4",
       "fast_at": "2026-12-03T08:20:38+00:00",
@@ -5162,7 +5696,7 @@
   ],
   "5c166d8c93bd9aa310ae8ec9": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -5236,9 +5770,54 @@
       "supersedes": 0
     }
   ],
+  "5ea03b3d209e04b555bbd5db": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "a705d947a73f2c2771d8f3c7",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 2 个机构席位、卖方 0 个机构席位",
+        "actor_tier": "cn_lhb_period",
+        "company": "国盾量子",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "buy_amt_cny": 162205923.11,
+          "buy_seats": 2.0,
+          "net_buy_cny": 162205923.11,
+          "period_kind": "multi_day",
+          "reason": "有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券",
+          "sell_amt_cny": 0.0,
+          "sell_seats": 0.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-03,688027.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:688027:2026-12-03:有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 1.62 亿元。买入 1.62 亿元，卖出 0 元。上榜日涨跌 +20.00%。上榜原因：有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券。",
+        "ticker": "688027",
+        "value_usd": 162205923.11
+      },
+      "supersedes": 0
+    }
+  ],
   "5ed1cb64822bf527662b6595": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -5276,7 +5855,7 @@
   ],
   "5f98aa48f8c65c9422b37ffa": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:815e0f1c881f2403b59b1f93",
       "fast_at": "2026-12-03T08:20:52+00:00",
@@ -5315,7 +5894,7 @@
   ],
   "60e041caae54f745f63a529e": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -5353,7 +5932,7 @@
   ],
   "61202c75f8c9201acd7c9ddb": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -5429,7 +6008,7 @@
   ],
   "6276d59ae21bf9a10304eec5": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:22b0945550e205ace779e9ab",
       "fast_at": "2026-12-02T08:30:49+00:00",
@@ -5468,7 +6047,7 @@
   ],
   "62f17a22706b96f13148aff4": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -5634,7 +6213,7 @@
   ],
   "654e892842e168822cf0b2b0": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:23127aefc34b081c0251726e",
       "fast_at": "2026-12-02T08:30:43+00:00",
@@ -5673,7 +6252,7 @@
   ],
   "65ae0f57a6430513218c9b63": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -5866,7 +6445,7 @@
   ],
   "6a043342c68d78895b4258e7": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -5936,6 +6515,51 @@
         "summary": "龙迅股份:龙迅股份关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688486",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6a45204b913819f4e2defe49": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "a3906aabbf052b666130a472",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 3 个机构席位、卖方 2 个机构席位",
+        "actor_tier": "cn_lhb_period",
+        "company": "启明星辰",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "buy_amt_cny": 322933778.29,
+          "buy_seats": 3.0,
+          "net_buy_cny": 192445029.04,
+          "period_kind": "multi_day",
+          "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+          "sell_amt_cny": 130488749.25,
+          "sell_seats": 2.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-03,002439.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:002439:2026-12-03:连续三个交易日内，涨幅偏离值累计达到20%的证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 1.92 亿元。买入 3.23 亿元，卖出 1.30 亿元。上榜日涨跌 +6.46%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
+        "ticker": "002439",
+        "value_usd": 192445029.04
       },
       "supersedes": 0
     }
@@ -6092,6 +6716,44 @@
       "supersedes": 0
     }
   ],
+  "6b2dd703e5f6b87a89280bd4": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "42aa8b3c7a57d34654991d17",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "南网储能",
+        "actor_tier": "cn_notice",
+        "company": "南网储能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:28:53 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600995/AN202612031832343940.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832343940",
+        "source_label": "上市公司公告",
+        "summary": "南网储能:南方电网储能股份有限公司关于以集中竞价交易方式回购股份的预案",
+        "ticker": "600995",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6b9339b34ceb3b45ac05a18f": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -6132,7 +6794,7 @@
   ],
   "6bdf5dadca1220d27c197139": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:5c34e6fe412323e6d612e930",
       "fast_at": "2026-12-02T08:30:55+00:00",
@@ -6285,7 +6947,7 @@
   ],
   "6eb0ec8ef96e8add43556eea": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -6399,7 +7061,7 @@
   ],
   "705b4004426fece606c73a91": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -6437,7 +7099,7 @@
   ],
   "71e64855a546cd3a22b81c2d": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -6475,7 +7137,7 @@
   ],
   "71eb6f5722b3b1b5601f9036": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -6513,7 +7175,7 @@
   ],
   "7205eaa6f68cd9793f23aaf9": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -6544,6 +7206,89 @@
         "source_label": "上市公司公告",
         "summary": "杰克科技:关于回购注销部分限制性股票及注销回购股份暨通知债权人的公告",
         "ticker": "603337",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7341ddbda41f01e33e29dc6f": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "104319165a0bd341a2bba839",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 3 个机构席位、卖方 1 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "光洋股份",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "buy_amt_cny": 157174024.0,
+          "buy_seats": 3.0,
+          "net_buy_cny": 80055145.0,
+          "period_kind": "day",
+          "reason": "日跌幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 77118879.0,
+          "sell_seats": 1.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-03,002708.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:002708:2026-12-03:日跌幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 8,006 万元。买入 1.57 亿元，卖出 7,712 万元。上榜日涨跌 -9.99%。上榜原因：日跌幅偏离值达到7%的前5只证券。",
+        "ticker": "002708",
+        "value_usd": 80055145.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "73bbb30c710978d71b1391a6": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6e66930f8d65377780172c98",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "卓越新能",
+        "actor_tier": "cn_notice",
+        "company": "卓越新能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:00:07 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688196/AN202612031832342672.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832342672",
+        "source_label": "上市公司公告",
+        "summary": "卓越新能:卓越新能关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688196",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -6636,7 +7381,7 @@
   ],
   "7897e132947ab9ee4a4fba42": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -6674,7 +7419,7 @@
   ],
   "79665b417e67642918304b73": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -6788,7 +7533,7 @@
   ],
   "7ccb7141bcdb20efc69f1bfe": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:2f95cd1232719b89e47c7bd8",
       "fast_at": "2026-12-03T08:20:36+00:00",
@@ -6872,9 +7617,47 @@
       "supersedes": 0
     }
   ],
+  "7d5d4faf0c222d841cf3a0c8": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e8378923d6f96820422d14ff",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋转债",
+        "actor_tier": "cn_notice",
+        "company": "镇洋转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-29 15:30:39 北京时间",
+        "filing_date": "2026-11-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/113681/AN202611291832155102.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611291832155102",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
+        "ticker": "113681",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7d61adef3cc54d259e8b1887": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -6950,7 +7733,7 @@
   ],
   "7eb47309f02652ffa5721c36": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:e8bedacc58baa31e63bd36a9",
       "fast_at": "2026-12-03T08:20:40+00:00",
@@ -6989,7 +7772,7 @@
   ],
   "81d35dc21c64591d0c03e5a9": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -7027,7 +7810,7 @@
   ],
   "82d921210b09ca04f8cae5bf": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -7065,7 +7848,7 @@
   ],
   "8315ff2039994fe56ebd6cf3": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -7313,7 +8096,7 @@
   ],
   "87337fda4830c220c346d0cd": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -7351,7 +8134,7 @@
   ],
   "878b6cc3ed9ecdb0bc9dbce2": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -7389,7 +8172,7 @@
   ],
   "87cde065ab41eaea2e9d7171": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -7655,7 +8438,7 @@
   ],
   "8ccefd9791045ec01a7b469d": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:676116f5724d93a5c6d87578",
       "fast_at": "2026-12-03T08:51:01+00:00",
@@ -7960,7 +8743,7 @@
   ],
   "90446e918851c5583760d4a8": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -7996,9 +8779,47 @@
       "supersedes": 0
     }
   ],
+  "906d254031e3a04c1e650977": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "fb6dfdae49cf189080b9eaf2",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "*ST国中",
+        "actor_tier": "cn_notice",
+        "company": "*ST国中",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-03 18:49:47 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600187/AN202612031832346744.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346744",
+        "source_label": "上市公司公告",
+        "summary": "*ST国中:关于以集中竞价交易方式回购股份的进展公告",
+        "ticker": "600187",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "90d6e9dd8f74408eb71533fd": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8074,7 +8895,7 @@
   ],
   "9236cb7e78d7d2f7541de78f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8191,7 +9012,7 @@
   ],
   "9304fa4dbe44f420d70d85d8": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -8267,7 +9088,7 @@
   ],
   "94b5c7973fa55d9467e1a87c": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -8457,7 +9278,7 @@
   ],
   "987d63da945371e26c36cf98": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -8495,7 +9316,7 @@
   ],
   "9903ae82416c0cc59ffd8cec": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -8533,7 +9354,7 @@
   ],
   "9967fd323218ac02bc108929": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8571,7 +9392,7 @@
   ],
   "9a770b6e532586325dc46890": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8607,9 +9428,47 @@
       "supersedes": 0
     }
   ],
+  "9b6c2b7efc09cbf0111ea981": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "8bc4f5b4f6cd1ef4fc4dd2a9",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:30:09 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612031832346236.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346236",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9bb09c68f7d3e11d3de01de2": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8773,7 +9632,7 @@
   ],
   "a0b270f6ff56cc7c036cd12e": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8811,7 +9670,7 @@
   ],
   "a0c6f072a37c15fc6fe66a87": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -8925,7 +9784,7 @@
   ],
   "a14c55666716c437f015e529": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -9113,6 +9972,44 @@
       "supersedes": 0
     }
   ],
+  "a76f594aeb403d6f498d2377": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ad85a01e57ed009de9c5d56d",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "广州发展",
+        "actor_tier": "cn_notice",
+        "company": "广州发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:44:58 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600098/AN202612031832344577.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832344577",
+        "source_label": "上市公司公告",
+        "summary": "广州发展:广州发展集团股份有限公司关于全资子公司签订日常经营重大合同的公告",
+        "ticker": "600098",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a83b752e93d653a71b31ff66": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -9198,7 +10095,7 @@
   ],
   "a85d8e4db35fefa7247c963e": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -9236,7 +10133,7 @@
   ],
   "a916de49d8e9728bc763feb9": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -9305,6 +10202,44 @@
         "source_label": "上市公司公告",
         "summary": "晨光股份:上海晨光文具股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603899",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "abd0e7fa2a383e25de9d1a16": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "40ba249d3896ae53b84f9a7c",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "科捷智能",
+        "actor_tier": "cn_notice",
+        "company": "科捷智能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:31:38 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688455/AN202612031832344034.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832344034",
+        "source_label": "上市公司公告",
+        "summary": "科捷智能:关于自愿披露项目中标的公告",
+        "ticker": "688455",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -9462,6 +10397,51 @@
       "supersedes": 0
     }
   ],
+  "afd32e1772fbf3c78abb365c": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "5528e04a1216b0ea467f189f",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 4 个机构席位、卖方 3 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "果麦文化",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-03",
+        "evidence": {
+          "buy_amt_cny": 160886970.54,
+          "buy_seats": 4.0,
+          "net_buy_cny": 95122821.73,
+          "period_kind": "day",
+          "reason": "日换手率达到30%的前5只证券",
+          "sell_amt_cny": 65764148.81,
+          "sell_seats": 3.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-03,301052.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:301052:2026-12-03:日换手率达到30%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 9,512 万元。买入 1.61 亿元，卖出 6,576 万元。上榜日涨跌 -9.12%。上榜原因：日换手率达到30%的前5只证券。",
+        "ticker": "301052",
+        "value_usd": 95122821.73
+      },
+      "supersedes": 0
+    }
+  ],
   "b0969fd2aada2cc8c1203142": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -9541,6 +10521,44 @@
       "supersedes": 0
     }
   ],
+  "b1691e739e67344bbe458038": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a4db7cb4914fbb603a00da95",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "ST嘉澳",
+        "actor_tier": "cn_notice",
+        "company": "ST嘉澳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:03:25 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603822/AN202612031832342968.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832342968",
+        "source_label": "上市公司公告",
+        "summary": "ST嘉澳:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "603822",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b2f7531856e1e9e488b6ce34": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -9584,7 +10602,7 @@
   ],
   "b405dedeba551b7d7fd00cf7": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -9698,7 +10716,7 @@
   ],
   "b4fc453b6bfea9723f676a82": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -9734,9 +10752,47 @@
       "supersedes": 0
     }
   ],
+  "b5ac1909ddb47707b299d431": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9a9b2e08adbc50c220937450",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "京源环保",
+        "actor_tier": "cn_notice",
+        "company": "京源环保",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:58:49 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688096/AN202612031832346956.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346956",
+        "source_label": "上市公司公告",
+        "summary": "京源环保:关于签订日常经营重大合同的公告",
+        "ticker": "688096",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b62b508b71297c2309672322": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:a42d069be256fbb873fe064a",
       "fast_at": "2026-12-02T08:30:59+00:00",
@@ -9813,7 +10869,7 @@
   ],
   "b65918269181c3e5b9e05d01": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -9889,7 +10945,7 @@
   ],
   "b6e12916df3439df55e365ae": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -9927,7 +10983,7 @@
   ],
   "b813bb81d8a238d0e5f1283a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -9965,7 +11021,7 @@
   ],
   "b85747ff825adb9c79788dc6": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -10034,6 +11090,44 @@
         "source_label": "上市公司公告",
         "summary": "龙旗科技:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "603341",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b9982f65b5b4ed0d16b161b2": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b9b9f703ca704090742f347d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-29 15:30:39 北京时间",
+        "filing_date": "2026-11-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202611291832155102.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611291832155102",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
+        "ticker": "603213",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -10200,7 +11294,7 @@
   ],
   "bbd7e06821e89c93e5271a8f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -10396,7 +11490,7 @@
   ],
   "bd2b2a9748c0b954441be73f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -10472,6 +11566,44 @@
         "summary": "机构席位净卖出 1.34 亿元。买入 0 元，卖出 1.34 亿元。上榜日涨跌 +10.01%。上榜原因：非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券。",
         "ticker": "603306",
         "value_usd": 133547665.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c3651e7e9b8fcf9340d45143": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cdcda3c480c9415e67764f60",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "翱捷科技",
+        "actor_tier": "cn_notice",
+        "company": "翱捷科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:25:09 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688220/AN202612031832346148.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346148",
+        "source_label": "上市公司公告",
+        "summary": "翱捷科技:关于以集中竞价交易方式回购公司股份方案的公告",
+        "ticker": "688220",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -10554,7 +11686,7 @@
   ],
   "c741556dd398e1736f3aef7f": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -10713,7 +11845,7 @@
   ],
   "cb60610c25debe939c9df51a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -10789,7 +11921,7 @@
   ],
   "cbb409d76741f7c57813cd06": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -10827,7 +11959,7 @@
   ],
   "cbe19a9cac54aec7216b8ee1": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -10977,6 +12109,51 @@
       "supersedes": 0
     }
   ],
+  "cedd5c789244e543b6de3ebd": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "039e50395f249eedff9c1dac",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 2 个机构席位、卖方 4 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "华工科技",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 401260973.67,
+          "buy_seats": 2.0,
+          "net_buy_cny": 180553897.98,
+          "period_kind": "day",
+          "reason": "日涨幅偏离值达到7%的前5只证券",
+          "sell_amt_cny": 220707075.69,
+          "sell_seats": 4.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,000988.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:000988:2026-12-02:日涨幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 1.81 亿元。买入 4.01 亿元，卖出 2.21 亿元。上榜日涨跌 +10.00%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
+        "ticker": "000988",
+        "value_usd": 180553897.98
+      },
+      "supersedes": 0
+    }
+  ],
   "d0641a44d0fa71f3302259d1": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -11093,7 +12270,7 @@
   ],
   "d1b368e2e1dd591498f01ad4": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -11169,7 +12346,7 @@
   ],
   "d22705ab022a3d606c3d86e5": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -11207,7 +12384,7 @@
   ],
   "d22fb137138c4bc65806d5d6": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:ddbe04393db770509e356b65",
       "fast_at": "2026-12-03T08:51:06+00:00",
@@ -11277,6 +12454,44 @@
         "source_label": "上市公司公告",
         "summary": "沪光股份:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "605333",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d25c81fec6297a6709067a93": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "343d6065b5ad395b5dc23539",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "ST兴化",
+        "actor_tier": "cn_notice",
+        "company": "ST兴化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-03 17:11:05 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002109/AN202612031832343229.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832343229",
+        "source_label": "上市公司公告",
+        "summary": "ST兴化:关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告",
+        "ticker": "002109",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11358,6 +12573,44 @@
       "supersedes": 0
     }
   ],
+  "d48e5826cf1eba5b2f32e1bc": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0e8343a59768075249299364",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "川恒股份",
+        "actor_tier": "cn_notice",
+        "company": "川恒股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:46:09 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002895/AN202612031832346652.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346652",
+        "source_label": "上市公司公告",
+        "summary": "川恒股份:简式权益变动报告书(川恒集团)",
+        "ticker": "002895",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d56e04aa3473f823fe553421": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -11398,7 +12651,7 @@
   ],
   "d57d77d71368afe5ebd7cbaf": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:50:58+00:00",
@@ -11632,7 +12885,7 @@
   ],
   "dc1e25631f32170ba4b5ee55": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -11670,7 +12923,7 @@
   ],
   "dc3e3052c046910a43329ea2": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -11708,7 +12961,7 @@
   ],
   "dcd377e7b8f0a4b7d286253a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -11898,7 +13151,7 @@
   ],
   "df708b484c58e5689f239592": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -11936,7 +13189,7 @@
   ],
   "e083f4ae85d5f776dc4d2b90": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12012,7 +13265,7 @@
   ],
   "e1c5a7740c53eff4acfaad11": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12091,7 +13344,7 @@
   ],
   "e263a52505246a4e92e6ec0a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:50ad66a7baa6a1057596efe5",
       "fast_at": "2026-12-02T08:30:39+00:00",
@@ -12206,7 +13459,7 @@
   ],
   "e521d3b88046c998a0212d01": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12237,6 +13490,44 @@
         "source_label": "上市公司公告",
         "summary": "世华科技:关于2026年度以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688093",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e5e0f4effe8e6d67c8c4a353": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "39dbf015ffc8fe6e7f03f1b1",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST东珠",
+        "actor_tier": "cn_notice",
+        "company": "*ST东珠",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 16:54:36 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603359/AN202612031832342506.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832342506",
+        "source_label": "上市公司公告",
+        "summary": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第五次风险提示公告",
+        "ticker": "603359",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -12276,6 +13567,50 @@
         "summary": "博隆技术:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603325",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e73892dbb008d6ec55481ce6": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "356190f3fd7080862594205a",
+      "signal": {
+        "action_label": "机构席位净卖出",
+        "actor": "买方 1 个机构席位、卖方 2 个机构席位",
+        "actor_tier": "cn_lhb_day",
+        "company": "燧原科技",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 45989525.24,
+          "buy_seats": 1.0,
+          "net_buy_cny": -105899577.31,
+          "period_kind": "day",
+          "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+          "sell_amt_cny": 151889102.55,
+          "sell_seats": 2.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,688801.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb:688801:2026-12-02:有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净卖出 1.06 亿元。买入 4,599 万元，卖出 1.52 亿元。上榜日涨跌 +20.00%。上榜原因：有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券。",
+        "ticker": "688801",
+        "value_usd": 105899577.31
       },
       "supersedes": 0
     }
@@ -12409,7 +13744,7 @@
   ],
   "ea55d45c884064e6d8600faf": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12538,7 +13873,7 @@
   ],
   "ebae5690049b358c6717ffcd": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -12576,7 +13911,7 @@
   ],
   "ec981d8d9682d5ef0bb07c17": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -12728,7 +14063,7 @@
   ],
   "edd9acb7438aa5f8aeee8b34": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "cn:intraday:94e80d426a82d789e3938510",
       "fast_at": "2026-12-03T08:20:48+00:00",
@@ -12765,9 +14100,54 @@
       "supersedes": 0
     }
   ],
+  "ee9e4e02457e8f454dbff8ea": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "585578d85c7c0ac66e0ce586",
+      "signal": {
+        "action_label": "机构席位净买入",
+        "actor": "买方 3 个机构席位、卖方 3 个机构席位",
+        "actor_tier": "cn_lhb_period",
+        "company": "深圳华强",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-02",
+        "evidence": {
+          "buy_amt_cny": 358790930.19,
+          "buy_seats": 3.0,
+          "net_buy_cny": 115490878.5,
+          "period_kind": "multi_day",
+          "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+          "sell_amt_cny": 243300051.69,
+          "sell_seats": 3.0
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 94,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-02,000062.html",
+        "signal_type": "CONSENSUS",
+        "source": "CN_LHB",
+        "source_id": "lhb:000062:2026-12-02:连续三个交易日内，涨幅偏离值累计达到20%的证券",
+        "source_label": "龙虎榜",
+        "summary": "机构席位净买入 1.15 亿元。买入 3.59 亿元，卖出 2.43 亿元。上榜日涨跌 +10.02%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
+        "ticker": "000062",
+        "value_usd": 115490878.5
+      },
+      "supersedes": 0
+    }
+  ],
   "ef5a353f4365db6877ddbea6": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12803,9 +14183,47 @@
       "supersedes": 0
     }
   ],
+  "ef5ab5e55ded9713d83f7fb2": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2ce536f92b533c978fd3f78c",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "摩尔线程",
+        "actor_tier": "cn_notice",
+        "company": "摩尔线程",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-29 15:30:39 北京时间",
+        "filing_date": "2026-11-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688795/AN202611291832155088.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611291832155088",
+        "source_label": "上市公司公告",
+        "summary": "摩尔线程:摩尔线程关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "688795",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "efe3e1b3c2438f87cb90541c": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -12843,7 +14261,7 @@
   ],
   "f0131b56b36a17afae9b4b13": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "",
       "first_seen": "2026-12-02T08:30:27+00:00",
@@ -12957,7 +14375,7 @@
   ],
   "f32e9ed5d087628f0dc52087": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -12995,7 +14413,7 @@
   ],
   "f37da32f1755b161f93e656a": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-02",
       "fast": "cn:intraday:8c7b184b8dad6fd18be2531c",
       "fast_at": "2026-12-02T08:31:01+00:00",
@@ -13072,7 +14490,7 @@
   ],
   "f4618e2134fb1f035b4a3cdf": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -13265,7 +14683,7 @@
   ],
   "fbb3699817f23ad1ce3f876b": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
@@ -13296,6 +14714,44 @@
         "source_label": "上市公司公告",
         "summary": "昂瑞微:北京昂瑞微电子技术股份有限公司关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "688790",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fc546ad7d74b9b61968373eb": [
+    {
+      "daily": "cn:daily:2026-12-03",
+      "day": "2026-12-03",
+      "fast": "",
+      "first_seen": "2026-12-03T11:55:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "aa9d787be9624767e1b5fad8",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "汇通控股",
+        "actor_tier": "cn_notice",
+        "company": "汇通控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 17:54:02 北京时间",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603409/AN202612031832344981.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832344981",
+        "source_label": "上市公司公告",
+        "summary": "汇通控股:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "603409",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13382,7 +14838,7 @@
   ],
   "fd3d651bd2fddcfac1545969": [
     {
-      "daily": "",
+      "daily": "cn:daily:2026-12-03",
       "day": "2026-12-03",
       "fast": "",
       "first_seen": "2026-12-03T08:20:29+00:00",
