@@ -133,10 +133,41 @@ class SaasDispatcherAndRunnerTests(unittest.TestCase):
             act, _ = should_fallback_takeover(store, "us", "daily", "us:daily:2026-12-02", now=t0)
             self.assertEqual(act, "skip")
 
-            # Primary intraday stale > 45m -> alert_only
-            store.record_heartbeat("primary", "cn", "cn:intraday:2026-12-02", "ok", now=t0 - timedelta(minutes=60))
-            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=45, now=t0)
+            # Primary intraday stale > 45m during active CN trading session -> alert_only
+            t_cn_open = datetime(2026, 12, 2, 2, 30, tzinfo=timezone.utc)  # 10:30 CST
+            store.record_heartbeat("primary", "cn", "cn:intraday:2026-12-02", "ok", now=t_cn_open - timedelta(minutes=60))
+            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=45, now=t_cn_open)
             self.assertEqual(act, "alert_only")
+
+            # Outside trading hours (lunch break / evening / US post-close) -> skip without false ops alert
+            t_cn_closed = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)  # 18:00 CST
+            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=15, now=t_cn_closed)
+            self.assertEqual(act, "skip")
+            t_cn_lunch = datetime(2026, 12, 2, 4, 0, tzinfo=timezone.utc)  # 12:00 CST
+            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=15, now=t_cn_lunch)
+            self.assertEqual(act, "skip")
+            # Opening-bell grace (< stale_minutes since 09:30 open) -> skip
+            t_cn_opening = datetime(2026, 12, 2, 1, 35, tzinfo=timezone.utc)  # 09:35 CST
+            act, _ = should_fallback_takeover(store, "cn", "intraday", "cn:intraday:2026-12-02", stale_minutes=15, now=t_cn_opening)
+            self.assertEqual(act, "skip")
+
+            # US active session stale -> alert_only; US post-close (08:00 CST) -> skip
+            t_us_open = datetime(2026, 12, 2, 15, 30, tzinfo=timezone.utc)  # 10:30 EST
+            store.record_heartbeat("primary", "us", "us:intraday:2026-12-02", "ok", now=t_us_open - timedelta(minutes=60))
+            act, _ = should_fallback_takeover(store, "us", "intraday", "us:intraday:2026-12-02", stale_minutes=15, now=t_us_open)
+            self.assertEqual(act, "alert_only")
+            t_us_closed = datetime(2026, 12, 2, 0, 0, tzinfo=timezone.utc)  # 08:00 CST (19:00 EST)
+            act, _ = should_fallback_takeover(store, "us", "intraday", "us:intraday:2026-12-02", stale_minutes=15, now=t_us_closed)
+            self.assertEqual(act, "skip")
+
+            # Policy active window (12:00 CST) stale -> alert_only; evening (19:00 CST) -> skip
+            t_pol_open = datetime(2026, 12, 2, 4, 0, tzinfo=timezone.utc)  # 12:00 CST
+            store.record_heartbeat("primary", "policy", "policy:wire:2026-12-02", "ok", now=t_pol_open - timedelta(minutes=30))
+            act, _ = should_fallback_takeover(store, "policy", "intraday", "policy:wire:2026-12-02", stale_minutes=15, now=t_pol_open)
+            self.assertEqual(act, "alert_only")
+            t_pol_closed = datetime(2026, 12, 2, 11, 0, tzinfo=timezone.utc)  # 19:00 CST
+            act, _ = should_fallback_takeover(store, "policy", "intraday", "policy:wire:2026-12-02", stale_minutes=15, now=t_pol_closed)
+            self.assertEqual(act, "skip")
 
             # Runner skips sending when DCA trigger finds no breached level.
             # 说明：main() 会先 load_local_env() 读 .env，本机配了 Supabase 时会绕过 --db 直连生产库，

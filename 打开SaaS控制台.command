@@ -4,12 +4,12 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$REPO_DIR"
 
-export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/Current/bin:$PATH"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/Current/bin:$PATH"
 
 PYTHON_BIN=""
-for candidate in python3 /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
-  if command -v "$candidate" >/dev/null 2>&1; then
-    PYTHON_BIN="$(command -v "$candidate")"
+for candidate in python3.12 /opt/homebrew/bin/python3 /usr/local/bin/python3 "$HOME/.local/bin/python3.12" "$HOME/.local/bin/python3" python3 /usr/bin/python3; do
+  if resolved="$(command -v "$candidate" 2>/dev/null)" && "$resolved" -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 12) else 1)" >/dev/null 2>&1; then
+    PYTHON_BIN="$resolved"
     break
   fi
 done

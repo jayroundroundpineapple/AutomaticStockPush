@@ -9,6 +9,7 @@ PLIST_LABEL="com.autopush.policy-wire"
 PLIST_PATH="$HOME/Library/LaunchAgents/${PLIST_LABEL}.plist"
 LOG_DIR="$ROOT_DIR/logs"
 PYTHON_BIN="$(command -v python3)"
+INTERVAL="${POLICY_POLL_INTERVAL:-180}"
 
 if [ ! -f "$ROOT_DIR/.env" ]; then
   echo "错误：未找到 $ROOT_DIR/.env，请先将 .env 复制到项目根目录再运行本脚本。" >&2
@@ -42,7 +43,7 @@ cat > "$PLIST_PATH" <<EOF
     <string>primary</string>
     <string>--daemon</string>
     <string>--interval</string>
-    <string>90</string>
+    <string>${INTERVAL}</string>
     <string>--trading-hours-only</string>
   </array>
   <key>RunAtLoad</key>

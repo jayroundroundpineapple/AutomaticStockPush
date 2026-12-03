@@ -26,7 +26,7 @@ from src.notifier import send_webhook  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
 from src.providers.policy_wire import run_policy_cycle  # noqa: E402
-from src.providers.price_anomaly import collect_price_anomaly_signals, market_is_open  # noqa: E402
+from src.providers.price_anomaly import US_EASTERN, collect_price_anomaly_signals, market_is_open  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
@@ -44,6 +44,38 @@ def _load_json(path: Path, default: Any) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return default
+
+
+def _active_intraday_window_start(market: str, ref_now: datetime) -> datetime | None:
+    """Return current session's opening timestamp in UTC if market's daemon is active right now, else None."""
+    mkt = str(market or "").strip().lower()
+    if mkt == "cn":
+        cst = ref_now.astimezone(CST)
+        if cst.weekday() >= 5:
+            return None
+        mins = cst.hour * 60 + cst.minute
+        if 9 * 60 + 30 <= mins <= 11 * 60 + 30:
+            return cst.replace(hour=9, minute=30, second=0, microsecond=0).astimezone(timezone.utc)
+        if 13 * 60 <= mins <= 15 * 60:
+            return cst.replace(hour=13, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+        return None
+    if mkt == "us":
+        et = ref_now.astimezone(US_EASTERN)
+        if et.weekday() >= 5:
+            return None
+        mins = et.hour * 60 + et.minute
+        if 9 * 60 + 30 <= mins <= 16 * 60:
+            return et.replace(hour=9, minute=30, second=0, microsecond=0).astimezone(timezone.utc)
+        return None
+    if mkt == "policy":
+        cst = ref_now.astimezone(CST)
+        if cst.weekday() >= 5:
+            return None
+        mins = cst.hour * 60 + cst.minute
+        if 9 * 60 <= mins <= 15 * 60 + 30:
+            return cst.replace(hour=9, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+        return None
+    return None
 
 
 def should_fallback_takeover(
@@ -73,10 +105,17 @@ def should_fallback_takeover(
     except ValueError:
         return "alert_only", f"主服务器心跳时间异常（{updated_raw}），请检查服务器进程"
 
-    if age > timedelta(minutes=stale_minutes):
-        mins = int(age.total_seconds() // 60)
-        return "alert_only", f"主服务器已连续 {mins} 分钟无心跳（阈值 {stale_minutes} 分钟），请登录检查"
-    return "skip", f"主服务器盘中心跳正常（{int(age.total_seconds() // 60)} 分钟前更新）"
+    if age <= timedelta(minutes=stale_minutes):
+        return "skip", f"主服务器盘中心跳正常（{int(age.total_seconds() // 60)} 分钟前更新）"
+
+    window_start = _active_intraday_window_start(market, ref_now)
+    if window_start is None:
+        return "skip", "当前非交易时段，主节点静默休眠，哨兵跳过不告警"
+    if ref_now - window_start <= timedelta(minutes=stale_minutes):
+        return "skip", f"刚进入交易时段（<{stale_minutes} 分钟），等待主服务器首轮心跳"
+
+    mins = int(age.total_seconds() // 60)
+    return "alert_only", f"主服务器已连续 {mins} 分钟无心跳（阈值 {stale_minutes} 分钟），请登录检查"
 
 
 def _notify_ops(title: str, body: str, dry_run: bool = False) -> bool:
