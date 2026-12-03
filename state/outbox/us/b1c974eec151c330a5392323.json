@@ -56,11 +56,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "df2bf335c7244e69b8dcb9e75e38b7e6",
+          "started_at": "2026-12-03T02:26:14+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n**今日速览**\n- RAKR · 多方同步举牌 · 3 家大股东同步（Kelly M. White(23.50%)，Michael John O'Connor(5.50%)，Ryan D. Moore(29.10%)） · SEC 披露日 2026-12-02｜逐笔买卖时间未知\n- VTVT · 买入 · Baker Bros. Advisors · 买入日 2026-12-01（具体时刻未披露）｜SEC 申报日 2026-12-02｜EDGAR 受理 2026-12-02 17:26:09 EST\n- WKHS · 持股比例上升 · Motive GM Holdings II LLC, MAGNESS GARY D · 权益披露触发日 2026-11-30｜SEC 披露日 2026-12-02｜逐笔买卖时间未知\n\n> 报告生成 2026-12-03 10:25:17 CST\n\n### 我的关注\n- 🟢 **[明日重磅宏观 · 宏观经济日历]** **`MACRO`（美国重磅宏观事件）**\n  - 👤 **主体**：宏观日历雷达\n  - 📅 **时间**：预定日期 2026-12-04\n  - 📦 **变动详情**：**明日重磅宏观**：美国11月非农就业报告 (NFP)（`2026-12-04` 21:30 CST，就业与薪资增速直接影响降息预期）\n\n### 市场重要变化 · 多方披露\n- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`RAKR`（Rainmaker Worldwide Inc.）**\n  - 👤 **主体**：3 家大股东同步（Kelly M. White(23.50%)，Michael John O'Connor(5.50%)，Ryan D. Moore(29.10%)）\n  - 📅 **时间**：SEC 披露日 2026-12-02｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Kelly M. White(23.50%) ； Michael John O'Connor(5.50%) ； Ryan D. Moore(29.10%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1872292/000149315226054964/0001493152-26-054964-index.htm)\n\n### 市场重要变化 · 卖出及风险事项\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-03/daily-b1c974eec151c330a5392323.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股早报｜自选 1 项更新 · 2026-12-03"
     },
     {
