@@ -23,6 +23,12 @@ on:
     # 定投体温计：周一 15:50 起，每 30 分钟重试，共 3 次（跨到 16:50）
     - cron: "50 7 * * 1"
     - cron: "20,50 8 * * 1"
+    # 指数回撤触发提醒：美股收盘后 08:30（周二～周六）+ A 股收盘后 15:35（周二～周五）
+    # 每档含一次 30 分钟后补跑，dispatcher 按"用户当日已投递"去重，所以补跑不会重复弹。
+    - cron: "30 0 * * 2-6"
+    - cron: "0 1 * * 2-6"
+    - cron: "35 7 * * 2-5"
+    - cron: "5 8 * * 2-5"
   workflow_dispatch:
     inputs:
       market:
@@ -86,6 +92,8 @@ jobs:
               MARKET=cn; MODE=weekly;;
             "50 7 * * 1"|"20,50 8 * * 1")
               MARKET=dca; MODE=weekly;;
+            "30 0 * * 2-6"|"0 1 * * 2-6"|"35 7 * * 2-5"|"5 8 * * 2-5")
+              MARKET=dca; MODE=trigger;;
           esac
           echo "EVENT=${{ github.event_name }} SCHEDULE=[$SCHEDULE] -> MARKET=$MARKET MODE=$MODE"
           EXTRA=""

@@ -18,6 +18,7 @@
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS vol_monitor_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS policy_alert_enabled INTEGER NOT NULL DEFAULT 0;\n" +
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_analysis_enabled INTEGER NOT NULL DEFAULT 0;\n" +
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS dca_targets TEXT NOT NULL DEFAULT '';\n" +
     "ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';";
 
   function toast(msg, type = "ok") {
@@ -268,7 +269,7 @@
             ${noteDisplay}
             <div class="mono muted">${esc(u.sub_code)}</div>
           </td>
-          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span>${u.policy_alert_enabled ? ` <span class="badge badge-brand">+政策速报</span>` : ""}${u.us_dca_enabled ? ` <span class="badge badge-ok">+美股回撤</span>` : ""}${u.vol_monitor_enabled ? ` <span class="badge badge-warn">+VIX/VXN</span>` : ""}${u.ai_analysis_enabled ? ` <span class="badge badge-ok">+AI解读</span>` : ""}</td>
+          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span>${u.policy_alert_enabled ? ` <span class="badge badge-brand">+政策速报</span>` : ""}${(u.dca_selected || []).length ? ` <span class="badge badge-ok">+回撤 ${u.dca_selected.length} 项</span>` : ""}${u.vol_monitor_enabled ? ` <span class="badge badge-warn">+VIX/VXN</span>` : ""}${u.ai_analysis_enabled ? ` <span class="badge badge-ok">+AI解读</span>` : ""}</td>
           <td>${statusBadge}</td>
           <td>${chanText}</td>
           <td>${u.watchlist_count ?? 0} 只 / 预警 ${u.urgent_count ?? 0} 只</td>
@@ -324,17 +325,18 @@
     $("drawerChannelTarget").value = "";
 
     const isPro = u.plan === "pro_19_9";
-    $("drawerUsDcaWrap").hidden = !isPro;
     $("drawerUsDcaBasicHint").hidden = isPro;
+    $("drawerVolWrap").hidden = false;
+    $("drawerVolCheck").disabled = !isPro;
     // 9.9 也送 3 只 A 股自选，自选区一律可见，只是额度与市场受限
     $("drawerProWatchlist").hidden = false;
     const usOption = document.querySelector('#drawerStockMarket option[value="us"]');
     if (usOption) usOption.disabled = !u.limits.us_full_access;
     if (!u.limits.us_full_access) $("drawerStockMarket").value = "cn";
     $("drawerPolicyCheck").checked = Boolean(u.policy_alert_enabled);
-    $("drawerUsDcaCheck").checked = Boolean(u.us_dca_enabled);
     $("drawerVolCheck").checked = Boolean(u.vol_monitor_enabled);
     $("drawerAiCheck").checked = Boolean(u.ai_analysis_enabled);
+    renderDcaChecks();
     $("drawerBasicHint").hidden = isPro;
     renderDrawerWatchlists();
 
@@ -347,6 +349,20 @@
           </div>
         `).join("")
       : `<span class="muted">暂无投递记录</span>`;
+  }
+
+  function renderDcaChecks() {
+    const u = state.drawerUser;
+    if (!u) return;
+    const catalog = u.dca_catalog || [];
+    const selected = new Set(u.dca_selected || []);
+    $("drawerDcaSummary").textContent = `已选 ${selected.size}/${catalog.filter((c) => c.allowed).length} 项`;
+    $("drawerDcaChecks").innerHTML = catalog.map((c) => `
+      <label class="${c.allowed ? "" : "is-disabled"}" title="${c.allowed ? "" : "19.9 元专业版专享"}">
+        <input type="checkbox" data-dca-key="${esc(c.key)}" ${selected.has(c.key) ? "checked" : ""} ${c.allowed ? "" : "disabled"}>
+        <span>${esc(c.label)}${c.market === "US" ? " · 美股" : ""}</span>
+      </label>
+    `).join("");
   }
 
   function renderDrawerWatchlists() {
@@ -662,25 +678,35 @@
   $("btnAdminSimUs").addEventListener("click", () => runAdminTestPush($("btnAdminSimUs"), "intraday", "us"));
   $("btnAdminSimCn").addEventListener("click", () => runAdminTestPush($("btnAdminSimCn"), "intraday", "cn"));
 
-  $("drawerUsDcaCheck").addEventListener("change", async (e) => {
-    if (!state.drawerUser) return;
-    const checked = Boolean(e.target.checked);
-    e.target.disabled = true;
+  $("drawerDcaChecks").addEventListener("change", async (e) => {
+    const box = e.target.closest("input[data-dca-key]");
+    if (!box || !state.drawerUser) return;
+    const u = state.drawerUser;
+    const picked = Array.from(document.querySelectorAll("#drawerDcaChecks input[data-dca-key]:checked"))
+      .map((el) => el.getAttribute("data-dca-key"));
+    const inputs = Array.from(document.querySelectorAll("#drawerDcaChecks input[data-dca-key]"));
+    inputs.forEach((el) => { el.disabled = true; });
     try {
       const res = await api("/api/admin/user-entitlements", {
-        sub_code: state.drawerUser.sub_code,
-        us_dca_enabled: checked,
+        sub_code: u.sub_code,
+        dca_targets: picked,
       });
-      state.drawerUser.us_dca_enabled = Boolean(res.subscriber.us_dca_enabled);
-      const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
-      if (row) row.us_dca_enabled = state.drawerUser.us_dca_enabled;
+      Object.assign(state.drawerUser, {
+        dca_targets: res.subscriber.dca_targets,
+        dca_selected: res.subscriber.dca_selected,
+        us_dca_enabled: res.subscriber.us_dca_enabled,
+      });
+      const row = (state.overview.users || []).find((r) => r.sub_code === u.sub_code);
+      if (row) {
+        row.dca_selected = res.subscriber.dca_selected;
+        row.us_dca_enabled = res.subscriber.us_dca_enabled;
+      }
+      renderDcaChecks();
       renderUsersTable();
-      toast(res.message || "已更新美股指数回撤权益");
+      toast(res.message || "指数回撤提醒已更新");
     } catch (err) {
-      e.target.checked = !checked;
+      renderDcaChecks();
       toast(err.message, "err");
-    } finally {
-      e.target.disabled = false;
     }
   });
 

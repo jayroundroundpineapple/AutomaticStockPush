@@ -50,7 +50,7 @@
       <!-- Optional Supabase Note Column Migration Banner -->
       <div id="noteSchemaBanner" class="schema-banner" hidden>
         <div>
-          <strong>提示：</strong>云端 Supabase 尚未添加 <code>note</code> 备注列，当前备注暂存于本机文件。复制右侧 2 行 SQL 到 Supabase SQL Editor 执行一次即可云端同步：
+          <strong>提示：</strong>云端 Supabase 还缺 <code>note</code> / <code>dca_targets</code> 等权益列，当前这些勾选暂存于本机兜底文件。复制右侧 SQL 到 Supabase SQL Editor 执行一次即可云端同步：
         </div>
         <button id="btnCopySql" type="button" class="btn btn-sm btn-secondary">复制建列 SQL</button>
       </div>
@@ -240,11 +240,8 @@
 
       <!-- Section 3: Index Drawdown DCA, Policy Wire & Volatility Entitlements -->
       <section class="drawer-section">
-        <h3>政策速报 &amp; 指数波动监测权益</h3>
-        <div class="info-box" style="margin-bottom:10px;">
-          ✅ <strong>A股指数回撤加仓提醒</strong>（A500 / 沪深300 / 创业板 / 科创50）：9.9 元与 19.9 元均已默认赠送开启。
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+        <h3>政策速报 &amp; 指数回撤监测权益</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
           <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
             <input id="drawerPolicyCheck" type="checkbox">
             <span>开启 <strong>顶层政策速报 + 开盘资金确认</strong>（中央会议/证监会/央行 7×24 速报与 T+30min 资金验证，站长自由勾选）</span>
@@ -254,17 +251,27 @@
             <span>开启 <strong>AI 深度解读（付费加购）</strong>（逐股证据链 + 买方定性 + 结论要点；未开通者只收规则版）</span>
           </label>
         </div>
-        <div id="drawerUsDcaWrap" style="display:flex;flex-direction:column;gap:8px;">
-          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
-            <input id="drawerUsDcaCheck" type="checkbox">
-            <span>开启 <strong>美股指数回撤加仓提醒</strong>（QQQ / VOO，仅 19.9 元可选）</span>
-          </label>
+
+        <div class="dca-block">
+          <div class="dca-head">
+            <strong>指数回撤加仓提醒（按标的勾选）</strong>
+            <span id="drawerDcaSummary" class="muted"></span>
+          </div>
+          <div id="drawerDcaChecks" class="dca-checks"></div>
+          <p id="drawerUsDcaBasicHint" class="muted" hidden>
+            9.9 元标准版含 4 只 A 股宽基；QQQ / VOO 与 VIX 波动率监测需升级 19.9 元专业版。
+          </p>
+          <p class="muted" style="margin:6px 0 0;font-size:12px;">
+            周一体温计发全部勾选项；盘中触发（回撤进新档 / 跌破或站回 MA200）只发勾选且命中的标的，每标的每天最多一条。
+          </p>
+        </div>
+
+        <div id="drawerVolWrap" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
           <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
             <input id="drawerVolCheck" type="checkbox">
-            <span>开启 <strong>VIX &amp; VXN 波动率监测提醒</strong>（VIX ≥25/≤12 或 VXN ≥30/≤15 标红，仅 19.9 元可选）</span>
+            <span>开启 <strong>VIX &amp; VXN 波动率监测</strong>（VIX ≥25/≤12 或 VXN ≥30/≤15 标红，随美股日报附带，仅 19.9 元）</span>
           </label>
         </div>
-        <p id="drawerUsDcaBasicHint" class="muted" hidden>当前为 9.9 元标准版，升级 19.9 元后可在此勾选开启美股指数回撤与 VIX/VXN 波动率监测。</p>
       </section>
 
       <!-- Section 4: Watchlist -->

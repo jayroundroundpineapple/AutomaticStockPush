@@ -28,6 +28,7 @@ from src.notifier import PUSHPLUS_ENDPOINT, Target, fragments, send_fragment  # 
 from src.saas.crypto import mask_secret  # noqa: E402
 from src.saas.dispatcher import DISCLAIMER_LINE, build_user_message  # noqa: E402
 from src.saas.store import (  # noqa: E402
+    DCA_INDEX_CATALOG,
     PLAN_LIMITS,
     SqliteSaasStore,
     Subscriber,
@@ -94,6 +95,12 @@ def _serialize_subscriber(
         "vol_monitor_enabled": bool(user.vol_monitor_enabled),
         "policy_alert_enabled": bool(user.policy_alert_enabled),
         "ai_analysis_enabled": bool(user.ai_analysis_enabled),
+        "dca_targets": user.dca_targets,
+        "dca_selected": user.dca_selected(),
+        "dca_catalog": [
+            {**item, "allowed": item["scope"] == "all" or user.plan == "pro_19_9"}
+            for item in DCA_INDEX_CATALOG
+        ],
         "plan": user.plan,
         "plan_label": limits["label"],
         "limits": {
@@ -384,6 +391,13 @@ class PortalApp:
                 updated = user
                 msgs: list[str] = []
                 try:
+                    if "dca_targets" in payload:
+                        picked = payload.get("dca_targets")
+                        if not isinstance(picked, list):
+                            raise ValueError("dca_targets 必须是数组")
+                        updated = self.store.set_dca_targets(updated.sub_code, [str(x) for x in picked])
+                        picked_n = len(updated.dca_selected())
+                        msgs.append(f"指数回撤提醒已选 {picked_n} 项" if picked_n else "已关闭全部指数回撤提醒")
                     if "us_dca_enabled" in payload:
                         updated = self.store.set_us_dca_enabled(updated.sub_code, bool(payload.get("us_dca_enabled")))
                         msgs.append("已开启美股指数回撤提醒" if updated.us_dca_enabled else "已关闭美股指数回撤提醒")

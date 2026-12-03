@@ -288,9 +288,14 @@ def _collect_market_payload(
 
     # DCA weekly / trigger report evaluates live market closes first, falling back to latest archive on failure
     dca_mode = "weekly" if mode == "weekly" else "trigger"
-    evaluated = evaluate_dca_report(mode=dca_mode)
+    # SaaS 端不持久化 dca_state，trigger 模式按"当前档位≥1 即触发"评估，再由 dispatcher 按天去重。
+    evaluated = evaluate_dca_report(mode=dca_mode, ignore_state=(dca_mode == "trigger"))
     if evaluated is not None:
         dca_payload = {
+            "metrics": list(evaluated.get("metrics_list") or []),
+            "day": today_cn,
+            # 早上跑只发美股、收盘后跑只发 A 股，避免同一份数据一天内推两次
+            "session": "us" if datetime.now(CST).hour < 12 else "cn",
             "markdown": str(evaluated.get("markdown") or ""),
             "cn_should_push": bool(evaluated.get("cn_should_push", evaluated.get("should_push"))),
             "cn_title": f"🌡️ {today_cn} {evaluated.get('cn_title') or evaluated['title']}",
@@ -502,6 +507,9 @@ def main(argv: list[str] | None = None) -> int:
     store = open_saas_store(db_path=args.db)
     day_str = datetime.now(CST).strftime("%Y-%m-%d")
     batch_id = f"{args.market}:{args.mode}:{day_str}"
+    if args.market == "dca" and args.mode == "trigger":
+        # 早盘（美股收盘后）与午后（A股收盘后）是两条独立批次，便于分别去重
+        batch_id = f"dca:trigger:{'us' if datetime.now(CST).hour < 12 else 'cn'}:{day_str}"
 
     # 无事回执（"今天没有信号"）走独立批次，先于心跳/兜底判断处理，避免被 intraday 语义误伤。
     if args.mode == "receipt":

@@ -622,6 +622,42 @@ tr:hover td {
 
 .select-compact { width: 112px; flex-shrink: 0; }
 
+.dca-block {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #eef2f1;
+  border-radius: 10px;
+  background: #fafcfb;
+}
+
+.dca-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+
+.dca-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 10px;
+}
+
+.dca-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dca-checks label.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .channel-pills {
   display: flex;
   flex-wrap: wrap;

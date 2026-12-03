@@ -40,6 +40,56 @@ PLAN_LIMITS: dict[str, dict[str, Any]] = {
     },
 }
 
+# 指数回撤加仓提醒的标的目录：key 必须与 config/dca.json 里的 ticker 完全一致。
+# scope=all 表示 9.9/19.9 都可勾选；scope=pro 表示仅 19.9 专业版（美股标的）。
+DCA_INDEX_CATALOG: tuple[dict[str, str], ...] = (
+    {"key": "QQQ", "label": "QQQ · 纳指100", "market": "US", "scope": "pro"},
+    {"key": "VOO", "label": "VOO · 标普500", "market": "US", "scope": "pro"},
+    {"key": "sh000510", "label": "中证A500", "market": "CN", "scope": "all"},
+    {"key": "sh000300", "label": "沪深300", "market": "CN", "scope": "all"},
+    {"key": "sz399006", "label": "创业板指", "market": "CN", "scope": "all"},
+    {"key": "sh000688", "label": "科创50", "market": "CN", "scope": "all"},
+)
+DCA_TARGET_KEYS: dict[str, dict[str, str]] = {c["key"]: c for c in DCA_INDEX_CATALOG}
+# 空串 = 老数据，按默认策略解析；"none" = 站长明确全部取消勾选。
+DCA_TARGET_NONE = "none"
+
+
+def allowed_dca_keys(plan: str) -> list[str]:
+    """按套餐返回可勾选标的（保持目录顺序）。"""
+    return [
+        c["key"]
+        for c in DCA_INDEX_CATALOG
+        if c["scope"] == "all" or plan == "pro_19_9"
+    ]
+
+
+def resolve_dca_targets(raw: str, plan: str = "", us_dca_enabled: bool = False) -> list[str]:
+    """把库里存的 dca_targets 解析成实际要推送的标的列表。
+
+    - "none"            → 明确全部不勾选
+    - "QQQ,sh000300"    → 只推勾选的这些
+    - ""（老数据/未设置）→ 默认：全部 A 股宽基 + （19.9 且老开关为真时的 QQQ/VOO）
+    """
+    text = str(raw or "").strip().lower()
+    if text == DCA_TARGET_NONE:
+        return []
+    allowed = allowed_dca_keys(plan)
+    if text:
+        picked = {part.strip() for part in text.split(",")}
+        return [k for k in allowed if k.lower() in picked]
+    if plan == "pro_19_9" and us_dca_enabled:
+        return list(allowed)
+    return [k for k in allowed if DCA_TARGET_KEYS[k]["scope"] == "all"]
+
+
+def serialize_dca_targets(keys: list[str] | tuple[str, ...] | set[str]) -> str:
+    """把勾选结果写回库：空列表存 "none"，否则存按目录顺序的逗号串。"""
+    picked = {str(k).strip() for k in keys if str(k).strip() in DCA_TARGET_KEYS}
+    ordered = [c["key"] for c in DCA_INDEX_CATALOG if c["key"] in picked]
+    return DCA_TARGET_NONE if not ordered else ",".join(ordered)
+
+
 _SQLITE_DDL = """
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS users (
@@ -55,6 +105,7 @@ CREATE TABLE IF NOT EXISTS users (
     vol_monitor_enabled INTEGER NOT NULL DEFAULT 0 CHECK (vol_monitor_enabled IN (0, 1)),
     policy_alert_enabled INTEGER NOT NULL DEFAULT 0 CHECK (policy_alert_enabled IN (0, 1)),
     ai_analysis_enabled  INTEGER NOT NULL DEFAULT 0 CHECK (ai_analysis_enabled IN (0, 1)),
+    dca_targets          TEXT NOT NULL DEFAULT '',
     created_at          TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
@@ -147,6 +198,7 @@ class Subscriber:
     vol_monitor_enabled: bool = False
     policy_alert_enabled: bool = False
     ai_analysis_enabled: bool = False
+    dca_targets: str = ""
 
     def is_active(self, now: datetime | None = None) -> bool:
         return self.status == "active" and _parse_iso(self.expires_at) > _utc_now(now)
@@ -154,6 +206,10 @@ class Subscriber:
     def days_remaining(self, now: datetime | None = None) -> int:
         delta = _parse_iso(self.expires_at) - _utc_now(now)
         return max(0, int(delta.total_seconds() // 86400))
+
+    def dca_selected(self) -> list[str]:
+        """当前实际会收到的指数回撤标的（已按套餐过滤）。"""
+        return resolve_dca_targets(self.dca_targets, self.plan, self.us_dca_enabled)
 
 
 def _validate_watchlist_quota(plan: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -269,6 +325,8 @@ class SqliteSaasStore:
                     conn.execute("ALTER TABLE users ADD COLUMN policy_alert_enabled INTEGER NOT NULL DEFAULT 0")
                 if tbl == "users" and "ai_analysis_enabled" not in cols:
                     conn.execute("ALTER TABLE users ADD COLUMN ai_analysis_enabled INTEGER NOT NULL DEFAULT 0")
+                if tbl == "users" and "dca_targets" not in cols:
+                    conn.execute("ALTER TABLE users ADD COLUMN dca_targets TEXT NOT NULL DEFAULT ''")
             conn.commit()
         finally:
             conn.close()
@@ -295,6 +353,7 @@ class SqliteSaasStore:
             vol_monitor_enabled=bool(int(row["vol_monitor_enabled"] or 0)) if "vol_monitor_enabled" in keys else False,
             policy_alert_enabled=bool(int(row["policy_alert_enabled"] or 0)) if "policy_alert_enabled" in keys else False,
             ai_analysis_enabled=bool(int(row["ai_analysis_enabled"] or 0)) if "ai_analysis_enabled" in keys else False,
+            dca_targets=str(row["dca_targets"] or "") if "dca_targets" in keys else "",
         )
 
     def generate_codes(
@@ -357,6 +416,26 @@ class SqliteSaasStore:
             if flag and str(row["plan"]) != "pro_19_9":
                 raise ValueError("美股指数回撤加仓提醒仅限 19.9 元专业版开启")
             conn.execute("UPDATE users SET us_dca_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def set_dca_targets(self, sub_code: str, targets: list[str], now: datetime | None = None) -> Subscriber:
+        """按指数勾选「回撤加仓提醒」；US 标的仅 19.9 可选，同时同步老的 us_dca_enabled 开关。"""
+        raw = serialize_dca_targets(targets)
+        ts = _iso(_utc_now(now))
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            plan = str(row["plan"])
+            chosen = resolve_dca_targets(raw, plan, bool(int(row["us_dca_enabled"] or 0)))
+            if plan != "pro_19_9" and any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen):
+                raise ValueError("QQQ / VOO 指数回撤提醒仅限 19.9 元专业版勾选")
+            has_us = any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen)
+            conn.execute(
+                "UPDATE users SET dca_targets = ?, us_dca_enabled = ?, updated_at = ? WHERE id = ?",
+                (raw, 1 if has_us else 0, ts, row["id"]),
+            )
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
@@ -726,7 +805,7 @@ class SqliteSaasStore:
                 """
                 SELECT u.id, u.sub_code, u.plan, u.expires_at, u.channel_type,
                        CASE WHEN u.channel_target_enc != '' THEN 1 ELSE 0 END AS channel_configured,
-                       u.status, u.note, u.us_dca_enabled, u.vol_monitor_enabled, u.policy_alert_enabled, u.created_at, u.updated_at,
+                       u.status, u.note, u.us_dca_enabled, u.vol_monitor_enabled, u.policy_alert_enabled, u.dca_targets, u.created_at, u.updated_at,
                        COUNT(w.id) AS watchlist_count,
                        COALESCE(SUM(w.urgent), 0) AS urgent_count
                 FROM users u
@@ -750,6 +829,12 @@ class SqliteSaasStore:
                     "us_dca_enabled": bool(int(r["us_dca_enabled"] or 0)),
                     "vol_monitor_enabled": bool(int(r["vol_monitor_enabled"] or 0)),
                     "policy_alert_enabled": bool(int(r["policy_alert_enabled"] or 0)),
+                    "dca_targets": str(r["dca_targets"] or "") if "dca_targets" in set(r.keys()) else "",
+                    "dca_selected": resolve_dca_targets(
+                        str(r["dca_targets"] or "") if "dca_targets" in set(r.keys()) else "",
+                        str(r["plan"]),
+                        bool(int(r["us_dca_enabled"] or 0)),
+                    ),
                     "watchlist_count": int(r["watchlist_count"]),
                     "urgent_count": int(r["urgent_count"]),
                     "created_at": str(r["created_at"]),
@@ -835,6 +920,7 @@ class SupabaseSaasStore:
             or "vol_monitor_enabled" in msg
             or "policy_alert_enabled" in msg
             or "ai_analysis_enabled" in msg
+            or "dca_targets" in msg
         ) and (
             "pgrst204" in msg or "42703" in msg or "does not exist" in msg or "could not find" in msg
         )
@@ -850,10 +936,11 @@ class SupabaseSaasStore:
                         "us_dca": dict(data.get("us_dca") or {}),
                         "vol_monitor": dict(data.get("vol_monitor") or {}),
                         "policy_alert": dict(data.get("policy_alert") or {}),
+                        "dca_targets": dict(data.get("dca_targets") or {}),
                     }
             except (OSError, ValueError):
                 pass
-            return {"codes": {}, "users": {}, "us_dca": {}, "vol_monitor": {}, "policy_alert": {}}
+            return {"codes": {}, "users": {}, "us_dca": {}, "vol_monitor": {}, "policy_alert": {}, "dca_targets": {}}
 
     def _save_fallback_note(self, kind: str, key: str, note: str) -> None:
         with self._note_lock:
@@ -915,6 +1002,7 @@ class SupabaseSaasStore:
             or "vol_monitor_enabled" not in row
             or "policy_alert_enabled" not in row
             or "ai_analysis_enabled" not in row
+            or "dca_targets" not in row
         ) else None
         note = str(row.get("note") or "") if "note" in row else str((fb or {}).get("users", {}).get(sub_code, ""))
         us_dca = (
@@ -937,6 +1025,11 @@ class SupabaseSaasStore:
             if "ai_analysis_enabled" in row
             else bool((fb or {}).get("ai_analysis", {}).get(sub_code, False))
         )
+        dca_targets = (
+            str(row.get("dca_targets") or "")
+            if "dca_targets" in row
+            else str((fb or {}).get("dca_targets", {}).get(sub_code, ""))
+        )
         return Subscriber(
             id=int(row["id"]),
             sub_code=sub_code,
@@ -951,6 +1044,7 @@ class SupabaseSaasStore:
             vol_monitor_enabled=vol_mon,
             policy_alert_enabled=pol_alert,
             ai_analysis_enabled=ai_analysis,
+            dca_targets=dca_targets,
         )
 
     def _hydrate(self, row: dict[str, Any]) -> Subscriber:
@@ -1116,6 +1210,37 @@ class SupabaseSaasStore:
             self._note_schema_ready = False
             self._save_fallback_note("vol_monitor", clean_sub, "1" if flag else "")
             user.vol_monitor_enabled = bool(flag)
+            return user
+
+    def set_dca_targets(self, sub_code: str, targets: list[str], now: datetime | None = None) -> Subscriber:
+        """按指数勾选「回撤加仓提醒」；US 标的仅 19.9 可选，同时同步老的 us_dca_enabled 开关。"""
+        clean_sub = str(sub_code or "").strip().upper()
+        raw = serialize_dca_targets(targets)
+        user = self.get_user_by_sub_code(clean_sub)
+        if not user:
+            raise ValueError("订阅码不存在")
+        chosen = resolve_dca_targets(raw, user.plan, user.us_dca_enabled)
+        if user.plan != "pro_19_9" and any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen):
+            raise ValueError("QQQ / VOO 指数回撤提醒仅限 19.9 元专业版勾选")
+        has_us = any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen)
+        ts = _iso(_utc_now(now))
+        try:
+            rows = self._request(
+                "PATCH",
+                "users",
+                query={"sub_code": f"eq.{clean_sub}"},
+                payload={"dca_targets": raw, "us_dca_enabled": 1 if has_us else 0, "updated_at": ts},
+            )
+            if not rows:
+                raise ValueError("订阅码不存在")
+            return self._hydrate(rows[0])
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            self._save_fallback_note("dca_targets", clean_sub, "" if raw == "" else raw)
+            user.dca_targets = raw
+            user.us_dca_enabled = has_us
             return user
 
     def set_ai_analysis_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
@@ -1632,7 +1757,7 @@ class SupabaseSaasStore:
 
         fb = self._load_fallback_notes()
         schema_ready = True
-        if (urows and ("note" not in urows[0] or "us_dca_enabled" not in urows[0] or "vol_monitor_enabled" not in urows[0] or "policy_alert_enabled" not in urows[0])) or (crows and "note" not in crows[0]):
+        if (urows and ("note" not in urows[0] or "us_dca_enabled" not in urows[0] or "vol_monitor_enabled" not in urows[0] or "policy_alert_enabled" not in urows[0] or "dca_targets" not in urows[0])) or (crows and "note" not in crows[0]):
             schema_ready = False
         elif self._note_schema_ready is False:
             schema_ready = False
@@ -1696,6 +1821,18 @@ class SupabaseSaasStore:
                     bool(int(u.get("policy_alert_enabled") or 0))
                     if "policy_alert_enabled" in u
                     else bool(fb["policy_alert"].get(str(u.get("sub_code") or ""), False))
+                ),
+                "dca_targets": (
+                    str(u.get("dca_targets") or "")
+                    if "dca_targets" in u
+                    else str(fb["dca_targets"].get(str(u.get("sub_code") or ""), ""))
+                ),
+                "dca_selected": resolve_dca_targets(
+                    str(u.get("dca_targets") or "")
+                    if "dca_targets" in u
+                    else str(fb["dca_targets"].get(str(u.get("sub_code") or ""), "")),
+                    str(u.get("plan") or ""),
+                    bool(int(u.get("us_dca_enabled") or 0)) if "us_dca_enabled" in u else False,
                 ),
                 "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
                 "urgent_count": counts.get(int(u["id"]), (0, 0))[1],

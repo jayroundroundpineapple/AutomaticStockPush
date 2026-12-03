@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import hashlib
 import os
 from typing import Any
@@ -15,6 +15,15 @@ from src.providers.volatility import render_volatility_card
 from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaasStore, _utc_now
 
 DISCLAIMER_LINE = "> ⚠️ 以上内容基于公开披露数据自动整理，仅为信息效率工具，不构成任何投资建议。"
+
+CST = timezone(timedelta(hours=8))
+
+
+def _cst_day_tag(now: datetime) -> tuple[str, str]:
+    """返回（北京时间当日 0 点的 UTC ISO 字符串, YYYY-MM-DD）。"""
+    local = now.astimezone(CST) if now.tzinfo else now.replace(tzinfo=timezone.utc).astimezone(CST)
+    start = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    return start.astimezone(timezone.utc).replace(microsecond=0).isoformat(), start.date().isoformat()
 
 
 def _part_hash(title: str, body: str) -> str:
@@ -197,22 +206,44 @@ def build_user_message(
     if alt_body and bool(user.ai_analysis_enabled):
         public_body = alt_body
 
-    # 0) Index drawdown DCA alerts: CN is gifted to BOTH 9.9 and 19.9; US is opt-in for 19.9 via us_dca_enabled
+    # 0) Index drawdown DCA alerts: per-user index selection (CN for both plans; QQQ/VOO only 19.9)
     if market == "dca" and dca_payload is not None:
-        allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
-        cn_push = bool(dca_payload.get("cn_should_push"))
-        us_push = allow_us and bool(dca_payload.get("us_should_push"))
-        if not cn_push and not us_push:
-            return None
-        if cn_push and us_push:
-            chosen_title = base_title
-            chosen_body = str(dca_payload.get("markdown") or public_body)
-        elif us_push:
-            chosen_title = str(dca_payload.get("us_title") or base_title)
-            chosen_body = str(dca_payload.get("us_markdown") or public_body)
+        metrics = dca_payload.get("metrics") or []
+        if metrics:
+            selected = set(user.dca_selected())
+            mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
+            if user.plan != "pro_19_9":
+                mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
+            weekly = mode == "weekly"
+            session = str(dca_payload.get("session") or "").upper()
+            if not weekly and session in {"US", "CN"}:
+                mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
+            if not mine:
+                return None
+            if not weekly and not any(bool(getattr(m, "triggered_new_level", False)) for m in mine):
+                return None
+            from src.dca_monitor import dca_title, render_dca_markdown
+
+            slot = "weekly" if weekly else "trigger"
+            mark = "🌡️" if weekly else "🚨"
+            day = str(dca_payload.get("day") or "").strip()
+            chosen_title = f"{mark} {day} {dca_title(mine, slot)}".replace("  ", " ").strip()
+            chosen_body = render_dca_markdown(mine, mode=slot)
         else:
-            chosen_title = str(dca_payload.get("cn_title") or base_title)
-            chosen_body = str(dca_payload.get("cn_markdown") or public_body)
+            allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
+            cn_push = bool(dca_payload.get("cn_should_push"))
+            us_push = allow_us and bool(dca_payload.get("us_should_push"))
+            if not cn_push and not us_push:
+                return None
+            if cn_push and us_push:
+                chosen_title = base_title
+                chosen_body = str(dca_payload.get("markdown") or public_body)
+            elif us_push:
+                chosen_title = str(dca_payload.get("us_title") or base_title)
+                chosen_body = str(dca_payload.get("us_markdown") or public_body)
+            else:
+                chosen_title = str(dca_payload.get("cn_title") or base_title)
+                chosen_body = str(dca_payload.get("cn_markdown") or public_body)
         if not chosen_body.strip():
             return None
         sections = [chosen_body.rstrip()]
@@ -367,6 +398,15 @@ def _send_one_user(
     if target is None:
         counts["no_channel"] = 1
         return counts
+
+    # DCA 正文含"生成于 HH:MM"，同一批次重跑会算出不同 part_hash，因此按"当日该用户已投递过"去重，
+    # 保证 08:30 / 15:35 的多轮兜底只会让用户收到一条指数回撤提醒。
+    if market == "dca" and not dry_run:
+        since_iso, day_tag = _cst_day_tag(now)
+        tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:%:{day_tag}"
+        if store.has_delivery_since(user.id, "dca", since_iso, batch_like=tag):
+            counts["skipped_locked"] = 1
+            return counts
 
     if mode == "intraday":
         limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])

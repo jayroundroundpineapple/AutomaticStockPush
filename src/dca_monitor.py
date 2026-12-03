@@ -367,8 +367,13 @@ def evaluate_dca_report(
     mode: str = "weekly",
     force: bool = False,
     now: datetime | None = None,
+    ignore_state: bool = False,
 ) -> dict[str, Any] | None:
-    """Evaluate all configured index/ETF DCA rules without writing disk state."""
+    """Evaluate all configured index/ETF DCA rules without writing disk state.
+
+    `ignore_state=True` 用于无状态的 SaaS 端：不依赖上次提醒到的档位，
+    只要当前处于第 N 档（N≥1）就算触发，由调用方按天去重控制频率。
+    """
     ref_now = now or datetime.now(CST)
     tiingo_token = os.environ.get("TIINGO_API_KEY", "").strip()
     if not tiingo_token and os.path.exists(LOCAL_CONFIG_PATH):
@@ -424,10 +429,15 @@ def evaluate_dca_report(
             continue
 
         updated_cache[tk] = series
+        prev_state = dca_state.get(tk, {})
+        if ignore_state and prev_state:
+            prev_state = {**prev_state, "alerted_level": 0}
+        elif ignore_state:
+            prev_state = {}
         metrics, new_st = evaluate_etf_dca(
             etf_cfg,
             series,
-            dca_state.get(tk, {}),
+            prev_state,
             reset_drawdown_pct=reset_pct,
         )
         prior = dca_state.get(tk, {})
