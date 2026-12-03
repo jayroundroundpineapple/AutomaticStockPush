@@ -11,6 +11,7 @@ from typing import Any
 
 from src.analyzer import SmartSignal
 from src.notifier import PUSHPLUS_ENDPOINT, Receipt, Target, card_blocks, fragments, send_fragment
+from src.providers.volatility import render_volatility_card
 from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaasStore, _utc_now
 
 DISCLAIMER_LINE = "> ⚠️ 以上内容基于公开披露数据自动整理，仅为信息效率工具，不构成任何投资建议。"
@@ -183,6 +184,7 @@ def build_user_message(
     renew_url: str = "",
     now: datetime | None = None,
     dca_payload: dict[str, Any] | None = None,
+    volatility_snapshots: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, str] | None:
     """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send."""
     limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
@@ -238,6 +240,18 @@ def build_user_message(
 
     # 2) Daily / weekly digest mode
     sections: list[str] = []
+    final_title = base_title
+    vol_md = ""
+    vol_red = False
+    if (
+        market == "us"
+        and mode == "daily"
+        and user.plan == "pro_19_9"
+        and bool(user.vol_monitor_enabled)
+        and volatility_snapshots
+    ):
+        vol_md, vol_red = render_volatility_card(volatility_snapshots)
+
     if market == "us" and not us_full:
         # 9.9 basic users receive a concise US preview + upgrade note
         excerpt = _safe_markdown_excerpt(public_body, max_chars=900)
@@ -274,6 +288,13 @@ def build_user_message(
                 sections.append(
                     f"> 💡 提示：您尚未在控制台添加{mkt_name}自选，绑定后可获得专属异动置顶与盘中预警。"
                 )
+        if vol_md:
+            if vol_red:
+                sections.insert(0, vol_md)
+                if not final_title.startswith("🔴"):
+                    final_title = f"🔴 {final_title}"
+            else:
+                sections.append(vol_md)
         sections.append(public_body.rstrip())
 
     if DISCLAIMER_LINE not in public_body:
@@ -283,7 +304,7 @@ def build_user_message(
     if footer:
         sections.append(footer)
 
-    return base_title, "\n\n".join(s for s in sections if s)
+    return final_title, "\n\n".join(s for s in sections if s)
 
 
 def _send_one_user(
@@ -299,6 +320,7 @@ def _send_one_user(
     dry_run: bool,
     now: datetime,
     dca_payload: dict[str, Any] | None = None,
+    volatility_snapshots: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, int]:
     counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
     target = build_target_for_user(user)
@@ -369,6 +391,7 @@ def _send_one_user(
         renew_url=renew_url,
         now=now,
         dca_payload=dca_payload,
+        volatility_snapshots=volatility_snapshots,
     )
     if built is None:
         counts["no_match"] = 1
@@ -407,6 +430,7 @@ def dispatch_to_subscribers(
     renew_url: str = "",
     now: datetime | None = None,
     dca_payload: dict[str, Any] | None = None,
+    volatility_snapshots: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, int]:
     """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
     ref_now = _utc_now(now)
@@ -440,6 +464,7 @@ def dispatch_to_subscribers(
                 dry_run,
                 ref_now,
                 dca_payload,
+                volatility_snapshots,
             )
             for user in users
         ]

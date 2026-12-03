@@ -237,19 +237,23 @@
         </div>
       </section>
 
-      <!-- Section 3: Index Drawdown DCA Entitlements -->
+      <!-- Section 3: Index Drawdown DCA & Volatility Entitlements -->
       <section class="drawer-section">
-        <h3>指数回撤加仓提醒权益</h3>
-        <div class="info-box" style="margin-bottom:8px;">
+        <h3>指数回撤 &amp; 波动率监测权益</h3>
+        <div class="info-box" style="margin-bottom:10px;">
           ✅ <strong>A股指数回撤加仓提醒</strong>（A500 / 沪深300 / 创业板 / 科创50）：9.9 元与 19.9 元均已默认赠送开启。
         </div>
-        <div id="drawerUsDcaWrap">
+        <div id="drawerUsDcaWrap" style="display:flex;flex-direction:column;gap:8px;">
           <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
             <input id="drawerUsDcaCheck" type="checkbox">
-            <span>开启 <strong>美股指数回撤加仓提醒</strong>（QQQ / VOO，仅 19.9 元专业版可选）</span>
+            <span>开启 <strong>美股指数回撤加仓提醒</strong>（QQQ / VOO，仅 19.9 元可选）</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+            <input id="drawerVolCheck" type="checkbox">
+            <span>开启 <strong>VIX &amp; VXN 波动率监测提醒</strong>（VIX ≥25/≤12 或 VXN ≥30/≤15 标红，仅 19.9 元可选）</span>
           </label>
         </div>
-        <p id="drawerUsDcaBasicHint" class="muted" hidden>当前为 9.9 元标准版，升级 19.9 元后可在此勾选开启美股指数回撤提醒。</p>
+        <p id="drawerUsDcaBasicHint" class="muted" hidden>当前为 9.9 元标准版，升级 19.9 元后可在此勾选开启美股指数回撤与 VIX/VXN 波动率监测。</p>
       </section>
 
       <!-- Section 4: Watchlist -->

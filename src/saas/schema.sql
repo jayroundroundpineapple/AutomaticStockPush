@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
     status             TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'expired')),
     note               TEXT NOT NULL DEFAULT '',
     us_dca_enabled     INTEGER NOT NULL DEFAULT 0 CHECK (us_dca_enabled IN (0, 1)),
+    vol_monitor_enabled INTEGER NOT NULL DEFAULT 0 CHECK (vol_monitor_enabled IN (0, 1)),
     created_at         TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
@@ -37,9 +38,10 @@ CREATE TABLE IF NOT EXISTS redeem_codes (
     created_at TEXT NOT NULL
 );
 
--- Existing Supabase deployments can run these lines in SQL Editor to enable cloud notes & US DCA toggle:
+-- Existing Supabase deployments can run these lines in SQL Editor to enable cloud notes, US DCA & VIX/VXN toggles:
 -- ALTER TABLE users ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
 -- ALTER TABLE users ADD COLUMN IF NOT EXISTS us_dca_enabled INTEGER NOT NULL DEFAULT 0;
+-- ALTER TABLE users ADD COLUMN IF NOT EXISTS vol_monitor_enabled INTEGER NOT NULL DEFAULT 0;
 -- ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS delivery_logs (

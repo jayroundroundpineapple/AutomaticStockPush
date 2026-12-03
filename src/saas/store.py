@@ -49,9 +49,10 @@ CREATE TABLE IF NOT EXISTS users (
     channel_type       TEXT NOT NULL DEFAULT '',
     channel_target_enc TEXT NOT NULL DEFAULT '',
     status             TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'expired')),
-    note               TEXT NOT NULL DEFAULT '',
-    us_dca_enabled     INTEGER NOT NULL DEFAULT 0 CHECK (us_dca_enabled IN (0, 1)),
-    created_at         TEXT NOT NULL,
+    note                TEXT NOT NULL DEFAULT '',
+    us_dca_enabled      INTEGER NOT NULL DEFAULT 0 CHECK (us_dca_enabled IN (0, 1)),
+    vol_monitor_enabled INTEGER NOT NULL DEFAULT 0 CHECK (vol_monitor_enabled IN (0, 1)),
+    created_at          TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS user_watchlists (
@@ -140,6 +141,7 @@ class Subscriber:
     watchlists: list[dict[str, Any]]
     note: str = ""
     us_dca_enabled: bool = False
+    vol_monitor_enabled: bool = False
 
     def is_active(self, now: datetime | None = None) -> bool:
         return self.status == "active" and _parse_iso(self.expires_at) > _utc_now(now)
@@ -253,6 +255,8 @@ class SqliteSaasStore:
                     conn.execute(f"ALTER TABLE {tbl} ADD COLUMN note TEXT NOT NULL DEFAULT ''")
                 if tbl == "users" and "us_dca_enabled" not in cols:
                     conn.execute("ALTER TABLE users ADD COLUMN us_dca_enabled INTEGER NOT NULL DEFAULT 0")
+                if tbl == "users" and "vol_monitor_enabled" not in cols:
+                    conn.execute("ALTER TABLE users ADD COLUMN vol_monitor_enabled INTEGER NOT NULL DEFAULT 0")
             conn.commit()
         finally:
             conn.close()
@@ -276,6 +280,7 @@ class SqliteSaasStore:
             watchlists=[dict(w) for w in wrows],
             note=str(row["note"] or "") if "note" in keys else "",
             us_dca_enabled=bool(int(row["us_dca_enabled"] or 0)) if "us_dca_enabled" in keys else False,
+            vol_monitor_enabled=bool(int(row["vol_monitor_enabled"] or 0)) if "vol_monitor_enabled" in keys else False,
         )
 
     def generate_codes(
@@ -338,6 +343,19 @@ class SqliteSaasStore:
             if flag and str(row["plan"]) != "pro_19_9":
                 raise ValueError("美股指数回撤加仓提醒仅限 19.9 元专业版开启")
             conn.execute("UPDATE users SET us_dca_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def set_vol_monitor_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
+        ts = _iso(_utc_now(now))
+        flag = 1 if enabled else 0
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            if flag and str(row["plan"]) != "pro_19_9":
+                raise ValueError("VIX & VXN 波动率监测提醒仅限 19.9 元专业版开启")
+            conn.execute("UPDATE users SET vol_monitor_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
@@ -623,7 +641,7 @@ class SqliteSaasStore:
                 """
                 SELECT u.id, u.sub_code, u.plan, u.expires_at, u.channel_type,
                        CASE WHEN u.channel_target_enc != '' THEN 1 ELSE 0 END AS channel_configured,
-                       u.status, u.note, u.us_dca_enabled, u.created_at, u.updated_at,
+                       u.status, u.note, u.us_dca_enabled, u.vol_monitor_enabled, u.created_at, u.updated_at,
                        COUNT(w.id) AS watchlist_count,
                        COALESCE(SUM(w.urgent), 0) AS urgent_count
                 FROM users u
@@ -645,6 +663,7 @@ class SqliteSaasStore:
                     "status": str(r["status"]),
                     "note": str(r["note"] or ""),
                     "us_dca_enabled": bool(int(r["us_dca_enabled"] or 0)),
+                    "vol_monitor_enabled": bool(int(r["vol_monitor_enabled"] or 0)),
                     "watchlist_count": int(r["watchlist_count"]),
                     "urgent_count": int(r["urgent_count"]),
                     "created_at": str(r["created_at"]),
@@ -724,7 +743,7 @@ class SupabaseSaasStore:
     @staticmethod
     def _is_missing_note_col(exc: Exception) -> bool:
         msg = str(exc).lower()
-        return ("note" in msg or "us_dca_enabled" in msg) and (
+        return ("note" in msg or "us_dca_enabled" in msg or "vol_monitor_enabled" in msg) and (
             "pgrst204" in msg or "42703" in msg or "does not exist" in msg or "could not find" in msg
         )
 
@@ -737,10 +756,11 @@ class SupabaseSaasStore:
                         "codes": dict(data.get("codes") or {}),
                         "users": dict(data.get("users") or {}),
                         "us_dca": dict(data.get("us_dca") or {}),
+                        "vol_monitor": dict(data.get("vol_monitor") or {}),
                     }
             except (OSError, ValueError):
                 pass
-            return {"codes": {}, "users": {}, "us_dca": {}}
+            return {"codes": {}, "users": {}, "us_dca": {}, "vol_monitor": {}}
 
     def _save_fallback_note(self, kind: str, key: str, note: str) -> None:
         with self._note_lock:
@@ -796,12 +816,17 @@ class SupabaseSaasStore:
         raw_enc = row.get("channel_target_enc") or ""
         target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
         sub_code = str(row["sub_code"])
-        fb = self._load_fallback_notes() if ("note" not in row or "us_dca_enabled" not in row) else None
+        fb = self._load_fallback_notes() if ("note" not in row or "us_dca_enabled" not in row or "vol_monitor_enabled" not in row) else None
         note = str(row.get("note") or "") if "note" in row else str((fb or {}).get("users", {}).get(sub_code, ""))
         us_dca = (
             bool(int(row.get("us_dca_enabled") or 0))
             if "us_dca_enabled" in row
             else bool((fb or {}).get("us_dca", {}).get(sub_code, False))
+        )
+        vol_mon = (
+            bool(int(row.get("vol_monitor_enabled") or 0))
+            if "vol_monitor_enabled" in row
+            else bool((fb or {}).get("vol_monitor", {}).get(sub_code, False))
         )
         return Subscriber(
             id=int(row["id"]),
@@ -814,6 +839,7 @@ class SupabaseSaasStore:
             watchlists=watchlists,
             note=note,
             us_dca_enabled=us_dca,
+            vol_monitor_enabled=vol_mon,
         )
 
     def _hydrate(self, row: dict[str, Any]) -> Subscriber:
@@ -952,6 +978,33 @@ class SupabaseSaasStore:
             self._note_schema_ready = False
             self._save_fallback_note("us_dca", clean_sub, "1" if flag else "")
             user.us_dca_enabled = bool(flag)
+            return user
+
+    def set_vol_monitor_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
+        clean_sub = str(sub_code or "").strip().upper()
+        flag = 1 if enabled else 0
+        user = self.get_user_by_sub_code(clean_sub)
+        if not user:
+            raise ValueError("订阅码不存在")
+        if flag and user.plan != "pro_19_9":
+            raise ValueError("VIX & VXN 波动率监测提醒仅限 19.9 元专业版开启")
+        ts = _iso(_utc_now(now))
+        try:
+            rows = self._request(
+                "PATCH",
+                "users",
+                query={"sub_code": f"eq.{clean_sub}"},
+                payload={"vol_monitor_enabled": flag, "updated_at": ts},
+            )
+            if not rows:
+                raise ValueError("订阅码不存在")
+            return self._hydrate(rows[0])
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            self._save_fallback_note("vol_monitor", clean_sub, "1" if flag else "")
+            user.vol_monitor_enabled = bool(flag)
             return user
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
@@ -1371,7 +1424,7 @@ class SupabaseSaasStore:
 
         fb = self._load_fallback_notes()
         schema_ready = True
-        if (urows and ("note" not in urows[0] or "us_dca_enabled" not in urows[0])) or (crows and "note" not in crows[0]):
+        if (urows and ("note" not in urows[0] or "us_dca_enabled" not in urows[0] or "vol_monitor_enabled" not in urows[0])) or (crows and "note" not in crows[0]):
             schema_ready = False
         elif self._note_schema_ready is False:
             schema_ready = False
@@ -1425,6 +1478,11 @@ class SupabaseSaasStore:
                     bool(int(u.get("us_dca_enabled") or 0))
                     if "us_dca_enabled" in u
                     else bool(fb["us_dca"].get(str(u.get("sub_code") or ""), False))
+                ),
+                "vol_monitor_enabled": (
+                    bool(int(u.get("vol_monitor_enabled") or 0))
+                    if "vol_monitor_enabled" in u
+                    else bool(fb["vol_monitor"].get(str(u.get("sub_code") or ""), False))
                 ),
                 "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
                 "urgent_count": counts.get(int(u["id"]), (0, 0))[1],

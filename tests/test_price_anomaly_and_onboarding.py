@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from src.notifier import Receipt
 from src.providers.price_anomaly import collect_price_anomaly_signals, evaluate_price_anomaly
+from src.providers.volatility import classify_volatility, render_volatility_card
 from src.saas.cli import main as saas_cli_main
 from src.saas.dispatcher import build_user_message
 from src.saas.store import SqliteSaasStore
@@ -295,6 +296,85 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         built_us = build_user_message(pro_updated, "dca", "trigger", "指数监控", [], "", dca_payload=us_only_payload)
         self.assertIsNotNone(built_us)
         self.assertIn("QQQ", built_us[1])
+
+    def test_vix_vxn_classification_entitlement_and_red_pinning(self) -> None:
+        calm_vix = classify_volatility("VIX", [("2026-12-01", 15.5), ("2026-12-02", 16.0)])
+        self.assertFalse(calm_vix["is_red"])
+        self.assertEqual(calm_vix["icon"], "🟢")
+
+        high_vix = classify_volatility("VIX", [("2026-12-01", 24.0), ("2026-12-02", 26.5)])
+        self.assertTrue(high_vix["is_red"])
+        self.assertEqual(high_vix["icon"], "🔴")
+
+        low_vix = classify_volatility("VIX", [("2026-12-01", 12.4), ("2026-12-02", 11.8)])
+        self.assertTrue(low_vix["is_red"])
+        self.assertEqual(low_vix["regime"], "极低波动警戒")
+
+        high_vxn = classify_volatility("VXN", [("2026-12-01", 28.0), ("2026-12-02", 31.2)])
+        self.assertTrue(high_vxn["is_red"])
+
+        low_vxn = classify_volatility("VXN", [("2026-12-01", 15.6), ("2026-12-02", 14.5)])
+        self.assertTrue(low_vxn["is_red"])
+
+        spike_vxn = classify_volatility("VXN", [("2026-12-01", 20.0), ("2026-12-02", 23.5)])
+        self.assertTrue(spike_vxn["is_red"])
+        self.assertTrue(any("单日飙升" in r for r in spike_vxn["reasons"]))
+
+        calm_md, calm_red = render_volatility_card({"VIX": calm_vix})
+        self.assertFalse(calm_red)
+        self.assertIn("🌡️ VIX & VXN 波动率监测", calm_md)
+
+        app = PortalApp(store=self.store, admin_token="secret-admin-tok")
+        auth = "Bearer secret-admin-tok"
+        basic_user = self.store.redeem_code(self.store.generate_codes(plan="basic_9_9", days=30, count=1)[0])
+        pro_user = self.store.redeem_code(self.store.generate_codes(plan="pro_19_9", days=30, count=1)[0])
+
+        with self.assertRaises(PortalError) as ctx:
+            app.handle_post(
+                "/api/admin/user-entitlements",
+                {"sub_code": basic_user.sub_code, "vol_monitor_enabled": True},
+                auth_header=auth,
+            )
+        self.assertEqual(ctx.exception.status, 400)
+
+        red_snaps = {"VIX": high_vix, "VXN": high_vxn}
+        built_off = build_user_message(
+            user=pro_user,
+            market="us",
+            mode="daily",
+            base_title="📊 美股早报",
+            signals=[],
+            public_body="# 市场精选\n- 示例",
+            volatility_snapshots=red_snaps,
+        )
+        self.assertIsNotNone(built_off)
+        assert built_off is not None
+        self.assertEqual(built_off[0], "📊 美股早报")
+        self.assertNotIn("VIX & VXN", built_off[1])
+
+        st_ok, res = app.handle_post(
+            "/api/admin/user-entitlements",
+            {"sub_code": pro_user.sub_code, "vol_monitor_enabled": True},
+            auth_header=auth,
+        )
+        self.assertEqual(st_ok, 200)
+        self.assertTrue(res["subscriber"]["vol_monitor_enabled"])
+
+        pro_on = self.store.get_user_by_sub_code(pro_user.sub_code)
+        assert pro_on is not None
+        built_red = build_user_message(
+            user=pro_on,
+            market="us",
+            mode="daily",
+            base_title="📊 美股早报",
+            signals=[],
+            public_body="# 市场精选\n- 示例",
+            volatility_snapshots=red_snaps,
+        )
+        self.assertIsNotNone(built_red)
+        assert built_red is not None
+        self.assertTrue(built_red[0].startswith("🔴 "))
+        self.assertTrue(built_red[1].startswith("## 🔴 VIX & VXN 波动率标红提醒"))
 
 
 if __name__ == "__main__":

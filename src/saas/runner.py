@@ -27,6 +27,7 @@ from src.providers.options_sentiment import collect_options_sentiment  # noqa: E
 from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
+from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
 from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
 from src.saas.store import SqliteSaasStore, SupabaseSaasStore, _parse_iso, _utc_now, open_saas_store  # noqa: E402
 from src.sec_client import SecClient  # noqa: E402
@@ -301,6 +302,11 @@ def main(argv: list[str] | None = None) -> int:
             store.record_heartbeat(args.role, args.market, batch_id, status="ok")
         return 0
 
+    vol_snaps: dict[str, dict[str, Any]] | None = None
+    if args.market == "us" and args.mode == "daily":
+        if any(u.plan == "pro_19_9" and u.vol_monitor_enabled for u in store.list_active_users()):
+            vol_snaps = collect_vix_vxn_snapshots()
+
     stats = dispatch_to_subscribers(
         store=store,
         market=args.market,
@@ -311,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
         public_body=public_body,
         dry_run=args.dry_run,
         dca_payload=dca_payload,
+        volatility_snapshots=vol_snaps,
     )
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}")
 
