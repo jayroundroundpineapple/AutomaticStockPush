@@ -170,6 +170,76 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
             self.assertIn("NVDA", sent_body)
             self.assertIn("-5.20%", sent_body)
 
+    def test_admin_workbench_notes_activation_channel_watchlist_and_sim_push(self) -> None:
+        sent: list[tuple[str, str, str]] = []
+
+        def fake_sender(target, title, body, market):
+            sent.append((target.channel, title, body))
+            return Receipt(status="accepted", code="200", reference="ok")
+
+        app = PortalApp(store=self.store, admin_token="secret-admin-tok", sender_fn=fake_sender)
+        auth = "Bearer secret-admin-tok"
+
+        # 1. Generate code with customer note
+        st, gen = app.handle_post(
+            "/api/admin/gen-codes",
+            {"plan": "pro_19_9", "days": 30, "count": 1, "note": "张三-小红书"},
+            auth_header=auth,
+        )
+        self.assertEqual(st, 200)
+        code = gen["codes"][0]
+
+        # 2. Update code note inline
+        st, upd = app.handle_post("/api/admin/code-note", {"code": code, "note": "张三-VIP"}, auth_header=auth)
+        self.assertEqual(st, 200)
+        self.assertEqual(upd["note"], "张三-VIP")
+
+        # 3. Admin activates code for customer -> note carries over to subscriber
+        st, act = app.handle_post("/api/admin/activate-code", {"code": code}, auth_header=auth)
+        self.assertEqual(st, 200)
+        sub_code = act["subscriber"]["sub_code"]
+        self.assertEqual(act["subscriber"]["note"], "张三-VIP")
+
+        # 4. Admin updates user note, binds channel, sets watchlist, and triggers simulated intraday push
+        st, unote = app.handle_post("/api/admin/user-note", {"sub_code": sub_code, "note": "张三-美股老客"}, auth_header=auth)
+        self.assertEqual(st, 200)
+        self.assertEqual(unote["subscriber"]["note"], "张三-美股老客")
+
+        st, ch = app.handle_post(
+            "/api/admin/user-channel",
+            {"sub_code": sub_code, "channel_type": "pushplus", "channel_target": "abcdef1234567890abcdef1234567890"},
+            auth_header=auth,
+        )
+        self.assertEqual(st, 200)
+        self.assertTrue(ch["subscriber"]["channel_configured"])
+
+        st, wl = app.handle_post(
+            "/api/admin/user-watchlist",
+            {"sub_code": sub_code, "items": [{"market": "us", "symbol": "NVDA", "urgent": 1}]},
+            auth_header=auth,
+        )
+        self.assertEqual(st, 200)
+        self.assertEqual(len(wl["subscriber"]["watchlists"]), 1)
+
+        sent.clear()
+        st, sim = app.handle_post(
+            "/api/admin/user-test-push",
+            {"sub_code": sub_code, "mode": "intraday", "market": "us"},
+            auth_header=auth,
+        )
+        self.assertEqual(st, 200)
+        self.assertTrue(sim["ok"])
+        self.assertEqual(len(sent), 1)
+        self.assertIn("[模拟测试]", sent[0][1])
+        self.assertIn("NVDA", sent[0][2])
+
+        # 5. Fast overview returns notes on both codes and users
+        st, ov = app.handle_post("/api/admin/overview", {}, auth_header=auth)
+        self.assertEqual(st, 200)
+        self.assertEqual(ov["codes"][0]["note"], "张三-VIP")
+        self.assertEqual(ov["users"][0]["note"], "张三-美股老客")
+        self.assertTrue(ov["note_schema_ready"])
+
 
 if __name__ == "__main__":
     unittest.main()

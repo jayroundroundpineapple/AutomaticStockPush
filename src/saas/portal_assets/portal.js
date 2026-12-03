@@ -1,641 +1,692 @@
-"use strict";
+(() => {
+  "use strict";
 
-const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
-const CHANNEL_GUIDES = {
-  feishu: "飞书：在群设置 -> 群机器人 -> 添加自定义机器人，复制 Webhook（https://open.feishu.cn/open-apis/bot/v2/hook/...）",
-  wecom: "企业微信：在内部群 -> 添加群机器人，复制 Webhook（https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...）",
-  bark: "iPhone Bark：安装 Bark App 后复制推送地址（如 https://api.day.app/你的Key/），支持锁屏弹窗强提醒",
-  pushplus: "个人微信 PushPlus：在 pushplus.plus 官网微信扫码开通后复制个人 Token（32位字符，不需完整URL）",
-};
-
-let currentUser = null;
-let draftWatchlist = [];
-let watchlistDirty = false;
-let searchMarket = "us";
-let adminToken = "";
-let generatedCodes = [];
-
-function el(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text != null) node.textContent = String(text);
-  if (cls) node.className = cls;
-  return node;
-}
-
-function flash(msg, isError = false) {
-  const box = $("flash");
-  if (!msg) {
-    box.hidden = true;
-    box.textContent = "";
-    box.className = "";
-    return;
-  }
-  box.hidden = false;
-  box.textContent = msg;
-  box.className = isError ? "error" : "";
-}
-
-async function postJson(route, payload = {}, auth = "") {
-  const headers = { "Content-Type": "application/json" };
-  if (auth) headers.Authorization = "Bearer " + auth;
-  const resp = await fetch(route, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(payload),
-  });
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    throw new Error(data.error || "请求失败 (" + resp.status + ")");
-  }
-  return data;
-}
-
-function switchTab(tabName) {
-  $("viewAuth").hidden = tabName !== "auth";
-  $("viewWorkspace").hidden = tabName !== "workspace";
-  $("viewAdmin").hidden = tabName !== "admin";
-  $("tabAuth").setAttribute("aria-pressed", tabName === "auth" ? "true" : "false");
-  $("tabWorkspace").setAttribute("aria-pressed", tabName === "workspace" ? "true" : "false");
-  $("tabAdmin").setAttribute("aria-pressed", tabName === "admin" ? "true" : "false");
-}
-
-function formatUtc(isoStr) {
-  if (!isoStr) return "—";
-  const d = new Date(isoStr);
-  return Number.isNaN(d.getTime()) ? isoStr : d.toLocaleString("zh-CN", { hour12: false });
-}
-
-function renderWorkspace(user) {
-  currentUser = user;
-  sessionStorage.setItem("autopush-sub-code", user.sub_code);
-  $("tabWorkspace").hidden = false;
-
-  $("wsSubCode").textContent = user.sub_code;
-  $("wsPlanBadge").textContent = user.plan_label;
-  $("wsPlanBadge").className = "badge " + (user.plan === "pro_19_9" ? "ok" : "");
-
-  const statusBadge = $("wsStatusBadge");
-  if (user.is_active) {
-    statusBadge.textContent = "推送生效中 · 剩 " + user.days_remaining + " 天";
-    statusBadge.className = "badge ok";
-  } else if (user.status === "paused") {
-    statusBadge.textContent = "已暂停推送";
-    statusBadge.className = "badge warn";
-  } else {
-    statusBadge.textContent = "已到期，请续期";
-    statusBadge.className = "badge bad";
-  }
-
-  $("wsExpiry").textContent = "到期时间：" + formatUtc(user.expires_at);
-  $("btnTogglePause").textContent = user.status === "paused" ? "恢复推送" : "暂停推送";
-  $("btnTogglePause").disabled = user.status === "expired";
-
-  // Channel state (masked only; never displays plaintext secret from DB)
-  const activeType = user.channel_type || "feishu";
-  for (const radio of document.querySelectorAll('input[name="channelType"]')) {
-    radio.checked = radio.value === activeType;
-  }
-  $("channelGuide").textContent = CHANNEL_GUIDES[activeType] || "";
-  $("channelTarget").value = "";
-  $("channelStatus").textContent = user.channel_configured
-    ? "已绑定 " + activeType + "（" + user.channel_target_masked + "）"
-    : "尚未绑定推送通道";
-
-  // Watchlist state
-  const isPro = user.plan === "pro_19_9";
-  $("basicUpgradeNotice").hidden = isPro;
-  $("proWatchlistPanel").hidden = !isPro;
-
-  draftWatchlist = (user.watchlists || []).map((w) => ({
-    market: w.market,
-    symbol: w.symbol,
-    name: w.name || w.symbol,
-    urgent: Boolean(w.urgent),
-    spotlight: Boolean(w.spotlight),
-  }));
-  watchlistDirty = false;
-  renderWatchlistTable();
-  renderDeliveries(user.recent_deliveries || []);
-}
-
-function renderWatchlistTable() {
-  if (!currentUser) return;
-  const maxW = currentUser.limits.max_watchlist;
-  const maxU = currentUser.limits.max_urgent;
-  const usedW = draftWatchlist.length;
-  const usedU = draftWatchlist.filter((w) => w.urgent).length;
-
-  const counters = $("quotaCounters");
-  counters.replaceChildren(
-    el("span", "自选收藏：" + usedW + " / " + maxW, "quota-pill"),
-    el("span", "盘中实时预警：" + usedU + " / " + maxU, "quota-pill")
-  );
-  $("watchlistDirtyHint").textContent = watchlistDirty ? "有未保存修改，请记得点击右侧「保存自选配置」" : "配置与云端同步";
-
-  const tbody = $("watchlistRows");
-  tbody.replaceChildren();
-  if (!draftWatchlist.length) {
-    const tr = el("tr");
-    const td = el("td", "暂无自选股，请在上方搜索或直接输入代码添加。");
-    td.colSpan = 5;
-    td.className = "muted";
-    tr.append(td);
-    tbody.append(tr);
-    return;
-  }
-
-  draftWatchlist.forEach((item, idx) => {
-    const tr = el("tr");
-    tr.append(el("td", item.market === "us" ? "美股" : "A股"));
-
-    const nameTd = el("td");
-    nameTd.append(el("strong", item.symbol));
-    if (item.name && item.name !== item.symbol) {
-      nameTd.append(el("span", " · " + item.name, "muted"));
-    }
-    tr.append(nameTd);
-
-    const urgTd = el("td");
-    const urgBox = document.createElement("input");
-    urgBox.type = "checkbox";
-    urgBox.checked = item.urgent;
-    urgBox.onchange = () => {
-      if (urgBox.checked && draftWatchlist.filter((x) => x.urgent).length >= maxU) {
-        urgBox.checked = false;
-        flash("盘中实时预警最多开启 " + maxU + " 只，请先取消其他标的。", true);
-        return;
-      }
-      item.urgent = urgBox.checked;
-      watchlistDirty = true;
-      renderWatchlistTable();
-    };
-    urgTd.append(urgBox);
-    tr.append(urgTd);
-
-    const spotTd = el("td");
-    if (item.market === "us") {
-      const spotBox = document.createElement("input");
-      spotBox.type = "checkbox";
-      spotBox.checked = item.spotlight;
-      spotBox.onchange = () => {
-        item.spotlight = spotBox.checked;
-        watchlistDirty = true;
-        renderWatchlistTable();
-      };
-      spotTd.append(spotBox);
-    } else {
-      spotTd.append(el("span", "—", "muted"));
-    }
-    tr.append(spotTd);
-
-    const opTd = el("td");
-    const rmBtn = el("button", "移除");
-    rmBtn.type = "button";
-    rmBtn.onclick = () => {
-      draftWatchlist.splice(idx, 1);
-      watchlistDirty = true;
-      renderWatchlistTable();
-    };
-    opTd.append(rmBtn);
-    tr.append(opTd);
-    tbody.append(tr);
-  });
-}
-
-function renderDeliveries(rows) {
-  const tbody = $("deliveryRows");
-  tbody.replaceChildren();
-  if (!rows.length) {
-    const tr = el("tr");
-    const td = el("td", "暂无投递记录");
-    td.colSpan = 5;
-    td.className = "muted";
-    tr.append(td);
-    tbody.append(tr);
-    return;
-  }
-  for (const r of rows) {
-    const tr = el("tr");
-    tr.append(
-      el("td", String(r.market || "").toUpperCase()),
-      el("td", r.batch_id || ""),
-      el("td", r.status || ""),
-      el("td", r.code || "—"),
-      el("td", formatUtc(r.updated_at))
-    );
-    tbody.append(tr);
-  }
-}
-
-function addCandidate(cand) {
-  if (!currentUser) return;
-  const maxW = currentUser.limits.max_watchlist;
-  if (draftWatchlist.some((x) => x.market === cand.market && x.symbol === cand.symbol)) {
-    flash(cand.symbol + " 已在自选列表中。", true);
-    return;
-  }
-  if (draftWatchlist.length >= maxW) {
-    flash("当前套餐最多收藏 " + maxW + " 只股票，请先移除部分标的。", true);
-    return;
-  }
-  draftWatchlist.push({
-    market: cand.market,
-    symbol: cand.symbol,
-    name: cand.name || cand.symbol,
-    urgent: false,
-    spotlight: false,
-  });
-  watchlistDirty = true;
-  $("searchResults").replaceChildren();
-  $("stockQuery").value = "";
-  flash("");
-  renderWatchlistTable();
-}
-
-async function doRedeem(code, subCode) {
-  const res = await postJson("/api/redeem", { code, sub_code: subCode || "" });
-  flash(res.message);
-  renderWorkspace(res.subscriber);
-  switchTab("workspace");
-}
-
-async function doLogin(subCode) {
-  const res = await postJson("/api/login", { sub_code: subCode });
-  flash("");
-  renderWorkspace(res.subscriber);
-  switchTab("workspace");
-}
-
-async function loadAdminOverview() {
-  const res = await postJson("/api/admin/overview", {}, adminToken);
-  $("tabAdmin").hidden = false;
-  $("adminAuthCard").hidden = true;
-  $("adminBody").hidden = false;
-  sessionStorage.setItem("autopush-admin-token", adminToken);
-
-  const st = res.stats || {};
-  const statsGrid = $("adminStatsGrid");
-  statsGrid.replaceChildren(
-    statBox(st.total_users ?? 0, "总订阅用户"),
-    statBox(st.active_basic_9_9 ?? 0, "9.9 元有效用户"),
-    statBox(st.active_pro_19_9 ?? 0, "19.9 元有效用户"),
-    statBox("¥" + (st.est_mrr_cny ?? 0), "有效月收估算 (MRR)"),
-    statBox(st.unused_redeem_codes ?? 0, "未兑换卡密数")
-  );
-
-  const topDiv = $("adminTopWatched");
-  topDiv.replaceChildren();
-  const topList = st.top_watched || [];
-  if (!topList.length) {
-    topDiv.append(el("p", "暂无有效自选数据", "muted"));
-  } else {
-    const ul = el("ul");
-    for (const row of topList) {
-      ul.append(el("li", String(row.market).toUpperCase() + " · " + row.symbol + "（" + row.cnt + " 人关注）"));
-    }
-    topDiv.append(ul);
-  }
-
-  const hbDiv = $("adminHeartbeats");
-  hbDiv.replaceChildren();
-  const hbs = st.heartbeats || [];
-  if (!hbs.length) {
-    hbDiv.append(el("p", "暂无运行心跳记录", "muted"));
-  } else {
-    const ul = el("ul");
-    for (const h of hbs) {
-      ul.append(el("li", h.runner_role + " / " + h.market + " · " + h.batch_id + " (" + h.status + ") @ " + formatUtc(h.updated_at)));
-    }
-    hbDiv.append(ul);
-  }
-
-  const cBody = $("adminCodesRows");
-  cBody.replaceChildren();
-  for (const c of res.codes || []) {
-    const tr = el("tr");
-    tr.append(
-      el("td", c.code),
-      el("td", c.plan),
-      el("td", c.days + " 天"),
-      el("td", c.used_by ? "已使用" : "未兑换"),
-      el("td", c.used_by_sub_code || "—"),
-      el("td", formatUtc(c.created_at))
-    );
-    cBody.append(tr);
-  }
-
-  const uBody = $("adminUsersRows");
-  uBody.replaceChildren();
-  for (const u of res.users || []) {
-    const tr = el("tr");
-    const opTd = el("td");
-    const toggleBtn = el("button", u.status === "paused" ? "恢复" : "暂停");
-    toggleBtn.type = "button";
-    toggleBtn.onclick = async () => {
-      try {
-        const nextStatus = u.status === "paused" ? "active" : "paused";
-        const upd = await postJson("/api/admin/user-status", { sub_code: u.sub_code, status: nextStatus }, adminToken);
-        flash(upd.message);
-        await loadAdminOverview();
-      } catch (err) {
-        flash(err.message, true);
-      }
-    };
-    const openBtn = el("button", "进工作台");
-    openBtn.type = "button";
-    openBtn.onclick = async () => {
-      try {
-        await doLogin(u.sub_code);
-      } catch (err) {
-        flash(err.message, true);
-      }
-    };
-    opTd.append(toggleBtn, document.createTextNode(" "), openBtn);
-
-    tr.append(
-      el("td", u.sub_code),
-      el("td", u.plan),
-      el("td", u.status),
-      el("td", u.channel_configured ? (u.channel_type || "已绑定") : "未绑定"),
-      el("td", u.watchlist_count + " / 预警 " + u.urgent_count),
-      el("td", formatUtc(u.expires_at)),
-      opTd
-    );
-    uBody.append(tr);
-  }
-}
-
-function statBox(val, label) {
-  const box = el("div", null, "stat-box");
-  box.append(el("div", String(val), "num"), el("div", label, "lbl"));
-  return box;
-}
-
-// Event Bindings
-$("tabAuth").onclick = () => switchTab("auth");
-$("tabWorkspace").onclick = () => { if (currentUser) switchTab("workspace"); };
-$("tabAdmin").onclick = () => {
-  switchTab("admin");
-  if (adminToken) loadAdminOverview().catch((err) => flash(err.message, true));
-};
-$("btnFooterAdmin").onclick = () => {
-  $("tabAdmin").hidden = false;
-  switchTab("admin");
-  if (adminToken) loadAdminOverview().catch((err) => flash(err.message, true));
-};
-
-$("btnRedeem").onclick = async () => {
-  try {
-    await doRedeem($("redeemCode").value.trim(), $("renewSubCode").value.trim());
-    $("redeemCode").value = "";
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-$("btnLogin").onclick = async () => {
-  try {
-    await doLogin($("loginSubCode").value.trim());
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-$("btnLogout").onclick = () => {
-  currentUser = null;
-  sessionStorage.removeItem("autopush-sub-code");
-  $("tabWorkspace").hidden = true;
-  switchTab("auth");
-  flash("");
-};
-
-$("btnToggleRenew").onclick = () => {
-  $("inlineRenewBox").hidden = !$("inlineRenewBox").hidden;
-};
-
-$("btnInlineRedeem").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    await doRedeem($("inlineRenewCode").value.trim(), currentUser.sub_code);
-    $("inlineRenewCode").value = "";
-    $("inlineRenewBox").hidden = true;
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-$("btnTogglePause").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    const res = await postJson("/api/status", {
-      sub_code: currentUser.sub_code,
-      paused: currentUser.status !== "paused",
-    });
-    flash(res.message);
-    renderWorkspace(res.subscriber);
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-for (const radio of document.querySelectorAll('input[name="channelType"]')) {
-  radio.onchange = () => {
-    $("channelGuide").textContent = CHANNEL_GUIDES[radio.value] || "";
+  const state = {
+    adminToken: sessionStorage.getItem("ap_admin_token") || "",
+    activeTab: "overview",
+    codeFilter: "all",
+    overview: null,
+    drawerUser: null,
+    drawerWatchlists: [],
   };
-}
 
-function selectedChannelType() {
-  const checked = document.querySelector('input[name="channelType"]:checked');
-  return checked ? checked.value : "feishu";
-}
+  const MIGRATION_SQL =
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';\n" +
+    "ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';";
 
-$("btnSaveChannel").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    const res = await postJson("/api/channel", {
-      sub_code: currentUser.sub_code,
-      channel_type: selectedChannelType(),
-      channel_target: $("channelTarget").value.trim(),
+  function toast(msg, type = "ok") {
+    const box = $("toastContainer");
+    const el = document.createElement("div");
+    el.className = `toast toast-${type}`;
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.2s";
+      setTimeout(() => el.remove(), 220);
+    }, 3200);
+  }
+
+  async function withBtn(btn, loadingText, fn) {
+    if (!btn) return fn();
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.classList.add("is-loading");
+    if (loadingText) btn.textContent = loadingText;
+    try {
+      return await fn();
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("is-loading");
+      btn.textContent = orig;
+    }
+  }
+
+  async function api(path, body = {}) {
+    const res = await fetch(path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${state.adminToken}`,
+      },
+      body: JSON.stringify(body),
     });
-    flash(res.message);
-    renderWorkspace(res.subscriber);
-  } catch (err) {
-    flash(err.message, true);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (res.status === 401) {
+        lockAdmin();
+      }
+      throw new Error(data.error || `请求失败 (${res.status})`);
+    }
+    return data;
   }
-};
 
-$("btnTestPush").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    const res = await postJson("/api/test-push", {
-      sub_code: currentUser.sub_code,
-      channel_type: selectedChannelType(),
-      channel_target: $("channelTarget").value.trim(),
+  function esc(val) {
+    return String(val ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleString("zh-CN", { hour12: false });
+  }
+
+  function daysLeft(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return 0;
+    return Math.max(0, Math.floor((d.getTime() - Date.now()) / 86400000));
+  }
+
+  function planLabel(plan) {
+    return plan === "pro_19_9" ? "19.9 专业版" : "9.9 标准版";
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll(".nav-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tab);
     });
-    flash(res.message, !res.ok);
-  } catch (err) {
-    flash(err.message, true);
+    $("panelOverview").hidden = tab !== "overview";
+    $("panelCodes").hidden = tab !== "codes";
+    $("panelUsers").hidden = tab !== "users";
   }
-};
 
-$("searchMarketUs").onclick = () => {
-  searchMarket = "us";
-  $("searchMarketUs").setAttribute("aria-pressed", "true");
-  $("searchMarketCn").setAttribute("aria-pressed", "false");
-  $("searchResults").replaceChildren();
-};
-
-$("searchMarketCn").onclick = () => {
-  searchMarket = "cn";
-  $("searchMarketUs").setAttribute("aria-pressed", "false");
-  $("searchMarketCn").setAttribute("aria-pressed", "true");
-  $("searchResults").replaceChildren();
-};
-
-async function runStockSearch() {
-  const q = $("stockQuery").value.trim();
-  if (!q) {
-    flash("请输入代码或公司名称。", true);
-    return;
+  function showApp(unlocked) {
+    $("viewLogin").hidden = unlocked;
+    $("viewApp").hidden = !unlocked;
+    $("mainNav").hidden = !unlocked;
+    $("topbarActions").hidden = !unlocked;
   }
-  try {
-    const res = await postJson("/api/search-stocks", { market: searchMarket, query: q });
-    if (res.warning) flash(res.warning);
-    const box = $("searchResults");
-    box.replaceChildren();
-    if (!res.results.length) {
-      box.append(el("p", "未找到匹配证券，请核对代码（A股6位数字，美股标准Ticker）。", "muted"));
+
+  function lockAdmin() {
+    state.adminToken = "";
+    sessionStorage.removeItem("ap_admin_token");
+    closeDrawer();
+    showApp(false);
+  }
+
+  async function loadOverview(silent = false) {
+    const data = await api("/api/admin/overview", {});
+    state.overview = data;
+    renderAll();
+    if (!silent) toast("数据已刷新", "info");
+  }
+
+  function renderAll() {
+    const ov = state.overview;
+    if (!ov) return;
+    const stats = ov.stats || {};
+    const codes = ov.codes || [];
+    const users = ov.users || [];
+
+    $("noteSchemaBanner").hidden = ov.note_schema_ready !== false;
+    $("badgeUnusedCodes").textContent = String(stats.unused_redeem_codes ?? 0);
+    $("badgeActiveUsers").textContent = String((stats.active_basic_9_9 || 0) + (stats.active_pro_19_9 || 0));
+
+    // KPI Cards
+    const activeTotal = (stats.active_basic_9_9 || 0) + (stats.active_pro_19_9 || 0);
+    $("kpiGrid").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">总订阅用户</div>
+        <div class="kpi-value">${stats.total_users ?? 0}</div>
+        <div class="kpi-sub">有效活跃 ${activeTotal} 人</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">有效套餐分布</div>
+        <div class="kpi-value">${stats.active_pro_19_9 ?? 0} / ${stats.active_basic_9_9 ?? 0}</div>
+        <div class="kpi-sub">19.9 专业版 / 9.9 标准版</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">有效月收估算 (MRR)</div>
+        <div class="kpi-value">¥${stats.est_mrr_cny ?? 0}</div>
+        <div class="kpi-sub">按当前生效订阅统计</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">未兑换卡密</div>
+        <div class="kpi-value">${stats.unused_redeem_codes ?? 0}</div>
+        <div class="kpi-sub">总卡密记录 ${codes.length} 条</div>
+      </div>
+    `;
+
+    // Top Watched
+    const top = stats.top_watched || [];
+    $("topWatchedList").innerHTML = top.length
+      ? top.map((w) => `<span class="chip">${esc(w.market.toUpperCase())} · <strong>${esc(w.symbol)}</strong> (${w.cnt}人)</span>`).join("")
+      : `<span class="muted">暂无活跃自选</span>`;
+
+    // Heartbeats
+    const hbs = stats.heartbeats || [];
+    $("heartbeatsList").innerHTML = hbs.length
+      ? hbs.map((h) => `
+          <div class="hb-item">
+            <span><strong>${esc(h.market.toUpperCase())}</strong> · ${esc(h.batch_id || h.runner_role)}</span>
+            <span class="muted">${esc(fmtDate(h.updated_at))}</span>
+          </div>
+        `).join("")
+      : `<span class="muted">暂无调度心跳记录</span>`;
+
+    renderCodesTable();
+    renderUsersTable();
+  }
+
+  function renderCodesTable() {
+    const codes = (state.overview && state.overview.codes) || [];
+    const q = ($("codeSearchInput").value || "").trim().toLowerCase();
+    const filtered = codes.filter((c) => {
+      if (state.codeFilter === "unused" && c.used_by !== null) return false;
+      if (state.codeFilter === "used" && c.used_by === null) return false;
+      if (!q) return true;
+      return (
+        String(c.code || "").toLowerCase().includes(q) ||
+        String(c.note || "").toLowerCase().includes(q) ||
+        String(c.used_by_sub_code || "").toLowerCase().includes(q)
+      );
+    });
+
+    const tbody = $("codesTableBody");
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">暂无匹配的卡密记录</td></tr>`;
       return;
     }
-    for (const cand of res.results) {
-      const row = el("div", null, "search-item");
-      const label = [cand.symbol, cand.name !== cand.symbol ? cand.name : "", cand.exchange, cand.kind].filter(Boolean).join(" · ");
-      row.append(el("span", label));
-      const addBtn = el("button", "加入自选");
-      addBtn.type = "button";
-      addBtn.onclick = () => addCandidate(cand);
-      row.append(addBtn);
-      box.append(row);
-    }
-  } catch (err) {
-    flash(err.message, true);
-  }
-}
 
-$("btnSearchStock").onclick = runStockSearch;
-$("stockQuery").onkeydown = (evt) => {
-  if (evt.key === "Enter") {
-    evt.preventDefault();
-    runStockSearch();
+    tbody.innerHTML = filtered.map((c) => {
+      const used = c.used_by !== null;
+      const noteHtml = c.note
+        ? `<span class="note-text">${esc(c.note)}</span>`
+        : `<span class="note-empty">未标注</span>`;
+      return `
+        <tr>
+          <td class="mono"><strong>${esc(c.code)}</strong></td>
+          <td>
+            <div class="note-cell">
+              ${noteHtml}
+              <button type="button" class="btn btn-ghost btn-xs" data-act="edit-code-note" data-code="${esc(c.code)}" data-note="${esc(c.note || "")}">备注</button>
+            </div>
+          </td>
+          <td><span class="badge ${c.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(c.plan))}</span> · ${c.days}天</td>
+          <td><span class="badge ${used ? "badge-muted" : "badge-ok"}">${used ? "已使用" : "未使用"}</span></td>
+          <td class="mono">${esc(c.used_by_sub_code || "—")}</td>
+          <td class="muted">${esc(fmtDate(c.created_at))}</td>
+          <td class="col-actions">
+            <button type="button" class="btn btn-secondary btn-xs" data-act="copy-code" data-code="${esc(c.code)}">复制</button>
+            ${used ? "" : `<button type="button" class="btn btn-primary btn-xs" data-act="activate-code" data-code="${esc(c.code)}" data-note="${esc(c.note || "")}">替客户激活</button>`}
+          </td>
+        </tr>
+      `;
+    }).join("");
   }
-};
 
-$("btnSaveWatchlist").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    const res = await postJson("/api/watchlist", {
-      sub_code: currentUser.sub_code,
-      items: draftWatchlist,
+  function renderUsersTable() {
+    const users = (state.overview && state.overview.users) || [];
+    const q = ($("userSearchInput").value || "").trim().toLowerCase();
+    const filtered = users.filter((u) => {
+      if (!q) return true;
+      return (
+        String(u.note || "").toLowerCase().includes(q) ||
+        String(u.sub_code || "").toLowerCase().includes(q)
+      );
     });
-    flash(res.message);
-    renderWorkspace(res.subscriber);
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
 
-$("btnRefreshUser").onclick = async () => {
-  if (!currentUser) return;
-  try {
-    await doLogin(currentUser.sub_code);
-    flash("状态已刷新");
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-$("btnAdminUnlock").onclick = async () => {
-  adminToken = $("adminTokenInput").value.trim();
-  if (!adminToken) {
-    flash("请输入管理员口令", true);
-    return;
-  }
-  try {
-    await loadAdminOverview();
-    flash("");
-  } catch (err) {
-    adminToken = "";
-    flash(err.message, true);
-  }
-};
-
-$("btnAdminRefresh").onclick = () => loadAdminOverview().catch((err) => flash(err.message, true));
-
-$("btnAdminLock").onclick = () => {
-  adminToken = "";
-  sessionStorage.removeItem("autopush-admin-token");
-  $("adminBody").hidden = true;
-  $("adminAuthCard").hidden = false;
-  $("adminTokenInput").value = "";
-};
-
-$("btnGenCodes").onclick = async () => {
-  try {
-    const res = await postJson("/api/admin/gen-codes", {
-      plan: $("genPlan").value,
-      days: Number($("genDays").value),
-      count: Number($("genCount").value),
-    }, adminToken);
-    generatedCodes = res.codes || [];
-    $("generatedCodesBox").value = generatedCodes.join("\n");
-    $("generatedCodesBox").hidden = !generatedCodes.length;
-    $("btnCopyCodes").hidden = !generatedCodes.length;
-    flash(res.message);
-    await loadAdminOverview();
-  } catch (err) {
-    flash(err.message, true);
-  }
-};
-
-$("btnCopyCodes").onclick = async () => {
-  if (!generatedCodes.length) return;
-  try {
-    await navigator.clipboard.writeText(generatedCodes.join("\n"));
-    flash("已复制全部 " + generatedCodes.length + " 张卡密到剪贴板");
-  } catch {
-    $("generatedCodesBox").select();
-    flash("请手动全选复制文本框中的卡密");
-  }
-};
-
-// Bootstrap from URL fragment (#admin=... or #sub=...) or sessionStorage
-(function init() {
-  const hash = location.hash.slice(1);
-  if (hash) {
-    const params = new URLSearchParams(hash);
-    if (params.get("admin")) {
-      adminToken = params.get("admin");
-      sessionStorage.setItem("autopush-admin-token", adminToken);
+    const tbody = $("usersTableBody");
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px;">暂无匹配的订阅用户</td></tr>`;
+      return;
     }
-    if (params.get("sub")) {
-      sessionStorage.setItem("autopush-sub-code", params.get("sub"));
-    }
-    history.replaceState(null, "", location.pathname);
-  } else {
-    adminToken = sessionStorage.getItem("autopush-admin-token") || "";
+
+    tbody.innerHTML = filtered.map((u) => {
+      const left = daysLeft(u.expires_at);
+      const isPaused = u.status === "paused";
+      const isExpired = left <= 0;
+      const statusBadge = isPaused
+        ? `<span class="badge badge-warn">已暂停</span>`
+        : isExpired
+        ? `<span class="badge badge-danger">已到期</span>`
+        : `<span class="badge badge-ok">生效中 · 剩 ${left} 天</span>`;
+      const chanText = u.channel_configured
+        ? `<span class="badge badge-ok">${esc(u.channel_type || "已绑定")}</span>`
+        : `<span class="badge badge-warn">未绑定</span>`;
+      const noteDisplay = u.note
+        ? `<div class="note-text">${esc(u.note)}</div>`
+        : `<div class="note-empty">未备注客户</div>`;
+
+      return `
+        <tr>
+          <td>
+            ${noteDisplay}
+            <div class="mono muted">${esc(u.sub_code)}</div>
+          </td>
+          <td><span class="badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}">${esc(planLabel(u.plan))}</span></td>
+          <td>${statusBadge}</td>
+          <td>${chanText}</td>
+          <td>${u.watchlist_count ?? 0} 只 / 预警 ${u.urgent_count ?? 0} 只</td>
+          <td class="col-actions">
+            <button type="button" class="btn btn-primary btn-xs" data-act="open-drawer" data-sub="${esc(u.sub_code)}">管理</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-act="toggle-status" data-sub="${esc(u.sub_code)}" data-next="${isPaused ? "active" : "paused"}">${isPaused ? "恢复" : "暂停"}</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
   }
 
-  const savedSub = sessionStorage.getItem("autopush-sub-code");
-  if (adminToken) {
-    switchTab("admin");
-    loadAdminOverview().catch(() => {
-      adminToken = "";
-      sessionStorage.removeItem("autopush-admin-token");
-    });
-  } else if (savedSub) {
-    doLogin(savedSub).catch(() => {
-      sessionStorage.removeItem("autopush-sub-code");
+  // Drawer for Single User
+  async function openDrawer(subCode, triggerBtn) {
+    await withBtn(triggerBtn, "加载...", async () => {
+      const res = await api("/api/admin/user-inspect", { sub_code: subCode });
+      state.drawerUser = res.subscriber;
+      state.drawerWatchlists = (res.subscriber.watchlists || []).map((w) => ({ ...w }));
+      renderDrawer();
+      $("drawerBackdrop").hidden = false;
+      $("userDrawer").hidden = false;
+      $("userDrawer").setAttribute("aria-hidden", "false");
     });
   }
+
+  function closeDrawer() {
+    $("drawerBackdrop").hidden = true;
+    $("userDrawer").hidden = true;
+    $("userDrawer").setAttribute("aria-hidden", "true");
+    state.drawerUser = null;
+  }
+
+  function renderDrawer() {
+    const u = state.drawerUser;
+    if (!u) return;
+    $("drawerUserTitle").textContent = u.note ? `${u.note}（${u.sub_code}）` : u.sub_code;
+    $("drawerPlanBadge").textContent = planLabel(u.plan);
+    $("drawerPlanBadge").className = `badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}`;
+    $("drawerStatusBadge").textContent = u.status === "paused" ? "已暂停" : `剩余 ${u.days_remaining} 天`;
+    $("drawerStatusBadge").className = `badge ${u.status === "paused" ? "badge-warn" : "badge-ok"}`;
+    $("drawerMeta").textContent = `到期时间：${fmtDate(u.expires_at)}`;
+    $("drawerNoteInput").value = u.note || "";
+    $("btnDrawerToggleStatus").textContent = u.status === "paused" ? "恢复推送" : "暂停推送";
+
+    $("drawerChannelMask").textContent = u.channel_configured
+      ? `当前：${u.channel_type} (${u.channel_target_masked})`
+      : "尚未绑定通道";
+    const radios = document.querySelectorAll('input[name="dChan"]');
+    radios.forEach((r) => {
+      r.checked = r.value === (u.channel_type || "feishu");
+    });
+    $("drawerChannelTarget").value = "";
+
+    const isPro = u.plan === "pro_19_9";
+    $("drawerBasicHint").hidden = isPro;
+    $("drawerProWatchlist").hidden = !isPro;
+    renderDrawerWatchlists();
+
+    const dels = u.recent_deliveries || [];
+    $("drawerDeliveries").innerHTML = dels.length
+      ? dels.map((d) => `
+          <div class="delivery-item">
+            <span class="mono">${esc(d.market.toUpperCase())} · ${esc(d.batch_id)}</span>
+            <span class="badge ${d.status === "accepted" ? "badge-ok" : "badge-warn"}">${esc(d.status)}</span>
+          </div>
+        `).join("")
+      : `<span class="muted">暂无投递记录</span>`;
+  }
+
+  function renderDrawerWatchlists() {
+    const u = state.drawerUser;
+    if (!u) return;
+    const list = state.drawerWatchlists;
+    const urgCount = list.filter((w) => Number(w.urgent) === 1).length;
+    $("drawerQuotaText").textContent = `收藏 ${list.length}/${u.limits.max_watchlist} · 盘中预警 ${urgCount}/${u.limits.max_urgent}`;
+
+    if (!list.length) {
+      $("drawerWatchlistRows").innerHTML = `<div class="muted" style="padding:8px 0;">暂未添加自选股</div>`;
+      return;
+    }
+
+    $("drawerWatchlistRows").innerHTML = list.map((w, idx) => `
+      <div class="wl-item">
+        <span><strong>${esc(w.market.toUpperCase())}</strong> · <span class="mono">${esc(w.symbol)}</span></span>
+        <div class="wl-opts">
+          <label><input type="checkbox" data-wl-urg="${idx}" ${Number(w.urgent) === 1 ? "checked" : ""}> 实时预警</label>
+          <button type="button" class="btn btn-ghost btn-xs" data-wl-del="${idx}">移除</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Event Bindings
+  $("btnUnlock").addEventListener("click", async () => {
+    const tok = ($("adminTokenInput").value || "").trim();
+    if (!tok) return toast("请输入管理员口令", "err");
+    state.adminToken = tok;
+    await withBtn($("btnUnlock"), "验证中...", async () => {
+      try {
+        await loadOverview(true);
+        sessionStorage.setItem("ap_admin_token", tok);
+        showApp(true);
+        toast("已解锁站长管理台");
+      } catch (err) {
+        state.adminToken = "";
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("adminTokenInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") $("btnUnlock").click();
+  });
+
+  $("btnLogoutAdmin").addEventListener("click", () => {
+    lockAdmin();
+    toast("已锁定管理台", "info");
+  });
+
+  $("btnRefreshAll").addEventListener("click", async () => {
+    await withBtn($("btnRefreshAll"), "刷新中...", async () => {
+      try {
+        await loadOverview(false);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("btnCopySql").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(MIGRATION_SQL);
+      toast("已复制 2 行 SQL，粘贴到 Supabase SQL Editor 执行即可");
+    } catch {
+      toast("请手动从 schema.sql 复制 ALTER TABLE 语句", "info");
+    }
+  });
+
+  document.querySelectorAll(".nav-pill").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Generate Codes with Note
+  $("btnGenCodes").addEventListener("click", async () => {
+    const plan = $("genPlan").value;
+    const days = Number($("genDays").value || 30);
+    const count = Number($("genCount").value || 1);
+    const note = ($("genNote").value || "").trim();
+
+    await withBtn($("btnGenCodes"), "生成中...", async () => {
+      try {
+        const res = await api("/api/admin/gen-codes", { plan, days, count, note });
+        $("generatedCodesBox").value = (res.codes || []).join("\n");
+        $("generatedNoteTag").textContent = note ? `备注：${note}` : "未填备注";
+        $("generatedResult").hidden = false;
+        $("btnCopyGenerated").hidden = false;
+        $("genNote").value = "";
+        toast(res.message || "生成成功");
+        await loadOverview(true);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("btnCopyGenerated").addEventListener("click", async () => {
+    const text = $("generatedCodesBox").value;
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+    toast("已复制全部卡密");
+  });
+
+  // Code filters & search
+  $("codeFilterGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.codeFilter = btn.dataset.filter;
+    document.querySelectorAll("#codeFilterGroup .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderCodesTable();
+  });
+  $("codeSearchInput").addEventListener("input", renderCodesTable);
+  $("userSearchInput").addEventListener("input", renderUsersTable);
+
+  // Codes table delegated actions
+  $("codesTableBody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const code = btn.dataset.code;
+
+    if (act === "copy-code") {
+      await navigator.clipboard.writeText(code);
+      toast(`已复制卡密 ${code}`);
+      return;
+    }
+
+    if (act === "edit-code-note") {
+      const next = window.prompt(`为卡密 ${code} 填写客户备注名：`, btn.dataset.note || "");
+      if (next === null) return;
+      await withBtn(btn, "...", async () => {
+        try {
+          await api("/api/admin/code-note", { code, note: next.trim() });
+          const target = (state.overview.codes || []).find((c) => c.code === code);
+          if (target) target.note = next.trim();
+          renderCodesTable();
+          toast("卡密备注已更新");
+        } catch (err) {
+          toast(err.message, "err");
+        }
+      });
+      return;
+    }
+
+    if (act === "activate-code") {
+      const note = window.prompt(`确认替客户激活卡密 ${code}？\n可同时确认或补充客户备注名：`, btn.dataset.note || "");
+      if (note === null) return;
+      await withBtn(btn, "激活中...", async () => {
+        try {
+          const res = await api("/api/admin/activate-code", { code, note: note.trim() });
+          toast(res.message || "激活成功");
+          await loadOverview(true);
+          switchTab("users");
+          if (res.subscriber && res.subscriber.sub_code) {
+            await openDrawer(res.subscriber.sub_code, null);
+          }
+        } catch (err) {
+          toast(err.message, "err");
+        }
+      });
+    }
+  });
+
+  // Users table delegated actions
+  $("usersTableBody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const sub = btn.dataset.sub;
+
+    if (act === "open-drawer") {
+      try {
+        await openDrawer(sub, btn);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+      return;
+    }
+
+    if (act === "toggle-status") {
+      const nextStatus = btn.dataset.next;
+      await withBtn(btn, "...", async () => {
+        try {
+          const res = await api("/api/admin/user-status", { sub_code: sub, status: nextStatus });
+          const target = (state.overview.users || []).find((u) => u.sub_code === sub);
+          if (target) target.status = nextStatus;
+          renderUsersTable();
+          toast(res.message || "状态已更新");
+        } catch (err) {
+          toast(err.message, "err");
+        }
+      });
+    }
+  });
+
+  // Drawer interactions
+  $("btnCloseDrawer").addEventListener("click", closeDrawer);
+  $("drawerBackdrop").addEventListener("click", closeDrawer);
+
+  $("btnSaveUserNote").addEventListener("click", async () => {
+    if (!state.drawerUser) return;
+    const note = ($("drawerNoteInput").value || "").trim();
+    await withBtn($("btnSaveUserNote"), "保存中...", async () => {
+      try {
+        const res = await api("/api/admin/user-note", { sub_code: state.drawerUser.sub_code, note });
+        state.drawerUser.note = res.subscriber.note;
+        const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+        if (row) row.note = res.subscriber.note;
+        renderDrawer();
+        renderUsersTable();
+        toast("客户备注已保存");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("btnDrawerToggleStatus").addEventListener("click", async () => {
+    if (!state.drawerUser) return;
+    const next = state.drawerUser.status === "paused" ? "active" : "paused";
+    await withBtn($("btnDrawerToggleStatus"), "更新中...", async () => {
+      try {
+        const res = await api("/api/admin/user-status", { sub_code: state.drawerUser.sub_code, status: next });
+        state.drawerUser.status = res.subscriber.status;
+        const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+        if (row) row.status = res.subscriber.status;
+        renderDrawer();
+        renderUsersTable();
+        toast(res.message || "状态已更新");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("btnSaveUserChannel").addEventListener("click", async () => {
+    if (!state.drawerUser) return;
+    const checked = document.querySelector('input[name="dChan"]:checked');
+    const ctype = checked ? checked.value : "feishu";
+    const ctarget = ($("drawerChannelTarget").value || "").trim();
+    if (!ctarget) return toast("请输入 Webhook 地址或 Token", "err");
+    await withBtn($("btnSaveUserChannel"), "保存中...", async () => {
+      try {
+        const res = await api("/api/admin/user-channel", {
+          sub_code: state.drawerUser.sub_code,
+          channel_type: ctype,
+          channel_target: ctarget,
+        });
+        Object.assign(state.drawerUser, res.subscriber);
+        const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+        if (row) {
+          row.channel_type = res.subscriber.channel_type;
+          row.channel_configured = res.subscriber.channel_configured;
+        }
+        renderDrawer();
+        renderUsersTable();
+        toast(res.message || "通道已保存");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  async function runAdminTestPush(btn, mode, market) {
+    if (!state.drawerUser) return;
+    await withBtn(btn, "发送中...", async () => {
+      try {
+        const res = await api("/api/admin/user-test-push", {
+          sub_code: state.drawerUser.sub_code,
+          mode,
+          market,
+        });
+        toast(res.message || "测试消息已发送");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  }
+
+  $("btnAdminPingPush").addEventListener("click", () => runAdminTestPush($("btnAdminPingPush"), "ping", "us"));
+  $("btnAdminSimUs").addEventListener("click", () => runAdminTestPush($("btnAdminSimUs"), "intraday", "us"));
+  $("btnAdminSimCn").addEventListener("click", () => runAdminTestPush($("btnAdminSimCn"), "intraday", "cn"));
+
+  $("btnDrawerAddStock").addEventListener("click", () => {
+    const mkt = $("drawerStockMarket").value;
+    const sym = ($("drawerStockInput").value || "").trim().toUpperCase();
+    if (!sym) return toast("请输入股票代码", "err");
+    if (state.drawerWatchlists.some((w) => w.market === mkt && w.symbol === sym)) {
+      return toast(`${sym} 已在列表中`, "info");
+    }
+    state.drawerWatchlists.push({ market: mkt, symbol: sym, name: sym, urgent: 0, spotlight: mkt === "us" ? 1 : 0 });
+    $("drawerStockInput").value = "";
+    renderDrawerWatchlists();
+  });
+
+  $("drawerWatchlistRows").addEventListener("change", (e) => {
+    const idx = e.target.dataset.wlUrg;
+    if (idx === undefined) return;
+    state.drawerWatchlists[Number(idx)].urgent = e.target.checked ? 1 : 0;
+    renderDrawerWatchlists();
+  });
+
+  $("drawerWatchlistRows").addEventListener("click", (e) => {
+    const idx = e.target.dataset.wlDel;
+    if (idx === undefined) return;
+    state.drawerWatchlists.splice(Number(idx), 1);
+    renderDrawerWatchlists();
+  });
+
+  $("btnSaveUserWatchlist").addEventListener("click", async () => {
+    if (!state.drawerUser) return;
+    await withBtn($("btnSaveUserWatchlist"), "保存中...", async () => {
+      try {
+        const res = await api("/api/admin/user-watchlist", {
+          sub_code: state.drawerUser.sub_code,
+          items: state.drawerWatchlists,
+        });
+        state.drawerUser.watchlists = res.subscriber.watchlists;
+        state.drawerWatchlists = res.subscriber.watchlists.map((w) => ({ ...w }));
+        const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
+        if (row) {
+          row.watchlist_count = state.drawerWatchlists.length;
+          row.urgent_count = state.drawerWatchlists.filter((w) => Number(w.urgent) === 1).length;
+        }
+        renderDrawerWatchlists();
+        renderUsersTable();
+        toast("自选股配置已保存");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  // Auto-unlock via #admin=<token> hash or saved session token
+  async function boot() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/admin=([^&]+)/);
+    if (match && match[1]) {
+      state.adminToken = decodeURIComponent(match[1]);
+      sessionStorage.setItem("ap_admin_token", state.adminToken);
+      history.replaceState(null, "", window.location.pathname);
+    }
+    if (state.adminToken) {
+      try {
+        await loadOverview(true);
+        showApp(true);
+        return;
+      } catch {
+        lockAdmin();
+      }
+    }
+    showApp(false);
+  }
+
+  boot();
 })();

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -11,6 +12,7 @@ import os
 from pathlib import Path
 import secrets
 import sqlite3
+import threading
 from typing import Any
 import urllib.error
 import urllib.parse
@@ -47,6 +49,7 @@ CREATE TABLE IF NOT EXISTS users (
     channel_type       TEXT NOT NULL DEFAULT '',
     channel_target_enc TEXT NOT NULL DEFAULT '',
     status             TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'expired')),
+    note               TEXT NOT NULL DEFAULT '',
     created_at         TEXT NOT NULL,
     updated_at         TEXT NOT NULL
 );
@@ -65,6 +68,7 @@ CREATE TABLE IF NOT EXISTS redeem_codes (
     code       TEXT PRIMARY KEY,
     plan       TEXT NOT NULL CHECK (plan IN ('basic_9_9', 'pro_19_9')),
     days       INTEGER NOT NULL CHECK (days > 0),
+    note       TEXT NOT NULL DEFAULT '',
     used_by    INTEGER REFERENCES users(id) ON DELETE SET NULL,
     used_at    TEXT,
     created_at TEXT NOT NULL
@@ -133,6 +137,7 @@ class Subscriber:
     channel_target: str
     status: str
     watchlists: list[dict[str, Any]]
+    note: str = ""
 
     def is_active(self, now: datetime | None = None) -> bool:
         return self.status == "active" and _parse_iso(self.expires_at) > _utc_now(now)
@@ -240,6 +245,10 @@ class SqliteSaasStore:
             conn.execute("PRAGMA foreign_keys = ON;")
             conn.execute("PRAGMA journal_mode = WAL;")
             conn.executescript(_SQLITE_DDL)
+            for tbl in ("users", "redeem_codes"):
+                cols = {r[1] for r in conn.execute(f"PRAGMA table_info({tbl})").fetchall()}
+                if "note" not in cols:
+                    conn.execute(f"ALTER TABLE {tbl} ADD COLUMN note TEXT NOT NULL DEFAULT ''")
             conn.commit()
         finally:
             conn.close()
@@ -251,6 +260,7 @@ class SqliteSaasStore:
         ).fetchall()
         raw_enc = row["channel_target_enc"] or ""
         target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
+        keys = set(row.keys())
         return Subscriber(
             id=int(row["id"]),
             sub_code=str(row["sub_code"]),
@@ -260,13 +270,22 @@ class SqliteSaasStore:
             channel_target=target,
             status=str(row["status"]),
             watchlists=[dict(w) for w in wrows],
+            note=str(row["note"] or "") if "note" in keys else "",
         )
 
-    def generate_codes(self, plan: str, days: int, count: int = 1, now: datetime | None = None) -> list[str]:
+    def generate_codes(
+        self,
+        plan: str,
+        days: int,
+        count: int = 1,
+        note: str = "",
+        now: datetime | None = None,
+    ) -> list[str]:
         if plan not in PLAN_LIMITS:
             raise ValueError(f"不支持的套餐类型: {plan}")
         if days <= 0 or count <= 0:
             raise ValueError("days 和 count 必须大于 0")
+        clean_note = str(note or "").strip()[:80]
         prefix = "PRO" if plan == "pro_19_9" else "STD"
         ts = _iso(_utc_now(now))
         created: list[str] = []
@@ -275,15 +294,42 @@ class SqliteSaasStore:
                 code = _make_token(f"{prefix}{days}D", groups=2)
                 try:
                     conn.execute(
-                        "INSERT INTO redeem_codes (code, plan, days, created_at) VALUES (?, ?, ?, ?)",
-                        (code, plan, days, ts),
+                        "INSERT INTO redeem_codes (code, plan, days, note, created_at) VALUES (?, ?, ?, ?, ?)",
+                        (code, plan, days, clean_note, ts),
                     )
                     created.append(code)
                 except sqlite3.IntegrityError:
                     continue
         return created
 
-    def redeem_code(self, code: str, sub_code: str | None = None, now: datetime | None = None) -> Subscriber:
+    def update_code_note(self, code: str, note: str) -> dict[str, Any]:
+        clean_code = str(code or "").strip().upper()
+        clean_note = str(note or "").strip()[:80]
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM redeem_codes WHERE code = ?", (clean_code,)).fetchone()
+            if not row:
+                raise ValueError("卡密不存在")
+            conn.execute("UPDATE redeem_codes SET note = ? WHERE code = ?", (clean_note, clean_code))
+            return {"code": clean_code, "note": clean_note}
+
+    def update_user_note(self, sub_code: str, note: str, now: datetime | None = None) -> Subscriber:
+        clean_note = str(note or "").strip()[:80]
+        ts = _iso(_utc_now(now))
+        with self._session(immediate=True) as conn:
+            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
+            if not row:
+                raise ValueError("订阅码不存在")
+            conn.execute("UPDATE users SET note = ?, updated_at = ? WHERE id = ?", (clean_note, ts, row["id"]))
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+            return self._hydrate_user(conn, updated)
+
+    def redeem_code(
+        self,
+        code: str,
+        sub_code: str | None = None,
+        note: str | None = None,
+        now: datetime | None = None,
+    ) -> Subscriber:
         clean_code = str(code or "").strip().upper()
         if not clean_code:
             raise ValueError("卡密不能为空")
@@ -299,17 +345,20 @@ class SqliteSaasStore:
 
             plan = str(crow["plan"])
             days = int(crow["days"])
+            code_note = str(crow["note"] or "") if "note" in crow.keys() else ""
+            final_note = str(note).strip()[:80] if (note is not None and str(note).strip()) else code_note
 
             if sub_code and sub_code.strip():
                 urow = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
                 if not urow:
                     raise ValueError("指定的订阅码不存在")
                 new_exp = _extend_expiry(str(urow["expires_at"]), days, cur_dt)
-                # Upgrade plan if redeeming pro on a basic account; otherwise keep higher or redeemed plan
                 final_plan = "pro_19_9" if (plan == "pro_19_9" or urow["plan"] == "pro_19_9") else plan
+                existing_note = str(urow["note"] or "") if "note" in urow.keys() else ""
+                merged_note = existing_note or final_note
                 conn.execute(
-                    "UPDATE users SET plan = ?, expires_at = ?, status = 'active', updated_at = ? WHERE id = ?",
-                    (final_plan, new_exp, ts, urow["id"]),
+                    "UPDATE users SET plan = ?, expires_at = ?, status = 'active', note = ?, updated_at = ? WHERE id = ?",
+                    (final_plan, new_exp, merged_note, ts, urow["id"]),
                 )
                 user_id = int(urow["id"])
             else:
@@ -318,8 +367,8 @@ class SqliteSaasStore:
                     new_sub = _make_token("AP", groups=2)
                     try:
                         cur = conn.execute(
-                            "INSERT INTO users (sub_code, plan, expires_at, status, created_at, updated_at) VALUES (?, ?, ?, 'active', ?, ?)",
-                            (new_sub, plan, new_exp, ts, ts),
+                            "INSERT INTO users (sub_code, plan, expires_at, status, note, created_at, updated_at) VALUES (?, ?, ?, 'active', ?, ?, ?)",
+                            (new_sub, plan, new_exp, final_note, ts, ts),
                         )
                         user_id = int(cur.lastrowid)
                         break
@@ -538,7 +587,7 @@ class SqliteSaasStore:
         with self._session() as conn:
             rows = conn.execute(
                 f"""
-                SELECT rc.code, rc.plan, rc.days, rc.used_by, u.sub_code AS used_by_sub_code, rc.used_at, rc.created_at
+                SELECT rc.code, rc.plan, rc.days, rc.note, rc.used_by, u.sub_code AS used_by_sub_code, rc.used_at, rc.created_at
                 FROM redeem_codes rc
                 LEFT JOIN users u ON u.id = rc.used_by
                 {where}
@@ -556,7 +605,7 @@ class SqliteSaasStore:
                 """
                 SELECT u.id, u.sub_code, u.plan, u.expires_at, u.channel_type,
                        CASE WHEN u.channel_target_enc != '' THEN 1 ELSE 0 END AS channel_configured,
-                       u.status, u.created_at, u.updated_at,
+                       u.status, u.note, u.created_at, u.updated_at,
                        COUNT(w.id) AS watchlist_count,
                        COALESCE(SUM(w.urgent), 0) AS urgent_count
                 FROM users u
@@ -576,6 +625,7 @@ class SqliteSaasStore:
                     "channel_type": str(r["channel_type"] or ""),
                     "channel_configured": bool(r["channel_configured"]),
                     "status": str(r["status"]),
+                    "note": str(r["note"] or ""),
                     "watchlist_count": int(r["watchlist_count"]),
                     "urgent_count": int(r["urgent_count"]),
                     "created_at": str(r["created_at"]),
@@ -583,6 +633,14 @@ class SqliteSaasStore:
                 }
                 for r in rows
             ]
+
+    def admin_overview(self, limit_codes: int = 80, limit_users: int = 120, now: datetime | None = None) -> dict[str, Any]:
+        return {
+            "stats": self.stats_summary(now=now),
+            "codes": self.list_redeem_codes(limit=limit_codes),
+            "users": self.list_users(limit=limit_users),
+            "note_schema_ready": True,
+        }
 
     def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
         now_iso = _iso(_utc_now(now))
@@ -630,6 +688,7 @@ class SupabaseSaasStore:
         service_key: str,
         secret_key: str | None = None,
         timeout: int = 15,
+        notes_fallback_path: str | Path | None = None,
     ) -> None:
         self.base_url = supabase_url.rstrip("/") + "/rest/v1"
         self.service_key = service_key.strip()
@@ -637,6 +696,46 @@ class SupabaseSaasStore:
             raise ValueError("需要有效的 SUPABASE_URL 和 SUPABASE_SERVICE_KEY")
         self.secret_key = resolve_secret_key(secret_key)
         self.timeout = timeout
+        self._note_lock = threading.Lock()
+        self._note_schema_ready: bool | None = None
+        self._notes_fallback_path = Path(notes_fallback_path) if notes_fallback_path else (
+            Path(__file__).resolve().parents[2] / "state" / "saas_notes_fallback.json"
+        )
+
+    @staticmethod
+    def _is_missing_note_col(exc: Exception) -> bool:
+        msg = str(exc).lower()
+        return "note" in msg and ("pgrst204" in msg or "42703" in msg or "does not exist" in msg or "could not find" in msg)
+
+    def _load_fallback_notes(self) -> dict[str, dict[str, str]]:
+        with self._note_lock:
+            try:
+                data = json.loads(self._notes_fallback_path.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return {
+                        "codes": dict(data.get("codes") or {}),
+                        "users": dict(data.get("users") or {}),
+                    }
+            except (OSError, ValueError):
+                pass
+            return {"codes": {}, "users": {}}
+
+    def _save_fallback_note(self, kind: str, key: str, note: str) -> None:
+        with self._note_lock:
+            try:
+                data = json.loads(self._notes_fallback_path.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    data = {}
+            except (OSError, ValueError):
+                data = {}
+            bucket = dict(data.get(kind) or {})
+            if note:
+                bucket[key] = note
+            else:
+                bucket.pop(key, None)
+            data[kind] = bucket
+            self._notes_fallback_path.parent.mkdir(parents=True, exist_ok=True)
+            self._notes_fallback_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     def _request(
         self,
@@ -674,15 +773,20 @@ class SupabaseSaasStore:
     def _build_subscriber(self, row: dict[str, Any], watchlists: list[dict[str, Any]]) -> Subscriber:
         raw_enc = row.get("channel_target_enc") or ""
         target = decrypt_secret(raw_enc, self.secret_key) if raw_enc else ""
+        sub_code = str(row["sub_code"])
+        note = str(row.get("note") or "")
+        if not note and "note" not in row:
+            note = self._load_fallback_notes()["users"].get(sub_code, "")
         return Subscriber(
             id=int(row["id"]),
-            sub_code=str(row["sub_code"]),
+            sub_code=sub_code,
             plan=str(row["plan"]),
             expires_at=str(row["expires_at"]),
             channel_type=str(row.get("channel_type") or ""),
             channel_target=target,
             status=str(row["status"]),
             watchlists=watchlists,
+            note=note,
         )
 
     def _hydrate(self, row: dict[str, Any]) -> Subscriber:
@@ -716,16 +820,85 @@ class SupabaseSaasStore:
             )
         return [self._build_subscriber(r, by_uid.get(int(r["id"]), [])) for r in rows]
 
-    def generate_codes(self, plan: str, days: int, count: int = 1, now: datetime | None = None) -> list[str]:
+    def generate_codes(
+        self,
+        plan: str,
+        days: int,
+        count: int = 1,
+        note: str = "",
+        now: datetime | None = None,
+    ) -> list[str]:
         if plan not in PLAN_LIMITS:
             raise ValueError(f"不支持的套餐类型: {plan}")
         if days <= 0 or count <= 0:
             raise ValueError("days 和 count 必须大于 0")
+        clean_note = str(note or "").strip()[:80]
         prefix = "PRO" if plan == "pro_19_9" else "STD"
         ts = _iso(_utc_now(now))
-        rows = [{"code": _make_token(f"{prefix}{days}D", 2), "plan": plan, "days": days, "created_at": ts} for _ in range(count)]
-        inserted = self._request("POST", "redeem_codes", payload=rows)
-        return [str(r["code"]) for r in inserted]
+        rows = [
+            {"code": _make_token(f"{prefix}{days}D", 2), "plan": plan, "days": days, "note": clean_note, "created_at": ts}
+            for _ in range(count)
+        ]
+        try:
+            inserted = self._request("POST", "redeem_codes", payload=rows)
+            self._note_schema_ready = True
+            return [str(r["code"]) for r in inserted]
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            stripped = [{k: v for k, v in r.items() if k != "note"} for r in rows]
+            inserted = self._request("POST", "redeem_codes", payload=stripped)
+            codes = [str(r["code"]) for r in inserted]
+            if clean_note:
+                for c in codes:
+                    self._save_fallback_note("codes", c, clean_note)
+            return codes
+
+    def update_code_note(self, code: str, note: str) -> dict[str, Any]:
+        clean_code = str(code or "").strip().upper()
+        clean_note = str(note or "").strip()[:80]
+        try:
+            rows = self._request("PATCH", "redeem_codes", query={"code": f"eq.{clean_code}"}, payload={"note": clean_note})
+            self._note_schema_ready = True
+            if not rows:
+                raise ValueError("卡密不存在")
+            return {"code": clean_code, "note": clean_note}
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            crows = self._request("GET", "redeem_codes", query={"code": f"eq.{clean_code}", "select": "code", "limit": "1"})
+            if not crows:
+                raise ValueError("卡密不存在") from exc
+            self._save_fallback_note("codes", clean_code, clean_note)
+            return {"code": clean_code, "note": clean_note}
+
+    def update_user_note(self, sub_code: str, note: str, now: datetime | None = None) -> Subscriber:
+        clean_sub = str(sub_code or "").strip().upper()
+        clean_note = str(note or "").strip()[:80]
+        ts = _iso(_utc_now(now))
+        try:
+            rows = self._request(
+                "PATCH",
+                "users",
+                query={"sub_code": f"eq.{clean_sub}"},
+                payload={"note": clean_note, "updated_at": ts},
+            )
+            self._note_schema_ready = True
+            if not rows:
+                raise ValueError("订阅码不存在")
+            return self._hydrate(rows[0])
+        except RuntimeError as exc:
+            if not self._is_missing_note_col(exc):
+                raise
+            self._note_schema_ready = False
+            user = self.get_user_by_sub_code(clean_sub)
+            if not user:
+                raise ValueError("订阅码不存在") from exc
+            self._save_fallback_note("users", clean_sub, clean_note)
+            user.note = clean_note
+            return user
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
         clean = str(sub_code or "").strip().upper()
@@ -734,7 +907,13 @@ class SupabaseSaasStore:
         rows = self._request("GET", "users", query={"sub_code": f"eq.{clean}", "limit": "1"})
         return self._hydrate(rows[0]) if rows else None
 
-    def redeem_code(self, code: str, sub_code: str | None = None, now: datetime | None = None) -> Subscriber:
+    def redeem_code(
+        self,
+        code: str,
+        sub_code: str | None = None,
+        note: str | None = None,
+        now: datetime | None = None,
+    ) -> Subscriber:
         clean_code = str(code or "").strip().upper()
         if not clean_code:
             raise ValueError("卡密不能为空")
@@ -748,14 +927,17 @@ class SupabaseSaasStore:
             raise ValueError("该卡密已被兑换使用")
 
         plan, days = str(crow["plan"]), int(crow["days"])
-        # Validate target subscriber before claiming the code if renewing
+        code_note = str(crow.get("note") or "")
+        if not code_note and "note" not in crow:
+            code_note = self._load_fallback_notes()["codes"].get(clean_code, "")
+        final_note = str(note).strip()[:80] if (note is not None and str(note).strip()) else code_note
+
         existing: Subscriber | None = None
         if sub_code and sub_code.strip():
             existing = self.get_user_by_sub_code(sub_code)
             if not existing:
                 raise ValueError("指定的订阅码不存在")
 
-        # Claim-first conditional PATCH prevents concurrent double-redemption & orphan users
         claim_tok = f"CLAIM:{secrets.token_hex(8)}"
         claimed = self._request(
             "PATCH",
@@ -770,27 +952,43 @@ class SupabaseSaasStore:
             if existing is not None:
                 new_exp = _extend_expiry(existing.expires_at, days, cur_dt)
                 final_plan = "pro_19_9" if (plan == "pro_19_9" or existing.plan == "pro_19_9") else plan
-                updated = self._request(
-                    "PATCH",
-                    "users",
-                    query={"id": f"eq.{existing.id}"},
-                    payload={"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts},
-                )
+                merged_note = existing.note or final_note
+                patch_payload: dict[str, Any] = {"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts}
+                if merged_note:
+                    patch_payload["note"] = merged_note
+                try:
+                    updated = self._request("PATCH", "users", query={"id": f"eq.{existing.id}"}, payload=patch_payload)
+                except RuntimeError as exc:
+                    if not self._is_missing_note_col(exc):
+                        raise
+                    self._note_schema_ready = False
+                    patch_payload.pop("note", None)
+                    updated = self._request("PATCH", "users", query={"id": f"eq.{existing.id}"}, payload=patch_payload)
+                    if merged_note:
+                        self._save_fallback_note("users", existing.sub_code, merged_note)
                 user_row = updated[0]
             else:
                 new_exp = _extend_expiry(None, days, cur_dt)
-                created = self._request(
-                    "POST",
-                    "users",
-                    payload={
-                        "sub_code": _make_token("AP", 2),
-                        "plan": plan,
-                        "expires_at": new_exp,
-                        "status": "active",
-                        "created_at": ts,
-                        "updated_at": ts,
-                    },
-                )
+                new_sub = _make_token("AP", 2)
+                create_payload: dict[str, Any] = {
+                    "sub_code": new_sub,
+                    "plan": plan,
+                    "expires_at": new_exp,
+                    "status": "active",
+                    "note": final_note,
+                    "created_at": ts,
+                    "updated_at": ts,
+                }
+                try:
+                    created = self._request("POST", "users", payload=create_payload)
+                except RuntimeError as exc:
+                    if not self._is_missing_note_col(exc):
+                        raise
+                    self._note_schema_ready = False
+                    create_payload.pop("note", None)
+                    created = self._request("POST", "users", payload=create_payload)
+                    if final_note:
+                        self._save_fallback_note("users", new_sub, final_note)
                 user_row = created[0]
 
             self._request(
@@ -1023,7 +1221,7 @@ class SupabaseSaasStore:
     def list_redeem_codes(self, limit: int = 50, unused_only: bool = False) -> list[dict[str, Any]]:
         lim = max(1, min(int(limit), 500))
         query: dict[str, str] = {
-            "select": "code,plan,days,used_by,used_at,created_at",
+            "select": "*",
             "order": "created_at.desc,code.desc",
             "limit": str(lim),
         }
@@ -1039,9 +1237,14 @@ class SupabaseSaasStore:
                 query={"id": f"in.({','.join(str(i) for i in used_ids)})", "select": "id,sub_code"},
             )
             sub_map = {int(u["id"]): str(u["sub_code"]) for u in urows}
+        fb_codes = self._load_fallback_notes()["codes"]
         for r in rows:
             uid = r.get("used_by")
             r["used_by_sub_code"] = sub_map.get(int(uid)) if uid is not None else None
+            if "note" in r:
+                r["note"] = str(r.get("note") or "")
+            else:
+                r["note"] = fb_codes.get(str(r["code"]), "")
         return rows
 
     def list_users(self, limit: int = 100) -> list[dict[str, Any]]:
@@ -1050,11 +1253,7 @@ class SupabaseSaasStore:
             self._request(
                 "GET",
                 "users",
-                query={
-                    "select": "id,sub_code,plan,expires_at,channel_type,channel_target_enc,status,created_at,updated_at",
-                    "order": "id.desc",
-                    "limit": str(lim),
-                },
+                query={"select": "*", "order": "id.desc", "limit": str(lim)},
             )
         )
         counts: dict[int, tuple[int, int]] = {}
@@ -1069,6 +1268,7 @@ class SupabaseSaasStore:
                 uid = int(w["user_id"])
                 total, urg = counts.get(uid, (0, 0))
                 counts[uid] = (total + 1, urg + (1 if int(w.get("urgent") or 0) == 1 else 0))
+        fb_users = self._load_fallback_notes()["users"]
         return [
             {
                 "id": int(u["id"]),
@@ -1078,6 +1278,7 @@ class SupabaseSaasStore:
                 "channel_type": str(u.get("channel_type") or ""),
                 "channel_configured": bool(u.get("channel_target_enc")),
                 "status": str(u["status"]),
+                "note": str(u.get("note") or "") if "note" in u else fb_users.get(str(u["sub_code"]), ""),
                 "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
                 "urgent_count": counts.get(int(u["id"]), (0, 0))[1],
                 "created_at": str(u["created_at"]),
@@ -1086,37 +1287,110 @@ class SupabaseSaasStore:
             for u in urows
         ]
 
-    def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
+    def admin_overview(self, limit_codes: int = 80, limit_users: int = 120, now: datetime | None = None) -> dict[str, Any]:
+        """Fetch users, codes, watchlists, and heartbeats in 1 parallel round-trip instead of 8 serial calls."""
         ref_now = _utc_now(now)
-        all_users = self._request("GET", "users", query={"select": "id,plan,status,expires_at"})
-        active_users = [
-            u for u in all_users if u.get("status") == "active" and _parse_iso(str(u["expires_at"])) > ref_now
-        ]
-        active_basic = sum(1 for u in active_users if u.get("plan") == "basic_9_9")
-        active_pro = sum(1 for u in active_users if u.get("plan") == "pro_19_9")
-        unused_rows = self._request("GET", "redeem_codes", query={"used_by": "is.null", "select": "code"})
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            fut_users = pool.submit(
+                self._request,
+                "GET",
+                "users",
+                {"select": "*", "order": "id.desc", "limit": str(max(limit_users, 200))},
+            )
+            fut_codes = pool.submit(
+                self._request,
+                "GET",
+                "redeem_codes",
+                {"select": "*", "order": "created_at.desc,code.desc", "limit": str(max(limit_codes, 200))},
+            )
+            fut_watch = pool.submit(
+                self._request,
+                "GET",
+                "user_watchlists",
+                {"select": "user_id,market,symbol,urgent"},
+            )
+            fut_hbs = pool.submit(self.get_all_heartbeats)
+            urows = list(fut_users.result())
+            crows = list(fut_codes.result())
+            wrows = list(fut_watch.result())
+            hbs = list(fut_hbs.result())
 
-        top_watched: list[dict[str, Any]] = []
-        if active_users:
-            ids = ",".join(str(int(u["id"])) for u in active_users)
-            wrows = self._request("GET", "user_watchlists", query={"user_id": f"in.({ids})", "select": "market,symbol"})
-            freq: dict[tuple[str, str], int] = {}
-            for w in wrows:
+        fb = self._load_fallback_notes()
+        schema_ready = True
+        if (urows and "note" not in urows[0]) or (crows and "note" not in crows[0]):
+            schema_ready = False
+        elif self._note_schema_ready is False:
+            schema_ready = False
+
+        sub_by_id = {int(u["id"]): str(u.get("sub_code") or "") for u in urows}
+        active_ids: set[int] = set()
+        active_basic = 0
+        active_pro = 0
+        for u in urows:
+            if u.get("status") == "active" and _parse_iso(str(u["expires_at"])) > ref_now:
+                active_ids.add(int(u["id"]))
+                if u.get("plan") == "basic_9_9":
+                    active_basic += 1
+                elif u.get("plan") == "pro_19_9":
+                    active_pro += 1
+
+        counts: dict[int, tuple[int, int]] = {}
+        freq: dict[tuple[str, str], int] = {}
+        for w in wrows:
+            uid = int(w.get("user_id") or 0)
+            total, urg = counts.get(uid, (0, 0))
+            counts[uid] = (total + 1, urg + (1 if int(w.get("urgent") or 0) == 1 else 0))
+            if uid in active_ids or (uid == 0 and active_ids):
                 key = (str(w["market"]), str(w["symbol"]))
                 freq[key] = freq.get(key, 0) + 1
-            top_watched = [
-                {"market": m, "symbol": sym, "cnt": cnt}
-                for (m, sym), cnt in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0][1]))[:10]
-            ]
+
+        top_watched = [
+            {"market": m, "symbol": sym, "cnt": cnt}
+            for (m, sym), cnt in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0][1]))[:10]
+        ]
+        unused_codes = sum(1 for r in crows if r.get("used_by") is None)
+        codes_out = []
+        for r in crows[:limit_codes]:
+            uid = r.get("used_by")
+            item = dict(r)
+            item["used_by_sub_code"] = sub_by_id.get(int(uid)) if uid is not None else None
+            item["note"] = str(r.get("note") or "") if "note" in r else fb["codes"].get(str(r.get("code") or ""), "")
+            codes_out.append(item)
+
+        users_out = [
+            {
+                "id": int(u["id"]),
+                "sub_code": str(u.get("sub_code") or ""),
+                "plan": str(u.get("plan") or ""),
+                "expires_at": str(u.get("expires_at") or ""),
+                "channel_type": str(u.get("channel_type") or ""),
+                "channel_configured": bool(u.get("channel_target_enc")),
+                "status": str(u.get("status") or ""),
+                "note": str(u.get("note") or "") if "note" in u else fb["users"].get(str(u.get("sub_code") or ""), ""),
+                "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
+                "urgent_count": counts.get(int(u["id"]), (0, 0))[1],
+                "created_at": str(u.get("created_at") or ""),
+                "updated_at": str(u.get("updated_at") or ""),
+            }
+            for u in urows[:limit_users]
+        ]
         return {
-            "total_users": len(all_users),
-            "active_basic_9_9": active_basic,
-            "active_pro_19_9": active_pro,
-            "est_mrr_cny": round(active_basic * 9.9 + active_pro * 19.9, 2),
-            "unused_redeem_codes": len(unused_rows),
-            "top_watched": top_watched,
-            "heartbeats": self.get_all_heartbeats(),
+            "stats": {
+                "total_users": len(urows),
+                "active_basic_9_9": active_basic,
+                "active_pro_19_9": active_pro,
+                "est_mrr_cny": round(active_basic * 9.9 + active_pro * 19.9, 2),
+                "unused_redeem_codes": unused_codes,
+                "top_watched": top_watched,
+                "heartbeats": hbs,
+            },
+            "codes": codes_out,
+            "users": users_out,
+            "note_schema_ready": schema_ready,
         }
+
+    def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
+        return self.admin_overview(limit_codes=1, limit_users=1, now=now)["stats"]
 
 
 def load_local_env(root_dir: Path | None = None) -> None:

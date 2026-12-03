@@ -90,6 +90,7 @@ def _serialize_subscriber(
         deliveries = store.list_recent_deliveries(user_id=user.id, limit=12)
     return {
         "sub_code": user.sub_code,
+        "note": user.note,
         "plan": user.plan,
         "plan_label": limits["label"],
         "limits": {
@@ -426,30 +427,61 @@ class PortalApp:
 
         # Admin endpoints (strict Bearer admin_token required)
         if path.startswith("/api/admin/"):
-            self._require_rate(client_ip, "admin", limit=40)
+            self._require_rate(client_ip, "admin", limit=80)
             self._require_admin(auth_header)
 
             if path == "/api/admin/overview":
-                return 200, {
-                    "stats": self.store.stats_summary(),
-                    "codes": self.store.list_redeem_codes(limit=50),
-                    "users": self.store.list_users(limit=100),
-                }
+                return 200, self.store.admin_overview(limit_codes=80, limit_users=120)
 
             if path == "/api/admin/gen-codes":
                 plan = str(payload.get("plan") or "").strip()
+                note = str(payload.get("note") or "").strip()
                 try:
                     days = int(payload.get("days") or 30)
-                    count = int(payload.get("count") or 10)
+                    count = int(payload.get("count") or 1)
                 except (TypeError, ValueError) as exc:
                     raise PortalError(400, "days 和 count 必须是整数") from exc
                 if count > 200 or days > 3650:
                     raise PortalError(400, "单次最多生成 200 张卡密，有效天数不超过 3650 天")
                 try:
-                    codes = self.store.generate_codes(plan=plan, days=days, count=count)
+                    codes = self.store.generate_codes(plan=plan, days=days, count=count, note=note)
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
-                return 200, {"codes": codes, "message": f"成功生成 {len(codes)} 张卡密"}
+                return 200, {"codes": codes, "note": note, "message": f"成功生成 {len(codes)} 张卡密"}
+
+            if path == "/api/admin/code-note":
+                code = str(payload.get("code") or "").strip()
+                note = str(payload.get("note") or "").strip()
+                try:
+                    res = self.store.update_code_note(code, note)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {"message": "卡密备注已保存", **res}
+
+            if path == "/api/admin/user-note":
+                user = self._require_user(payload.get("sub_code"))
+                note = str(payload.get("note") or "").strip()
+                try:
+                    updated = self.store.update_user_note(user.sub_code, note)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {
+                    "message": "客户备注已保存",
+                    "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
+                }
+
+            if path == "/api/admin/activate-code":
+                code = str(payload.get("code") or "").strip()
+                sub_code = str(payload.get("sub_code") or "").strip() or None
+                note = str(payload.get("note") or "").strip() or None
+                try:
+                    updated = self.store.redeem_code(code, sub_code=sub_code, note=note)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {
+                    "message": f"已替客户激活订阅码：{updated.sub_code}",
+                    "subscriber": _serialize_subscriber(self.store, updated),
+                }
 
             if path == "/api/admin/user-status":
                 user = self._require_user(payload.get("sub_code"))
@@ -459,8 +491,104 @@ class PortalApp:
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {
-                    "message": f"已将 {updated.sub_code} 状态更新为 {updated.status}",
-                    "subscriber": _serialize_subscriber(self.store, updated),
+                    "message": f"已将 {updated.sub_code} 状态更新为 {'生效中' if updated.status == 'active' else '已暂停'}",
+                    "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
+                }
+
+            if path == "/api/admin/user-channel":
+                user = self._require_user(payload.get("sub_code"))
+                was_unbound = not bool(user.channel_target)
+                ctype = str(payload.get("channel_type") or "").strip()
+                ctarget = str(payload.get("channel_target") or "").strip()
+                try:
+                    updated = self.store.bind_channel(user.sub_code, ctype, ctarget)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                welcome_info: dict[str, Any] = {"attempted": False, "ok": False, "sent_markets": [], "message": ""}
+                if (was_unbound or bool(payload.get("send_welcome"))) and updated.is_active():
+                    welcome_info = self._send_welcome_digest(updated)
+                msg = "通道已加密保存。" + (" " + welcome_info["message"] if welcome_info["attempted"] else "")
+                return 200, {
+                    "message": msg,
+                    "welcome_push": welcome_info,
+                    "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
+                }
+
+            if path == "/api/admin/user-watchlist":
+                user = self._require_user(payload.get("sub_code"))
+                items = payload.get("items")
+                if not isinstance(items, list):
+                    raise PortalError(400, "items 必须是数组")
+                try:
+                    updated = self.store.set_watchlist(user.sub_code, items)
+                except ValueError as exc:
+                    raise PortalError(400, str(exc)) from exc
+                return 200, {
+                    "message": "自选股配置已保存",
+                    "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
+                }
+
+            if path == "/api/admin/user-test-push":
+                user = self._require_user(payload.get("sub_code"))
+                mode = str(payload.get("mode") or "ping").strip().lower()
+                if not user.channel_type or not user.channel_target:
+                    raise PortalError(400, "该客户尚未绑定推送通道")
+                target = _build_target(user.channel_type, user.channel_target)
+                if mode == "intraday":
+                    from dataclasses import replace
+                    from src.analyzer import SmartSignal
+                    mkt = str(payload.get("market") or "us").strip().lower()
+                    if mkt not in {"us", "cn"}:
+                        mkt = "us"
+                    ticker = str(payload.get("ticker") or "").strip().upper()
+                    if not ticker:
+                        urgent_syms = [str(w["symbol"]) for w in user.watchlists if w.get("market") == mkt]
+                        ticker = urgent_syms[0] if urgent_syms else ("NVDA" if mkt == "us" else "600519")
+                    chg = float(payload.get("change_pct") or 5.6)
+                    ccy = "$" if mkt == "us" else "¥"
+                    ref_p = 142.50 if mkt == "us" else 1520.00
+                    prev_p = round(ref_p / (1.0 + chg / 100.0), 2)
+                    sig = SmartSignal(
+                        signal_type="OPPORTUNITY" if chg >= 0 else "RISK",
+                        source="PRICE_ANOMALY" if mkt == "us" else "CN_PRICE_ANOMALY",
+                        ticker=ticker,
+                        company=f"{ticker}（模拟测试）",
+                        actor="盘中行情雷达（模拟测试）",
+                        actor_tier="price_anomaly",
+                        summary=f"[模拟测试] 最新价 **{ccy}{ref_p:.2f}**（模拟昨收 {ccy}{prev_p:.2f}，涨跌幅 **`{chg:+.2f}%`**）",
+                        event_date="模拟测试",
+                        filing_date="模拟测试",
+                        action_label=f"[模拟]{'盘中急涨' if chg >= 0 else '盘中急跌'} {chg:+.2f}%",
+                        source_label="盘中价格异动",
+                        delta_pct=chg,
+                        is_watchlist=True,
+                        sec_url=f"https://finance.yahoo.com/quote/{ticker}" if mkt == "us" else f"https://quote.eastmoney.com/sh{ticker}.html",
+                        source_id=f"sim:{mkt}:{ticker}",
+                        score=90,
+                    )
+                    sim_wl = list(user.watchlists) + [{"market": mkt, "symbol": ticker, "urgent": 1}]
+                    sim_user = replace(user, plan="pro_19_9", watchlists=sim_wl)
+                    built = build_user_message(sim_user, mkt, "intraday", f"⚡ [模拟] {ticker}", [sig], "")
+                    assert built is not None
+                    title, body = "[模拟测试] " + built[0], built[1]
+                else:
+                    limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
+                    title = "✅ AutoPush 通道连通性测试"
+                    body = "\n".join([
+                        f"- **客户备注**：{user.note or '未备注'}",
+                        f"- **订阅码**：`{user.sub_code}`",
+                        f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
+                        f"- **接收通道**：`{target.channel}`",
+                        "",
+                        DISCLAIMER_LINE,
+                    ])
+                receipt = self.sender_fn(target, title, body, f"saas-admin-{mode}")
+                ok = receipt.status == "accepted"
+                return (200 if ok else 502), {
+                    "ok": ok,
+                    "status": receipt.status,
+                    "code": receipt.code,
+                    "message": "测试消息已发出，请查收！" if ok else f"发送失败（状态码：{receipt.code}）",
                 }
 
             if path == "/api/admin/user-inspect":
