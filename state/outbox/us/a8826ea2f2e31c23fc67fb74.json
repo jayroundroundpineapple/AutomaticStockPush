@@ -47,11 +47,17 @@
       "title": "美股｜Innventure, Inc. 破产或托管程序"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "3590952030934dee8a51906ded0f133d",
+          "started_at": "2026-12-03T16:12:08+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [破产或托管程序 · SEC Form 8-K 重大事项] INV（Innventure, Inc.）\n  - 👤 主体：公司公告 (INV)\n  - 📅 时间：SEC 动态更新 2026-12-03 08:35:35 EST\n  - 📦 变动详情：发布 SEC Form 8-K 重大事项：Item 1.03（破产或托管程序） · 查看原文 https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/0002001557-26-000209-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Innventure, Inc. 破产或托管程序"
     }
   ]
