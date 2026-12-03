@@ -28,6 +28,9 @@ cat > "$PLIST_PATH" <<EOF
   <string>${ROOT_DIR}</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/usr/bin/caffeinate</string>
+    <string>-s</string>
+    <string>-i</string>
     <string>${PYTHON_BIN}</string>
     <string>-m</string>
     <string>src.saas.runner</string>
