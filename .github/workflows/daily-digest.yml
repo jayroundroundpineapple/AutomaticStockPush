@@ -2,8 +2,8 @@ name: daily-digest
 
 on:
   schedule:
-    # 北京时间周二至周六 09:30（美股周一至周五收盘+盘后SEC公告更新完毕）
-    - cron: "30 1 * * 2-6"
+    # 北京时间周二至周六 09:17（避开整点/半点排队高峰；美股冬令时 22:30 开盘、05:00 收盘，盘后 SEC 公告已更新完毕）
+    - cron: "17 1 * * 2-6"
   workflow_dispatch:
     inputs:
       preview:

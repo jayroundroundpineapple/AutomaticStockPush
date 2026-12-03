@@ -17,8 +17,10 @@ LABEL = {"cn": "A股", "us": "美股"}
 
 
 def market_day(market):
-    zone = "Asia/Shanghai" if market == "cn" else "America/New_York"
-    return datetime.now(ZoneInfo(zone)).date().isoformat()
+    # 美股早报与 A 股晚报均按北京时间向国内用户推送，统一按北京时间划分批次日期，
+    # 避免北京时间下午（纽约当日凌晨）手动/补发提前占掉次日早报的批次号。
+    del market
+    return datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
 
 
 def identity(sig):
