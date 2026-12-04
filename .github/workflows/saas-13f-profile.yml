@@ -1,0 +1,62 @@
+name: saas-13f-profile
+
+# 13F 季度画像：披露窗口在 2/5/8/11 月中旬（季末后 45 天），大机构集中在截止日前后几天交表。
+# 这里在窗口内每天跑一次，靠「报告期」心跳去重 —— 同一个 period 只推一次，
+# 所以多跑几天不会重复打扰，反而能接住晚交表的机构（第一次跑完整了就锁定）。
+on:
+  schedule:
+    # 北京时间 09:00（UTC 01:00），2/5/8/11 月的 10–20 日
+    - cron: "0 1 10-20 2,5,8,11 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "演练模式（不实际发送）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saas-13f-profile
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 13F 持仓表 + CUSIP 映射都很大（桥水一家上千行），跨日复用缓存，
+      # 否则窗口内每天重跑都要把 21 家机构的表重新下一遍、再花几分钟查 OpenFIGI。
+      - uses: actions/cache@v4
+        with:
+          path: |
+            state/sec_13f_tables.json
+            state/cusip_ticker_cache.json
+          key: 13f-state-${{ github.run_id }}
+          restore-keys: |
+            13f-state-
+      - name: 生成并分发 13F 季度画像
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
+          SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "未配置 Supabase / SAAS_SECRET_KEY，跳过。"
+            exit 0
+          fi
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          python -m src.saas.runner --market us --mode 13f --role primary $EXTRA

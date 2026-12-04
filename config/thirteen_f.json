@@ -1,0 +1,39 @@
+{
+  "_note": "13F 季度画像配置。A 层逐家出卡，B 层只参与「多家同向」计数，不单独占篇幅。B 层 CIK 需自行核对（填错会静默失败）。",
+  "enabled": true,
+  "funds_a_mode": "watchlist",
+  "funds_a": [],
+  "funds_b": [
+    {
+      "cik": "0001517137",
+      "name": "Starboard Value"
+    },
+    {
+      "cik": "0001345471",
+      "name": "Trian Fund Management"
+    },
+    {
+      "cik": "0001029160",
+      "name": "Soros Fund Management"
+    },
+    {
+      "cik": "0000949509",
+      "name": "Oaktree Capital"
+    },
+    {
+      "cik": "0001602189",
+      "name": "Dragoneer Investment"
+    }
+  ],
+  "max_funds": 40,
+  "top_n": 5,
+  "min_weight_pct": 0.5,
+  "min_value_usd": 25000000,
+  "resonance_min_funds": 3,
+  "resonance_min_value_usd": 100000000,
+  "resonance_top_n": 8,
+  "max_cusips": 1500,
+  "openfigi_api_key_env": "OPENFIGI_API_KEY",
+  "ai_conclusion": true,
+  "max_detail_funds": 8
+}

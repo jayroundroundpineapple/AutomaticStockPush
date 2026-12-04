@@ -972,7 +972,7 @@ def _parse_13f_full_table(
     xmls = [
         i["name"]
         for i in idx.get("directory", {}).get("item", [])
-        if str(i.get("name") or "").endswith(".xml") and "primary_doc" not in str(i.get("name") or "")
+        if str(i.get("name") or "").lower().endswith(".xml") and "primary_doc" not in str(i.get("name") or "").lower()
     ]
     issuers_map: dict[str, list[float]] = {}
     total_val = 0.0

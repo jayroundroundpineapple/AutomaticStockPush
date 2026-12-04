@@ -664,7 +664,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--market", choices=["us", "cn", "dca", "policy"], required=True)
     parser.add_argument(
         "--mode",
-        choices=["daily", "intraday", "weekly", "trigger", "policy", "receipt", "brief"],
+        choices=["daily", "intraday", "weekly", "trigger", "policy", "receipt", "brief", "13f"],
         default="daily",
     )
     parser.add_argument(
@@ -803,7 +803,102 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
         )
 
+    if args.market == "us" and args.mode == "13f":
+        return _run_thirteen_f_cycle(store, args, batch_id)
+
     return _run_market_cycle(store, args, batch_id)
+
+
+def _run_thirteen_f_cycle(
+    store: SqliteSaasStore | SupabaseSaasStore,
+    args: Any,
+    batch_id: str,
+) -> int:
+    """13F 季度画像：同一报告期只推一次，跨角色用心跳记批次号去重。
+
+    13F 有法定披露窗口（2/5/8/11 月中旬），这里按天跑、按「报告期」去重：
+    第一次跑通就记 heartbeat，后面几天再跑看到同一 batch_id 直接退出。
+    """
+    from src.sec13f import (
+        CusipMapper,
+        ai_conclusion,
+        build_thirteen_f_profile,
+        quarter_label,
+        render_profile_markdown,
+        save_json,
+    )
+
+    tcfg = _load_json(ROOT_DIR / "config" / "thirteen_f.json", {})
+    if not tcfg.get("enabled", True):
+        print("[SaaS-13F] 配置未启用，跳过。")
+        return 0
+
+    base_cfg = _load_json(ROOT_DIR / "config" / "watchlist.json", {})
+    cfg = merge_config_with_subscribers(base_cfg, store, "us")
+    ua = os.getenv("SEC_USER_AGENT") or cfg.get("sec_user_agent", "AutomaticStockPush contact@automaticstockpush.org")
+    client = SecClient(user_agent=ua)
+
+    table_path = ROOT_DIR / "state" / "sec_13f_tables.json"
+    cusip_path = ROOT_DIR / "state" / "cusip_ticker_cache.json"
+    table_cache = _load_json(table_path, {})
+    cusip_cache = _load_json(cusip_path, {})
+    api_key = os.getenv(str(tcfg.get("openfigi_api_key_env") or "OPENFIGI_API_KEY"), "").strip()
+    mapper = CusipMapper(cusip_cache, api_key=api_key)
+
+    profile = build_thirteen_f_profile(cfg, tcfg, client, table_cache=table_cache, mapper=mapper)
+    if mapper.dirty:
+        save_json(str(cusip_path), mapper.cache)
+    save_json(str(table_path), table_cache)
+
+    if not profile.period:
+        print("[SaaS-13F] 本次没有取到 13F-HR，跳过（可能处于披露空窗期）。")
+        return 0
+
+    body = render_profile_markdown(profile)
+    # AI 版只给开通 AI 加购的用户；规则版（确定性）给所有 19.9 用户，零成本。
+    alt_body = ""
+    if not args.no_llm and tcfg.get("ai_conclusion", True):
+        deepseek_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+        if deepseek_key and any(u.ai_analysis_enabled for u in store.list_active_users()):
+            ai_lines = ai_conclusion(profile, deepseek_key)
+            if ai_lines and ai_lines != profile.ai_lines:
+                snapshot = profile.ai_lines
+                profile.ai_lines = ai_lines
+                alt_body = render_profile_markdown(profile)
+                profile.ai_lines = snapshot
+
+    resonance_n = len(profile.resonance)
+    min_funds = profile.resonance_min
+    title = f"🏦 {quarter_label(profile.period)} 13F 季度画像｜{profile.stats.get('funds_parsed', 0)} 家机构"
+    if resonance_n:
+        title += f" · {resonance_n} 只标的被 {min_funds} 家以上同向"
+
+    period_batch = f"us:13f:{profile.period}"
+    if not args.dry_run:
+        sent_before = {
+            str(h.get("batch_id") or "")
+            for h in store.get_all_heartbeats()
+            if str(h.get("market") or "") == "us:13f"
+        }
+        if period_batch in sent_before:
+            print(f"[SaaS-13F] 报告期 {profile.period} 已推送过，跳过。")
+            return 0
+
+    stats = dispatch_to_subscribers(
+        store=store,
+        market="us",
+        mode="13f",
+        batch_id=period_batch,
+        base_title=title,
+        signals=profile.signals,
+        public_body=body,
+        dry_run=args.dry_run,
+        alt_body=alt_body,
+    )
+    print(f"[SaaS-13F] role={args.role} period={profile.period} stats={stats}", flush=True)
+    if not args.dry_run:
+        store.record_heartbeat(args.role, "us:13f", period_batch, status="ok")
+    return 0
 
 
 def _run_market_cycle(

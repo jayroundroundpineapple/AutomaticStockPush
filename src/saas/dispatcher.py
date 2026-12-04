@@ -321,6 +321,29 @@ def build_user_message(
             sections.append(footer)
         return base_title, "\n\n".join(sections)
 
+    # 0.6) 13F 季度画像：美股专属（9.9 无美股），只在命中自选时追加置顶块
+    if mode == "13f":
+        if not us_full or user.plan != "pro_19_9":
+            return None
+        body_clean = (public_body or "").strip()
+        if not body_clean:
+            return None
+        sections: list[str] = []
+        matched = _match_user_signals(user, market, signals, urgent_only=False)
+        if matched:
+            block = "\n".join(
+                [f"## 🎯 你的自选命中（{len(matched)} 项出现在大佬本季动作里）", ""]
+                + [_format_personal_signal(s) for s in matched[:6]]
+            )
+            sections.append(block)
+        sections.append(body_clean)
+        if DISCLAIMER_LINE not in body_clean and "不构成任何投资建议" not in body_clean:
+            sections.append(DISCLAIMER_LINE)
+        footer = _expiry_footer(user, renew_url, now=now)
+        if footer:
+            sections.append(footer)
+        return base_title, "\n\n".join(sections)
+
     # 1) Intraday fast alerts are exclusive to pro_19_9 users & only fire when their urgent=1 stocks match
     if mode == "intraday":
         if not us_full or user.plan != "pro_19_9":
