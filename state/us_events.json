@@ -1767,6 +1767,42 @@
       "supersedes": 0
     }
   ],
+  "597194f522c169d42b6bbf9d": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T12:06:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "36bd0a40cd2d44d6aa208380",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Bradley & Daytona Railway and Land Co. LLC, Alexander Kachmar",
+        "actor_tier": "activist_13d",
+        "company": "Power REIT",
+        "delta_pct": 5.2,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1532619/000200513826000014/0002005138-26-000014-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0002005138-26-000014",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.20%**（`17,606` 股） ｜ 声明意图: On Friday, December 4, 2026, the Reporting Persons delivered a letter to the Issuer's Board of Trustees. The letter communicated the Reporti...",
+        "ticker": "PW",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5a45a9cbc6aab5663701398b": [
     {
       "daily": "us:daily:2026-12-03",
@@ -3144,7 +3180,8 @@
     {
       "daily": "",
       "day": "2026-12-04",
-      "fast": "",
+      "fast": "us:intraday:b72f8df6b5c771e67bc104d1",
+      "fast_at": "2026-12-04T12:06:33+00:00",
       "first_seen": "2026-12-04T08:57:21+00:00",
       "groups": [
         "opportunity_signals"

@@ -1,0 +1,4 @@
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`IOND`（Ionic Digital Inc.）**
+  - 👤 **主体**：Oaktree Capital Management (Howard Marks)
+  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:06:55 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.72%**（`3,541,777` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/949509/000114036126046866/0001140361-26-046866-index.htm)
