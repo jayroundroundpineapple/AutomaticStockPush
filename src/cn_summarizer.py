@@ -287,6 +287,7 @@ def _ai_buy_side(
     deepseek_key: str | None = None,
     *,
     fact_pack: dict | None = None,
+    prefer_rule_brief: bool = False,
 ) -> tuple[str, str]:
     """AI 版买方行动总结（v2 结构化事实包 + 分区块独立校验）；失败或违规时逐区/整段回退规则版。"""
     rule_lines = [f"- **{ticker} {name}**（{label}）：{'、'.join(dict.fromkeys(reasons))[:60] or '无新增证据'}"
@@ -352,15 +353,98 @@ def _ai_buy_side(
             f"{body}\n\n> AI 仅对公开披露做归纳，不构成投资建议。",
             engine,
         )
+    if prefer_rule_brief and has_pack and fact_pack is not None:
+        rule_sec = build_rule_sections(fact_pack)
+        return (
+            render_brief_markdown(
+                rule_sec,
+                engine_label="规则精选版",
+                title="## 买方行动总结",
+                disclaimer="> 规则版基于已核实高分信号自动归纳，不构成投资建议。",
+            ),
+            "template",
+        )
     return "## 买方行动总结（规则版）\n\n" + "\n".join(rule_lines) + "\n\n> 规则版仅罗列证据定性，不构成投资建议。", "template"
+
+
+def _compact_cn_digest(
+    bundle: CnAnalysisBundle,
+    *,
+    gemini_key: str | None = None,
+    deepseek_key: str | None = None,
+    enable_llm: bool = True,
+) -> tuple[str, str]:
+    """High-signal SaaS evening digest capped strictly to top opportunities, risks, AI summary, and ETF flow."""
+    fact_pack = build_cn_fact_pack(bundle, max_tickers=12)
+    opps = sorted(
+        _unique(bundle.non_watchlist_consensus + bundle.opportunity_signals + bundle.watchlist_signals),
+        key=lambda s: (s.score, s.value_usd),
+        reverse=True,
+    )
+    risks = sorted(
+        _unique(bundle.risk_signals),
+        key=lambda s: (s.score, s.value_usd),
+        reverse=True,
+    )
+    top_opps = [s for s in opps if s.signal_type != "RISK"][:5]
+    top_risks = risks[:5]
+    filtered_n = max(0, (bundle.stats.get("notices_scanned", 0) + bundle.stats.get("lhb_rows", 0) + bundle.stats.get("holder_rows", 0) + bundle.stats.get("exec_rows", 0)) - len(top_opps) - len(top_risks))
+
+    summary, buy_engine = (
+        _ai_buy_side([], gemini_key, deepseek_key, fact_pack=fact_pack, prefer_rule_brief=True)
+        if enable_llm
+        else (
+            render_brief_markdown(
+                build_rule_sections(fact_pack),
+                engine_label="规则精选版",
+                title="## 买方行动总结",
+                disclaimer="> 规则版基于已核实高分信号自动归纳，不构成投资建议。",
+            ),
+            "template",
+        )
+    )
+
+    parts = [
+        f"# A股聪明钱精选晚报\n精选最大机会 {len(top_opps)} 项 · 重点避雷 {len(top_risks)} 项 · 扫描完成 {bundle.generated_at}",
+        summary,
+        "## 🟢 今日机会最大 Top 5\n\n" + ("\n".join(line for s in top_opps for line in _format_cn_card(s)) or "本周期暂无高置信度偏多机会。"),
+        "## 🔴 今日最需避雷 Top 5\n\n" + ("\n".join(line for s in top_risks for line in _format_cn_card(s)) or "本周期暂无新增高危避雷信号。"),
+    ]
+    if bundle.etf_flows:
+        etf_lines = ["## ETF 资金风向（精简）"]
+        net_flow = sum(float(f.est_flow_cny or 0.0) for f in bundle.etf_flows if f.est_flow_cny is not None)
+        if net_flow != 0:
+            etf_lines.append(f"- 宽基/行业 ETF 合计估算{'净申购' if net_flow > 0 else '净赎回'} **{_fmt_cny(abs(net_flow))}**")
+        sorted_flows = sorted(
+            bundle.etf_flows,
+            key=lambda f: abs(float(f.est_flow_cny or 0.0)),
+            reverse=True,
+        )[:4]
+        for flow in sorted_flows:
+            chg = f"{flow.change_pct:+.2f}%" if flow.change_pct is not None else "--"
+            if flow.est_flow_cny:
+                fl_txt = f"估算{'净申购' if flow.est_flow_cny > 0 else '净赎回'} {_fmt_cny(abs(flow.est_flow_cny))}"
+            else:
+                fl_txt = "份额无变化/待对比"
+            etf_lines.append(f"- **{flow.code} {flow.name}**（{chg}）：{fl_txt}（{flow.quote_at or flow.date or '日内'}）")
+        parts.append("\n".join(etf_lines))
+
+    parts.append(
+        f"> 降噪统计：全市场扫描公告 {bundle.stats.get('notices_scanned', 0)} 条 / 股东高管 {bundle.stats.get('holder_rows', 0) + bundle.stats.get('exec_rows', 0)} 条 / "
+        f"龙虎榜 {bundle.stats.get('lhb_rows', 0)} 条 / 大宗 {bundle.stats.get('block_rows', 0)} 条；已自动折叠 {filtered_n} 条低分常规进展与多日重复项，仅推高信噪比精选。"
+    )
+    return "\n\n".join(p for p in parts if p), buy_engine
 
 
 def summarize_cn_with_fallback(
     bundle: CnAnalysisBundle, mode: str = "daily", gemini_key: str | None = None,
     deepseek_key: str | None = None, enable_llm: bool = True, deep: bool = False,
+    compact_digest: bool = False,
 ) -> tuple[str, str]:
     if mode == "intraday":
         return compact_cn_intraday(cn_fast_candidates(bundle), enable_llm=enable_llm)
+    if compact_digest:
+        return _compact_cn_digest(bundle, gemini_key=gemini_key, deepseek_key=deepseek_key, enable_llm=enable_llm)
     watch = _timeline(bundle.watchlist_signals)
     market = _timeline([s for s in bundle.risk_signals + bundle.non_watchlist_consensus + bundle.opportunity_signals
                         + bundle.market_news if not s.is_watchlist])

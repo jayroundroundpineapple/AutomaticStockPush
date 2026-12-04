@@ -54,20 +54,54 @@ def fetch_ark_holdings_snapshot(funds: list[str]) -> tuple[str, dict[str, dict[s
         try:
             data = _http_get_json(url)
             holdings = _rows(data, "holdings")
-            fund_map = {}
+            fund_map: dict[str, dict[str, Any]] = {}
             for row in holdings:
-                ticker = str(row.get("ticker") or "").upper().strip()
-                if not ticker or ticker in fund_map:
-                    raise ValueError("持仓证券代码缺失或重复")
-                fund_map[ticker] = {
-                    "ticker": ticker,
-                    "company": str(row.get("company") or "").strip(),
-                    "shares": _number(row["shares"]),
-                    "share_price": _number(row.get("share_price") or 0),
-                    "market_value": _number(row.get("market_value") or 0),
-                    "weight": _number(row.get("weight") or 0),
-                    "date": market_day(row.get("date") or data.get("date_to")),
-                }
+                raw_tk = str(row.get("ticker") or "").upper().strip()
+                comp = str(row.get("company") or "").strip()
+                comp_u = comp.upper()
+                cusip = str(row.get("cusip") or "").upper().strip()
+                # Skip money-market/treasury/cash sweep lines that carry no equity ticker
+                if not raw_tk and (
+                    cusip.startswith("X9USD")
+                    or any(k in comp_u for k in ("TRSY OBLIG", "TREASURY", "MONEY MARKET", "CASH"))
+                ):
+                    continue
+                if raw_tk:
+                    ticker = raw_tk
+                elif "ANTHROPIC" in comp_u:
+                    ticker = "ANT"
+                elif "OPENAI" in comp_u:
+                    ticker = "OPENAI"
+                elif "SPACEX" in comp_u or "SPACE EXPLORATION" in comp_u:
+                    ticker = "SPCX"
+                elif "KALSHI" in comp_u:
+                    ticker = "KALSHI"
+                elif cusip:
+                    ticker = cusip
+                else:
+                    raise ValueError("持仓证券代码缺失")
+
+                shares_v = _number(row["shares"])
+                mv_v = _number(row.get("market_value") or 0)
+                wt_v = _number(row.get("weight") or 0)
+                dt_v = market_day(row.get("date") or data.get("date_to"))
+                if ticker in fund_map:
+                    prev_row = fund_map[ticker]
+                    prev_row["shares"] = float(prev_row["shares"]) + shares_v
+                    prev_row["market_value"] = float(prev_row["market_value"]) + mv_v
+                    prev_row["weight"] = float(prev_row["weight"]) + wt_v
+                    if dt_v and (not prev_row["date"] or dt_v > str(prev_row["date"])):
+                        prev_row["date"] = dt_v
+                else:
+                    fund_map[ticker] = {
+                        "ticker": ticker,
+                        "company": comp,
+                        "shares": shares_v,
+                        "share_price": _number(row.get("share_price") or 0),
+                        "market_value": mv_v,
+                        "weight": wt_v,
+                        "date": dt_v,
+                    }
             if not _fund_date(fund_map):
                 raise ValueError("无有效且一致的持仓日期")
             snapshot[fund] = fund_map

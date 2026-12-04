@@ -260,11 +260,11 @@ def _collect_market_payload(
                 cfg=cfg,
                 cache_13f=cache_13f,
             )
-            # 规则版给所有人（确定性、零成本）；AI 版只给开通 ai_analysis 的用户。
+            # 规则版给所有人（确定性、零成本、精简高信噪比）；AI 版只给开通 ai_analysis 的用户。
             # 无任何用户开通时整轮不调 LLM，避免拿不到收益的 token 消耗。
-            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=False)
+            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=False, compact_digest=True)
             if enable_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
-                alt_body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=True)
+                alt_body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=True, compact_digest=True)
             title = f"📊 {today_cn} 美股早报"
         else:
             urgent_us = sorted(
@@ -354,10 +354,10 @@ def _collect_market_payload(
             use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
         alt_body = ""
         if mode == "daily":
-            # 默认发规则版（确定性、零成本）；AI 深度解读是付费加购项，只有开通的用户拿 alt_body
-            body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False, deep=True)
+            # 默认发规则版（确定性、零成本、精简高信噪比）；AI 深度解读是付费加购项，只有开通的用户拿 alt_body
+            body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False, deep=True, compact_digest=True)
             if use_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
-                alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True)
+                alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True, compact_digest=True)
         else:
             body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
         title = f"📊 {today_cn} A股晚报" if mode == "daily" else f"⚡ {today_cn} A股异动快讯"
@@ -1010,9 +1010,19 @@ def _run_market_cycle(
         return 0
 
     vol_snaps: dict[str, dict[str, Any]] | None = None
-    if args.market == "us" and args.mode == "daily":
-        if any(u.plan == "pro_19_9" and u.vol_monitor_enabled for u in store.list_active_users()):
+    watchlist_analyses: dict[int, str] | None = None
+    if args.market in {"us", "cn"} and args.mode == "daily":
+        from src.ai_brief import generate_watchlist_analyses
+
+        active_users = store.list_active_users()
+        if args.market == "us" and any(u.plan == "pro_19_9" and u.vol_monitor_enabled for u in active_users):
             vol_snaps = collect_vix_vxn_snapshots()
+        watchlist_analyses = generate_watchlist_analyses(
+            args.market,
+            active_users,
+            signals,
+            enable_llm=not args.no_llm,
+        )
 
     stats = dispatch_to_subscribers(
         store=store,
@@ -1026,6 +1036,7 @@ def _run_market_cycle(
         dca_payload=dca_payload,
         volatility_snapshots=vol_snaps,
         alt_body=alt_body,
+        watchlist_analyses=watchlist_analyses,
     )
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}", flush=True)
 

@@ -220,6 +220,158 @@ class AiBriefV2Tests(unittest.TestCase):
         self.assertIn("约300万美元", md)
         self.assertIn("持续跟踪", md)
 
+    def test_compact_us_cn_digests_drop_routine_noise_and_keep_top5(self):
+        from src.cn_summarizer import summarize_cn_with_fallback
+
+        # 60 条 routine 13D/G 微调噪音 + 2 条高价值共振/避雷
+        noise = [
+            SmartSignal(
+                signal_type="OPPORTUNITY",
+                source="SC13D",
+                ticker=f"T{i}",
+                company=f"Corp {i}",
+                actor="Fund X",
+                actor_tier="sc13d",
+                summary="常规微调",
+                action_label="微调",
+                value_usd=100_000.0,
+                score=60,
+            )
+            for i in range(60)
+        ]
+        top_opp = SmartSignal(
+            signal_type="CONSENSUS",
+            source="CLUSTER_BUY",
+            ticker="NVDA",
+            company="NVIDIA",
+            actor="3位高管",
+            actor_tier="cluster_buy",
+            summary="买入 $10,000,000",
+            action_label="集群买入",
+            value_usd=10_000_000.0,
+            score=96,
+        )
+        top_risk = SmartSignal(
+            signal_type="RISK",
+            source="CLUSTER_SELL",
+            ticker="TSLA",
+            company="Tesla",
+            actor="3位高管",
+            actor_tier="cluster_sell",
+            summary="卖出 $8,000,000",
+            action_label="集群卖出",
+            value_usd=8_000_000.0,
+            score=95,
+        )
+        us_bundle = AnalysisBundle(
+            generated_at="2026-12-04 15:00 CST",
+            opportunity_signals=noise + [top_opp],
+            risk_signals=[top_risk],
+            non_watchlist_consensus=[top_opp],
+        )
+        compact_us, _ = summarize_with_fallback(us_bundle, mode="daily", enable_llm=False, compact_digest=True)
+        self.assertIn("今日机会最大 Top 5", compact_us)
+        self.assertIn("今日最需避雷 Top 5", compact_us)
+        self.assertIn("NVDA", compact_us)
+        self.assertIn("TSLA", compact_us)
+        self.assertIn("已自动精简折叠 `60` 条", compact_us)
+        self.assertLess(len(compact_us.encode()), 4500)
+
+        cn_noise = [
+            SmartSignal("WATCHLIST_INFO", "CN_NOTICE", f"6000{i:02d}", f"公司{i}", f"公司{i}", "cn_notice", f"进展{i}", action_label="事项进展（进展）", score=55, source_id=f"n{i}")
+            for i in range(50)
+        ]
+        cn_opp = SmartSignal("OPPORTUNITY", "CN_LHB", "600312", "平高电气", "机构+北向", "cn_lhb_day", "净买入 1.2亿元", action_label="机构席位净买入", value_usd=120_000_000, score=94, source_id="l1")
+        cn_risk = SmartSignal("RISK", "CN_NOTICE", "000001", "示例风险", "示例风险", "cn_notice", "收到立案告知书", action_label="风险公告（立案调查）", score=96, source_id="r1")
+        cn_bundle = CnAnalysisBundle(
+            generated_at="2026-12-04 15:00 CST",
+            opportunity_signals=[cn_opp],
+            risk_signals=[cn_risk],
+            market_news=cn_noise,
+            stats={"notices_scanned": 500, "lhb_rows": 20},
+        )
+        compact_cn, _ = summarize_cn_with_fallback(cn_bundle, mode="daily", enable_llm=False, deep=True, compact_digest=True)
+        self.assertIn("今日机会最大 Top 5", compact_cn)
+        self.assertIn("今日最需避雷 Top 5", compact_cn)
+        self.assertNotIn("其余市场记录", compact_cn)
+        self.assertIn("平高电气", compact_cn)
+        self.assertIn("收到立案告知书", compact_cn)
+        self.assertLess(len(compact_cn.encode()), 4500)
+
+    def test_per_user_watchlist_ai_analysis_with_compliance_filter(self):
+        from types import SimpleNamespace
+        from src.ai_brief import generate_watchlist_analyses
+        from src.saas.dispatcher import build_user_message
+
+        u1 = SimpleNamespace(
+            id=101,
+            sub_code="AP-U1",
+            plan="pro_19_9",
+            expires_at="2099-01-01T00:00:00+00:00",
+            days_remaining=lambda now=None: 30,
+            ai_analysis_enabled=True,
+            policy_alert_enabled=True,
+            vol_monitor_enabled=False,
+            us_dca_enabled=False,
+            watchlists=[
+                {"market": "cn", "symbol": "600312", "name": "平高电气"},
+                {"market": "cn", "symbol": "002156", "name": "通富微电"},
+            ],
+        )
+        sig = SmartSignal(
+            signal_type="OPPORTUNITY",
+            source="CN_HOLDER",
+            ticker="600312",
+            company="平高电气",
+            actor="控股股东",
+            actor_tier="cn_holder_buy",
+            summary="二级市场增持 200万股（估算 4,000 万元）",
+            event_date="2026-12-03",
+            filing_date="2026-12-04",
+            filing_at="2026-12-03 16:51:41 北京时间",
+            action_label="股东增持",
+            value_usd=40_000_000.0,
+            score=90,
+        )
+        good_ai = json.dumps(
+            {
+                "items": [
+                    {
+                        "ticker": "600312",
+                        "verdict": "偏多",
+                        "analysis": "2026-12-03控股股东增持200万股约4000万元，16:51披露，留意后续持续增持进度。",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        )
+        res = generate_watchlist_analyses(
+            "cn",
+            [u1],
+            [sig],
+            enable_llm=True,
+            gemini_key="g",
+            call_gemini=lambda p, k: good_ai,
+        )
+        self.assertIn(101, res)
+        self.assertIn("AI · Gemini", res[101])
+        self.assertIn("2026-12-03", res[101])
+
+        built = build_user_message(
+            user=u1,
+            market="cn",
+            mode="daily",
+            base_title="📊 A股精选晚报",
+            signals=[sig],
+            public_body="# A股精选晚报\n\n精选内容",
+            watchlist_ai_note=res[101],
+        )
+        self.assertIsNotNone(built)
+        _, body = built  # type: ignore[misc]
+        self.assertIn("我的自选关注与专属解读", body)
+        self.assertIn("AI · Gemini", body)
+        self.assertIn("其余自选（002156）本周期暂未触发重大公告或资金异动", body)
+
 
 if __name__ == "__main__":
     unittest.main()

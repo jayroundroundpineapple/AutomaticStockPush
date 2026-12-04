@@ -628,6 +628,42 @@ class ClusterPersistenceAndDailyDedupTests(unittest.TestCase):
             self.assertEqual(seen_passed[0], set())
             self.assertEqual(seen_passed[1], {"watermark:notice:head1"})
 
+    def test_wecom_retry_backoff_and_ark_private_holdings_do_not_crash(self):
+        from src.etf_tracker import fetch_ark_holdings_snapshot
+        from src.saas import dispatcher
+
+        rows = [
+            {"ticker": None, "company": "ANTHROPIC PBC-CL A", "cusip": "03703U107", "date": "2026-12-03", "shares": 100, "weight": 3.18},
+            {"ticker": None, "company": "GOLDMAN FS TRSY OBLIG INST 468", "cusip": "X9USDGSFT", "date": "2026-12-03", "shares": 500, "weight": 0.15},
+            {"ticker": "TSLA", "company": "TESLA INC", "cusip": "88160R101", "date": "2026-12-03", "shares": 200, "weight": 8.5},
+        ]
+        with patch("src.etf_tracker._http_get_json", return_value={"holdings": rows}), patch("src.etf_tracker.time.sleep"):
+            _, snap = fetch_ark_holdings_snapshot(["ARKK"])
+        self.assertIn("ARKK", snap)
+        self.assertIn("ANT", snap["ARKK"])
+        self.assertIn("TSLA", snap["ARKK"])
+        self.assertNotIn("X9USDGSFT", snap["ARKK"])
+
+        # WeCom retryable 45009 retries cleanly once without failing
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            code = store.generate_codes("basic_9_9", 30, 1)[0]
+            u = store.redeem_code(code)
+            store.bind_channel(u.sub_code, "wecom", "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=retry_test")
+            calls: list[int] = []
+
+            def fake_send(target, title, body, market):
+                calls.append(1)
+                return Receipt("retry", "45009") if len(calls) == 1 else Receipt("accepted", "0")
+
+            with patch("src.saas.dispatcher.send_fragment", side_effect=fake_send), \
+                    patch("src.saas.dispatcher._WECOM_RETRY_SLEEP_SEC", 0.0), \
+                    patch("src.saas.dispatcher._WECOM_MAX_PER_MIN", 0):
+                st = dispatch_to_subscribers(store, "cn", "weekly", "cn:weekly:2026-12-04", "周报", [], "正文", force=True)
+            self.assertEqual(st["sent_parts"], 1)
+            self.assertEqual(st["failed_parts"], 0)
+            self.assertEqual(len(calls), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -680,3 +680,216 @@ def render_brief_markdown(
         lines.append("")
     lines.append(disclaimer)
     return "\n".join(lines)
+
+
+def _norm_watch_symbol(market: str, sym: str) -> str:
+    clean = str(sym or "").strip().upper()
+    if market == "cn":
+        m = re.search(r"(\d{6})", clean)
+        return m.group(1) if m else clean
+    return clean.lstrip("$")
+
+
+def build_watchlist_fact_pack(
+    market: str,
+    matched_signals: list[SmartSignal],
+) -> dict[str, Any]:
+    """Aggregate matched signals per ticker for one subscriber's own watchlist."""
+    is_cn = market == "cn"
+    by_tk: dict[str, list[SmartSignal]] = defaultdict(list)
+    for sig in matched_signals:
+        tk = _norm_watch_symbol(market, sig.ticker)
+        if tk:
+            by_tk[tk].append(sig)
+
+    tickers: list[dict[str, Any]] = []
+    for tk, rows in sorted(by_tk.items(), key=lambda kv: -max(s.score for s in kv[1])):
+        rows.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
+        total_val = sum(max(0.0, float(s.value_usd or 0.0)) for s in rows)
+        pos_n = sum(1 for s in rows if s.signal_type in {"OPPORTUNITY", "CONSENSUS"})
+        neg_n = sum(1 for s in rows if s.signal_type == "RISK")
+        tickers.append(
+            {
+                "ticker": tk,
+                "company": rows[0].company[:32],
+                "positive_count": pos_n,
+                "risk_count": neg_n,
+                "total_value_text": (format_cny(total_val) if is_cn else format_usd(total_val)) if total_val else "",
+                "total_value_num": round(total_val),
+                "events": [
+                    {
+                        "source": s.source,
+                        "action": s.action_label or s.signal_type,
+                        "actor": s.actor[:45],
+                        **_signal_time_fields(s, is_cn=is_cn),
+                        "value_amount": round(float(s.value_usd or 0.0)),
+                        "value_text": (format_cny(s.value_usd) if is_cn else format_usd(s.value_usd)) if s.value_usd else "",
+                        "summary": _strip_md(s.summary)[:120],
+                    }
+                    for s in rows[:4]
+                ],
+            }
+        )
+    return {"market": market.upper(), "tickers": tickers[:10]}
+
+
+def _rule_watchlist_item(tk_pack: dict[str, Any]) -> tuple[str, str]:
+    pos_n = int(tk_pack.get("positive_count", 0))
+    neg_n = int(tk_pack.get("risk_count", 0))
+    if pos_n > 0 and neg_n > 0:
+        verdict = "多空分歧"
+    elif neg_n > 0:
+        verdict = "偏谨慎"
+    elif pos_n > 0:
+        verdict = "偏多"
+    else:
+        verdict = "中性跟踪"
+    evs = tk_pack.get("events") or [{}]
+    ev0 = evs[0]
+    time_part = ev0.get("trade_period") or ev0.get("date") or ""
+    if ev0.get("disclosure_time") and ":" in str(ev0["disclosure_time"]):
+        time_part = f"{time_part}（披露 {ev0['disclosure_time']}）" if time_part else str(ev0["disclosure_time"])
+    bits = [f"{ev0.get('action', '')}"]
+    if time_part:
+        bits.append(f"时间 {time_part}")
+    if tk_pack.get("total_value_text"):
+        bits.append(f"涉及 {tk_pack['total_value_text']}")
+    if len(evs) > 1:
+        bits.append(f"共 {len(evs)} 项披露同日汇总")
+    if pos_n and neg_n:
+        bits.append("买方与风险信号并存，需跟踪后续演变")
+    return verdict, "，".join(b for b in bits if b)
+
+
+def render_watchlist_analysis(
+    items: list[dict[str, str]],
+    *,
+    engine_label: str = "规则定性",
+) -> str:
+    if not items:
+        return ""
+    lines = [f"**自选标的一句话分析（{engine_label}）**"]
+    for it in items:
+        tk = str(it.get("ticker") or "").strip()
+        co = str(it.get("company") or "").strip()
+        vd = str(it.get("verdict") or "跟踪").strip()
+        an = str(it.get("analysis") or "").strip()
+        label = f"`{tk}` {co}".strip() if co and co.upper() != tk.upper() else f"`{tk}`"
+        if tk and an:
+            lines.append(f"- **{label} [{vd}]**：{an}")
+    return "\n".join(lines) if len(lines) > 1 else ""
+
+
+def generate_watchlist_analyses(
+    market: str,
+    users: list[Any],
+    all_signals: list[SmartSignal],
+    *,
+    enable_llm: bool = True,
+    gemini_key: str | None = None,
+    deepseek_key: str | None = None,
+    call_gemini: Any = None,
+    call_deepseek: Any = None,
+) -> dict[int, str]:
+    """Build personalized per-user watchlist analysis (AI for entitled users, cached by hit signature)."""
+    from src.llm_summarizer import _call_deepseek, _call_gemini
+
+    g_key = (gemini_key if gemini_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
+    d_key = (deepseek_key if deepseek_key is not None else os.getenv("DEEPSEEK_API_KEY", "")).strip()
+    fn_g = call_gemini or _call_gemini
+    fn_d = call_deepseek or _call_deepseek
+
+    out: dict[int, str] = {}
+    cache_by_sig: dict[tuple[Any, ...], str] = {}
+    for user in users:
+        uid = getattr(user, "id", None)
+        if uid is None:
+            continue
+        user_syms = {
+            _norm_watch_symbol(market, str(w.get("symbol") or ""))
+            for w in (getattr(user, "watchlists", None) or [])
+            if w.get("market") == market and str(w.get("symbol") or "").strip()
+        }
+        if not user_syms:
+            continue
+        matched = [s for s in all_signals if _norm_watch_symbol(market, s.ticker) in user_syms]
+        if not matched:
+            continue
+
+        pack = build_watchlist_fact_pack(market, matched)
+        rule_items = []
+        for tk_p in pack["tickers"]:
+            vd, txt = _rule_watchlist_item(tk_p)
+            rule_items.append({
+                "ticker": tk_p["ticker"],
+                "company": tk_p["company"],
+                "verdict": vd,
+                "analysis": txt,
+            })
+
+        use_ai = bool(enable_llm and getattr(user, "ai_analysis_enabled", False) and (g_key or d_key))
+        sig_key = (
+            use_ai,
+            tuple((s.ticker, s.source, s.action_label, s.event_date, round(float(s.value_usd or 0), 2)) for s in matched[:20]),
+        )
+        if sig_key in cache_by_sig:
+            out[int(uid)] = cache_by_sig[sig_key]
+            continue
+
+        rendered = ""
+        if use_ai:
+            prompt = (
+                "你是买方投研编辑。针对用户自选股命中的公开披露事实，为每只股票写一句简明中性分析（不超过95字）。\n"
+                '只输出 JSON：{"items": [{"ticker": "代码", "verdict": "偏多/偏谨慎/多空分歧/中性", "analysis": "要点含日期或时段、金额与后续观察点"}]}\n'
+                "约束：1) 写明发生日期或区间（如有小时分钟可注明），禁止编造数字/时刻；2) 禁止买卖建议、目标价、收益承诺。\n\n"
+                + json.dumps(pack, ensure_ascii=False)
+            )
+            allowed_nums = json_allowed_numbers(pack)
+            allowed_times = json_allowed_times(pack)
+            known_tks = {tk_p["ticker"].upper(): tk_p for tk_p in pack["tickers"]}
+            rule_by_tk = {r["ticker"].upper(): r for r in rule_items}
+
+            for eng_label, key_str, fn in (
+                ("AI · Gemini", g_key, fn_g),
+                ("AI · DeepSeek", d_key, fn_d),
+            ):
+                if not key_str:
+                    continue
+                try:
+                    raw = (fn(prompt, key_str) or "").strip()
+                    parsed = _extract_json_object(raw)
+                    if not parsed or not isinstance(parsed.get("items"), list):
+                        continue
+                    ai_by_tk: dict[str, dict[str, str]] = {}
+                    any_ai = False
+                    for entry in parsed["items"]:
+                        if not isinstance(entry, dict):
+                            continue
+                        tk_u = str(entry.get("ticker") or "").strip().upper()
+                        an = str(entry.get("analysis") or "").strip()
+                        vd = str(entry.get("verdict") or "").strip()
+                        if tk_u not in known_tks or not an:
+                            continue
+                        if vd not in {"偏多", "偏谨慎", "多空分歧", "中性", "中性跟踪"}:
+                            vd = rule_by_tk[tk_u]["verdict"]
+                        if validate_ai_text(an, allowed_nums, allowed_times, max_len=140):
+                            ai_by_tk[tk_u] = {
+                                "ticker": known_tks[tk_u]["ticker"],
+                                "company": known_tks[tk_u]["company"],
+                                "verdict": vd,
+                                "analysis": an,
+                            }
+                            any_ai = True
+                    if any_ai:
+                        final_items = [ai_by_tk.get(r["ticker"].upper(), r) for r in rule_items]
+                        rendered = render_watchlist_analysis(final_items, engine_label=eng_label)
+                        break
+                except Exception:  # noqa: BLE001
+                    continue
+
+        if not rendered:
+            rendered = render_watchlist_analysis(rule_items, engine_label="买方定性")
+        cache_by_sig[sig_key] = rendered
+        out[int(uid)] = rendered
+    return out
+

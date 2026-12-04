@@ -7,6 +7,8 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import os
+import threading
+import time
 from typing import Any
 
 from src.analyzer import SmartSignal
@@ -17,6 +19,39 @@ from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaa
 DISCLAIMER_LINE = "> ⚠️ 以上内容基于公开披露数据自动整理，仅为信息效率工具，不构成任何投资建议。"
 
 CST = timezone(timedelta(hours=8))
+
+_WECOM_PACE_LOCK = threading.Lock()
+_WECOM_SENT_TS: dict[str, list[float]] = {}
+_WECOM_MAX_PER_MIN = 18
+_WECOM_RETRY_SLEEP_SEC = 16.0
+
+
+def _send_with_pacing(target: Target, title: str, body: str, market: str) -> Receipt:
+    """Rate-limit WeCom webhook calls (<20/min) and retry once on retryable throttle receipts."""
+    if target.channel == "wecom" and _WECOM_MAX_PER_MIN > 0:
+        while True:
+            wait_sec = 0.0
+            with _WECOM_PACE_LOCK:
+                now_ts = time.monotonic()
+                hist = [t for t in _WECOM_SENT_TS.get(target.url, []) if now_ts - t < 61.0]
+                if len(hist) >= _WECOM_MAX_PER_MIN:
+                    wait_sec = max(0.2, 61.5 - (now_ts - hist[0]))
+                else:
+                    hist.append(now_ts)
+                    _WECOM_SENT_TS[target.url] = hist
+            if wait_sec <= 0:
+                break
+            time.sleep(min(wait_sec, 62.0))
+
+    receipt = send_fragment(target, title, body, market)
+    if receipt.status == "retry":
+        if _WECOM_RETRY_SLEEP_SEC > 0:
+            time.sleep(_WECOM_RETRY_SLEEP_SEC)
+        receipt = send_fragment(target, title, body, market)
+        if target.channel == "wecom" and _WECOM_MAX_PER_MIN > 0:
+            with _WECOM_PACE_LOCK:
+                _WECOM_SENT_TS.setdefault(target.url, []).append(time.monotonic())
+    return receipt
 
 
 def _cst_day_tag(now: datetime) -> tuple[str, str]:
@@ -141,7 +176,10 @@ def build_target_for_user(user: Subscriber) -> Target | None:
 
 
 def _format_personal_signal(sig: SmartSignal) -> str:
-    when = sig.event_date or sig.filing_date or "近期"
+    day = sig.event_date or sig.filing_date or "近期"
+    when = f"{sig.period_start}~{day}" if sig.period_start and sig.event_date and sig.period_start != sig.event_date else day
+    if sig.filing_at:
+        when = f"{when}｜披露 {sig.filing_at}"
     link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
     label = sig.action_label or sig.source_label or sig.source
     return f"- **{sig.ticker} {sig.company}**｜`{label}`（`{when}`）\n  - {sig.actor}：{sig.summary}{link}"
@@ -202,6 +240,7 @@ def build_user_message(
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
     alt_body: str = "",
+    watchlist_ai_note: str = "",
 ) -> tuple[str, str] | None:
     """Build personalized (title, markdown_body) for a single subscriber; return None if nothing to send.
 
@@ -398,11 +437,18 @@ def build_user_message(
             ]
             matched = _match_user_signals(user, market, signals, urgent_only=False)
             if matched:
-                personal_block = "\n".join(
-                    [f"## 🎯 我的自选关注（命中 {len(matched)} 项）", ""]
-                    + [_format_personal_signal(s) for s in matched[:10]]
-                )
-                sections.append(personal_block)
+                hit_syms = {_norm_ticker(market, s.ticker) for s in matched}
+                quiet_syms = [s for s in market_syms if s not in hit_syms]
+                personal_parts = [
+                    f"## 🎯 我的自选关注与专属解读（命中 {len(matched)} 项）",
+                    "",
+                ]
+                if watchlist_ai_note.strip():
+                    personal_parts.extend([watchlist_ai_note.strip(), ""])
+                personal_parts.extend([_format_personal_signal(s) for s in matched[:8]])
+                if quiet_syms:
+                    personal_parts.append(f"- ✅ 其余自选（{'、'.join(quiet_syms[:10])}）本周期暂未触发重大公告或资金异动。")
+                sections.append("\n".join(personal_parts))
             elif market_syms:
                 shown = "、".join(f"`{sym}`" for sym in market_syms[:10])
                 sections.append(
@@ -527,6 +573,7 @@ def _send_one_user(
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
     alt_body: str = "",
     force: bool = False,
+    watchlist_ai_note: str = "",
 ) -> dict[str, int]:
     counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
     target = build_target_for_user(user)
@@ -616,6 +663,7 @@ def _send_one_user(
         dca_payload=dca_payload,
         volatility_snapshots=volatility_snapshots,
         alt_body=alt_body,
+        watchlist_ai_note=watchlist_ai_note,
     )
     if built is None:
         counts["no_match"] = 1
@@ -632,7 +680,7 @@ def _send_one_user(
         if not acquired and not force:
             counts["skipped_locked"] += 1
             continue
-        receipt: Receipt = send_fragment(target, frag_title, frag_body, market)
+        receipt: Receipt = _send_with_pacing(target, frag_title, frag_body, market)
         final_status = receipt.status if receipt.status in {"accepted", "retry", "failed"} else "failed"
         store.update_delivery_status(user.id, batch_id, market, phash, final_status, receipt.code, now=now)
         if final_status == "accepted":
@@ -658,6 +706,7 @@ def dispatch_to_subscribers(
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
     alt_body: str = "",
     force: bool = False,
+    watchlist_analyses: dict[int, str] | None = None,
 ) -> dict[str, int]:
     """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
     ref_now = _utc_now(now)
@@ -694,6 +743,7 @@ def dispatch_to_subscribers(
                 volatility_snapshots,
                 alt_body,
                 force,
+                (watchlist_analyses or {}).get(user.id, ""),
             )
             for user in users
         ]
