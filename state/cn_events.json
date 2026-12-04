@@ -279,6 +279,44 @@
       "supersedes": 0
     }
   ],
+  "080dcecea51d726e6c08192c": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4e100f8a342d6672aa92093e",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "宏华数科",
+        "actor_tier": "cn_notice",
+        "company": "宏华数科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 16:54:27 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688789/AN202611301832214317.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832214317",
+        "source_label": "上市公司公告",
+        "summary": "宏华数科:杭州宏华数码科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688789",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "08745d29814f6865267d97a1": [
     {
       "daily": "",
@@ -826,6 +864,44 @@
       "supersedes": 0
     }
   ],
+  "0e932b2c06dec285f8587b7b": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7f3718df6e9c0ebdf0a055b2",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "联动科技",
+        "actor_tier": "cn_notice",
+        "company": "联动科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 18:09:11 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301369/AN202612021832305842.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832305842",
+        "source_label": "上市公司公告",
+        "summary": "联动科技:关于回购注销部分第一类限制性股票并减少注册资本暨通知债权人的公告",
+        "ticker": "301369",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1018d06410b95fa2d672ec64": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -1259,6 +1335,44 @@
         "summary": "机构席位净卖出 1.63 亿元。买入 0 元，卖出 1.63 亿元。上榜日涨跌 +20.00%。上榜原因：有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券。",
         "ticker": "688629",
         "value_usd": 163084747.3
+      },
+      "supersedes": 0
+    }
+  ],
+  "130dae5722680a10e5b987fc": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c6019acebb49c9c37ba5129c",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "风范股份",
+        "actor_tier": "cn_notice",
+        "company": "风范股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 17:55:05 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601700/AN202611301832217215.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832217215",
+        "source_label": "上市公司公告",
+        "summary": "风范股份:关于以集中竞价交易方式回购股份(第三期)方案的公告",
+        "ticker": "601700",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -2667,6 +2781,44 @@
       "supersedes": 0
     }
   ],
+  "2399c823d345c1c40b05c488": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4fb7b6690e436298eb73189a",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "日联科技",
+        "actor_tier": "cn_notice",
+        "company": "日联科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 15:32:39 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688531/AN202611301832209526.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832209526",
+        "source_label": "上市公司公告",
+        "summary": "日联科技:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688531",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "24b13e2214a5f619416d9c91": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -3257,6 +3409,83 @@
       "supersedes": 0
     }
   ],
+  "2b921b4b0c17b5a1a0a993ff": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "cn:intraday:2a8dec39ca9158cbccdb1825",
+      "fast_at": "2026-12-04T02:49:45+00:00",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "ccc113e36f8d7d108d41ecfa",
+      "signal": {
+        "action_label": "风险公告（留置）",
+        "actor": "哈铁科技",
+        "actor_tier": "cn_notice",
+        "company": "哈铁科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:17:13 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688459/AN202611301832211564.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211564",
+        "source_label": "上市公司公告",
+        "summary": "哈铁科技:哈铁科技关于高级管理人员被实施留置的公告",
+        "ticker": "688459",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2bb6fe7da6146b8ef3c3548e": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c69e3cf7cf5efc2a47048b8b",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "金字火腿",
+        "actor_tier": "cn_notice",
+        "company": "金字火腿",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:55:21 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002515/AN202611301832214379.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832214379",
+        "source_label": "上市公司公告",
+        "summary": "金字火腿:简式权益变动报告书(任贵龙)",
+        "ticker": "002515",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2d5426ec45e8148f42ba027a": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -3757,6 +3986,44 @@
       "supersedes": 0
     }
   ],
+  "3385cb0dbd3a2c0207212a1a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d0a2314e7ee364d8ad9b3074",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "蓝特光学",
+        "actor_tier": "cn_notice",
+        "company": "蓝特光学",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:48:10 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688127/AN202611301832213950.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832213950",
+        "source_label": "上市公司公告",
+        "summary": "蓝特光学:关于2026年度以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "688127",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3404906c82b45e0aaa5c03d7": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -4062,6 +4329,83 @@
         "source_label": "上市公司公告",
         "summary": "上海凤凰:上海凤凰关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "900916",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3727789a47b07355ed93c8cd": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "cn:intraday:a8855b89507ce58ff786bb59",
+      "fast_at": "2026-12-04T02:50:41+00:00",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "59123145b2f84bbc34cf38ef",
+      "signal": {
+        "action_label": "风险公告（立案告知书）",
+        "actor": "昆工科技",
+        "actor_tier": "cn_notice",
+        "company": "昆工科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 19:51:05 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920152/AN202612021832308550.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832308550",
+        "source_label": "上市公司公告",
+        "summary": "昆工科技:关于公司收到中国证券监督管理委员会立案告知书的公告",
+        "ticker": "920152",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "37a6c3c681bde78e681770fb": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "2bd2a8115cd8118e2b792bcb",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "普源精电",
+        "actor_tier": "cn_notice",
+        "company": "普源精电",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 16:22:00 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688337/AN202611301832211670.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211670",
+        "source_label": "上市公司公告",
+        "summary": "普源精电:普源精电科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688337",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -4793,6 +5137,44 @@
         "source_label": "上市公司公告",
         "summary": "*ST瑞茂:关于收到中国证券监督管理委员会立案告知书的公告",
         "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "436f0de2c7bfc262d6dabdb7": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "edbdf3329761ed36868e6a53",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "围海股份",
+        "actor_tier": "cn_notice",
+        "company": "围海股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:07:03 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002586/AN202611301832211122.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211122",
+        "source_label": "上市公司公告",
+        "summary": "围海股份:关于工程项目中标的公告",
+        "ticker": "002586",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5720,6 +6102,44 @@
         "summary": "二级市场减持 11,241,550 股，未给出成交均价，金额待核实，变动占总股本 3.19%",
         "ticker": "688361",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4e6db973fec960eed371b798": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "7da8fbfd35a7b8e4221eb069",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "宁德时代",
+        "actor_tier": "cn_notice",
+        "company": "宁德时代",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-02 19:59:12 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300750/AN202612021832308730.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832308730",
+        "source_label": "上市公司公告",
+        "summary": "宁德时代:关于回购公司A股股份的进展公告",
+        "ticker": "300750",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -7973,6 +8393,44 @@
       "supersedes": 0
     }
   ],
+  "6e1ef6452f80109a842a0072": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "991373bc172a3d4d3da11766",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "天正电气",
+        "actor_tier": "cn_notice",
+        "company": "天正电气",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 16:15:53 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605066/AN202611301832211505.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211505",
+        "source_label": "上市公司公告",
+        "summary": "天正电气:关于以集中竞价交易方式回购股份的进展公告",
+        "ticker": "605066",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6eb0ec8ef96e8add43556eea": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -8439,6 +8897,44 @@
       "supersedes": 0
     }
   ],
+  "783aac1c1c67db866e7defe4": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "07b5947d16b61d5dbc64d528",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "华资实业",
+        "actor_tier": "cn_notice",
+        "company": "华资实业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:51:14 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600191/AN202611301832214166.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832214166",
+        "source_label": "上市公司公告",
+        "summary": "华资实业:包头华资实业股份有限公司简式权益变动报告书",
+        "ticker": "600191",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "783e31fdda1c53cd3f2686a5": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -8592,6 +9088,44 @@
         "source_label": "上市公司公告",
         "summary": "英科再生:英科再生资源股份有限公司2025年限制性股票激励计划部分第一类限制性股票回购注销实施公告",
         "ticker": "688087",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "79e4f4ef7acb0b4216681c8e": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "45b14df3fa1b75168591e888",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "森合高科",
+        "actor_tier": "cn_notice",
+        "company": "森合高科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 15:51:50 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920038/AN202612021832298889.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832298889",
+        "source_label": "上市公司公告",
+        "summary": "森合高科:简式权益变动报告书",
+        "ticker": "920038",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -8945,6 +9479,44 @@
         "source_label": "上市公司公告",
         "summary": "*ST纳川:关于公司股票可能被终止上市的第八次风险提示公告",
         "ticker": "300198",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8003e5452e3586028d24c09e": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "d0d0f20d5340bec42fd64ccf",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "西典新能",
+        "actor_tier": "cn_notice",
+        "company": "西典新能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 15:39:45 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603312/AN202611301832210071.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832210071",
+        "source_label": "上市公司公告",
+        "summary": "西典新能:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "603312",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -10073,6 +10645,45 @@
       "supersedes": 0
     }
   ],
+  "912a8e46c01898c0a8dfc5b5": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "cn:intraday:36cddc3acb40ca5afc3faa9a",
+      "fast_at": "2026-12-04T02:50:14+00:00",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "6c7352dea12213b35f36e574",
+      "signal": {
+        "action_label": "风险公告（留置）",
+        "actor": "威士顿",
+        "actor_tier": "cn_notice",
+        "company": "威士顿",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 20:34:04 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301315/AN202612021832309513.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832309513",
+        "source_label": "上市公司公告",
+        "summary": "威士顿:关于公司实际控制人被留置的公告",
+        "ticker": "301315",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9223e188b5d745a471cf04e7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -10299,6 +10910,44 @@
         "source_label": "上市公司公告",
         "summary": "新洁能:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "605111",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "942b726798ea6e47ca68cea1": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f0cc9f1c30f93f991d72526e",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "北新路桥",
+        "actor_tier": "cn_notice",
+        "company": "北新路桥",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 15:57:09 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002307/AN202611301832210689.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832210689",
+        "source_label": "上市公司公告",
+        "summary": "北新路桥:工程中标公告",
+        "ticker": "002307",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -10641,6 +11290,44 @@
         "source_label": "上市公司公告",
         "summary": "威迈斯:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "688612",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "99676eda3e77c6bfc8a770c2": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1c43e3d0e1aa8793be24b67a",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "云天励飞",
+        "actor_tier": "cn_notice",
+        "company": "云天励飞",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:55:15 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688343/AN202611301832214357.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832214357",
+        "source_label": "上市公司公告",
+        "summary": "云天励飞:关于以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "688343",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11305,6 +11992,44 @@
       "supersedes": 0
     }
   ],
+  "a694853fc30e3f32995ff93f": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a6547fe6d21ef11eff6130ad",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "昆药集团",
+        "actor_tier": "cn_notice",
+        "company": "昆药集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 18:32:37 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600422/AN202611301832218909.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832218909",
+        "source_label": "上市公司公告",
+        "summary": "昆药集团:华泰联合证券有限责任公司关于昆药集团股份有限公司详式权益变动报告书之财务顾问核查意见",
+        "ticker": "600422",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a76f594aeb403d6f498d2377": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -11497,6 +12222,44 @@
         "source_label": "上市公司公告",
         "summary": "金山办公:金山办公关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688111",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a9aa00f5fd3f1d402968f353": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9d84f0690074cd167e7e1be8",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "蓝特光学",
+        "actor_tier": "cn_notice",
+        "company": "蓝特光学",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 16:48:12 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688127/AN202611301832213951.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832213951",
+        "source_label": "上市公司公告",
+        "summary": "蓝特光学:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688127",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13055,6 +13818,45 @@
       "supersedes": 0
     }
   ],
+  "c554dc47873ae0af0192c6e4": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "cn:intraday:20f4e297efae5f669cbeed2b",
+      "fast_at": "2026-12-04T02:50:12+00:00",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "afbd2a830b06f68511615145",
+      "signal": {
+        "action_label": "风险公告（留置）",
+        "actor": "国货航",
+        "actor_tier": "cn_notice",
+        "company": "国货航",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:11:04 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001391/AN202611301832211296.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211296",
+        "source_label": "上市公司公告",
+        "summary": "国货航:关于公司副总裁被实施留置的公告",
+        "ticker": "001391",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c60294d36da56cc2026c54de": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -13323,6 +14125,44 @@
         "source_label": "上市公司公告",
         "summary": "清源股份:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "603628",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "caee1472f4ec50ba8ad3187c": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f5e2c6b717e8a7501dc22143",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "金河生物",
+        "actor_tier": "cn_notice",
+        "company": "金河生物",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "plan"
+        },
+        "filing_at": "2026-11-30 17:34:04 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002688/AN202611301832216137.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832216137",
+        "source_label": "上市公司公告",
+        "summary": "金河生物:关于2023年限制性股票激励计划部分已授予限制性股票回购注销完成的公告",
+        "ticker": "002688",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14244,6 +15084,82 @@
         "source_label": "上市公司公告",
         "summary": "华资实业:华资实业关于以集中竞价交易方式回购股份的预案",
         "ticker": "600191",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d58761feac3a4fe109fcac20": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "d36c09ce432cd25dce9af981",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "宁德时代",
+        "actor_tier": "cn_notice",
+        "company": "宁德时代",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 19:59:12 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300750/AN202612021832308740.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832308740",
+        "source_label": "上市公司公告",
+        "summary": "宁德时代:关于参与投资的基金完成私募投资基金备案的公告",
+        "ticker": "300750",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d5e2f941bdd8831955315ce1": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "f81465d35a00a79e480974ad",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "江西铜业",
+        "actor_tier": "cn_notice",
+        "company": "江西铜业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "progress"
+        },
+        "filing_at": "2026-11-30 16:38:36 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600362/AN202611301832213467.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832213467",
+        "source_label": "上市公司公告",
+        "summary": "江西铜业:江西铜业股份有限公司关于以集中竞价交易方式回购公司A股股份的进展公告",
+        "ticker": "600362",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -15532,6 +16448,44 @@
       "supersedes": 0
     }
   ],
+  "ea276071fb813bfe3709266a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1a88cb98efe88acd0281e9f4",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "博威合金",
+        "actor_tier": "cn_notice",
+        "company": "博威合金",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:23:58 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601137/AN202611301832211839.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832211839",
+        "source_label": "上市公司公告",
+        "summary": "博威合金:博威合金关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "601137",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ea55d45c884064e6d8600faf": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -15699,6 +16653,44 @@
       "supersedes": 0
     }
   ],
+  "eb702c1ead6dcea222a226ae": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "0feab29978b59fcccc71088f",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "宁德时代",
+        "actor_tier": "cn_notice",
+        "company": "宁德时代",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 19:59:12 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300750/AN202612021832308741.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832308741",
+        "source_label": "上市公司公告",
+        "summary": "宁德时代:H股公告(翌日披露报表)",
+        "ticker": "300750",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ebae5690049b358c6717ffcd": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -15732,6 +16724,44 @@
         "source_label": "上市公司公告",
         "summary": "晋亿实业:晋亿实业股份有限公司关于以集中竞价交易方式回购股份方案的公告",
         "ticker": "601002",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ebdc51e672125e6aaefa9eb7": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c07a001f3092096f037f9781",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "理工导航",
+        "actor_tier": "cn_notice",
+        "company": "理工导航",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-11-30 16:02:39 北京时间",
+        "filing_date": "2026-12-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688282/AN202611301832210842.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202611301832210842",
+        "source_label": "上市公司公告",
+        "summary": "理工导航:北京理工导航控制科技股份有限公司关于控股子公司签订日常经营重大合同的公告",
+        "ticker": "688282",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -16234,6 +17264,44 @@
         "source_label": "上市公司公告",
         "summary": "振华重工:振华重工重大合同公告",
         "ticker": "900947",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f34a85a79a8483f247cc6086": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T02:49:19+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "7c4003439d864178c8d32021",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "宁德时代",
+        "actor_tier": "cn_notice",
+        "company": "宁德时代",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-02 19:59:12 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300750/AN202612021832308728.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612021832308728",
+        "source_label": "上市公司公告",
+        "summary": "宁德时代:H股公告(截至2026年11月30日止股份发行人的证券变动月报表)",
+        "ticker": "300750",
         "value_usd": 0.0
       },
       "supersedes": 0
