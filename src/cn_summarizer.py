@@ -4,9 +4,18 @@ from __future__ import annotations
 
 from collections import defaultdict
 import os
-import re
 import sys
 
+from src.ai_brief import (
+    build_brief_prompt,
+    build_cn_fact_pack,
+    build_rule_sections,
+    json_allowed_numbers,
+    json_allowed_times,
+    render_brief_markdown,
+    validate_ai_bullets,
+    validate_brief_sections,
+)
 from src.analyzer import SmartSignal
 from src.cn_commentary import Case, choose_cases, group_cases, model_prompt, parse_analysis, render_intro
 from src.cn_analyzer import CnAnalysisBundle, _fmt_cny
@@ -28,6 +37,9 @@ def _time_evidence(sig: SmartSignal) -> str:
             return f"买入与卖出统计日 {day}（北京时间），逐笔成交时刻未披露"
         scope = "多日累计榜" if period == "multi_day" else "榜单统计"
         return f"买入与卖出均按{scope}，截至 {day}（北京时间）。逐笔买卖日及时刻未披露"
+    if sig.source == "CN_EXEC_HOLDER":
+        direction = "增持" if sig.actor_tier == "cn_exec_buy" else "减持"
+        return f"{direction}日期 {day}（精确到日，盘中具体成交时刻未披露）"
     if sig.source == "CN_HOLDER":
         direction = "买入" if sig.actor_tier == "cn_holder_buy" else "卖出"
         if sig.period_start and sig.period_start == day:
@@ -36,7 +48,10 @@ def _time_evidence(sig: SmartSignal) -> str:
             period = f"{direction}区间 {sig.period_start} 至 {day}"
         else:
             period = f"{direction}区间截至 {day}，起始日未披露"
-        return f"{period}，逐笔成交时刻未披露。公告日期 {sig.filing_date or '未披露'}"
+        base = f"{period}，逐笔成交时刻未披露。公告日期 {sig.filing_date or '未披露'}"
+        if sig.filing_at:
+            return f"{base}，数据披露 {sig.filing_at}"
+        return base
     return f"事项日期 {day}，披露日期 {sig.filing_date or '未披露'}"
 
 
@@ -120,7 +135,15 @@ def _daily_evidence(bundle, watch, market):
         lines.append("估算采用两期行情快照的份额差乘期末价格。来源未给出基金公司份额披露时刻及逐笔申赎时间。")
     if bundle.coverage:
         lines += ["", "## 采集覆盖"]
-        names = {"RPT_ORGANIZATION_TRADE_DETAILS": "龙虎榜", "RPT_DATA_BLOCKTRADE": "大宗交易", "RPT_SHARE_HOLDER_INCREASE": "股东变动"}
+        names = {
+            "RPT_ORGANIZATION_TRADE_DETAILS": "龙虎榜",
+            "RPT_BILLBOARD_DAILYDETAILSBUY": "龙虎榜买五席位",
+            "RPT_BILLBOARD_DAILYDETAILSSELL": "龙虎榜卖五席位",
+            "RPT_DAILYBILLBOARD_DETAILSNEW": "龙虎榜个股名单",
+            "RPT_DATA_BLOCKTRADE": "大宗交易",
+            "RPT_SHARE_HOLDER_INCREASE": "股东变动",
+            "RPT_EXECUTIVE_HOLD_DETAILS": "董监高持股变动",
+        }
         lines.extend(f"- {names.get(name, name)}：{status}" for name, status in bundle.coverage.items())
     invalid = bundle.stats.get("block_unverified", 0)
     if invalid:
@@ -167,9 +190,22 @@ def compact_cn_intraday(signals: list[SmartSignal], *, enable_llm: bool = True) 
 _STANCE_WEIGHTS: dict[str, float] = {
     "cn_holder_buy": 2.0,
     "cn_holder_sell": -2.0,
+    "cn_exec_buy": 2.0,
+    "cn_exec_sell": -1.5,
     "cn_block_inst_buy": 1.5,
     "cn_block_discount": -1.5,
 }
+
+
+def _compact_cn_when(sig: SmartSignal) -> str:
+    day = sig.event_date or sig.filing_date or "近期"
+    if sig.period_start and sig.event_date and sig.period_start != sig.event_date:
+        when = f"{sig.period_start}至{sig.event_date}"
+    else:
+        when = day
+    if sig.filing_at:
+        return f"{when}（披露 {sig.filing_at}）"
+    return when
 
 
 def _stance(signals: list[SmartSignal]) -> tuple[str, list[str]]:
@@ -221,7 +257,7 @@ def _deep_dive(watch: list[SmartSignal], market: list[SmartSignal]) -> str:
         name = rows[0].company or ticker
         lines.append(f"### {ticker} {name}（{len(rows)} 条证据 · 定性：**{label}**）")
         for sig in rows[:5]:
-            when = sig.event_date or sig.filing_date or "近期"
+            when = _compact_cn_when(sig)
             lines.append(f"- {sig.source_label or sig.source}｜{sig.action_label}｜{when}｜{sig.actor}")
         tail = "、".join(dict.fromkeys(reasons))[:80] if reasons else "本周期只有中性信息"
         lines.append(f"> 买方视角：{tail}，综合定性 **{label}**（规则判定，非投资建议）。")
@@ -238,7 +274,7 @@ def _top_picks(bundle: CnAnalysisBundle, kind: str, limit: int = 3) -> str:
         lines.append("本周期没有达到入选阈值的标的。")
         return "\n".join(lines)
     for sig in rows:
-        when = sig.event_date or sig.filing_date or ""
+        when = _compact_cn_when(sig)
         lines.append(f"- **{sig.ticker} {sig.company}**｜{sig.action_label}｜{sig.actor}（{when}）")
     lines.append("")
     lines.append("> 入选口径：风险＝折价大宗/立案/减持类，机会＝机构席位净买/增持/举牌类；排序按信号分与涉及金额。")
@@ -249,18 +285,34 @@ def _ai_buy_side(
     groups: list[tuple[str, str, str, list[str]]],
     gemini_key: str | None = None,
     deepseek_key: str | None = None,
+    *,
+    fact_pack: dict | None = None,
 ) -> tuple[str, str]:
-    """AI 版买方行动总结；失败或数字不可溯源时回退到规则版。"""
+    """AI 版买方行动总结（v2 结构化事实包 + 分区块独立校验）；失败或违规时逐区/整段回退规则版。"""
     rule_lines = [f"- **{ticker} {name}**（{label}）：{'、'.join(dict.fromkeys(reasons))[:60] or '无新增证据'}"
                   for ticker, name, label, reasons in groups]
-    if not groups:
+    if not groups and not (fact_pack and (fact_pack.get("tickers") or fact_pack.get("etf_flows"))):
         return "## 买方行动总结\n\n本周期没有可总结的记录。", "template"
-    prompt = (
-        "你是 A 股信息披露的整理助手。下面每行是「代码 名称（规则定性）：证据标签」。\n"
-        "请输出 3-6 条中文要点，每条一句话、不超过 60 字，只做中性描述与观察提示，"
-        "禁止给出买入/卖出指令、目标价、收益率、仓位比例，禁止引入未提供的新数字。\n\n"
-        + "\n".join(f"{t} {n}（{l}）：{'、'.join(dict.fromkeys(r)) or '无'}" for t, n, l, r in groups)
-    )
+
+    has_pack = bool(fact_pack and (fact_pack.get("tickers") or fact_pack.get("etf_flows")))
+    if has_pack and fact_pack is not None:
+        guidance = os.getenv("CN_LLM_PROMPT", "").strip()
+        prompt = build_brief_prompt(fact_pack, guidance=guidance)
+        allowed_nums = json_allowed_numbers(fact_pack)
+        allowed_times = json_allowed_times(fact_pack)
+        rule_sections = build_rule_sections(fact_pack)
+    else:
+        prompt = (
+            "你是 A 股信息披露的整理助手。下面每行是「代码 名称（规则定性）：证据标签」。\n"
+            "请输出 3-6 条中文要点，每条一句话、不超过 60 字，只做中性描述与观察提示，"
+            "禁止给出买入/卖出指令、目标价、收益率、仓位比例，禁止引入未提供的新数字。\n\n"
+            + "\n".join(f"{t} {n}（{l}）：{'、'.join(dict.fromkeys(r)) or '无'}" for t, n, l, r in groups)
+        )
+        allowed_nums = json_allowed_numbers(prompt)
+        allowed_times = json_allowed_times(prompt)
+        rule_sections = None
+
+    engine_titles = {"gemini": "Gemini", "deepseek": "DeepSeek"}
     for engine, key, fn in (
         ("gemini", gemini_key if gemini_key is not None else os.getenv("GEMINI_API_KEY"), _call_gemini),
         ("deepseek", deepseek_key if deepseek_key is not None else os.getenv("DEEPSEEK_API_KEY"), _call_deepseek),
@@ -272,14 +324,31 @@ def _ai_buy_side(
         except Exception as exc:  # noqa: BLE001
             print(f"[CN-AI] {engine} action summary unavailable: {type(exc).__name__}", file=sys.stderr)
             continue
-        nums = set(re.findall(r"\d+(?:\.\d+)?", raw))
-        if not raw or len(raw) > 1200 or not nums.issubset(set(re.findall(r"\d+(?:\.\d+)?", prompt))):
-            print(f"[CN-AI] {engine} action summary rejected (numbers not traceable)")
+
+        if has_pack and fact_pack is not None:
+            sections, _ = validate_brief_sections(raw, fact_pack, rule_sections)
+            if sections is not None:
+                md = render_brief_markdown(
+                    sections,
+                    engine_label=f"AI · {engine_titles[engine]}",
+                    title="## 买方行动总结",
+                    disclaimer="> AI 仅对公开披露做归纳，不构成投资建议。",
+                )
+                return md, engine
+
+        # Backward-compatible bullet validation for non-JSON responses or missing JSON keys
+        if not raw or len(raw) > 1200 or "{" in raw:
+            print(f"[CN-AI] {engine} action summary rejected (invalid format or length)")
             continue
         bullets = [ln.strip() for ln in raw.splitlines() if ln.strip().startswith(("-", "*", "·"))]
-        body = "\n".join(bullets or [raw])
+        check_lines = bullets or [raw]
+        valid_bullets = validate_ai_bullets(check_lines, allowed_nums, allowed_times, max_len=240)
+        if not valid_bullets or len(valid_bullets) != len(check_lines):
+            print(f"[CN-AI] {engine} action summary rejected (numbers or compliance invalid)")
+            continue
+        body = "\n".join(valid_bullets)
         return (
-            f"## 买方行动总结（AI · { {'gemini': 'Gemini', 'deepseek': 'DeepSeek'}[engine] }）\n\n"
+            f"## 买方行动总结（AI · {engine_titles[engine]}）\n\n"
             f"{body}\n\n> AI 仅对公开披露做归纳，不构成投资建议。",
             engine,
         )
@@ -312,11 +381,17 @@ def summarize_cn_with_fallback(
         for ticker, rows in sorted(merged.items(), key=lambda kv: -max(s.score for s in kv[1]))[:8]:
             label, reasons = _stance(rows)
             groups.append((ticker, rows[0].company or ticker, label, reasons))
-        summary, _engine = _ai_buy_side(groups, gemini_key, deepseek_key) if enable_llm else ("", "template")
+        summary, buy_engine = (
+            _ai_buy_side(groups, gemini_key, deepseek_key, fact_pack=build_cn_fact_pack(bundle))
+            if enable_llm
+            else ("", "template")
+        )
         if not summary:
             summary = "## 买方行动总结（规则版）\n\n" + "\n".join(
                 f"- **{t} {n}**（{l}）：{'、'.join(dict.fromkeys(r))[:60] or '无新增证据'}" for t, n, l, r in groups
             )
+        if engine == "template" and buy_engine != "template":
+            engine = buy_engine
         parts.append(summary)
     return "\n\n".join(parts), engine
 

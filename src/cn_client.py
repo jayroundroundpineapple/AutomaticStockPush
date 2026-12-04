@@ -152,7 +152,7 @@ class CnMarketClient:
     def fetch_holder_changes(self, page_size: int = 60) -> list[dict[str, Any]]:
         rows = self._datacenter_get(
             "RPT_SHARE_HOLDER_INCREASE",
-            "SECURITY_CODE,SECURITY_NAME_ABBR,HOLDER_NAME,DIRECTION,CHANGE_NUM,AFTER_CHANGE_RATE,HOLD_RATIO,TRADE_AVERAGE_PRICE,START_DATE,END_DATE,NOTICE_DATE,MARKET",
+            "SECURITY_CODE,SECURITY_NAME_ABBR,HOLDER_NAME,DIRECTION,CHANGE_NUM,AFTER_CHANGE_RATE,HOLD_RATIO,TRADE_AVERAGE_PRICE,START_DATE,END_DATE,NOTICE_DATE,EITIME,MARKET",
             "NOTICE_DATE,SECURITY_CODE,HOLDER_NAME",
             "-1,1,1",
             page_size,
@@ -182,6 +182,52 @@ class CnMarketClient:
                     "market": str(r.get("MARKET") or ""),
                     "event_date": str(r.get("END_DATE") or "")[:10],
                     "notice_date": str(r.get("NOTICE_DATE") or "")[:10],
+                    "published_at": _public_time(r.get("EITIME")),
+                    "url": self._detail_url(f"/gdggcg/gddetail/{code}.html"),
+                }
+            )
+        return out
+
+    def fetch_executive_changes(self, page_size: int = 80) -> list[dict[str, Any]]:
+        """Fetch A-share executive/director/supervisor (董监高) share change details."""
+        rows = self._datacenter_get(
+            "RPT_EXECUTIVE_HOLD_DETAILS",
+            "SECURITY_CODE,SECURITY_NAME,CHANGE_DATE,PERSON_NAME,DSE_PERSON_NAME,POSITION_NAME,PERSON_DSE_RELATION,CHANGE_SHARES,AVERAGE_PRICE,CHANGE_AMOUNT,CHANGE_RATIO,BEGIN_HOLD_NUM,END_HOLD_NUM,CHANGE_AFTER_HOLDNUM,CHANGE_REASON",
+            "CHANGE_DATE,SECURITY_CODE,DSE_PERSON_NAME",
+            "-1,1,1",
+            page_size,
+        )
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            code = str(r.get("SECURITY_CODE") or "").strip()
+            raw_shares = _number(r.get("CHANGE_SHARES"))
+            if not code or raw_shares is None or raw_shares == 0:
+                continue
+            shares = abs(raw_shares)
+            price = _number(r.get("AVERAGE_PRICE"))
+            raw_amt = _number(r.get("CHANGE_AMOUNT"))
+            est_val = abs(raw_amt) if raw_amt is not None and abs(raw_amt) > 0 else (
+                shares * price if price is not None and price > 0 else None
+            )
+            after_shares = _number(r.get("END_HOLD_NUM"))
+            if after_shares is None:
+                after_shares = _number(r.get("CHANGE_AFTER_HOLDNUM"))
+            actor = str(r.get("DSE_PERSON_NAME") or r.get("PERSON_NAME") or "").strip()
+            out.append(
+                {
+                    "code": code,
+                    "name": str(r.get("SECURITY_NAME") or "").strip(),
+                    "actor": actor,
+                    "position": str(r.get("POSITION_NAME") or "").strip(),
+                    "relation": str(r.get("PERSON_DSE_RELATION") or "").strip(),
+                    "direction": "增持" if raw_shares > 0 else "减持",
+                    "shares": shares,
+                    "avg_price": price,
+                    "est_value_cny": est_val,
+                    "change_ratio_pct": _number(r.get("CHANGE_RATIO")),
+                    "after_shares": after_shares,
+                    "change_reason": str(r.get("CHANGE_REASON") or "").strip(),
+                    "change_date": _day(r.get("CHANGE_DATE")),
                     "url": self._detail_url(f"/gdggcg/gddetail/{code}.html"),
                 }
             )
@@ -217,6 +263,118 @@ class CnMarketClient:
                     "url": self._detail_url(f"/stock/lhb,{trade_dt},{code}.html"),
                 }
             )
+        return out
+
+    def fetch_lhb_seat_details(self, page_size: int = 200) -> dict[tuple[str, str, str], dict[str, Any]]:
+        """Fetch top-5 LHB buy/sell seat details across all brokerages, Stock Connect, and institutions."""
+        buy_rows = self._datacenter_get(
+            "RPT_BILLBOARD_DAILYDETAILSBUY",
+            "SECURITY_CODE,TRADE_DATE,OPERATEDEPT_NAME,BUY,SELL,NET,EXPLANATION,CHANGE_RATE,CLOSE_PRICE,TRADE_ID",
+            "TRADE_DATE,SECURITY_CODE,BUY",
+            "-1,1,-1",
+            page_size,
+        )
+        sell_rows = self._datacenter_get(
+            "RPT_BILLBOARD_DAILYDETAILSSELL",
+            "SECURITY_CODE,TRADE_DATE,OPERATEDEPT_NAME,BUY,SELL,NET,EXPLANATION,CHANGE_RATE,CLOSE_PRICE,TRADE_ID",
+            "TRADE_DATE,SECURITY_CODE,SELL",
+            "-1,1,-1",
+            page_size,
+        )
+        name_rows = self._datacenter_get(
+            "RPT_DAILYBILLBOARD_DETAILSNEW",
+            "SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE",
+            "TRADE_DATE,SECURITY_CODE",
+            "-1,1",
+            page_size,
+        )
+        names: dict[str, str] = {}
+        for nr in name_rows:
+            c = str(nr.get("SECURITY_CODE") or "").strip()
+            nm = str(nr.get("SECURITY_NAME_ABBR") or "").strip()
+            if c and nm:
+                names[c] = nm
+
+        grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
+
+        def _seat_kind(seat_name: str) -> str:
+            if "机构专用" in seat_name:
+                return "inst"
+            if any(k in seat_name for k in ("沪股通专用", "深股通专用", "港股通")):
+                return "northbound"
+            if "拉萨" in seat_name and "东方财富" in seat_name:
+                return "lhasa"
+            return "broker"
+
+        def _absorb(rows: list[dict[str, Any]], side: str) -> None:
+            for r in rows:
+                code = str(r.get("SECURITY_CODE") or "").strip()
+                trade_dt = _day(r.get("TRADE_DATE"))
+                reason = str(r.get("EXPLANATION") or "").strip()
+                seat_name = str(r.get("OPERATEDEPT_NAME") or "").strip()
+                if not code or not trade_dt or not seat_name:
+                    continue
+                buy_v = float(_number(r.get("BUY")) or 0.0)
+                sell_v = float(_number(r.get("SELL")) or 0.0)
+                net_v = _number(r.get("NET"))
+                if net_v is None:
+                    net_v = buy_v - sell_v
+                slot = grouped.setdefault(
+                    (code, trade_dt, reason),
+                    {
+                        "code": code,
+                        "name": names.get(code, ""),
+                        "trade_date": trade_dt,
+                        "reason": reason,
+                        "change_pct": _number(r.get("CHANGE_RATE")),
+                        "close_price": _number(r.get("CLOSE_PRICE")),
+                        "buy_raw": {},
+                        "sell_raw": {},
+                        "url": self._detail_url(f"/stock/lhb,{trade_dt},{code}.html"),
+                    },
+                )
+                if not slot["name"] and names.get(code):
+                    slot["name"] = names[code]
+                entry = {
+                    "seat": seat_name,
+                    "kind": _seat_kind(seat_name),
+                    "buy_cny": buy_v,
+                    "sell_cny": sell_v,
+                    "net_cny": float(net_v),
+                }
+                bucket = slot["buy_raw"] if side == "buy" else slot["sell_raw"]
+                dedup_k = (seat_name, round(buy_v, 2), round(sell_v, 2))
+                bucket[dedup_k] = entry
+
+        _absorb(buy_rows, "buy")
+        _absorb(sell_rows, "sell")
+
+        out: dict[tuple[str, str, str], dict[str, Any]] = {}
+        for key, slot in grouped.items():
+            buy_top5 = sorted(slot["buy_raw"].values(), key=lambda x: x["buy_cny"], reverse=True)[:5]
+            sell_top5 = sorted(slot["sell_raw"].values(), key=lambda x: x["sell_cny"], reverse=True)[:5]
+            all_unique = list({(e["seat"], round(e["buy_cny"], 2), round(e["sell_cny"], 2)): e for e in buy_top5 + sell_top5}.values())
+            nb_net = sum(e["net_cny"] for e in all_unique if e["kind"] == "northbound")
+            nb_buy = sum(e["buy_cny"] for e in buy_top5 if e["kind"] == "northbound")
+            inst_net = sum(e["net_cny"] for e in all_unique if e["kind"] == "inst")
+            lhasa_buy = sum(e["buy_cny"] for e in buy_top5 if e["kind"] == "lhasa")
+            lhasa_sell = sum(e["sell_cny"] for e in sell_top5 if e["kind"] == "lhasa")
+            out[key] = {
+                "code": slot["code"],
+                "name": slot["name"],
+                "trade_date": slot["trade_date"],
+                "reason": slot["reason"],
+                "change_pct": slot["change_pct"],
+                "close_price": slot["close_price"],
+                "buy_top5": buy_top5,
+                "sell_top5": sell_top5,
+                "northbound_buy_cny": nb_buy,
+                "northbound_net_cny": nb_net,
+                "inst_net_cny": inst_net,
+                "lhasa_buy_cny": lhasa_buy,
+                "lhasa_sell_cny": lhasa_sell,
+                "url": slot["url"],
+            }
         return out
 
     def fetch_block_trades(self, page_size: int = 80) -> list[dict[str, Any]]:

@@ -35,5 +35,7 @@
   "max_cusips": 1500,
   "openfigi_api_key_env": "OPENFIGI_API_KEY",
   "ai_conclusion": true,
-  "max_detail_funds": 8
+  "max_detail_funds": 8,
+  "min_complete_ratio": 0.85,
+  "min_initial_funds": 3
 }

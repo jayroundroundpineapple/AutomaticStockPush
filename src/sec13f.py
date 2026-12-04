@@ -172,6 +172,7 @@ class ThirteenFProfile:
     notes: list[str] = field(default_factory=list)
     ai_lines: list[str] = field(default_factory=list)
     signals: list[SmartSignal] = field(default_factory=list)
+    fresh_ciks: list[str] = field(default_factory=list)
     resonance_min: int = 3
     max_detail_funds: int = 8
 
@@ -243,6 +244,7 @@ class CusipMapper:
 
     ENDPOINT = "https://api.openfigi.com/v3/mapping"
     BATCH = 10
+    BATCH_WITH_KEY = 50
 
     def __init__(
         self,
@@ -258,6 +260,10 @@ class CusipMapper:
         self._last_ts = 0.0
         self.requests = 0
         self.dirty = False
+
+    @property
+    def batch_size(self) -> int:
+        return self.BATCH_WITH_KEY if self.api_key else self.BATCH
 
     def _throttle(self) -> None:
         gap = time.monotonic() - self._last_ts
@@ -277,8 +283,9 @@ class CusipMapper:
     def map_many(self, cusips: list[str]) -> dict[str, dict[str, Any]]:
         """返回 {cusip: {"ticker","name","type"}}；未命中也会写入空值缓存，避免反复重查。"""
         wanted = [c for c in dict.fromkeys(cusips) if c and c not in self.cache]
-        for start in range(0, len(wanted), self.BATCH):
-            chunk = wanted[start:start + self.BATCH]
+        step = max(1, self.batch_size)
+        for start in range(0, len(wanted), step):
+            chunk = wanted[start:start + step]
             self._throttle()
             self.requests += 1
             try:
@@ -938,21 +945,45 @@ def rule_conclusion(profile: ThirteenFProfile) -> list[str]:
     return lines[:3]
 
 
-def render_profile_markdown(profile: ThirteenFProfile) -> str:
+def render_profile_markdown(
+    profile: ThirteenFProfile,
+    *,
+    only_ciks: set[str] | None = None,
+    is_partial: bool = False,
+) -> str:
     period_label = _quarter_label(profile.period) if profile.period else "未知报告期"
     # 逐家展开太占篇幅（15 家 × 4 桶会推到 7 条企微消息），按组合规模取前 N 家展开，
     # 其余压成一行摘要 —— 大机构本来就该排在前面，小机构留个索引就够。
-    ordered = sorted(profile.rendered_funds, key=lambda f: f.total, reverse=True)
-    detail_funds = ordered[: max(1, profile.max_detail_funds)]
-    compact_funds = ordered[max(1, profile.max_detail_funds):]
+    target_funds = profile.rendered_funds
+    delta_names: list[str] = []
+    if only_ciks is not None:
+        target_funds = [f for f in profile.rendered_funds if f.cik in only_ciks]
+        delta_names = [f.name for f in profile.funds if f.cik in only_ciks and not f.stale and not f.error]
+    ordered = sorted(target_funds, key=lambda f: f.total, reverse=True)
+    detail_funds = ordered[: max(1, profile.max_detail_funds)] if ordered else []
+    compact_funds = ordered[max(1, profile.max_detail_funds):] if ordered else []
     resonance_n = len(profile.resonance)
+    fresh_n = profile.stats.get("funds_fresh", len(profile.fresh_ciks))
+    total_n = profile.stats.get("funds_total", len(profile.funds))
+    if only_ciks is not None:
+        title_line = f"# 🏦 {period_label} 13F 补充披露（新增 {len(delta_names)} 家交表｜累计 {fresh_n}/{total_n} 家）"
+    elif is_partial:
+        title_line = f"# 🏦 {period_label} 13F 季度画像（部分披露 {fresh_n}/{total_n} 家 · 持续更新）"
+    else:
+        title_line = f"# 🏦 {period_label} 13F 季度画像（{len(profile.funds)} 家机构）"
     lines: list[str] = [
-        f"# 🏦 {period_label} 13F 季度画像（{len(profile.funds)} 家机构）",
+        title_line,
         f"> 报告期末 **{profile.period or '未知'}** ｜ 生成 {profile.generated_at}",
         "> 口径：13F-HR 只反映 **美股多头** 与申报的期权名义敞口，不含空头、港股、A 股；"
         "法定披露滞后最多 45 天，这是「季度画像」，不是「当下持仓」。",
         "",
     ]
+    if delta_names:
+        lines.append(f"> 🆕 本轮新增交表机构：**{'、'.join(delta_names[:8])}**" + (" 等" if len(delta_names) > 8 else ""))
+        lines.append("")
+    elif is_partial:
+        lines.append(f"> ⏳ 截至目前共有 **{fresh_n}/{total_n}** 家机构完成本季披露，后续压哨机构交表后将自动补充增量。")
+        lines.append("")
     if profile.resonance:
         lines.append(f"## 🔥 多家同向（≥{profile.resonance_min} 家）：{resonance_n} 只")
         for row in profile.resonance:
@@ -1019,13 +1050,15 @@ def render_profile_markdown(profile: ThirteenFProfile) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def build_signals(profile: ThirteenFProfile) -> list[SmartSignal]:
+def build_signals(profile: ThirteenFProfile, only_ciks: set[str] | None = None) -> list[SmartSignal]:
     """为「自选命中」生成信号：用户在自选里放了大佬新建仓的票，才会被置顶提醒。"""
     out: list[SmartSignal] = []
     resonance_by_cusip = {r.cusip: r for r in profile.resonance}
     for diff in profile.funds:
         if diff.layer != "a" or diff.stale:
             continue  # 陈旧期不能生成「本季新建仓」信号
+        if only_ciks is not None and diff.cik not in only_ciks:
+            continue
         for kind, bucket in (("新建仓", diff.new), ("加仓", diff.add), ("减仓", diff.trim), ("未再出现", diff.exit)):
             for row in bucket:
                 if not row.ticker:
@@ -1196,6 +1229,13 @@ def build_thirteen_f_profile(
             diff.stale = True
             prefix = f"⚠️ 本季 13F 尚未披露，以下为 {_quarter_label(diff.period)} 数据（不参与本季共振）。"
             diff.note = f"{prefix} {diff.note}".strip()
+    fresh_ciks = sorted(
+        f.cik for f in finalized if profile.period and f.period == profile.period and not f.stale and not f.error
+    )
+    profile.fresh_ciks = fresh_ciks
+    profile.stats["funds_fresh"] = len(fresh_ciks)
+    profile.stats["funds_stale"] = sum(1 for f in finalized if f.stale)
+    profile.stats["complete_pct"] = int(round(100 * len(fresh_ciks) / max(1, len(funds))))
     profile.resonance = build_resonance(finalized, tcfg, ref_period=profile.period)
     profile.stats["rows"] = sum(len(f.new) + len(f.add) + len(f.trim) + len(f.exit) for f in finalized)
     if not profile.period:
@@ -1252,14 +1292,23 @@ def _cached_table(
 # --------------------------------------------------------------------------- #
 
 
-def ai_conclusion(profile: ThirteenFProfile, api_key: str = "", timeout: int = 25) -> list[str]:
-    """让 LLM 写 3 句结论。输入是结构化 JSON，不是原始表；输出跟不到字段就回退规则版。
+def ai_conclusion(
+    profile: ThirteenFProfile,
+    api_key: str = "",
+    timeout: int = 25,
+    *,
+    gemini_key: str = "",
+) -> list[str]:
+    """让 LLM 写 3 句结论。输入是结构化 JSON，不是原始表；输出跟不到字段或违规即回退规则版。
 
-    三道护栏：① 只喂聚合结果，不喂整张表；② 逐条数字由模板渲染，LLM 只写结论；
-    ③ 明令禁止解释动机 —— 13F 没有「为什么买」这个字段。
+    四道护栏：① 只喂聚合结果，不喂整张表；② 逐条数字由模板渲染，LLM 只写结论；
+    ③ 明令禁止解释动机 —— 13F 没有「为什么买」这个字段；
+    ④ 输出经数字白名单（含万/亿单位换算）与合规违禁词校验。
     """
-    if not api_key:
+    if not api_key and not gemini_key:
         return rule_conclusion(profile)
+    from src.ai_brief import format_usd, json_allowed_numbers, validate_ai_bullets
+
     payload = {
         "period": profile.period,
         "funds": len(profile.funds),
@@ -1269,13 +1318,21 @@ def ai_conclusion(profile: ThirteenFProfile, api_key: str = "", timeout: int = 2
                 "buyers": len(r.buyers),
                 "sellers": len(r.sellers),
                 "buy_value_usd": round(r.value_buy),
+                "buy_value_text": format_usd(r.value_buy),
                 "sell_value_usd": round(r.value_sell),
+                "sell_value_text": format_usd(r.value_sell),
                 "avg_weight_pct": round(r.weight_buy / max(1, len(r.buyers)), 2),
             }
             for r in profile.resonance[:8]
         ],
         "largest_new": [
-            {"fund": f.name, "ticker": row.display, "value_usd": round(row.value_now), "weight_pct": round(row.weight_now, 2)}
+            {
+                "fund": f.name,
+                "ticker": row.display,
+                "value_usd": round(row.value_now),
+                "value_text": format_usd(row.value_now),
+                "weight_pct": round(row.weight_now, 2),
+            }
             for f in profile.rendered_funds
             for row in f.new[:2]
         ][:10],
@@ -1283,21 +1340,32 @@ def ai_conclusion(profile: ThirteenFProfile, api_key: str = "", timeout: int = 2
     prompt = (
         "下面是美股 13F 季度持仓的聚合结果（JSON）。请写 3 条中文结论，每条不超过 45 字。\n"
         "硬约束：\n"
-        "1) 只描述「谁做了什么、幅度多大、是否多家同向」，不得解释买入动机或预测股价；\n"
-        "2) 不得编造 JSON 里没有的数字；\n"
+        "1) 只描述「谁做了什么、幅度多大、是否多家同向」，不得解释买入动机、预测股价或给出买卖建议；\n"
+        "2) 不得编造 JSON 里没有的数字，可用亿美元/万美元表述对应金额；\n"
         "3) 只输出 JSON：{\"bullets\": [\"...\", \"...\", \"...\"]}\n\n"
         + json.dumps(payload, ensure_ascii=False)
     )
+    allowed = json_allowed_numbers(payload)
     try:
-        from src.llm_summarizer import _call_deepseek
+        from src.llm_summarizer import _call_deepseek, _call_gemini
 
-        text = _call_deepseek(prompt, api_key, timeout=timeout)
+        text = ""
+        if gemini_key:
+            try:
+                text = _call_gemini(prompt, gemini_key, timeout=timeout)
+            except Exception as g_exc:  # noqa: BLE001
+                print(f"[13F] Gemini 结论失败，尝试 DeepSeek：{type(g_exc).__name__}: {g_exc}", file=sys.stderr)
+        if not text and api_key:
+            text = _call_deepseek(prompt, api_key, timeout=timeout)
+        if not text:
+            return rule_conclusion(profile)
         start, end = text.find("{"), text.rfind("}")
         if start < 0 or end <= start:
             return rule_conclusion(profile)
         data = json.loads(text[start:end + 1])
         bullets = [str(b).strip() for b in (data.get("bullets") or []) if str(b).strip()]
-        return bullets[:3] or rule_conclusion(profile)
+        valid = validate_ai_bullets(bullets[:3], allowed)
+        return valid or rule_conclusion(profile)
     except Exception as exc:  # noqa: BLE001
         print(f"[13F] AI 结论生成失败，回退规则版：{type(exc).__name__}: {exc}", file=sys.stderr)
         return rule_conclusion(profile)

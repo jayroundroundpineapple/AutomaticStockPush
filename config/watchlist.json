@@ -101,6 +101,8 @@
     "cluster_buy_min_insiders": 3,
     "cluster_buy_window_days": 30,
     "etf_consensus_min_funds": 2,
-    "max_efts_hits_per_query": 120
+    "max_efts_hits_per_query": 300,
+    "max_efts_hits_13dg": 300,
+    "max_efts_hits_form4": 300
   }
 }

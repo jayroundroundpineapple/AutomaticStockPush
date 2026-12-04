@@ -41,6 +41,7 @@ jobs:
           path: |
             state/sec_13f_tables.json
             state/cusip_ticker_cache.json
+            state/sec_13f_pushed.json
           key: 13f-state-${{ github.run_id }}
           restore-keys: |
             13f-state-
@@ -77,6 +78,8 @@ jobs:
           SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
           SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
           INPUT_DRY: ${{ inputs.dry_run }}

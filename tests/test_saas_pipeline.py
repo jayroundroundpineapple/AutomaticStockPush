@@ -449,5 +449,185 @@ class PromptEnvInjectionTests(unittest.TestCase):
         self.assertIn("SECRET_CN_BUY_SIDE_GUIDANCE", p)
 
 
+class ClusterPersistenceAndDailyDedupTests(unittest.TestCase):
+    def test_daily_serverless_retry_and_timestamp_drift_never_double_send(self):
+        t0 = datetime(2026, 12, 3, 1, 45, tzinfo=timezone.utc)  # 09:45 CST
+        t1 = t0 + timedelta(minutes=30)  # 10:15 CST
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SqliteSaasStore(Path(tmp) / "saas.db", secret_key=TEST_KEY)
+            code = store.generate_codes("pro_19_9", 30, 1, now=t0)[0]
+            user = store.redeem_code(code, now=t0)
+            store.bind_channel(user.sub_code, "wecom", "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=k1", now=t0)
+
+            # 无 primary 心跳（无服务器模式）：首次允许执行，完成后 fallback 记录 ok 心跳
+            act1, _ = should_fallback_takeover(store, "us", "daily", "us:daily:2026-12-03", now=t0, runner_role="fallback")
+            self.assertEqual(act1, "run")
+
+            sent_bodies: list[str] = []
+
+            def fake_send(target, title, body, market):
+                sent_bodies.append(body)
+                return Receipt("accepted", "0")
+
+            with patch("src.saas.dispatcher.send_fragment", side_effect=fake_send):
+                r1 = dispatch_to_subscribers(
+                    store=store,
+                    market="us",
+                    mode="daily",
+                    batch_id="us:daily:2026-12-03",
+                    base_title="美股早报",
+                    signals=[],
+                    public_body="生成于 2026-12-03 09:45:00 CST\n内容A",
+                    now=t0,
+                )
+                self.assertEqual(r1["sent_parts"], 1)
+                store.record_heartbeat("fallback", "us", "us:daily:2026-12-03", status="ok", now=t0)
+
+                # 30 分钟后重试：should_fallback_takeover 应跳过
+                act2, _ = should_fallback_takeover(
+                    store, "us", "daily", "us:daily:2026-12-03", now=t1, runner_role="fallback"
+                )
+                self.assertEqual(act2, "skip")
+
+                # 即使绕过哨兵再调用 dispatcher，因正文时间戳变化，has_delivery_since 仍须拦截
+                r2 = dispatch_to_subscribers(
+                    store=store,
+                    market="us",
+                    mode="daily",
+                    batch_id="us:daily:2026-12-03",
+                    base_title="美股早报",
+                    signals=[],
+                    public_body="生成于 2026-12-03 10:15:00 CST\n内容A",
+                    now=t1,
+                )
+                self.assertEqual(r2["sent_parts"], 0)
+                self.assertEqual(r2["skipped_locked"], 1)
+            self.assertEqual(len(sent_bodies), 1)
+
+    def test_cross_day_cluster_sell_includes_watchlist_and_persists_in_runner(self):
+        from src.analyzer import run_sec_analysis
+        from tests.test_pipeline import FakeSecClient, SAMPLE_FORM4_10B51_SELL
+
+        today = datetime.now(timezone.utc).date()
+        client = FakeSecClient()
+        cfg = {"watchlist": {"core_tickers": ["NVDA"]}, "thresholds": {"cluster_sell_min_insiders": 3}}
+        seen: set[str] = set()
+        state: dict = {}
+
+        def _sell(owner_num: int, days_ago: int, adsh: str):
+            day = (today - timedelta(days=days_ago)).isoformat()
+            xml = (
+                SAMPLE_FORM4_10B51_SELL.replace("<aff10b5One>true</aff10b5One>", "<aff10b5One>false</aff10b5One>")
+                .replace("0009990002", f"000999000{owner_num}")
+                .replace("Exec Bot", f"Exec {owner_num}")
+                .replace("2026-11-25", day)
+            )
+            filing = {
+                "form": "4",
+                "file_date": today.isoformat(),
+                "adsh": adsh,
+                "accepted": "",
+                "filename": "form.xml",
+                "period": "",
+            }
+            with patch("src.analyzer._collect_from_submissions", return_value=[filing]), \
+                    patch.object(client, "get_text", return_value=xml):
+                b, sc, _ = run_sec_analysis(client, cfg, seen, {}, [], [], cluster_state=state)
+            seen.update(sc)
+            return b
+
+        self.assertFalse(any(s.source == "CLUSTER_SELL" for s in _sell(1, 3, "s1").risk_signals))
+        self.assertFalse(any(s.source == "CLUSTER_SELL" for s in _sell(2, 2, "s2").risk_signals))
+        third = _sell(3, 1, "s3")
+        cs, = [s for s in third.risk_signals if s.source == "CLUSTER_SELL"]
+        self.assertTrue(cs.is_watchlist)
+        self.assertIn(cs, third.watchlist_signals)
+        self.assertIn("sell_transactions", state)
+        # 重复扫描不再重复触发同一个 CLUSTER_SELL
+        self.assertFalse(any(s.source == "CLUSTER_SELL" for s in _sell(3, 1, "s3").risk_signals))
+
+    def test_runner_collect_market_payload_persists_saas_us_cluster_state(self):
+        from src.saas.runner import _collect_market_payload
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / "config").mkdir()
+            (tmp_path / "state").mkdir()
+            (tmp_path / "config" / "watchlist.json").write_text("{}", encoding="utf-8")
+            seed_state = {"transactions": {"seeded:1": {"transaction_date": "2026-12-03"}}, "active": {"0001": ["o1"]}}
+            (tmp_path / "state" / "us_cluster.json").write_text(json.dumps(seed_state), encoding="utf-8")
+
+            store = SqliteSaasStore(tmp_path / "saas.db", secret_key=TEST_KEY)
+            captured_states: list[dict] = []
+
+            def fake_sec_analysis(*, cluster_state=None, **kwargs):
+                captured_states.append(dict(cluster_state or {}))
+                if cluster_state is not None:
+                    cluster_state["updated_marker"] = True
+                return AnalysisBundle(generated_at="2026-12-04"), set(), {}
+
+            with patch("src.saas.runner.ROOT_DIR", tmp_path), \
+                    patch("src.saas.runner.SecClient", return_value=object()), \
+                    patch("src.saas.runner.fetch_ark_holdings_snapshot", return_value=({}, {})), \
+                    patch("src.saas.runner.reconcile_ark_snapshots", return_value=({}, [], [])), \
+                    patch("src.saas.runner.fetch_ark_recent_trades", return_value=[]), \
+                    patch("src.saas.runner.run_sec_analysis", side_effect=fake_sec_analysis), \
+                    patch("src.saas.runner.collect_8k_signals", return_value=([], set())), \
+                    patch("src.saas.runner.collect_vix_signals", return_value=([], {}, {})), \
+                    patch("src.saas.runner.collect_calendar_signals", return_value=([], [])), \
+                    patch("src.saas.runner.collect_options_sentiment", return_value=([], {})), \
+                    patch("src.saas.runner.collect_spotlight_profiles", return_value=[]):
+                _collect_market_payload("us", "daily", store, enable_llm=False, save_state=True)
+
+            self.assertEqual(len(captured_states), 1)
+            self.assertEqual(captured_states[0]["active"], {"0001": ["o1"]})
+            saved = json.loads((tmp_path / "state" / "saas_us_cluster.json").read_text(encoding="utf-8"))
+            self.assertTrue(saved.get("updated_marker"))
+
+    def test_efts_form_budgets_and_cn_intraday_watermark_persistence(self):
+        from src.analyzer import run_sec_analysis
+        from src.saas.runner import _collect_market_payload
+        from tests.test_pipeline import FakeSecClient
+
+        client = FakeSecClient()
+        sizes_seen: list[tuple[str, int]] = []
+
+        def fake_efts(forms, days_back=2, size=80, extra_query=None):
+            sizes_seen.append((forms[0], size))
+            return []
+
+        cfg = {
+            "watchlist": {"core_tickers": []},
+            "thresholds": {"max_efts_hits_13dg": 310, "max_efts_hits_form4": 420},
+        }
+        with patch.object(client, "search_efts", side_effect=fake_efts):
+            run_sec_analysis(client, cfg, set(), {}, [], [])
+        self.assertEqual(sizes_seen, [("SCHEDULE 13D", 310), ("4", 420)])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / "config").mkdir()
+            (tmp_path / "state").mkdir()
+            (tmp_path / "config" / "cn_watchlist.json").write_text("{}", encoding="utf-8")
+            store = SqliteSaasStore(tmp_path / "saas.db", secret_key=TEST_KEY)
+
+            seen_passed: list[set[str]] = []
+
+            def fake_cn(c, cfg_in, seen, prev_etf, mode="daily"):
+                from src.cn_analyzer import CnAnalysisBundle
+
+                seen_passed.append(set(seen))
+                return CnAnalysisBundle(generated_at="2026-12-04"), seen | {"watermark:notice:head1"}, {}
+
+            watermark: set[str] = set()
+            with patch("src.saas.runner.ROOT_DIR", tmp_path), \
+                    patch("src.saas.runner.run_cn_analysis", side_effect=fake_cn):
+                _collect_market_payload("cn", "intraday", store, enable_llm=False, notice_pages=15, cn_seen_state=watermark)
+                _collect_market_payload("cn", "intraday", store, enable_llm=False, notice_pages=15, cn_seen_state=watermark)
+
+            self.assertEqual(seen_passed[0], set())
+            self.assertEqual(seen_passed[1], {"watermark:notice:head1"})
+
+
 if __name__ == "__main__":
     unittest.main()

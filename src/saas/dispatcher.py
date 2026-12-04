@@ -475,17 +475,22 @@ def _send_one_user(
         counts["no_channel"] = 1
         return counts
 
-    # DCA 正文含"生成于 HH:MM"，同一批次重跑会算出不同 part_hash，因此按"当日该用户已投递过"去重，
-    # 保证 08:30 / 15:35 的多轮兜底只会让用户收到一条指数回撤提醒；定时简报(brief)则按精准 batch_id 去重。
-    if market == "dca" and not dry_run and not force:
+    # DCA 与美/A 日报周报正文含"生成于 HH:MM:SS"，同一批次重跑会算出不同 part_hash，
+    # 因此按当日（及批次号）去重：保证多轮哨兵兜底只让同一用户收到一条日报/周报/指数提醒。
+    if not dry_run and not force:
         since_iso, day_tag = _cst_day_tag(now)
-        if mode == "brief":
-            tag = batch_id
-        else:
-            tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:%:{day_tag}"
-        if store.has_delivery_since(user.id, "dca", since_iso, batch_like=tag):
-            counts["skipped_locked"] = 1
-            return counts
+        if market == "dca":
+            if mode == "brief":
+                tag = batch_id
+            else:
+                tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:*:{day_tag}"
+            if store.has_delivery_since(user.id, "dca", since_iso, batch_like=tag):
+                counts["skipped_locked"] = 1
+                return counts
+        elif market in {"us", "cn"} and mode in {"daily", "weekly"}:
+            if store.has_delivery_since(user.id, market, since_iso, batch_like=batch_id):
+                counts["skipped_locked"] = 1
+                return counts
 
     if mode == "intraday":
         limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])

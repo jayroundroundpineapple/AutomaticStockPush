@@ -229,9 +229,12 @@ def run_cn_analysis(
 
     min_inc = float(th.get("min_holder_increase_cny", 10_000_000))
     min_dec = float(th.get("min_holder_decrease_cny", 50_000_000))
+    min_exec_inc = float(th.get("min_exec_increase_cny", 500_000))
+    min_exec_dec = float(th.get("min_exec_decrease_cny", 5_000_000))
     min_lhb_buy = float(th.get("min_lhb_inst_net_buy_cny", 50_000_000))
     min_lhb_sell = float(th.get("min_lhb_inst_net_sell_cny", 80_000_000))
     min_lhb_seats = int(th.get("min_lhb_inst_seats", 2))
+    min_lhb_nb = float(th.get("min_lhb_northbound_cny", 30_000_000))
     min_block = float(th.get("min_block_trade_cny", 30_000_000))
     min_disc = float(th.get("min_block_discount_pct", 8.0))
 
@@ -341,7 +344,9 @@ def run_cn_analysis(
         new_seen.add(f"notice_cursor:{time.time_ns()}:{encoded}")
 
     holder_rows: list[dict[str, Any]] = []
+    exec_rows: list[dict[str, Any]] = []
     lhb_rows: list[dict[str, Any]] = []
+    seat_details: dict[tuple[str, str, str], dict[str, Any]] = {}
     block_rows: list[dict[str, Any]] = []
     curr_etf_snap = dict(prev_etf_snap)
 
@@ -375,6 +380,7 @@ def run_cn_analysis(
                 ticker=code, company=h["name"], actor=h["holder"] or "重要股东",
                 actor_tier="cn_holder_buy" if is_inc else "cn_holder_sell", summary="，".join(facts),
                 period_start=h.get("start_date", ""), event_date=h["event_date"], filing_date=h["notice_date"],
+                filing_at=h.get("published_at", ""),
                 action_label="股东" + direction, source_label="股东增减持", value_usd=val or 0,
                 delta_pct=(1 if is_inc else -1) * abs(ratio or 0), is_watchlist=is_watched,
                 sec_url=h["url"], score=90 if is_watched else 80, source_id=ev_id,
@@ -386,6 +392,129 @@ def run_cn_analysis(
             (bundle.opportunity_signals if is_inc else bundle.risk_signals).append(sig)
             new_seen.update((ev_id, rev))
 
+        # 2b) 董监高持股变动明细 (RPT_EXECUTIVE_HOLD_DETAILS)
+        excluded_exec_reasons = ("股权激励", "分红", "送转", "首发", "配股", "回购注销", "非公开", "继承", "赠与", "司法")
+        raw_exec = client.fetch_executive_changes(page_size=80) if hasattr(client, "fetch_executive_changes") else []
+        exec_rows = raw_exec if isinstance(raw_exec, list) else []
+        exec_buy_actors: dict[str, set[str]] = {}
+        for er in exec_rows:
+            if er.get("direction") == "增持" and er.get("change_date"):
+                reason = str(er.get("change_reason") or "")
+                if not any(kw in reason for kw in excluded_exec_reasons):
+                    exec_buy_actors.setdefault(str(er["code"]), set()).add(str(er.get("actor") or ""))
+
+        for e in exec_rows:
+            code = str(e.get("code") or "").strip()
+            direction = str(e.get("direction") or "").strip()
+            reason = str(e.get("change_reason") or "").strip()
+            if not code or direction not in {"增持", "减持"}:
+                continue
+            if reason and any(kw in reason for kw in excluded_exec_reasons):
+                continue
+            is_inc = direction == "增持"
+            is_watched = code in core_codes
+            val = e.get("est_value_cny")
+            ratio = e.get("change_ratio_pct")
+            if not (
+                is_watched
+                or (val is not None and val >= (min_exec_inc if is_inc else min_exec_dec))
+                or (ratio is not None and abs(ratio) >= (0.5 if is_inc else 1.0))
+            ):
+                continue
+            ev_id = f"exec:{code}:{e.get('change_date', '')}:{e.get('actor', '')}:{direction}:{reason}"
+            rev = _revision(ev_id, e)
+            if rev in new_seen:
+                continue
+            pos = str(e.get("position") or "").strip()
+            rel = str(e.get("relation") or "").strip()
+            role_tags = "/".join(p for p in (pos, rel) if p)
+            actor_disp = f"{e.get('actor') or '董监高'}（{role_tags}）" if role_tags else (e.get("actor") or "董监高")
+            price = e.get("avg_price")
+            facts = [f"{reason or '二级市场'}{direction} {e['shares']:,.0f} 股"]
+            if price is not None and price > 0:
+                facts.append(f"均价 ¥{price:.2f}")
+            facts.append(f"成交额 {_fmt_cny(val)}" if val is not None else "成交额待核实")
+            if ratio is not None:
+                facts.append(f"占总股本 {abs(ratio):.4f}%" if abs(ratio) < 0.01 else f"占总股本 {abs(ratio):.2f}%")
+            if e.get("after_shares") is not None:
+                facts.append(f"变动后持 {e['after_shares']:,.0f} 股")
+            multi_exec_buy = is_inc and len(exec_buy_actors.get(code, set())) >= 2
+            if multi_exec_buy:
+                facts.append(f"同窗期内已有 {len(exec_buy_actors[code])} 位董监高买入")
+            sig = SmartSignal(
+                signal_type="CONSENSUS" if multi_exec_buy else ("OPPORTUNITY" if is_inc else "RISK"),
+                source="CN_EXEC_HOLDER",
+                ticker=code,
+                company=str(e.get("name") or code),
+                actor=actor_disp,
+                actor_tier="cn_exec_buy" if is_inc else "cn_exec_sell",
+                summary="，".join(facts),
+                period_start=str(e.get("change_date") or ""),
+                event_date=str(e.get("change_date") or ""),
+                filing_date=str(e.get("change_date") or ""),
+                action_label=f"董监高{direction}",
+                source_label="董监高增减持",
+                value_usd=val or 0,
+                delta_pct=(1 if is_inc else -1) * abs(ratio or 0),
+                is_watchlist=is_watched,
+                sec_url=str(e.get("url") or ""),
+                score=94 if multi_exec_buy else (92 if is_watched else (85 if is_inc else 80)),
+                source_id=ev_id,
+                evidence={
+                    "stage": "reported_change",
+                    "direction": direction,
+                    "reason": reason,
+                    "shares": e.get("shares"),
+                    "avg_price": price,
+                    "est_value_cny": val,
+                    "position": pos,
+                },
+            )
+            if is_watched:
+                bundle.watchlist_signals.append(sig)
+            elif multi_exec_buy:
+                bundle.non_watchlist_consensus.append(sig)
+            (bundle.opportunity_signals if is_inc else bundle.risk_signals).append(sig)
+            new_seen.update((ev_id, rev))
+
+        # 2c) 龙虎榜机构汇总 + 买卖前五席位明细 (北向/拉萨/券商识别)
+        raw_seats = client.fetch_lhb_seat_details(page_size=200) if hasattr(client, "fetch_lhb_seat_details") else {}
+        seat_details = raw_seats if isinstance(raw_seats, dict) else {}
+
+        def _find_seat_detail(stock_code: str, trade_dt: str, exp_reason: str) -> dict[str, Any] | None:
+            exact = seat_details.get((stock_code, trade_dt, exp_reason))
+            if exact is not None:
+                return exact
+            for (c_k, dt_k, _), item in seat_details.items():
+                if c_k == stock_code and dt_k == trade_dt:
+                    return item
+            return None
+
+        def _describe_seats(detail: dict[str, Any]) -> tuple[str, str]:
+            nb_net = float(detail.get("northbound_net_cny") or 0.0)
+            inst_net = float(detail.get("inst_net_cny") or 0.0)
+            lhasa_buy = float(detail.get("lhasa_buy_cny") or 0.0)
+            has_inst_buy = any(s.get("kind") == "inst" for s in detail.get("buy_top5", []))
+            has_nb_buy = any(s.get("kind") == "northbound" for s in detail.get("buy_top5", []))
+            if has_inst_buy and has_nb_buy and nb_net > 0 and inst_net > 0:
+                mix = "机构+北向共振买"
+            elif has_inst_buy and lhasa_buy >= 30_000_000 and lhasa_buy > max(0.0, inst_net):
+                mix = "机构买+拉萨高波动散户席位接盘"
+            elif has_nb_buy and nb_net > 0:
+                mix = "北向席位主导"
+            elif has_inst_buy:
+                mix = "机构专席主导"
+            elif any(s.get("kind") == "lhasa" for s in detail.get("buy_top5", [])):
+                mix = "拉萨散户席位活跃"
+            else:
+                mix = "营业部主导"
+            top_b = "；".join(
+                f"{s['seat'][:12]}净{'买' if s['net_cny'] >= 0 else '卖'}{_fmt_cny(abs(s['net_cny']))}"
+                for s in detail.get("buy_top5", [])[:3]
+            )
+            return mix, top_b
+
+        covered_lhb: set[tuple[str, str]] = set()
         lhb_rows = client.fetch_lhb_institution_stats(page_size=80)
         for row in lhb_rows:
             code = row["code"]
@@ -402,29 +531,111 @@ def run_cn_analysis(
             seats = row["buy_seats" if is_buy else "sell_seats"] or 0
             if abs(net) < (min_lhb_buy if is_buy else min_lhb_sell) or (seats < min_lhb_seats and not is_watched):
                 continue
+            detail = _find_seat_detail(code, row["trade_date"], reason)
+            covered_lhb.add((code, row["trade_date"]))
             signal_type = ("CONSENSUS" if seats >= min_lhb_seats else "OPPORTUNITY") if is_buy else "RISK"
             label = "机构席位净买入" if is_buy else "机构席位净卖出"
             seat_text = "、".join(f"{direction}方 {int(n)} 个机构席位" for direction, n in
                                  (("买", row["buy_seats"]), ("卖", row["sell_seats"])) if n is not None)
             price_text = f"。上榜日涨跌 {row['change_pct']:+.2f}%" if row.get("change_pct") is not None else ""
+            score = 94 if seats >= 3 or abs(net) >= 150_000_000 else (86 if is_buy else 82)
+            extra_seat_txt = ""
+            extra_ev: dict[str, Any] = {}
+            if detail is not None:
+                mix, top_b = _describe_seats(detail)
+                nb_net = float(detail.get("northbound_net_cny") or 0.0)
+                if is_buy and nb_net >= 10_000_000:
+                    signal_type = "CONSENSUS"
+                    score = min(98, score + 4)
+                extra_seat_txt = f" 席位结构：{mix}" + (f"（买前三：{top_b}）" if top_b else "") + "。"
+                extra_ev = {
+                    "seat_mix": mix,
+                    "northbound_net_cny": nb_net,
+                    "lhasa_buy_cny": detail.get("lhasa_buy_cny"),
+                    "buy_top5": detail.get("buy_top5", []),
+                    "sell_top5": detail.get("sell_top5", []),
+                }
             sig = SmartSignal(
                 signal_type=signal_type, source="CN_LHB", ticker=code, company=row["name"],
                 actor=seat_text or "龙虎榜机构专用席位", actor_tier=("cn_lhb_period" if not reason or "连续" in reason or "累计" in reason else "cn_lhb_day"),
                 action_label=label, source_label="龙虎榜",
                 summary=(f"{label} {_fmt_cny(abs(net))}。买入 {_fmt_cny(row['buy_amt_cny'])}，"
-                         f"卖出 {_fmt_cny(row['sell_amt_cny'])}{price_text}。上榜原因：{reason or '未披露'}。"),
+                         f"卖出 {_fmt_cny(row['sell_amt_cny'])}{price_text}。{extra_seat_txt}上榜原因：{reason or '未披露'}。"),
                 event_date=row["trade_date"], value_usd=abs(net), is_watchlist=is_watched, sec_url=row["url"],
-                score=94 if seats >= 3 or abs(net) >= 150_000_000 else (86 if is_buy else 82),
+                score=score,
                 source_id=ev_id,
                 evidence={"buy_amt_cny": row["buy_amt_cny"], "sell_amt_cny": row["sell_amt_cny"],
                           "net_buy_cny": net, "buy_seats": row["buy_seats"], "sell_seats": row["sell_seats"],
-                          "period_kind": _lhb_period(reason), "reason": reason},
+                          "period_kind": _lhb_period(reason), "reason": reason, **extra_ev},
             )
             if is_watched:
                 bundle.watchlist_signals.append(sig)
             elif signal_type == "CONSENSUS":
                 bundle.non_watchlist_consensus.append(sig)
             (bundle.opportunity_signals if is_buy else bundle.risk_signals).append(sig)
+            new_seen.update((ev_id, rev))
+
+        # 2d) 非机构主导的北向专用/自选股龙虎榜前五席位补充
+        for (code, trade_dt, reason), detail in seat_details.items():
+            if (code, trade_dt) in covered_lhb:
+                continue
+            nb_net = float(detail.get("northbound_net_cny") or 0.0)
+            is_watched = code in core_codes
+            top_buy_sum = sum(float(s.get("buy_cny") or 0.0) for s in detail.get("buy_top5", []))
+            top_sell_sum = sum(float(s.get("sell_cny") or 0.0) for s in detail.get("sell_top5", []))
+            if abs(nb_net) < min_lhb_nb and not (is_watched and max(top_buy_sum, top_sell_sum) > 0):
+                continue
+            ev_id = f"lhb_seat:{code}:{trade_dt}:{reason}"
+            rev = _revision(ev_id, detail)
+            if rev in new_seen:
+                continue
+            mix, top_b = _describe_seats(detail)
+            is_buy = nb_net > 0 or (nb_net == 0 and top_buy_sum >= top_sell_sum)
+            if abs(nb_net) >= min_lhb_nb:
+                lbl = "北向席位净买入" if nb_net > 0 else "北向席位净卖出"
+                actor_txt = "沪/深股通专用（北向席位）"
+                val_cny = abs(nb_net)
+                sig_type = "OPPORTUNITY" if nb_net > 0 else "RISK"
+            else:
+                lbl = "龙虎榜前五席位"
+                actor_txt = f"前五席位（{mix}）"
+                val_cny = max(top_buy_sum, top_sell_sum)
+                sig_type = "WATCHLIST_INFO"
+            chg_txt = f"。上榜日涨跌 {detail['change_pct']:+.2f}%" if detail.get("change_pct") is not None else ""
+            sig = SmartSignal(
+                signal_type=sig_type,
+                source="CN_LHB",
+                ticker=code,
+                company=str(detail.get("name") or code),
+                actor=actor_txt,
+                actor_tier=("cn_lhb_period" if not reason or "连续" in reason or "累计" in reason else "cn_lhb_day"),
+                action_label=lbl,
+                source_label="龙虎榜前五席位",
+                summary=f"{mix}。买方前五合计 {_fmt_cny(top_buy_sum)}，卖方前五合计 {_fmt_cny(top_sell_sum)}（买前三：{top_b}）{chg_txt}。上榜原因：{reason or '未披露'}。",
+                event_date=trade_dt,
+                value_usd=val_cny,
+                is_watchlist=is_watched,
+                sec_url=str(detail.get("url") or ""),
+                score=90 if is_watched else (86 if abs(nb_net) >= min_lhb_nb else 75),
+                source_id=ev_id,
+                evidence={
+                    "seat_mix": mix,
+                    "northbound_net_cny": nb_net,
+                    "lhasa_buy_cny": detail.get("lhasa_buy_cny"),
+                    "buy_top5": detail.get("buy_top5", []),
+                    "sell_top5": detail.get("sell_top5", []),
+                    "period_kind": _lhb_period(reason),
+                    "reason": reason,
+                },
+            )
+            if is_watched:
+                bundle.watchlist_signals.append(sig)
+            if sig_type == "RISK":
+                bundle.risk_signals.append(sig)
+            elif sig_type == "OPPORTUNITY":
+                bundle.opportunity_signals.append(sig)
+            elif not is_watched:
+                bundle.market_news.append(sig)
             new_seen.update((ev_id, rev))
 
         filter_flat_cross = bool(th.get("filter_inst_flat_cross", False))
@@ -512,7 +723,9 @@ def run_cn_analysis(
         **bundle.stats,
         "notices_scanned": len(notices),
         "holder_rows": len(holder_rows),
+        "exec_rows": len(exec_rows),
         "lhb_rows": len(lhb_rows),
+        "lhb_seat_groups": len(seat_details),
         "block_rows": len(block_rows),
         "watchlist_hits": len(bundle.watchlist_signals),
         "non_watchlist_consensus": len(bundle.non_watchlist_consensus),

@@ -57,6 +57,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: state/saas_us_cluster.json
+          key: saas-us-cluster-${{ github.run_id }}
+          restore-keys: |
+            saas-us-cluster-
       - name: 执行 SaaS 多用户早晚报哨兵检查与幂等补发
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -65,6 +71,7 @@ jobs:
           SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
           OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           US_LLM_PROMPT: ${{ secrets.US_LLM_PROMPT }}
           CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}

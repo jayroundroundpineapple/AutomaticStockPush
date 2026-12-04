@@ -8,6 +8,14 @@ import sys
 import urllib.error
 import urllib.request
 
+from src.ai_brief import (
+    build_brief_prompt,
+    build_rule_sections,
+    build_us_fact_pack,
+    configured_gemini_models,
+    render_brief_markdown,
+    validate_brief_sections,
+)
 from src.analyzer import AnalysisBundle, SmartSignal
 from src.http_utils import get_ssl_context
 from src.event_time import describe_time, market_day
@@ -320,7 +328,7 @@ def _select_headlines(response: str, choices: list[str], report: str, engine: st
 
 
 def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
-    models = ["gemini-3.8-flash", "gemini-2.5-flash"]
+    models = configured_gemini_models()
     last_err: Exception | None = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -413,26 +421,33 @@ def summarize_with_fallback(
     g_key = (gemini_key if gemini_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
     d_key = (deepseek_key if deepseek_key is not None else os.environ.get("DEEPSEEK_API_KEY", "")).strip()
     choices = _headline_choices(bundle)
-    if not choices:
+    fact_pack = build_us_fact_pack(bundle)
+    if not choices and not fact_pack.get("tickers") and not fact_pack.get("ark_summary"):
         return raw_md, "template"
-    guidance = os.environ.get("US_LLM_PROMPT", "").strip() or (
-        "从下列已核实的事件中选择一至三项作手机消息首屏，优先自选与新披露。"
-    )
-    prompt = (
-        guidance
-        + "\n仅返回由编号组成的 JSON 数组，例如 [1,2]。\n"
-        + "\n".join(f"{i}. {line}" for i, line in enumerate(choices, 1))
-    )
+    guidance = os.environ.get("US_LLM_PROMPT", "").strip()
+    prompt = build_brief_prompt(fact_pack, guidance=guidance)
+    rule_sections = build_rule_sections(fact_pack)
+
+    def _try_render(resp_text: str, engine_title: str) -> str:
+        sections, _ = validate_brief_sections(resp_text, fact_pack, rule_sections)
+        if sections is not None:
+            brief_md = render_brief_markdown(sections, engine_label=engine_title)
+            head, _, tail = raw_md.partition("\n")
+            updated_tail = tail.replace("报告方式 · 默认模板兜底", f"AI 结构化总结 · {engine_title}")
+            return "\n".join([head, "", brief_md, "", updated_tail])
+        if choices:
+            return _select_headlines(resp_text, choices, raw_md, engine_title)
+        raise ValueError("AI response failed v2 schema validation")
 
     if g_key:
         try:
-            return _select_headlines(_call_gemini(prompt, g_key), choices, raw_md, "Gemini"), "gemini"
+            return _try_render(_call_gemini(prompt, g_key), "Gemini"), "gemini"
         except Exception as exc:  # noqa: BLE001
             print(f"[LLM] Gemini failed, falling back to DeepSeek: {exc}", file=sys.stderr)
 
     if d_key:
         try:
-            return _select_headlines(_call_deepseek(prompt, d_key), choices, raw_md, "DeepSeek"), "deepseek"
+            return _try_render(_call_deepseek(prompt, d_key), "DeepSeek"), "deepseek"
         except Exception as exc:  # noqa: BLE001
             print(f"[LLM] DeepSeek failed, falling back to deterministic template: {exc}", file=sys.stderr)
 

@@ -531,5 +531,197 @@ class FundLikeFilterTests(unittest.TestCase):
             self.assertFalse(_is_fund_like(self._h(issuer), {}), issuer)
 
 
+class WaveFreshnessAndMapperTests(unittest.TestCase):
+    def test_freshness_counts_and_incremental_wave_render(self):
+        client = FakeClient(
+            {
+                "1": {
+                    "A3": ("2026-09-30", "2026-11-11", [("532457108", 100, 50_000)]),
+                    "A2": ("2026-06-30", "2026-08-14", [("037833100", 100, 10_000)]),
+                },
+                # 晚交表机构还停在 Q2
+                "2": {
+                    "B2": ("2026-06-30", "2026-08-14", [("594918104", 200, 80_000)]),
+                },
+            }
+        )
+        cfg = {
+            "elite_ciks": [
+                {"cik": "1", "name": "Early Fund", "track_13f_holdings": True},
+                {"cik": "2", "name": "Late Fund", "track_13f_holdings": True},
+            ]
+        }
+        profile = build_thirteen_f_profile(
+            cfg, TCFG, client, table_cache={}, mapper_fn=fake_mapper, progress=False
+        )
+        self.assertEqual(profile.fresh_ciks, ["0000000001"])
+        self.assertEqual(profile.stats["funds_fresh"], 1)
+        self.assertEqual(profile.stats["funds_stale"], 1)
+        self.assertAlmostEqual(profile.stats["complete_pct"], 50.0)
+
+        inc_md = render_profile_markdown(profile, only_ciks={"0000000001"}, is_partial=True)
+        self.assertIn("Early Fund", inc_md)
+        self.assertNotIn("Late Fund", inc_md)
+        self.assertIn("补充披露", inc_md)
+
+    def test_cusip_mapper_adaptive_batch_size(self):
+        from unittest.mock import patch
+        from src.sec13f import CusipMapper
+
+        free_mapper = CusipMapper({})
+        paid_mapper = CusipMapper({}, api_key="openfigi-secret")
+        self.assertEqual(free_mapper.batch_size, 10)
+        self.assertEqual(paid_mapper.batch_size, 50)
+
+        calls: list[int] = []
+
+        def fake_post(data):
+            calls.append(len(data))
+            return [{"data": [{"ticker": "AAA"}]} for _ in data]
+
+        cusips = [f"{i:09d}" for i in range(65)]
+        with patch.object(paid_mapper, "_post", side_effect=fake_post), patch("src.sec13f.time.sleep"):
+            paid_mapper.map_many(cusips)
+        self.assertEqual(calls, [50, 15])
+
+    def test_runner_13f_partial_waves_and_complete_lock(self):
+        import tempfile
+        from datetime import datetime, timezone
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from src.saas.runner import _run_thirteen_f_cycle
+        from src.saas.store import SqliteSaasStore
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / "config").mkdir()
+            (tmp_path / "state").mkdir()
+            (tmp_path / "config" / "thirteen_f.json").write_text(
+                json.dumps(
+                    {
+                        **TCFG,
+                        "funds_a_mode": "explicit",
+                        "funds_a": [],
+                        "funds_b": [
+                            {"cik": "1", "name": "Fund 1"},
+                            {"cik": "2", "name": "Fund 2"},
+                            {"cik": "3", "name": "Berkshire"},
+                        ],
+                        "min_complete_ratio": 0.85,
+                        "min_initial_funds": 2,
+                        "ai_conclusion": False,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (tmp_path / "config" / "watchlist.json").write_text("{}", encoding="utf-8")
+
+            store = SqliteSaasStore(tmp_path / "saas.db", secret_key="k" * 32)
+            code = store.generate_codes("pro_19_9", 30, 1)[0]
+            user = store.redeem_code(code)
+            store.bind_channel(user.sub_code, "feishu", "https://open.feishu.cn/open-apis/bot/v2/hook/t")
+
+            dispatched: list[tuple[str, str, str]] = []
+
+            def fake_dispatch(*, batch_id, base_title, public_body, **kwargs):
+                dispatched.append((batch_id, base_title, public_body))
+                return {"sent_parts": 1}
+
+            def make_client(fresh_ciks):
+                mapping = {}
+                for cik in ("1", "2", "3"):
+                    if cik in fresh_ciks:
+                        mapping[cik] = {
+                            f"{cik}3": ("2026-09-30", "2026-11-12", [("532457108", 100, 60_000)]),
+                            f"{cik}2": ("2026-06-30", "2026-08-14", [("037833100", 100, 40_000)]),
+                        }
+                    else:
+                        mapping[cik] = {
+                            f"{cik}2": ("2026-06-30", "2026-08-14", [("594918104", 100, 30_000)]),
+                        }
+                return FakeClient(mapping)
+
+            args = SimpleNamespace(role="primary", dry_run=False, force=False, no_llm=True)
+            fixed_dt = datetime(2026, 11, 11, 9, 0, tzinfo=timezone.utc)
+
+            class _FakeDt(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return fixed_dt
+
+            with patch("src.saas.runner.ROOT_DIR", tmp_path), \
+                    patch("src.saas.runner.datetime", _FakeDt), \
+                    patch("src.sec13f.CusipMapper._post", return_value=[]), \
+                    patch("src.saas.runner.dispatch_to_subscribers", side_effect=fake_dispatch):
+                # Day 1: 只有 1/3 家交表（< min_initial_funds=2），静默等待，不锁心跳
+                with patch("src.saas.runner.SecClient", return_value=make_client({"1"})):
+                    _run_thirteen_f_cycle(store, args, "us:13f:2026-11-11")
+                self.assertEqual(len(dispatched), 0)
+                self.assertIsNone(store.get_heartbeat("primary", "us:13f"))
+
+                # Day 2: 2/3 家交表（达到 min_initial_funds=2，未达 85% 完整度）-> 发首轮，状态 partial:2/3
+                with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2"})):
+                    _run_thirteen_f_cycle(store, args, "us:13f:2026-11-12")
+                self.assertEqual(len(dispatched), 1)
+                self.assertEqual(dispatched[0][0], "us:13f:2026-09-30:w2")
+                self.assertIn("2/3", dispatched[0][1])
+                hb = store.get_heartbeat("primary", "us:13f")
+                self.assertEqual(hb["status"], "partial:2/3")
+
+                # Day 3: 无新增交表机构 -> 跳过不重复推送
+                with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2"})):
+                    _run_thirteen_f_cycle(store, args, "us:13f:2026-11-13")
+                self.assertEqual(len(dispatched), 1)
+
+                # Day 4: 巴菲特（Berkshire #3）交表 -> 3/3 达标，仅增补推送 Berkshire 并写 status=ok 锁定
+                with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2", "3"})):
+                    _run_thirteen_f_cycle(store, args, "us:13f:2026-11-14")
+                self.assertEqual(len(dispatched), 2)
+                self.assertEqual(dispatched[1][0], "us:13f:2026-09-30:w3")
+                self.assertIn("增补", dispatched[1][1])
+                self.assertIn("Berkshire", dispatched[1][2])
+                self.assertNotIn("Fund 1", dispatched[1][2])
+                self.assertEqual(store.get_heartbeat("primary", "us:13f")["status"], "ok")
+
+                # Day 5: status=ok 已锁定 -> 直接跳过
+                with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2", "3"})):
+                    _run_thirteen_f_cycle(store, args, "us:13f:2026-11-15")
+                self.assertEqual(len(dispatched), 2)
+
+    def test_ai_conclusion_rejects_hallucination_and_supports_gemini(self):
+        from unittest.mock import patch
+        from src.sec13f import FundDiff, ResonanceRow, ThirteenFProfile, ai_conclusion, rule_conclusion
+
+        res = ResonanceRow(
+            cusip="037833100",
+            ticker="AAPL",
+            display="AAPL",
+            buyers=["Fund A", "Fund B", "Fund C"],
+            sellers=[],
+            value_buy=250_000_000.0,
+            value_sell=0.0,
+            weight_buy=12.3,
+        )
+        profile = ThirteenFProfile(
+            period="2026-09-30",
+            funds=[FundDiff(cik="1", name="Fund A", layer="A", period="2026-09-30")],
+            resonance=[res],
+        )
+        expected_rule = rule_conclusion(profile)
+        # Fabricated number / banned phrase falls back to rule_conclusion
+        bad_json = json.dumps({"bullets": ["AAPL 目标价 999 美元建议买入"]}, ensure_ascii=False)
+        with patch("src.llm_summarizer._call_gemini", return_value=bad_json):
+            out = ai_conclusion(profile, gemini_key="g-key")
+        self.assertEqual(out, expected_rule)
+        self.assertNotIn("999", " ".join(out))
+
+        # Valid JSON with converted units ($2.50亿) succeeds
+        good_json = json.dumps({"bullets": ["Fund A等3家同向加仓AAPL合计约2.50亿美元"]}, ensure_ascii=False)
+        with patch("src.llm_summarizer._call_gemini", return_value=good_json):
+            out = ai_conclusion(profile, gemini_key="g-key")
+        self.assertEqual(out, ["Fund A等3家同向加仓AAPL合计约2.50亿美元"])
+
+
 if __name__ == "__main__":
     unittest.main()

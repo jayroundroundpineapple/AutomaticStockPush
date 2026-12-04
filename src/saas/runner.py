@@ -46,6 +46,13 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def _save_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
 def _active_intraday_window_start(market: str, ref_now: datetime) -> datetime | None:
     """Return current session's opening timestamp in UTC if market's daemon is active right now, else None."""
     mkt = str(market or "").strip().lower()
@@ -85,9 +92,15 @@ def should_fallback_takeover(
     batch_id: str,
     stale_minutes: int = 45,
     now: datetime | None = None,
+    runner_role: str = "fallback",
 ) -> tuple[str, str]:
     """Decide sentinel action: returns (action, reason) where action in {'run', 'skip', 'alert_only'}."""
     ref_now = _utc_now(now)
+    if mode in {"daily", "weekly"} and runner_role:
+        self_hb = store.get_heartbeat(runner_role, market)
+        if self_hb is not None and str(self_hb.get("batch_id") or "") == batch_id and str(self_hb.get("status") or "") == "ok":
+            return "skip", f"兜底节点（{runner_role}）已完成批次 {batch_id}，哨兵静默跳过"
+
     hb = store.get_heartbeat("primary", market)
     if hb is None:
         # No primary server deployed yet -> serverless mode, Actions runs directly
@@ -134,7 +147,9 @@ def _collect_market_payload(
     enable_llm: bool = True,
     price_only: bool = False,
     notice_pages: int | None = None,
-) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None]:
+    save_state: bool = True,
+    cn_seen_state: set[str] | None = None,
+) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None, str]:
     """Run one single shared market scan covering default pool + union of all active subscribers.
 
     Returns (title, signals, public_body, should_dispatch, dca_payload, alt_body).
@@ -193,6 +208,10 @@ def _collect_market_payload(
                 ark_trades = fetch_ark_recent_trades(funds, coverage)
 
         hist_13dg = _load_json(ROOT_DIR / "state" / "sec_13dg_history.json", {})
+        cluster_path = ROOT_DIR / "state" / "saas_us_cluster.json"
+        cluster_state = _load_json(cluster_path, None)
+        if not isinstance(cluster_state, dict):
+            cluster_state = _load_json(ROOT_DIR / "state" / "us_cluster.json", {})
         bundle, updated_seen, _ = run_sec_analysis(
             client=client,
             cfg=cfg,
@@ -200,9 +219,12 @@ def _collect_market_payload(
             history_13dg=hist_13dg,
             etf_deltas=etf_deltas,
             ark_trades=ark_trades,
+            cluster_state=cluster_state,
             days_back=lookback_days,
             mode=mode,
         )
+        if save_state:
+            _save_json(cluster_path, cluster_state)
         bundle.coverage_notes.extend(coverage)
         f8k_sigs, _ = collect_8k_signals(
             client,
@@ -307,7 +329,11 @@ def _collect_market_payload(
         else:
             client = CnMarketClient(endpoints=cfg.get("endpoints"))
             prev_etf = _load_json(ROOT_DIR / "state" / "cn_etf_shares_prev.json", {}).get("holdings", {})
-            bundle, _, _ = run_cn_analysis(client, cfg, set(), prev_etf, mode=mode)
+            seen_in = set(cn_seen_state) if cn_seen_state is not None else set()
+            bundle, next_seen_cn, _ = run_cn_analysis(client, cfg, seen_in, prev_etf, mode=mode)
+            if cn_seen_state is not None:
+                cn_seen_state.clear()
+                cn_seen_state.update(next_seen_cn)
             if mode == "intraday":
                 if urgent_cn:
                     merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
@@ -784,6 +810,7 @@ def main(argv: list[str] | None = None) -> int:
             mode=args.mode,
             batch_id=batch_id,
             stale_minutes=args.stale_minutes,
+            runner_role=args.role,
         )
         print(f"[SaaS-Sentinel] action={action} reason={reason}")
         if action == "skip":
@@ -819,14 +846,11 @@ def _run_thirteen_f_cycle(
     args: Any,
     batch_id: str,
 ) -> int:
-    """13F 季度画像：同一报告期只推一次，跨角色用心跳记批次号去重。
-
-    13F 有法定披露窗口（2/5/8/11 月中旬），这里按天跑、按「报告期」去重：
-    第一次跑通就记 heartbeat，后面几天再跑看到同一 batch_id 直接退出。
-    """
+    """13F 季度画像：完整度达标才锁季；早交先发首轮，晚交（如巴菲特）增量补发，不重不漏。"""
     from src.sec13f import (
         CusipMapper,
         ai_conclusion,
+        build_signals,
         build_thirteen_f_profile,
         quarter_label,
         render_profile_markdown,
@@ -845,8 +869,12 @@ def _run_thirteen_f_cycle(
 
     table_path = ROOT_DIR / "state" / "sec_13f_tables.json"
     cusip_path = ROOT_DIR / "state" / "cusip_ticker_cache.json"
+    pushed_path = ROOT_DIR / "state" / "sec_13f_pushed.json"
     table_cache = _load_json(table_path, {})
     cusip_cache = _load_json(cusip_path, {})
+    pushed_state = _load_json(pushed_path, {})
+    if not isinstance(pushed_state, dict):
+        pushed_state = {}
     api_key = os.getenv(str(tcfg.get("openfigi_api_key_env") or "OPENFIGI_API_KEY"), "").strip()
     mapper = CusipMapper(cusip_cache, api_key=api_key)
 
@@ -859,51 +887,96 @@ def _run_thirteen_f_cycle(
         print("[SaaS-13F] 本次没有取到 13F-HR，跳过（可能处于披露空窗期）。")
         return 0
 
-    body = render_profile_markdown(profile)
+    period_batch = f"us:13f:{profile.period}"
+    if not args.dry_run and not args.force:
+        completed_before = any(
+            str(h.get("market") or "") == "us:13f"
+            and str(h.get("batch_id") or "") == period_batch
+            and str(h.get("status") or "") == "ok"
+            for h in store.get_all_heartbeats()
+        )
+        if completed_before:
+            print(f"[SaaS-13F] 报告期 {profile.period} 已完整推送（status=ok），跳过。")
+            return 0
+
+    fresh_set = set(
+        profile.fresh_ciks
+        or [f.cik for f in profile.funds if f.period == profile.period and not f.stale and not f.error]
+    )
+    total_funds = max(1, int(profile.stats.get("funds_total", 0)) or len(profile.funds))
+    already_pushed = {str(c) for c in (pushed_state.get(profile.period) or []) if str(c)}
+    new_ciks = sorted(fresh_set - already_pushed)
+    if not new_ciks and not args.force:
+        print(
+            f"[SaaS-13F] 报告期 {profile.period} 本轮无新增交表机构（已推 {len(already_pushed)}/{total_funds}），跳过。"
+        )
+        return 0
+
+    min_complete_ratio = float(tcfg.get("min_complete_ratio", 0.85))
+    min_initial_funds = int(tcfg.get("min_initial_funds", 3))
+    if not already_pushed and not args.force:
+        initial_floor = min(max(1, min_initial_funds), total_funds)
+        if len(fresh_set) < initial_floor and datetime.now(CST).day < 18:
+            print(
+                f"[SaaS-13F] 首轮仅 {len(fresh_set)}/{total_funds} 家当期已交表（门槛 {initial_floor}），暂存待后续汇合。"
+            )
+            return 0
+
+    complete_ratio = len(fresh_set) / total_funds
+    is_complete = complete_ratio >= min_complete_ratio
+    is_partial = not is_complete
+    is_incremental = bool(already_pushed) and not args.force
+    only_ciks = set(new_ciks) if is_incremental else None
+
+    body = render_profile_markdown(profile, only_ciks=only_ciks, is_partial=is_partial)
     # AI 版只给开通 AI 加购的用户；规则版（确定性）给所有 19.9 用户，零成本。
     alt_body = ""
     if not args.no_llm and tcfg.get("ai_conclusion", True):
         deepseek_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
-        if deepseek_key and any(u.ai_analysis_enabled for u in store.list_active_users()):
-            ai_lines = ai_conclusion(profile, deepseek_key)
+        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if (deepseek_key or gemini_key) and any(u.ai_analysis_enabled for u in store.list_active_users()):
+            ai_lines = ai_conclusion(profile, deepseek_key, gemini_key=gemini_key)
             if ai_lines and ai_lines != profile.ai_lines:
                 snapshot = profile.ai_lines
                 profile.ai_lines = ai_lines
-                alt_body = render_profile_markdown(profile)
+                alt_body = render_profile_markdown(profile, only_ciks=only_ciks, is_partial=is_partial)
                 profile.ai_lines = snapshot
 
     resonance_n = len(profile.resonance)
     min_funds = profile.resonance_min
-    title = f"🏦 {quarter_label(profile.period)} 13F 季度画像｜{profile.stats.get('funds_parsed', 0)} 家机构"
-    if resonance_n:
-        title += f" · {resonance_n} 只标的被 {min_funds} 家以上同向"
+    if is_incremental:
+        title = (
+            f"🏦 {quarter_label(profile.period)} 13F 晚交机构增补｜"
+            f"+{len(new_ciks)} 家（累计 {len(fresh_set)}/{total_funds}）"
+        )
+    else:
+        title = f"🏦 {quarter_label(profile.period)} 13F 季度画像｜{len(fresh_set)}/{total_funds} 家已披露"
+        if resonance_n:
+            title += f" · {resonance_n} 只标的被 {min_funds} 家以上同向"
+        if is_partial:
+            title += "（首轮）"
 
-    period_batch = f"us:13f:{profile.period}"
-    if not args.dry_run and not args.force:
-        sent_before = {
-            str(h.get("batch_id") or "")
-            for h in store.get_all_heartbeats()
-            if str(h.get("market") or "") == "us:13f"
-        }
-        if period_batch in sent_before:
-            print(f"[SaaS-13F] 报告期 {profile.period} 已推送过，跳过。")
-            return 0
+    wave_batch = period_batch if args.force else f"{period_batch}:w{len(fresh_set)}"
+    signals_to_send = build_signals(profile, only_ciks=only_ciks) if only_ciks is not None else profile.signals
 
     stats = dispatch_to_subscribers(
         store=store,
         market="us",
         mode="13f",
-        batch_id=period_batch,
+        batch_id=wave_batch,
         base_title=title,
-        signals=profile.signals,
+        signals=signals_to_send,
         public_body=body,
         dry_run=args.dry_run,
         alt_body=alt_body,
         force=args.force,
     )
-    print(f"[SaaS-13F] role={args.role} period={profile.period} stats={stats}", flush=True)
+    hb_status = "ok" if is_complete else f"partial:{len(fresh_set)}/{total_funds}"
+    print(f"[SaaS-13F] role={args.role} period={profile.period} status={hb_status} wave={wave_batch} stats={stats}", flush=True)
     if not args.dry_run:
-        store.record_heartbeat(args.role, "us:13f", period_batch, status="ok")
+        pushed_state[profile.period] = sorted(already_pushed | fresh_set)
+        _save_json(pushed_path, pushed_state)
+        store.record_heartbeat(args.role, "us:13f", period_batch, status=hb_status)
     return 0
 
 
@@ -913,6 +986,7 @@ def _run_market_cycle(
     batch_id: str,
     price_only: bool = False,
     notice_pages: int | None = None,
+    cn_seen_state: set[str] | None = None,
 ) -> int:
     """One full scan + dispatch cycle. Shared by single-shot and --daemon modes."""
     arg_price_only = bool(getattr(args, "price_only", False))
@@ -926,6 +1000,8 @@ def _run_market_cycle(
         enable_llm=not args.no_llm,
         price_only=eff_price_only,
         notice_pages=notice_pages,
+        save_state=not args.dry_run,
+        cn_seen_state=cn_seen_state,
     )
     if not should_send:
         print(f"[SaaS-Runner] role={args.role} batch={batch_id} 无触发信号，静默跳过。")
@@ -982,9 +1058,14 @@ def _run_intraday_daemon(
         flush=True,
     )
     last_full = 0.0
+    watermark_day = ""
+    cn_intraday_seen: set[str] = set()
     while True:
         try:
             current_day = datetime.now(CST).strftime("%Y-%m-%d")
+            if current_day != watermark_day:
+                watermark_day = current_day
+                cn_intraday_seen.clear()
             cycle_batch = f"{args.market}:intraday:{current_day}"
             if not market_is_open(args.market):
                 # 收盘后 2 小时内补一条「今天没有信号」回执，避免用户以为订阅被坑。
@@ -1000,7 +1081,8 @@ def _run_intraday_daemon(
                 args,
                 cycle_batch,
                 price_only=price_only,
-                notice_pages=None if price_only else 3,
+                notice_pages=None if price_only else 15,
+                cn_seen_state=cn_intraday_seen if args.market == "cn" and not price_only else None,
             )
             if not price_only:
                 last_full = time.time()

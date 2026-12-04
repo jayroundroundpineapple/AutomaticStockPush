@@ -394,10 +394,12 @@ def run_sec_analysis(
                 print(f"[SEC] Elite parse error {adsh}: {exc}", file=sys.stderr)
 
     # 3) Market-wide EFTS scan for ALL Schedule 13D/13G and recent Form 4 (captures non-watchlist alpha)
-    max_hits = int(thresholds.get("max_efts_hits_per_query", 80))
-    for query_forms in (
-        ["SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"],
-        ["4", "4/A"],
+    default_hits = int(thresholds.get("max_efts_hits_per_query", 300))
+    max_hits_13dg = int(thresholds.get("max_efts_hits_13dg", default_hits))
+    max_hits_form4 = int(thresholds.get("max_efts_hits_form4", default_hits))
+    for query_forms, max_hits in (
+        (["SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G", "SCHEDULE 13G/A", "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A"], max_hits_13dg),
+        (["4", "4/A"], max_hits_form4),
     ):
         try:
             hits = client.search_efts(query_forms, days_back=days_back, size=max_hits)
@@ -435,8 +437,7 @@ def run_sec_analysis(
     min_sell = float(thresholds.get("min_non_10b5_1_sell_usd", 1000000))
     min_sell_pct = float(thresholds.get("min_sell_pct_of_holding", 15.0))
 
-    # Cluster sales from this scan; buy history is retained across scheduled runs.
-    sell_clusters: dict[str, dict[str, Form4Transaction]] = defaultdict(dict)
+    # Cluster buys/sells use persistent sliding windows in cluster_state below.
 
     for tx in form4_txs:
         tk = tx.ticker or client.ticker_for_cik(tx.issuer_cik) or tx.issuer_name[:8]
@@ -509,8 +510,7 @@ def run_sec_analysis(
                     )
                 continue
 
-            # Non-10b5-1 discretionary selling -> high signal!
-            sell_clusters[tk][tx.owner_cik or tx.owner_name] = tx
+            # Non-10b5-1 discretionary selling -> high signal! (Aggregated persistently in sell_transactions below)
             if (tx.value_usd >= min_sell) or (tx.pct_of_position >= min_sell_pct and tx.value_usd >= 200_000) or (is_core and tx.value_usd >= 250_000):
                 sig = SmartSignal(
                     signal_type="RISK",
@@ -613,28 +613,43 @@ def run_sec_analysis(
             bundle.watchlist_signals.append(sig)
             bundle.risk_signals.append(sig)
 
-    # Detect Form 4 Cluster Buys & Non-Watchlist Insider Consensus
-    min_cluster = int(thresholds.get("cluster_buy_min_insiders", 3))
+    # Detect Form 4 Cluster Buys & Non-Watchlist / Watchlist Insider Consensus across persistent windows
+    def _collect_cluster_candidates(
+        history: dict[str, Any],
+        horizon_days: int,
+        predicate: Any,
+    ) -> list[tuple[str, list[Form4Transaction], list[str]]]:
+        window_start = (datetime.fromisoformat(end_date).date() - timedelta(days=max(1, horizon_days) - 1)).isoformat()
+        for key, row in list(history.items()):
+            if not window_start <= str(row.get("transaction_date") or "") <= end_date:
+                del history[key]
+        for tx in form4_txs:
+            if predicate(tx) and window_start <= tx.transaction_date <= end_date:
+                history[f"{tx.accession}:{tx.line_number}"] = asdict(tx)
+
+        grouped: dict[str, list[Form4Transaction]] = defaultdict(list)
+        for row in history.values():
+            grouped[row["issuer_cik"] or row["ticker"]].append(Form4Transaction(**row))
+
+        results: list[tuple[str, list[Form4Transaction], list[str]]] = []
+        for issuer, txs in grouped.items():
+            txs.sort(key=lambda t: (t.transaction_date, t.filing_date, t.accession, t.line_number))
+            owners = sorted({t.owner_cik if t.owner_cik.strip("0") else t.owner_name for t in txs} - {""})
+            results.append((issuer, txs, owners))
+        return results
+
     state = cluster_state if cluster_state is not None else {}
+    min_cluster = int(thresholds.get("cluster_buy_min_insiders", 3))
+    horizon = max(1, int(thresholds.get("cluster_buy_window_days", 30)))
     buy_history = state.setdefault("transactions", {})
     active_clusters = state.setdefault("active", {})
-    horizon = max(1, int(thresholds.get("cluster_buy_window_days", 30)))
-    cluster_start = (datetime.fromisoformat(end_date).date() - timedelta(days=horizon - 1)).isoformat()
-    for key, row in list(buy_history.items()):
-        if not cluster_start <= str(row.get("transaction_date") or "") <= end_date:
-            del buy_history[key]
-    for tx in form4_txs:
-        if (tx.transaction_code == "P" and not tx.is_derivative and not tx.is_10b5_1
-                and cluster_start <= tx.transaction_date <= end_date):
-            buy_history[f"{tx.accession}:{tx.line_number}"] = asdict(tx)
-
-    by_issuer = defaultdict(list)
-    for row in buy_history.values():
-        by_issuer[row["issuer_cik"] or row["ticker"]].append(Form4Transaction(**row))
-    next_clusters = {}
-    for issuer, txs in by_issuer.items():
-        txs.sort(key=lambda t: (t.transaction_date, t.filing_date, t.accession, t.line_number))
-        owners = sorted({t.owner_cik if t.owner_cik.strip("0") else t.owner_name for t in txs} - {""})
+    buy_candidates = _collect_cluster_candidates(
+        buy_history,
+        horizon,
+        lambda t: t.transaction_code == "P" and not t.is_derivative and not t.is_10b5_1,
+    )
+    next_clusters: dict[str, list[str]] = {}
+    for issuer, txs, owners in buy_candidates:
         tk = txs[-1].ticker
         tot_val = sum(t.value_usd for t in txs)
         if len(owners) < min_cluster or (tot_val < 200_000 and tk not in watched_all):
@@ -660,39 +675,65 @@ def run_sec_analysis(
             bundle.non_watchlist_consensus.append(sig)
     state["active"] = next_clusters
 
-    for tk, owners_map in sell_clusters.items():
-        if len(owners_map) >= 3 and tk not in watched_all:
-            txs = sorted(owners_map.values(), key=lambda t: t.value_usd, reverse=True)
-            tot_val = sum(t.value_usd for t in txs)
-            if tot_val >= 2_000_000:
-                latest_tx_dt = max((t.transaction_date for t in txs if t.transaction_date), default="")
-                latest_file_dt = max((t.filing_date for t in txs if t.filing_date), default="")
-                detail_parts: list[str] = []
-                for t in txs[:4]:
-                    r_cn = _translate_role(t.owner_role)
-                    pct_txt = "100%清仓" if t.shares_after <= 0 else f"减-{t.pct_of_position:.0f}%"
-                    detail_parts.append(f"{t.owner_name}({r_cn}, {t.transaction_date or '日期未知'}, {pct_txt}, ${t.value_usd:,.0f})")
-                bundle.risk_signals.append(
-                    SmartSignal(
-                        signal_type="RISK",
-                        source="CLUSTER_SELL",
-                        ticker=tk,
-                        company=txs[0].issuer_name,
-                        actor=f"{len(txs)} 位高管非计划协同套现",
-                        actor_tier="cluster_sell",
-                        summary=f"非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}** ｜ 明细：{'；'.join(detail_parts)}",
-                        period_start=min((t.transaction_date for t in txs if t.transaction_date), default=""),
-                        event_date=latest_tx_dt,
-                        filing_date=latest_file_dt,
-                        action_label="集群卖出",
-                        source_label="SEC Form 4 集群",
-                        value_usd=tot_val,
-                        is_watchlist=False,
-                        sec_url=txs[0].sec_url,
-                        score=92,
-                    )
-                )
-                bundle.non_watchlist_consensus.append(bundle.risk_signals[-1])
+    min_sell_cluster = int(thresholds.get("cluster_sell_min_insiders", 3))
+    sell_horizon = max(1, int(thresholds.get("cluster_sell_window_days", 14)))
+    min_sell_cluster_val = float(thresholds.get("cluster_sell_min_value_usd", 2_000_000))
+    sell_history = state.setdefault("sell_transactions", {})
+    active_sell_clusters = state.setdefault("active_sell", {})
+    sell_candidates = _collect_cluster_candidates(
+        sell_history,
+        sell_horizon,
+        lambda t: t.transaction_code == "S" and not t.is_derivative and not t.is_10b5_1,
+    )
+    next_sell_clusters: dict[str, list[str]] = {}
+    for issuer, txs, owners in sell_candidates:
+        tk = txs[-1].ticker
+        tot_val = sum(t.value_usd for t in txs)
+        if len(owners) < min_sell_cluster:
+            continue
+        if tot_val < min_sell_cluster_val and (tk not in watched_all or tot_val < 500_000):
+            continue
+        next_sell_clusters[issuer] = owners
+        if active_sell_clusters.get(issuer) == owners:
+            continue
+        # Aggregate per owner so detail snippet shows top distinct insiders cleanly
+        per_owner: dict[str, tuple[float, Form4Transaction]] = {}
+        for t in txs:
+            okey = t.owner_cik if t.owner_cik.strip("0") else t.owner_name
+            prev_val, _ = per_owner.get(okey, (0.0, t))
+            per_owner[okey] = (prev_val + t.value_usd, t)
+        top_owners = sorted(per_owner.values(), key=lambda x: x[0], reverse=True)[:4]
+        detail_parts = []
+        for oval, t in top_owners:
+            r_cn = _translate_role(t.owner_role)
+            pct_txt = "100%清仓" if t.shares_after <= 0 else f"减-{t.pct_of_position:.0f}%"
+            detail_parts.append(f"{t.owner_name}({r_cn}, {t.transaction_date or '日期未知'}, {pct_txt}, ${oval:,.0f})")
+        is_watch = tk in watched_all
+        sig = SmartSignal(
+            signal_type="RISK",
+            source="CLUSTER_SELL",
+            ticker=tk,
+            company=txs[-1].issuer_name,
+            actor=f"{len(owners)} 位高管非计划协同套现",
+            actor_tier="cluster_sell",
+            summary=f"{sell_horizon} 天内非 10b5-1 同步抛售，合计套现 **${tot_val:,.0f}** ｜ 明细：{'；'.join(detail_parts)}",
+            period_start=txs[0].transaction_date,
+            event_date=txs[-1].transaction_date,
+            filing_date=max((t.filing_date for t in txs if t.filing_date), default=""),
+            source_id=f"sell:{issuer}:{txs[-1].accession}:{txs[-1].line_number}:{'-'.join(owners)}",
+            action_label="集群卖出",
+            source_label="SEC Form 4 集群",
+            value_usd=tot_val,
+            is_watchlist=is_watch,
+            sec_url=txs[-1].sec_url,
+            score=95 if is_watch else 92,
+        )
+        bundle.risk_signals.append(sig)
+        if is_watch:
+            bundle.watchlist_signals.append(sig)
+        else:
+            bundle.non_watchlist_consensus.append(sig)
+    state["active_sell"] = next_sell_clusters
 
     # Process Schedule 13D / 13G filings
     sc13_by_ticker: dict[str, list[Schedule13Filing]] = defaultdict(list)
