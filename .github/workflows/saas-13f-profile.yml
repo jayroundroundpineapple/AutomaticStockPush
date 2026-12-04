@@ -13,6 +13,10 @@ on:
         description: "演练模式（不实际发送）"
         type: boolean
         default: true
+      force:
+        description: "忽略报告期去重，强制重发（人工验证推送效果用）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -40,6 +44,32 @@ jobs:
           key: 13f-state-${{ github.run_id }}
           restore-keys: |
             13f-state-
+      # 先在日志里确认 secret 真的注入了、且确实是「带 key」的档位。
+      # 判据用响应头 ratelimit-limit：免费档 25 次/分钟，带 key 250 次/分钟。
+      # 只打印长度和限流值，不打印 key 本身。
+      - name: 验证 OpenFIGI API Key
+        env:
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+        run: |
+          if [ -z "$OPENFIGI_API_KEY" ]; then
+            echo "::warning::OPENFIGI_API_KEY 未配置，将以免费档运行（25 次/分，每批 10 个 CUSIP）"
+            exit 0
+          fi
+          echo "OPENFIGI_API_KEY 已注入，长度 ${#OPENFIGI_API_KEY}"
+          curl -s -D /tmp/ofigi-headers -o /dev/null --max-time 30 \
+            -X POST 'https://api.openfigi.com/v3/mapping' \
+            -H 'Content-Type: application/json' \
+            -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
+            --data '[{"idType":"ID_CUSIP","idValue":"037833100"}]' || true
+          grep -i '^ratelimit' /tmp/ofigi-headers || echo "（未返回 ratelimit 头）"
+          LIMIT=$(grep -i '^ratelimit-limit' /tmp/ofigi-headers 2>/dev/null | tr -d '\r' | grep -oE '[0-9]+' | head -1)
+          echo "当前限流上限：${LIMIT:-未知} 次/分钟"
+          if [ -n "$LIMIT" ] && [ "$LIMIT" -ge 250 ]; then
+            echo "::notice::OpenFIGI API Key 已生效（250 次/分钟，较免费档提速 10 倍）"
+          else
+            echo "::warning::OpenFIGI API Key 未生效，仍为 ${LIMIT:-未知} 次/分钟；请检查 secret 名称是否为 OPENFIGI_API_KEY、值有无多余空格"
+          fi
+
       - name: 生成并分发 13F 季度画像
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -50,13 +80,15 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
           INPUT_DRY: ${{ inputs.dry_run }}
+          INPUT_FORCE: ${{ inputs.force }}
         run: |
           if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
             echo "未配置 Supabase / SAAS_SECRET_KEY，跳过。"
             exit 0
           fi
           EXTRA=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
-            EXTRA="--dry-run"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$INPUT_DRY" = "true" ]; then EXTRA="$EXTRA --dry-run"; fi
+            if [ "$INPUT_FORCE" = "true" ]; then EXTRA="$EXTRA --force"; fi
           fi
           python -m src.saas.runner --market us --mode 13f --role primary $EXTRA

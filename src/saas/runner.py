@@ -713,6 +713,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-llm", action="store_true")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="忽略批次/报告期心跳去重，强制重发一次（仅用于人工验证推送效果）",
+    )
     args = parser.parse_args(argv)
 
     if not os.getenv("SAAS_SECRET_KEY", "").strip():
@@ -874,7 +879,7 @@ def _run_thirteen_f_cycle(
         title += f" · {resonance_n} 只标的被 {min_funds} 家以上同向"
 
     period_batch = f"us:13f:{profile.period}"
-    if not args.dry_run:
+    if not args.dry_run and not args.force:
         sent_before = {
             str(h.get("batch_id") or "")
             for h in store.get_all_heartbeats()
