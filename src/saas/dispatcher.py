@@ -467,6 +467,7 @@ def _send_one_user(
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
     alt_body: str = "",
+    force: bool = False,
 ) -> dict[str, int]:
     counts = {"sent_parts": 0, "skipped_locked": 0, "failed_parts": 0, "no_match": 0, "no_channel": 0}
     target = build_target_for_user(user)
@@ -476,7 +477,7 @@ def _send_one_user(
 
     # DCA 正文含"生成于 HH:MM"，同一批次重跑会算出不同 part_hash，因此按"当日该用户已投递过"去重，
     # 保证 08:30 / 15:35 的多轮兜底只会让用户收到一条指数回撤提醒；定时简报(brief)则按精准 batch_id 去重。
-    if market == "dca" and not dry_run:
+    if market == "dca" and not dry_run and not force:
         since_iso, day_tag = _cst_day_tag(now)
         if mode == "brief":
             tag = batch_id
@@ -563,7 +564,7 @@ def _send_one_user(
             counts["sent_parts"] += 1
             continue
         acquired = store.claim_delivery_lock(user.id, batch_id, market, phash, now=now)
-        if not acquired:
+        if not acquired and not force:
             counts["skipped_locked"] += 1
             continue
         receipt: Receipt = send_fragment(target, frag_title, frag_body, market)
@@ -591,6 +592,7 @@ def dispatch_to_subscribers(
     dca_payload: dict[str, Any] | None = None,
     volatility_snapshots: dict[str, dict[str, Any]] | None = None,
     alt_body: str = "",
+    force: bool = False,
 ) -> dict[str, int]:
     """Fan-out one scanned batch to all active subscribers concurrently with atomic DB anti-duplicate locks."""
     ref_now = _utc_now(now)
@@ -626,6 +628,7 @@ def dispatch_to_subscribers(
                 dca_payload,
                 volatility_snapshots,
                 alt_body,
+                force,
             )
             for user in users
         ]

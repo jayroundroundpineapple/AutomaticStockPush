@@ -899,6 +899,7 @@ def _run_thirteen_f_cycle(
         public_body=body,
         dry_run=args.dry_run,
         alt_body=alt_body,
+        force=args.force,
     )
     print(f"[SaaS-13F] role={args.role} period={profile.period} stats={stats}", flush=True)
     if not args.dry_run:
