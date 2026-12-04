@@ -58,7 +58,13 @@ jobs:
         run: |
           mode=trigger
           if [[ "$SCHEDULE" == '35 7 * * 1-5' && "$(date -u +%u)" == '1' ]] || [[ "$MANUAL_MODE" == weekly ]]; then mode=weekly; fi
-          bash scripts/run-monitor.sh dca "$mode"
+          if [[ "$SCHEDULE" == '30 0 * * 2-6' ]]; then
+            bash scripts/run-monitor.sh dca "$mode" --market us
+          elif [[ "$SCHEDULE" == '35 7 * * 1-5' && "$mode" != weekly ]]; then
+            bash scripts/run-monitor.sh dca "$mode" --market cn
+          else
+            bash scripts/run-monitor.sh dca "$mode" --market all
+          fi
       - name: SaaS 多用户定投触发检查（过渡期兜底）
         if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.preview)"
         env:

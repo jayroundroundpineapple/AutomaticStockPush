@@ -22,6 +22,13 @@ from src.http_utils import get_ssl_context  # noqa: E402
 from src.delivery import (DeliveryQueue, add_delivery_arguments, archive_report, atomic_write, exclusive, fingerprint, notification_body, preview_only, read_json)
 from src.market_sessions import latest_close_day
 from src.providers.price_anomaly import fetch_us_quotes_tencent  # noqa: E402
+from src.v1_format import (  # noqa: E402
+    UNIFIED_DISCLAIMER,
+    ascii_progress_bar,
+    format_v1_buy_side_l5,
+    format_v1_header,
+    mmdd_from_iso,
+)
 
 DCA_CONFIG_PATH = os.path.join(ROOT_DIR, "config", "dca.json")
 LOCAL_CONFIG_PATH = os.path.join(ROOT_DIR, "config.local.json")
@@ -295,81 +302,205 @@ def _render_etf_block(m: EtfDcaMetrics) -> list[str]:
         averages.append(f"距 MA200 {m.ma200_diff_pct:+.2f}%")
     if m.sample_count >= 15:
         averages.append(f"RSI(14) {m.rsi14:.1f}")
-    lines = [f"- **{m.display_ticker} · {m.name}**｜收盘日 {m.latest_date} · {_fmt_px(m.latest_price, m.unit)}（{m.day_change_pct:+.2f}%）",
-             f"  - {horizons}", "  - " + " · ".join(averages + [f"第 {m.current_level} 档，配置倍率 {m.multiplier}"])]
+    anchor = m.windows[m.trigger_anchor]
+    bar = ascii_progress_bar(anchor.drawdown_pct, full_scale_pct=20.0)
+    if m.triggered_new_level and m.trigger_reasons:
+        status_tail = "；".join(m.trigger_reasons)
+    elif m.current_level == 0:
+        status_tail = "未触及加仓门槛，按基准计划定投"
+    else:
+        status_tail = "维持当前档位，无新阈值突破"
+    lines = [
+        f"### {m.display_ticker} · {m.name}（{m.role}）",
+        f"- 🌡️ 当前状态：Level {m.current_level}（{m.level_label}）→ **建议倍率 {m.multiplier}**｜{status_tail}",
+        f"- 🧾 最新收盘：{m.latest_date} · {_fmt_px(m.latest_price, m.unit)}（{m.day_change_pct:+.2f}%）",
+        f"- 🌡️ 触发基准：{bar} {anchor.drawdown_pct:.2f}%（{anchor.label}高点 {_fmt_px(anchor.peak_price, m.unit)} @ {anchor.peak_date}）",
+        f"- 📌 多周期对比：{horizons}",
+        f"- 🧭 均线与超卖：{' · '.join(averages) if averages else '样本累计中'}",
+    ]
     if m.freshness:
-        lines.append("  - " + m.freshness)
+        lines.append(f"- ⚠️ 口径说明：{m.freshness}")
     return lines
 
 
+def _rank_dca_metrics(metrics: list[EtfDcaMetrics]) -> list[EtfDcaMetrics]:
+    return sorted(
+        metrics,
+        key=lambda m: (
+            bool(m.triggered_new_level),
+            int(m.current_level),
+            abs(float(m.windows[m.trigger_anchor].drawdown_pct)),
+        ),
+        reverse=True,
+    )
+
+
+def _dca_product_name(metrics: list[EtfDcaMetrics], mode: str) -> str:
+    markets = {m.market.upper() for m in metrics if m.market}
+    if markets == {"US"}:
+        return "美股定投体温" if mode == "weekly" else "美股回撤加仓"
+    if markets == {"CN"}:
+        return "A股定投体温" if mode == "weekly" else "A股回撤加仓"
+    return "指数定投体温" if mode == "weekly" else "指数回撤加仓"
+
+
+def _dca_headline_summary(metrics: list[EtfDcaMetrics], mode: str) -> str:
+    ranked = _rank_dca_metrics(metrics)
+    if not ranked:
+        return "暂无有效指数行情数据"
+    triggered = [m for m in ranked if m.triggered_new_level]
+    focus = triggered if triggered else [m for m in ranked if m.current_level > 0]
+    if not focus:
+        if mode == "weekly":
+            top = ranked[0]
+            dd = top.windows[top.trigger_anchor].drawdown_pct
+            return f"各标的回撤均未达 1 档，最大 {top.display_ticker} {dd:.1f}%，维持 1.0x"
+        return "本轮无新增回撤档位触发，维持原定投节奏"
+    parts = [
+        f"{m.display_ticker} {m.windows[m.trigger_anchor].drawdown_pct:.1f}% L{m.current_level}({m.multiplier})"
+        for m in focus[:2]
+    ]
+    action = "触发加仓档位" if triggered else "仍处加仓区间"
+    return "；".join(parts) + f"，{action}"
+
+
 def dca_title(metrics: list[EtfDcaMetrics], mode: str) -> str:
+    product = _dca_product_name(metrics, mode)
+    ranked = _rank_dca_metrics(metrics)
     if mode == "weekly":
-        return "指数监控｜每周汇总"
-    triggered = [m for m in metrics if m.triggered_new_level]
+        active = [m for m in ranked if m.triggered_new_level or m.current_level > 0]
+        picks = active[:2] if active else ranked[:1]
+        if not picks:
+            return f"{product}｜每周定投温度"
+        pills = [f"{m.display_ticker} {m.windows[m.trigger_anchor].drawdown_pct:.1f}% L{m.current_level}" for m in picks]
+        return f"{product}｜{' · '.join(pills)}"
+    triggered = [m for m in ranked if m.triggered_new_level]
     if not triggered:
-        return "指数监控｜本轮无新增触发"
-    first = triggered[0]
-    kinds = []
-    for reason in first.trigger_reasons:
-        if "回撤进入新档" in reason:
-            kinds.append("回撤进入新档")
-        elif "跌破 MA200" in reason:
-            kinds.append("跌破 MA200")
-        elif "重新站上 MA200" in reason:
-            kinds.append("重新站上 MA200")
-    tail = f"，另有 {len(triggered) - 1} 个标的触发" if len(triggered) > 1 else ""
-    return f"指数监控｜{first.display_ticker} · {'、'.join(kinds)}{tail}"
+        return f"{product}｜无新增档位触发"
+    pills = []
+    for m in triggered[:2]:
+        dd = m.windows[m.trigger_anchor].drawdown_pct
+        pills.append(f"{m.display_ticker} {dd:.1f}% L{m.current_level} {m.multiplier}")
+    tail = f" 等{len(triggered)}项" if len(triggered) > 2 else ""
+    return f"{product}｜{' · '.join(pills)}{tail}"
+
+
+def _dca_buy_side_l5(metrics_list: list[EtfDcaMetrics], mode: str) -> str:
+    ranked = _rank_dca_metrics(metrics_list)
+    triggered = [m for m in ranked if m.triggered_new_level]
+    deepest = ranked[0] if ranked else None
+    max_mult = deepest.multiplier if deepest else "1.0x"
+    if triggered:
+        wl_note = f"本轮触发 {len(triggered)} 项（最高 {triggered[0].display_ticker} L{triggered[0].current_level} · {triggered[0].multiplier}），可按对应倍率执行加仓。"
+    elif deepest and deepest.current_level > 0:
+        wl_note = f"{deepest.display_ticker} 当前位于 L{deepest.current_level}（建议倍率 {max_mult}），暂未突破下一档，按现有倍率定投即可。"
+    else:
+        wl_note = "已选指数均未触及回撤第 1 档，按基准 1.0x 定期执行。"
+    oversold = [m.display_ticker for m in ranked if m.sample_count >= 15 and m.rsi14 <= 35.0]
+    below_ma200 = [m.display_ticker for m in ranked if m.sample_count >= 200 and m.ma200_diff_pct < 0]
+    mkt_bits = []
+    if below_ma200:
+        mkt_bits.append(f"跌破 MA200：{'、'.join(below_ma200)}")
+    if oversold:
+        mkt_bits.append(f"RSI(14)≤35 超卖：{'、'.join(oversold)}")
+    mkt_note = "；".join(mkt_bits) if mkt_bits else "主要指数均未现深跌共振，维持中性估值节奏。"
+    flow_note = (
+        "定投策略只依据指数自身收盘回撤与 MA200 状态触发，单日涨跌不改变分档阈值。"
+        if mode != "weekly"
+        else "本周以最新收盘点位与多周期高点重算体温档位，作为下周期分批投入基准。"
+    )
+    discipline_note = "同档位滞回防抖期间不重复加码，等待回撤加深至下一档或反弹至高点 -2% 内再重置。"
+    return format_v1_buy_side_l5(
+        watchlist_note=wl_note,
+        market_note=mkt_note,
+        flow_note=flow_note,
+        discipline_note=discipline_note,
+        engine="规则",
+    )
 
 
 def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger") -> str:
-    now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M 北京时间")
-    lines = ["# " + dca_title(metrics_list, mode), "生成于 " + now_str, ""]
+    now_dt = datetime.now(CST)
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M CST")
+    dates = sorted({str(m.latest_date or "") for m in metrics_list if m.latest_date})
+    window = f"{dates[0]} ~ {dates[-1]}" if dates else now_dt.strftime("%Y-%m-%d ~ %Y-%m-%d")
+    mmdd = mmdd_from_iso(dates[-1] if dates else "", now=now_dt)
+    title_text = dca_title(metrics_list, mode)
+    mark = "🌡️" if mode == "weekly" else "🚨"
+    tickers_cov = "、".join(m.display_ticker for m in metrics_list) or "无"
+    sources = " / ".join(
+        label
+        for key, label in (("US", "Tiingo复权收盘"), ("CN", "腾讯指数日线"))
+        if any(m.market == key for m in metrics_list)
+    ) or "公开指数行情"
+    header = format_v1_header(
+        window=window,
+        generated_at=now_str,
+        engine="规则",
+        coverage=f"{len(metrics_list)} 只指数（{tickers_cov} · {sources}）",
+        headline=_dca_headline_summary(metrics_list, mode),
+        now=now_dt,
+    )
+    lines = [f"# {mark} {mmdd} {title_text}", header, ""]
     if mode == "weekly":
         changes = [(m, text) for m in metrics_list for text in m.weekly_changes]
+        lines.append("## 📌 近 7 日档位变化")
         if not changes:
-            lines.append("最近七天暂无已记录的新档位或 MA200 穿越。")
+            lines.append("- 本周未触发新档位切换或 MA200 穿越。")
         else:
-            lines.append("## 最近七天的变化")
             lines.extend(f"- {m.display_ticker} · {text}" for m, text in changes)
-        lines += ["", "## 收盘详情"]
+        lines.append("")
     for key, heading in (("US", "美股核心指数 · Tiingo 复权收盘"), ("CN", "A股核心指数 · 腾讯指数日线")):
         chosen = [m for m in metrics_list if m.market == key and (mode == "weekly" or m.triggered_new_level)]
         if chosen:
-            lines += ["", "### " + heading]
-        for m in chosen:
-            if mode == "weekly":
+            lines.append(f"## 📈 {heading}")
+            for m in chosen:
                 lines.extend(_render_etf_block(m))
-            else:
-                anchor = m.windows[m.trigger_anchor]
-                lines += [f"- **{m.display_ticker}** · 收盘日 {m.latest_date} · {_fmt_px(m.latest_price, m.unit)}",
-                          "  - " + "；".join(m.trigger_reasons),
-                          f"  - 距{anchor.label}高点 {anchor.drawdown_pct:.2f}% · 配置倍率 {m.multiplier}"]
+            lines.append("")
     stale = [m for m in metrics_list if m.freshness]
     if stale and mode != "weekly":
-        lines.append("覆盖情况：" + "；".join(f"{m.display_ticker} {m.freshness}" for m in stale))
-    return "\n".join(lines)
+        lines.extend(["📌 口径异常：" + "；".join(f"{m.display_ticker} {m.freshness}" for m in stale), ""])
+    lines.extend([_dca_buy_side_l5(metrics_list, mode), "", UNIFIED_DISCLAIMER])
+    return "\n".join(lines).rstrip()
 
 
 def render_dca_brief_markdown(metrics_list: list[EtfDcaMetrics], session: str, slot: str) -> str:
-    """Render scheduled pre-open / post-close index status card (always shows every selected index)."""
-    now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M 北京时间")
+    """Render scheduled pre-open / post-close index status card in v1 format."""
+    now_dt = datetime.now(CST)
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M CST")
     mkt = session.strip().upper()
     mkt_label = "A股宽基" if mkt == "CN" else "美股宽基"
-    slot_label = "开盘前 15 分钟参考" if slot == "pre_open" else "收盘后半小时复盘"
-    heading = f"# {'🌡️' if slot == 'pre_open' else '📊'} {mkt_label} · {slot_label}"
-    lines = [heading, f"生成于 {now_str}", ""]
+    slot_label = "开盘前15分钟" if slot == "pre_open" else "收盘后30分钟"
     chosen = [m for m in metrics_list if m.market.upper() == mkt]
+    dates = sorted({str(m.latest_date or "") for m in chosen if m.latest_date})
+    window = f"{dates[0]} ~ {dates[-1]}" if dates else now_dt.strftime("%Y-%m-%d ~ %Y-%m-%d")
+    mmdd = mmdd_from_iso(dates[-1] if dates else "", now=now_dt)
+    mark = "🌡️" if slot == "pre_open" else "📊"
+    headline = _dca_headline_summary(chosen, "weekly") if chosen else "暂无可展示的指数数据"
+    cov = f"{len(chosen)} 只{mkt_label}（{'、'.join(m.display_ticker for m in chosen)}）" if chosen else mkt_label
+    header = format_v1_header(
+        window=window,
+        generated_at=now_str,
+        engine="规则",
+        coverage=cov,
+        headline=headline,
+        now=now_dt,
+    )
+    lines = [f"# {mark} {mmdd} {mkt_label}{slot_label}", header, ""]
     if not chosen:
-        lines.append("暂无可展示的指数数据。")
+        lines.extend(["暂无可展示的指数数据。", "", UNIFIED_DISCLAIMER])
         return "\n".join(lines)
+    lines.append(f"## 📈 {mkt_label}定投温度读数")
     for m in chosen:
         lines.extend(_render_etf_block(m))
-    return "\n".join(lines)
+    lines.extend(["", _dca_buy_side_l5(chosen, "weekly"), "", UNIFIED_DISCLAIMER])
+    return "\n".join(lines).rstrip()
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="US & China Index Drawdown DCA Monitor")
     ap.add_argument("--mode", choices=["trigger", "weekly"], default="trigger")
+    ap.add_argument("--market", choices=["all", "cn", "us"], default="all")
     ap.add_argument("--force", action="store_true", help="Send PushPlus even if no new level breached")
     ap.add_argument("--dry-run", action="store_true", help="Do not send PushPlus")
     ap.add_argument("--no-save-state", action="store_true", help="Do not update state/cache files")
@@ -548,22 +679,40 @@ def _run(args: argparse.Namespace) -> int:
             DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH).drain()
         return 1
 
-    md = result["markdown"]
+    req_market = getattr(args, "market", "all") or "all"
+    if req_market == "cn":
+        batches = [("cn", result["cn_should_push"], result["cn_title"], result["cn_markdown"],
+                    [m for m in result["metrics_list"] if m.market == "CN"])]
+    elif req_market == "us":
+        batches = [("us", result["us_should_push"], result["us_title"], result["us_markdown"],
+                    [m for m in result["metrics_list"] if m.market == "US"])]
+    else:
+        batches = [
+            (mkt_k, result[f"{mkt_k}_should_push"], result[f"{mkt_k}_title"], result[f"{mkt_k}_markdown"],
+             [m for m in result["metrics_list"] if m.market == mkt_k.upper()])
+            for mkt_k in ("us", "cn")
+            if result.get(f"{mkt_k}_markdown")
+        ]
+
     if preview:
-        print(md)
+        shown = [md_txt for _, _, _, md_txt, _ in batches if md_txt] or [result["markdown"]]
+        print("\n\n---\n\n".join(shown))
         return 0
 
     queue = DeliveryQueue(os.path.dirname(DCA_STATE_PATH), "dca", LOCAL_CONFIG_PATH)
-    if result["should_push"]:
-        day = now.date().isoformat()
-        kind = args.mode
-        metrics_list = result["metrics_list"]
-        trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in metrics_list if m.triggered_new_level)
-        batch = f"dca:{kind}:{day}" if kind == "weekly" else "dca:" + fingerprint(day, trigger_key)
-        title = result["title"]
-        report_dir = os.path.dirname(DCA_REPORT_PATH)
-        record = queue.enqueue(batch, title, notification_body(md, "dca", day, kind, batch), kind,
-                               metadata={"report": md})
+    day = now.date().isoformat()
+    mmdd = mmdd_from_iso(day, now=now)
+    kind = args.mode
+    mark = "🌡️" if kind == "weekly" else "🚨"
+    report_dir = os.path.dirname(DCA_REPORT_PATH)
+    for mkt_k, push_flag, raw_title, mkt_md, mkt_metrics in batches:
+        if not push_flag or not mkt_md:
+            continue
+        trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in mkt_metrics if m.triggered_new_level)
+        batch = f"dca:{kind}:{mkt_k}:{day}" if kind == "weekly" else "dca:" + fingerprint(day, mkt_k, trigger_key)
+        full_title = f"{mark} {mmdd} {raw_title}" if raw_title and not raw_title.startswith((mark, "🚨", "🌡️")) else raw_title
+        record = queue.enqueue(batch, full_title, notification_body(mkt_md, "dca", day, kind, batch), kind,
+                               metadata={"report": mkt_md})
         archive_report(report_dir, "dca", day, kind, batch, record["metadata"]["report"])
     _save_json(PRICES_CACHE_PATH, result["updated_cache"])
     _save_json(DCA_STATE_PATH, result["updated_state"])

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from typing import Any
 import urllib.error
 import urllib.request
 
@@ -13,12 +14,25 @@ from src.ai_brief import (
     build_rule_sections,
     build_us_fact_pack,
     configured_gemini_models,
+    generate_structured_brief_sections,
     render_brief_markdown,
     validate_brief_sections,
 )
 from src.analyzer import AnalysisBundle, SmartSignal
 from src.http_utils import get_ssl_context
 from src.event_time import describe_time, market_day
+from src.v1_format import (
+    UNIFIED_DISCLAIMER,
+    engine_label_v1,
+    evidence_emoji_for_source,
+    format_v1_buy_side_l5,
+    format_v1_header,
+    format_v1_title,
+    mmdd_from_iso,
+    normalize_time_token,
+    normalize_window,
+    top_title_conclusion,
+)
 
 
 TICKER_CN_MAP: dict[str, str] = {
@@ -430,37 +444,106 @@ def _compact_us_high_signal_groups(bundle: AnalysisBundle) -> tuple[list[SmartSi
     return opps[:5], risks[:5], filtered
 
 
+def _format_v1_signal_card(sig: SmartSignal, fallback_day: str) -> list[str]:
+    """Render one US evidence card strictly honoring Section 4.3 emojis & Section 4.4 time rules."""
+    badge = _source_badge(sig)
+    action = sig.action_label or ("预警" if sig.signal_type == "RISK" else "关注")
+    ev_emoji = evidence_emoji_for_source(sig.source)
+    time_str = normalize_time_token(describe_time(sig), fallback_date=fallback_day)
+    link_str = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
+    return [
+        f"- {ev_emoji} **[{action} · {badge}]** **{_display_ticker(sig.ticker, sig.company)}**",
+        f"  - 主体：{sig.actor}｜时间：{time_str}",
+        f"  - 变动：{sig.summary}{link_str}",
+    ]
+
+
+def _us_l5_from_sections(
+    bundle: AnalysisBundle,
+    opps: list[SmartSignal],
+    risks: list[SmartSignal],
+    sections: dict[str, Any] | None,
+    engine_v1: str,
+) -> str:
+    sec = sections or {}
+    briefs = sec.get("watchlist_briefs") or []
+    cross = [str(x).strip() for x in (sec.get("cross_signals") or []) if str(x).strip()]
+    theme = str(sec.get("market_theme") or "").strip()
+
+    if briefs:
+        top_b = briefs[:2]
+        wl_note = "；".join(f"{b.get('ticker', '')}：{b.get('summary', '')}" for b in top_b if b.get("ticker"))
+    elif opps or risks:
+        wl_note = f"高置信度机会 {len(opps)} 项、风险避雷 {len(risks)} 项，重点对照自选命中明细。"
+    else:
+        wl_note = "本窗口自选与重仓池未录得高置信度新增交易。"
+
+    mkt_note = theme or (
+        f"偏多机会 {len(opps)} 项对风险信号 {len(risks)} 项，"
+        + ("信号倾向买方聚集。" if len(opps) > len(risks) else "避雷与减持权重偏高，谨防追高。")
+    )
+
+    flow_bits: list[str] = []
+    if cross:
+        flow_bits.append(cross[0])
+    if bundle.ark_trades:
+        buys = sum(1 for t in bundle.ark_trades if str(t.get("direction") or "").lower() == "buy")
+        sells = sum(1 for t in bundle.ark_trades if str(t.get("direction") or "").lower() == "sell")
+        flow_bits.append(f"ARK 日频调仓买入 {buys} 笔 / 卖出 {sells} 笔")
+    if bundle.vix_snapshot:
+        flow_bits.append(f"VIX {bundle.vix_snapshot.get('close')}（{bundle.vix_snapshot.get('regime', '')}）")
+    flow_note = "；".join(flow_bits) if flow_bits else "本窗口无新增 ARK 调仓或波动率异常突变。"
+
+    discipline_note = "严格区分 10b5-1 例行计划减持与非计划临时抛售，多源同向验证后再决策。"
+    return format_v1_buy_side_l5(
+        watchlist_note=wl_note,
+        market_note=mkt_note,
+        flow_note=flow_note,
+        discipline_note=discipline_note,
+        engine=engine_v1,
+    )
+
+
 def render_compact_us_digest_markdown(
     bundle: AnalysisBundle,
     *,
     brief_md: str = "",
-    engine_tag: str = "规则精选版",
+    engine_tag: str = "规则",
+    sections: dict[str, Any] | None = None,
 ) -> str:
-    """Concise mobile-first US SaaS daily digest capped strictly to top opportunities, risks, AI summary & macro."""
+    """Concise mobile-first US SaaS daily digest conforming strictly to 推送模板规范 v1."""
     opps, risks, filtered = _compact_us_high_signal_groups(bundle)
-    window_str = f"`{bundle.lookback_window}`" if bundle.lookback_window else "近期窗口"
-    lines: list[str] = [
-        "# 📊 美股聪明钱精选早报",
-        f"> 生成 {bundle.generated_at} ｜ 精选最大机会 {len(opps)} 项 · 重点避雷 {len(risks)} 项",
-        "",
-    ]
-    if brief_md:
-        lines.extend([brief_md, ""])
-    lines.append("### 🟢 今日机会最大 Top 5")
-    if opps:
-        for s in opps:
-            lines.extend(_format_signal_card(s))
-    else:
-        lines.append("- 本窗口暂无达到精选门槛的高置信度买入/共识事件。")
-    lines.append("")
+    eng_v1 = engine_label_v1(engine_tag)
+    win = normalize_window(bundle.lookback_window, fallback_day=bundle.generated_at[:10])
+    end_day = win.split("~")[-1].strip()
+    mmdd = mmdd_from_iso(end_day or bundle.generated_at)
+    title = format_v1_title("📊", mmdd, "美股聪明钱早报", top_title_conclusion(opps, risks))
 
-    lines.append("### 🔴 今日最需避雷 Top 5")
-    if risks:
-        for s in risks:
-            lines.extend(_format_signal_card(s))
-    else:
-        lines.append("- 本窗口暂无达到精选门槛的高危减持/风险事件。")
-    lines.append("")
+    sec = sections or {}
+    headline = str(sec.get("market_theme") or "").strip()
+    if not headline:
+        if opps and risks:
+            headline = f"机会 {len(opps)} 项（{opps[0].ticker} 领衔）对风险 {len(risks)} 项（{risks[0].ticker}）"
+        elif opps:
+            headline = f"机会 {len(opps)} 项居前，重点关注 {opps[0].ticker}"
+        elif risks:
+            headline = f"高危减持 {len(risks)} 项提示，首重 {risks[0].ticker} 避雷"
+        else:
+            headline = "本窗口高置信度机会与高危避雷均较少，维持观察"
+
+    f4_n = int(bundle.stats.get("form4_parsed", 0) or 0)
+    sc13_n = int(bundle.stats.get("sc13_parsed", 0) or 0)
+    cov_parts = [f"Form 4({f4_n})", f"13D/13G({sc13_n})"]
+    if bundle.ark_trades:
+        cov_parts.append(f"ARK({len(bundle.ark_trades)})")
+    header = format_v1_header(
+        window=win,
+        generated_at=bundle.generated_at,
+        engine=eng_v1,
+        coverage="美股聪明钱核心池 · " + " / ".join(cov_parts),
+        headline=headline,
+    )
+    lines: list[str] = [f"# {title}", header, ""]
 
     macro_bits: list[str] = []
     if bundle.vix_snapshot:
@@ -468,19 +551,37 @@ def render_compact_us_digest_markdown(
         macro_bits.append(f"🌡️ VIX `{v.get('close')}`（`{v.get('day_change_pct', 0):+.2f}%`，**{v.get('regime', '')}**）")
     if bundle.options_sentiment:
         o = bundle.options_sentiment
-        macro_bits.append(f"⚖️ 期权 Put/Call `{o.get('pcr')}`（**{o.get('regime', '')}**）")
+        macro_bits.append(f"🌡️ 期权 Put/Call `{o.get('pcr')}`（**{o.get('regime', '')}**）")
     if macro_bits or bundle.upcoming_events:
-        lines.append("### 🌡️ 宏观温度计与重要日历")
+        lines.append("## 🌡️ 宏观温度与事件日历")
         for bit in macro_bits:
             lines.append(f"- {bit}")
         for ev in (bundle.upcoming_events or [])[:4]:
             dleft = ev.get("days_left", 0)
-            tag = "今日" if dleft == 0 else f"T-{dleft}"
-            lines.append(f"- 📅 **[{tag}]** {ev.get('label', '')}")
+            tag = "T-0" if dleft == 0 else f"T-{dleft}"
+            lines.append(f"- 📌 **[{tag}]** {ev.get('label', '')}")
         lines.append("")
 
+    if brief_md and not sections:
+        lines.extend([brief_md, ""])
+
+    lines.append("## 🎯 机会 Top 5（本窗口高置信度）")
+    if opps:
+        for s in opps:
+            lines.extend(_format_v1_signal_card(s, end_day))
+    else:
+        lines.append("- 本窗口暂无达到精选门槛的高置信度买入/共识事件。")
+    lines.append("")
+
+    lines.append("## ⚠️ 避雷 Top 5（本窗口高危减持）")
+    if risks:
+        for s in risks:
+            lines.extend(_format_v1_signal_card(s, end_day))
+    else:
+        lines.append("- 本窗口暂无达到精选门槛的高危减持/风险事件。")
+    lines.append("")
+
     if bundle.ark_trades:
-        start_day, _, end_day = bundle.lookback_window.partition(" ~ ")
         grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
         for t in bundle.ark_trades:
             day = market_day(t.get("date"))
@@ -488,21 +589,30 @@ def render_compact_us_digest_markdown(
             direction = str(t.get("direction") or "").strip().title()
             if direction not in {"Buy", "Sell"} or not tk:
                 continue
-            bucket = grouped.setdefault((day, direction, tk), {"date": day, "direction": direction, "ticker": tk, "company": str(t.get("company") or ""), "shares": 0.0, "funds": []})
+            bucket = grouped.setdefault(
+                (day, direction, tk),
+                {"date": day, "direction": direction, "ticker": tk, "company": str(t.get("company") or ""), "shares": 0.0, "funds": []},
+            )
             bucket["shares"] = float(bucket["shares"]) + float(t.get("shares") or 0.0)
             bucket["funds"].append(str(t.get("etf") or ""))
         rows = sorted(grouped.values(), key=lambda r: (str(r["date"]), len(r["funds"]), float(r["shares"])), reverse=True)[:5]
         if rows:
-            lines.append("### 📈 主动 ETF 重点调仓（ARK，不披露小时时刻）")
+            lines.append("## 📈 主动 ETF 重点调仓（ARK · 日频净变动）")
             for r in rows:
-                emoji = "🟢 买入" if r["direction"] == "Buy" else "🔴 卖出"
+                dir_lbl = "买入" if r["direction"] == "Buy" else "卖出"
                 funds_s = "/".join(dict.fromkeys(r["funds"]))
-                lines.append(f"- {emoji} {r['date'] or '近期'} · **{_display_ticker(str(r['ticker']), str(r['company']))}** `{float(r['shares']):,.0f}`股（{funds_s}）")
+                ev_day = normalize_time_token(str(r["date"] or ""), fallback_date=end_day)
+                lines.append(
+                    f"- 📈 [{dir_lbl}] {ev_day} · **{_display_ticker(str(r['ticker']), str(r['company']))}** "
+                    f"`{float(r['shares']):,.0f}`股（{funds_s}）"
+                )
             lines.append("")
 
+    lines.extend([_us_l5_from_sections(bundle, opps, risks, sec, eng_v1), ""])
     lines.extend([
-        f"> 降噪覆盖：SEC 窗口 {window_str}，解析 Form 4 `{bundle.stats.get('form4_parsed', 0)}` 笔、13D/13G `{bundle.stats.get('sc13_parsed', 0)}` 份；已自动精简折叠 `{filtered}` 条常规微调/重申记录。",
-        f"报告方式 · {engine_tag}",
+        f"📌 降噪统计：SEC 窗口 `{win}`，解析 Form 4 `{f4_n}` 笔、13D/13G `{sc13_n}` 份；已自动精简折叠 `{filtered}` 条常规微调/重申记录。",
+        "",
+        UNIFIED_DISCLAIMER,
     ])
     return "\n".join(lines)
 
@@ -536,29 +646,18 @@ def summarize_with_fallback(
     )
     if compact_digest:
         fact_pack = build_us_fact_pack(bundle, max_tickers=12)
-        rule_sections = build_rule_sections(fact_pack)
-        if not enable_llm or not has_meaningful_events:
-            brief_md = render_brief_markdown(rule_sections, engine_label="规则精选版")
-            return render_compact_us_digest_markdown(bundle, brief_md=brief_md, engine_tag="规则精选版"), "template"
-        g_key = (gemini_key if gemini_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
-        d_key = (deepseek_key if deepseek_key is not None else os.environ.get("DEEPSEEK_API_KEY", "")).strip()
         guidance = os.environ.get("US_LLM_PROMPT", "").strip()
-        prompt = build_brief_prompt(fact_pack, guidance=guidance)
-        for eng, eng_title, key_v, fn in (
-            ("gemini", "Gemini", g_key, _call_gemini),
-            ("deepseek", "DeepSeek", d_key, _call_deepseek),
-        ):
-            if not key_v:
-                continue
-            try:
-                sections, _ = validate_brief_sections(fn(prompt, key_v), fact_pack, rule_sections)
-                if sections is not None:
-                    brief_md = render_brief_markdown(sections, engine_label=eng_title)
-                    return render_compact_us_digest_markdown(bundle, brief_md=brief_md, engine_tag=f"AI 结构化精选 · {eng_title}"), eng
-            except Exception as exc:  # noqa: BLE001
-                print(f"[LLM] Compact US {eng_title} failed: {exc}", file=sys.stderr)
-        brief_md = render_brief_markdown(rule_sections, engine_label="规则精选版")
-        return render_compact_us_digest_markdown(bundle, brief_md=brief_md, engine_tag="规则精选版"), "template"
+        sections, eng_v1 = generate_structured_brief_sections(
+            fact_pack,
+            enable_llm=bool(enable_llm and has_meaningful_events),
+            gemini_key=gemini_key,
+            deepseek_key=deepseek_key,
+            guidance=guidance,
+            call_gemini=_call_gemini,
+            call_deepseek=_call_deepseek,
+        )
+        eng_code = {"Gemini": "gemini", "DeepSeek": "deepseek"}.get(eng_v1, "template")
+        return render_compact_us_digest_markdown(bundle, engine_tag=eng_v1, sections=sections), eng_code
 
     if not enable_llm or not has_meaningful_events:
         return raw_md, "template"

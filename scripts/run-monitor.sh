@@ -2,7 +2,8 @@
 set -euo pipefail
 market=$1
 mode=$2
-args=(--mode "$mode" --prepare-only)
+shift 2 || true
+args=(--mode "$mode" --prepare-only "$@")
 
 # GitHub 的 schedule 事件可能排队数十分钟到数小时，事件里带的 commit 会停留在触发那一刻。
 # 若直接用过期提交采集，一来跑的是旧代码，二来 checkpoint.sh 会发现远端状态已更新并直接失败。

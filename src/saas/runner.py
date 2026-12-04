@@ -139,6 +139,17 @@ def _notify_ops(title: str, body: str, dry_run: bool = False) -> bool:
     return send_webhook(title, body, ops_url, dry_run=dry_run)
 
 
+def _title_from_body(body: str, fallback: str) -> str:
+    """Use the leading v1 H1 headline when rendered so title + body conclusion match verbatim."""
+    for ln in (body or "").lstrip().splitlines():
+        s = ln.strip()
+        if s.startswith("# "):
+            return s[2:].strip()
+        if s:
+            break
+    return fallback
+
+
 def _collect_market_payload(
     market: str,
     mode: str,
@@ -265,7 +276,7 @@ def _collect_market_payload(
             body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=False, compact_digest=True)
             if enable_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
                 alt_body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=True, compact_digest=True)
-            title = f"📊 {today_cn} 美股早报"
+            title = _title_from_body(body, f"📊 {today_cn} 美股聪明钱早报｜核心池汇总")
         else:
             urgent_us = sorted(
                 {
@@ -358,9 +369,10 @@ def _collect_market_payload(
             body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False, deep=True, compact_digest=True)
             if use_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
                 alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True, compact_digest=True)
+            title = _title_from_body(body, f"📊 {today_cn} A股聪明钱晚报｜核心池汇总")
         else:
             body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
-        title = f"📊 {today_cn} A股晚报" if mode == "daily" else f"⚡ {today_cn} A股异动快讯"
+            title = f"⚡ {today_cn} A股异动快讯"
         all_sigs = (
             bundle.watchlist_signals
             + bundle.opportunity_signals
@@ -375,6 +387,7 @@ def _collect_market_payload(
     # SaaS 端不持久化 dca_state，trigger 模式按"当前档位≥1 即触发"评估，再由 dispatcher 按天去重。
     evaluated = evaluate_dca_report(mode=dca_mode, ignore_state=(dca_mode == "trigger"))
     if evaluated is not None:
+        mark = "🌡️" if dca_mode == "weekly" else "🚨"
         dca_payload = {
             "metrics": list(evaluated.get("metrics_list") or []),
             "day": today_cn,
@@ -382,14 +395,14 @@ def _collect_market_payload(
             "session": "us" if datetime.now(CST).hour < 12 else "cn",
             "markdown": str(evaluated.get("markdown") or ""),
             "cn_should_push": bool(evaluated.get("cn_should_push", evaluated.get("should_push"))),
-            "cn_title": f"🌡️ {today_cn} {evaluated.get('cn_title') or evaluated['title']}",
+            "cn_title": f"{mark} {today_cn} {evaluated.get('cn_title') or evaluated['title']}",
             "cn_markdown": str(evaluated.get("cn_markdown") or evaluated.get("markdown") or ""),
             "us_should_push": bool(evaluated.get("us_should_push", False)),
-            "us_title": f"🌡️ {today_cn} {evaluated.get('us_title') or evaluated['title']}",
+            "us_title": f"{mark} {today_cn} {evaluated.get('us_title') or evaluated['title']}",
             "us_markdown": str(evaluated.get("us_markdown") or ""),
         }
         return (
-            f"🌡️ {today_cn} {evaluated['title']}",
+            f"{mark} {today_cn} {evaluated['title']}",
             [],
             str(evaluated["markdown"]),
             bool(evaluated["should_push"]),

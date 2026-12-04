@@ -112,59 +112,76 @@ def card_blocks(content: str):
         yield block
 
 
-def _section_blocks(content: str) -> list[str]:
-    """Split markdown at top-level heading sections (## / ### ) while keeping raw text lossless."""
-    sections: list[str] = []
+def _split_heading_blocks(content: str, prefix: str) -> list[str]:
+    """Split markdown losslessly before lines starting with ``prefix`` (e.g. '## ' or '### ')."""
+    blocks: list[str] = []
     cur: list[str] = []
     for line in content.splitlines(keepends=True):
-        if cur and (line.startswith("## ") or line.startswith("### ")):
-            sections.append("".join(cur))
+        if cur and line.startswith(prefix):
+            blocks.append("".join(cur))
             cur = [line]
         else:
             cur.append(line)
     if cur:
-        sections.append("".join(cur))
-    return sections or [content]
+        blocks.append("".join(cur))
+    return blocks or [content]
+
+
+def _section_blocks(content: str) -> list[str]:
+    """Split markdown at top-level ## sections first, keeping content lossless."""
+    return _split_heading_blocks(content, "## ")
 
 
 def _split_utf8_bytes(content: str, max_bytes: int = 3600) -> list[str]:
-    """Prefer ##/### card boundaries first, then line/link boundaries, keeping bytes lossless."""
+    """Split by ## sections first, then ### / card boundaries, then lines, keeping bytes lossless."""
     if max_bytes < 4:
         raise ValueError("max_bytes must allow one Unicode character")
     chunks, current, used = [], "", 0
 
+    def _flush() -> None:
+        nonlocal current, used
+        if current:
+            chunks.append(current)
+            current, used = "", 0
+
+    def _push_unit(unit: str) -> bool:
+        nonlocal current, used
+        size = len(unit.encode())
+        if size > max_bytes:
+            return False
+        if current and used + size > max_bytes:
+            _flush()
+        current += unit
+        used += size
+        return True
+
     def _push_line(line: str) -> None:
         nonlocal current, used
         if current and used + len(line.encode()) > max_bytes:
-            chunks.append(current)
-            current, used = "", 0
+            _flush()
         for token in re.findall(r"\[[^\]\n]*\]\(https?://[^\s)]+\)|https?://[^\s)]+|.", line, re.S):
             size = len(token.encode())
             if current and used + size > max_bytes:
-                chunks.append(current)
-                current, used = "", 0
+                _flush()
             if size > max_bytes:
                 # Individual links longer than a channel's whole message must use the archive.
                 for char in token:
                     n = len(char.encode())
                     if used + n > max_bytes:
-                        chunks.append(current)
-                        current, used = "", 0
+                        _flush()
                     current, used = current + char, used + n
             else:
                 current, used = current + token, used + size
 
     for section in _section_blocks(content):
-        sec_bytes = len(section.encode())
-        if current and used + sec_bytes > max_bytes:
-            chunks.append(current)
-            current, used = "", 0
-        if sec_bytes <= max_bytes:
-            current += section
-            used += sec_bytes
-        else:
-            for line in card_blocks(section):
-                _push_line(line)
+        if _push_unit(section):
+            continue
+        for sub in _split_heading_blocks(section, "### "):
+            if _push_unit(sub):
+                continue
+            for card in card_blocks(sub):
+                if not _push_unit(card):
+                    _push_line(card)
     if current or not chunks:
         chunks.append(current)
     return chunks

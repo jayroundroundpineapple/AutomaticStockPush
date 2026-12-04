@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from src.dca_monitor import EtfDcaMetrics, WindowDrawdown
-from src.saas.dispatcher import build_user_message
+from src.saas.dispatcher import build_user_message, build_user_messages
 from src.saas.store import (
     DCA_TARGET_NONE,
     SqliteSaasStore,
@@ -148,7 +148,9 @@ class DcaDispatchFilterTests(unittest.TestCase):
         self.assertIn("sh000300", body)
         self.assertNotIn("sz399006", body)
         self.assertNotIn("QQQ", body)
-        self.assertTrue(title.startswith("🚨 2026-12-03"))
+        self.assertTrue(title.startswith("🚨 12-03 A股回撤加仓｜"))
+        self.assertIn("引擎：规则", body)
+        self.assertIn("本简报基于公开数据自动整理", body)
 
     def test_basic_plan_never_gets_us_session_digest(self):
         user = _user("basic_9_9", dca_targets="QQQ,sh000300")
@@ -199,7 +201,85 @@ class DcaDispatchFilterTests(unittest.TestCase):
             dca_payload=payload,
         )
         self.assertIsNotNone(built)
-        self.assertTrue(built[0].startswith("🌡️ 2026-12-07"))
+        self.assertTrue(built[0].startswith("🌡️ 12-07 A股定投体温｜"))
+
+    def test_weekly_splits_us_and_cn_into_separate_messages(self):
+        payload = {
+            "metrics": [
+                _metric("QQQ", "US", False),
+                _metric("sh000300", "CN", False),
+            ],
+            "day": "2026-12-07",
+            "session": "",
+        }
+        pro = _user("pro_19_9", dca_targets="QQQ,sh000300", us_dca=True)
+        msgs = build_user_messages(
+            user=pro,
+            market="dca",
+            mode="weekly",
+            base_title="兜底标题",
+            signals=[],
+            public_body="",
+            dca_payload=payload,
+        )
+        self.assertEqual(len(msgs), 2)
+        self.assertTrue(msgs[0][0].startswith("🌡️ 12-07 美股定投体温｜"))
+        self.assertTrue(msgs[1][0].startswith("🌡️ 12-07 A股定投体温｜"))
+        self.assertIn("QQQ", msgs[0][1])
+        self.assertNotIn("sh000300", msgs[0][1])
+        self.assertIn("sh000300", msgs[1][1])
+        self.assertNotIn("QQQ", msgs[1][1])
+        for _, mbody in msgs:
+            self.assertIn("引擎：规则", mbody)
+            self.assertIn("本简报基于公开数据自动整理", mbody)
+
+    def test_morning_us_trigger_does_not_block_afternoon_cn_trigger(self):
+        from src.notifier import Receipt
+        from src.saas.dispatcher import dispatch_to_subscribers
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as td:
+            store = SqliteSaasStore(Path(td) / "saas.db", secret_key=TEST_KEY)
+            t0 = datetime(2026, 12, 4, 0, 30, tzinfo=timezone.utc)  # 08:30 CST
+            t1 = datetime(2026, 12, 4, 7, 35, tzinfo=timezone.utc)  # 15:35 CST
+            code = store.generate_codes("pro_19_9", days=30, count=1, now=t0)[0]
+            pro = store.redeem_code(code, now=t0)
+            store.bind_channel(pro.sub_code, "pushplus", "tok-split")
+            store.set_dca_targets(pro.sub_code, ["QQQ", "sh000300"])
+
+            sent_titles: list[str] = []
+
+            def fake_send(target, frag_title, frag_body, market):
+                sent_titles.append(frag_title)
+                return Receipt("accepted", "0")
+
+            with patch("src.saas.dispatcher.send_fragment", side_effect=fake_send):
+                s_us = dispatch_to_subscribers(
+                    store=store,
+                    market="dca",
+                    mode="trigger",
+                    batch_id="dca:trigger:us:2026-12-04",
+                    base_title="",
+                    signals=[],
+                    public_body="",
+                    now=t0,
+                    dca_payload={"metrics": [_metric("QQQ", "US", True), _metric("sh000300", "CN", True)], "day": "2026-12-04", "session": "us"},
+                )
+                s_cn = dispatch_to_subscribers(
+                    store=store,
+                    market="dca",
+                    mode="trigger",
+                    batch_id="dca:trigger:cn:2026-12-04",
+                    base_title="",
+                    signals=[],
+                    public_body="",
+                    now=t1,
+                    dca_payload={"metrics": [_metric("QQQ", "US", True), _metric("sh000300", "CN", True)], "day": "2026-12-04", "session": "cn"},
+                )
+            self.assertEqual(s_us["sent_parts"], 1)
+            self.assertEqual(s_cn["sent_parts"], 1)
+            self.assertTrue(sent_titles[0].startswith("🚨 12-04 美股回撤加仓｜"))
+            self.assertTrue(sent_titles[1].startswith("🚨 12-04 A股回撤加仓｜"))
 
 
 if __name__ == "__main__":

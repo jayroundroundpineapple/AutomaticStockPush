@@ -15,8 +15,15 @@ from src.analyzer import SmartSignal
 from src.notifier import PUSHPLUS_ENDPOINT, Receipt, Target, _split_utf8_bytes, card_blocks, fragments, send_fragment
 from src.providers.volatility import render_volatility_card
 from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaasStore, _utc_now
+from src.v1_format import (
+    UNIFIED_DISCLAIMER,
+    evidence_emoji_for_source,
+    mmdd_from_iso,
+    normalize_time_token,
+    split_leading_v1_header,
+)
 
-DISCLAIMER_LINE = "> ⚠️ 以上内容基于公开披露数据自动整理，仅为信息效率工具，不构成任何投资建议。"
+DISCLAIMER_LINE = UNIFIED_DISCLAIMER
 
 CST = timezone(timedelta(hours=8))
 
@@ -175,14 +182,15 @@ def build_target_for_user(user: Subscriber) -> Target | None:
     return None
 
 
-def _format_personal_signal(sig: SmartSignal) -> str:
-    day = sig.event_date or sig.filing_date or "近期"
-    when = f"{sig.period_start}~{day}" if sig.period_start and sig.event_date and sig.period_start != sig.event_date else day
+def _format_personal_signal(sig: SmartSignal, fallback_day: str = "") -> str:
+    day = normalize_time_token(sig.event_date or sig.filing_date or "", fallback_date=fallback_day)
+    when = f"{sig.period_start} ~ {day}" if sig.period_start and sig.event_date and sig.period_start != sig.event_date else day
     if sig.filing_at:
         when = f"{when}｜披露 {sig.filing_at}"
     link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
     label = sig.action_label or sig.source_label or sig.source
-    return f"- **{sig.ticker} {sig.company}**｜`{label}`（`{when}`）\n  - {sig.actor}：{sig.summary}{link}"
+    ev_emoji = evidence_emoji_for_source(sig.source)
+    return f"- {ev_emoji} **{sig.ticker} {sig.company}**｜`{label}`（`{when}`）\n  - {sig.actor}：{sig.summary}{link}"
 
 
 def _expiry_footer(user: Subscriber, renew_url: str, now: datetime | None = None) -> str:
@@ -228,6 +236,153 @@ def _match_user_signals(
     return _dedupe_signals(matched)
 
 
+def _append_dca_footer(chosen_title: str, chosen_body: str, user: Subscriber, renew_url: str, now: datetime | None) -> tuple[str, str]:
+    sections = [chosen_body.rstrip()]
+    if DISCLAIMER_LINE not in chosen_body and "不构成任何投资建议" not in chosen_body:
+        sections.append(DISCLAIMER_LINE)
+    footer = _expiry_footer(user, renew_url, now=now)
+    if footer:
+        sections.append(footer)
+    return chosen_title, "\n\n".join(sections)
+
+
+def _build_dca_messages(
+    user: Subscriber,
+    mode: str,
+    base_title: str,
+    public_body: str,
+    renew_url: str,
+    now: datetime | None,
+    dca_payload: dict[str, Any],
+    volatility_snapshots: dict[str, dict[str, Any]] | None,
+) -> list[tuple[str, str]]:
+    if mode == "brief":
+        session = str(dca_payload.get("session") or "").upper()
+        slot = str(dca_payload.get("slot") or "").strip() or "pre_open"
+        mmdd = mmdd_from_iso(str(dca_payload.get("day") or "").strip(), now=now)
+        if session == "US" and user.plan != "pro_19_9":
+            return []
+        metrics = dca_payload.get("metrics") or []
+        selected = set(user.dca_selected())
+        mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
+        if session in {"US", "CN"}:
+            mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
+        if user.plan != "pro_19_9":
+            mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
+
+        parts: list[str] = []
+        if mine:
+            from src.dca_monitor import render_dca_brief_markdown
+
+            rendered = render_dca_brief_markdown(mine, session=session, slot=slot).rstrip()
+            if rendered:
+                parts.append(rendered)
+
+        vol_red = False
+        if session == "US" and user.vol_monitor_enabled and volatility_snapshots:
+            vol_card, vol_red = render_volatility_card(volatility_snapshots)
+            if vol_card.strip():
+                parts.append(vol_card.strip())
+
+        if not parts:
+            return []
+
+        chosen_body = "\n\n---\n\n".join(parts)
+        slot_label = "开盘前15分钟" if slot == "pre_open" else "收盘后30分钟"
+        if session == "US":
+            if mine and len(parts) > 1:
+                scope_label = "美股宽基&恐慌温度"
+            elif mine:
+                scope_label = "美股宽基温度"
+            else:
+                scope_label = "VIX/VXN恐慌温度"
+            top_sig = f"VIX/VXN标红 · {slot_label}" if vol_red else f"{slot_label}读数"
+        else:
+            scope_label = "A股宽基温度"
+            top_sig = f"{slot_label}读数"
+        mark = "🔴" if vol_red else ("🔔" if slot == "pre_open" else "📊")
+        chosen_title = f"{mark} {mmdd} {scope_label}｜{top_sig}".replace("  ", " ").strip()
+        return [_append_dca_footer(chosen_title, chosen_body, user, renew_url, now)]
+
+    metrics = dca_payload.get("metrics") or []
+    weekly = mode == "weekly"
+    slot = "weekly" if weekly else "trigger"
+    mark = "🌡️" if weekly else "🚨"
+    mmdd = mmdd_from_iso(str(dca_payload.get("day") or "").strip(), now=now)
+    session = str(dca_payload.get("session") or "").upper()
+    out: list[tuple[str, str]] = []
+
+    if metrics:
+        from src.dca_monitor import dca_title, render_dca_markdown
+
+        selected = set(user.dca_selected())
+        mine_all = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
+        if user.plan != "pro_19_9":
+            mine_all = [m for m in mine_all if str(getattr(m, "market", "")) != "US"]
+        target_sessions = ("US", "CN") if (weekly or session not in {"US", "CN"}) else (session,)
+        for mkt_code in target_sessions:
+            mine = [m for m in mine_all if str(getattr(m, "market", "")).upper() == mkt_code]
+            if not mine:
+                continue
+            if not weekly and not any(bool(getattr(m, "triggered_new_level", False)) for m in mine):
+                continue
+            chosen_title = f"{mark} {mmdd} {dca_title(mine, slot)}".replace("  ", " ").strip()
+            chosen_body = render_dca_markdown(mine, mode=slot)
+            if chosen_body.strip():
+                out.append(_append_dca_footer(chosen_title, chosen_body, user, renew_url, now))
+        return out
+
+    allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
+    cn_push = bool(dca_payload.get("cn_should_push"))
+    us_push = allow_us and bool(dca_payload.get("us_should_push"))
+    if us_push:
+        us_body = str(dca_payload.get("us_markdown") or public_body)
+        if us_body.strip():
+            out.append(_append_dca_footer(str(dca_payload.get("us_title") or base_title), us_body, user, renew_url, now))
+    if cn_push:
+        cn_body = str(dca_payload.get("cn_markdown") or public_body)
+        if cn_body.strip():
+            out.append(_append_dca_footer(str(dca_payload.get("cn_title") or base_title), cn_body, user, renew_url, now))
+    return out
+
+
+def build_user_messages(
+    user: Subscriber,
+    market: str,
+    mode: str,
+    base_title: str,
+    signals: list[SmartSignal],
+    public_body: str,
+    renew_url: str = "",
+    now: datetime | None = None,
+    dca_payload: dict[str, Any] | None = None,
+    volatility_snapshots: dict[str, dict[str, Any]] | None = None,
+    alt_body: str = "",
+    watchlist_ai_note: str = "",
+) -> list[tuple[str, str]]:
+    """Build 0..N personalized (title, markdown_body) messages for a subscriber.
+
+    Splits US and CN index DCA alerts/weeklies into independent messages per Spec 4.1.
+    """
+    if market == "dca" and dca_payload is not None:
+        return _build_dca_messages(user, mode, base_title, public_body, renew_url, now, dca_payload, volatility_snapshots)
+    single = build_user_message(
+        user=user,
+        market=market,
+        mode=mode,
+        base_title=base_title,
+        signals=signals,
+        public_body=public_body,
+        renew_url=renew_url,
+        now=now,
+        dca_payload=dca_payload,
+        volatility_snapshots=volatility_snapshots,
+        alt_body=alt_body,
+        watchlist_ai_note=watchlist_ai_note,
+    )
+    return [single] if single is not None else []
+
+
 def build_user_message(
     user: Subscriber,
     market: str,
@@ -254,96 +409,8 @@ def build_user_message(
 
     # 0) Index drawdown DCA alerts & scheduled index briefs
     if market == "dca" and dca_payload is not None:
-        if mode == "brief":
-            session = str(dca_payload.get("session") or "").upper()
-            slot = str(dca_payload.get("slot") or "").strip() or "pre_open"
-            day = str(dca_payload.get("day") or "").strip()
-            if session == "US" and user.plan != "pro_19_9":
-                return None
-            metrics = dca_payload.get("metrics") or []
-            selected = set(user.dca_selected())
-            mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
-            if session in {"US", "CN"}:
-                mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
-            if user.plan != "pro_19_9":
-                mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
-
-            parts: list[str] = []
-            if mine:
-                from src.dca_monitor import render_dca_brief_markdown
-
-                rendered = render_dca_brief_markdown(mine, session=session, slot=slot).rstrip()
-                if rendered:
-                    parts.append(rendered)
-
-            vol_red = False
-            if session == "US" and user.vol_monitor_enabled and volatility_snapshots:
-                vol_card, vol_red = render_volatility_card(volatility_snapshots)
-                if vol_card.strip():
-                    parts.append(vol_card.strip())
-
-            if not parts:
-                return None
-
-            chosen_body = "\n\n---\n\n".join(parts)
-            slot_label = "开盘前 15 分钟" if slot == "pre_open" else "收盘后 30 分钟"
-            if session == "US":
-                if mine and len(parts) > 1:
-                    scope_label = "美股宽基 & VIX/VXN"
-                elif mine:
-                    scope_label = "美股宽基"
-                else:
-                    scope_label = "VIX/VXN 恐慌指数"
-            else:
-                scope_label = "A股宽基指数"
-            mark = "🔴" if vol_red else ("🔔" if slot == "pre_open" else "📊")
-            chosen_title = f"{mark} {day} {scope_label}·{slot_label}简报".replace("  ", " ").strip()
-        else:
-            metrics = dca_payload.get("metrics") or []
-            if metrics:
-                selected = set(user.dca_selected())
-                mine = [m for m in metrics if str(getattr(m, "ticker", "")) in selected]
-                if user.plan != "pro_19_9":
-                    mine = [m for m in mine if str(getattr(m, "market", "")) != "US"]
-                weekly = mode == "weekly"
-                session = str(dca_payload.get("session") or "").upper()
-                if not weekly and session in {"US", "CN"}:
-                    mine = [m for m in mine if str(getattr(m, "market", "")).upper() == session]
-                if not mine:
-                    return None
-                if not weekly and not any(bool(getattr(m, "triggered_new_level", False)) for m in mine):
-                    return None
-                from src.dca_monitor import dca_title, render_dca_markdown
-
-                slot = "weekly" if weekly else "trigger"
-                mark = "🌡️" if weekly else "🚨"
-                day = str(dca_payload.get("day") or "").strip()
-                chosen_title = f"{mark} {day} {dca_title(mine, slot)}".replace("  ", " ").strip()
-                chosen_body = render_dca_markdown(mine, mode=slot)
-            else:
-                allow_us = user.plan == "pro_19_9" and bool(user.us_dca_enabled)
-                cn_push = bool(dca_payload.get("cn_should_push"))
-                us_push = allow_us and bool(dca_payload.get("us_should_push"))
-                if not cn_push and not us_push:
-                    return None
-                if cn_push and us_push:
-                    chosen_title = base_title
-                    chosen_body = str(dca_payload.get("markdown") or public_body)
-                elif us_push:
-                    chosen_title = str(dca_payload.get("us_title") or base_title)
-                    chosen_body = str(dca_payload.get("us_markdown") or public_body)
-                else:
-                    chosen_title = str(dca_payload.get("cn_title") or base_title)
-                    chosen_body = str(dca_payload.get("cn_markdown") or public_body)
-        if not chosen_body.strip():
-            return None
-        sections = [chosen_body.rstrip()]
-        if DISCLAIMER_LINE not in chosen_body:
-            sections.append(DISCLAIMER_LINE)
-        footer = _expiry_footer(user, renew_url, now=now)
-        if footer:
-            sections.append(footer)
-        return chosen_title, "\n\n".join(sections)
+        msgs = _build_dca_messages(user, mode, base_title, public_body, renew_url, now, dca_payload, volatility_snapshots)
+        return msgs[0] if msgs else None
 
     # 0.5) Top-level policy flash & capital confirmation broadcast (admin opt-in per user)
     if mode == "policy":
@@ -429,6 +496,8 @@ def build_user_message(
             for w in user.watchlists
             if w.get("market") == market and str(w.get("symbol") or "").strip()
         ]
+        fallback_day = (now or datetime.now(CST)).astimezone(CST).strftime("%Y-%m-%d")
+        personal_sections: list[str] = []
         if market in {"us", "cn"} and (user.plan == "pro_19_9" or market_syms_now):
             market_syms = [
                 _norm_ticker(market, str(w["symbol"]))
@@ -445,40 +514,55 @@ def build_user_message(
                 ]
                 if watchlist_ai_note.strip():
                     personal_parts.extend([watchlist_ai_note.strip(), ""])
-                personal_parts.extend([_format_personal_signal(s) for s in matched[:8]])
+                personal_parts.extend([_format_personal_signal(s, fallback_day=fallback_day) for s in matched[:8]])
                 if quiet_syms:
-                    personal_parts.append(f"- ✅ 其余自选（{'、'.join(quiet_syms[:10])}）本周期暂未触发重大公告或资金异动。")
-                sections.append("\n".join(personal_parts))
+                    personal_parts.append(f"- 📌 其余自选（{'、'.join(quiet_syms[:10])}）本周期暂未触发重大公告或资金异动。")
+                personal_sections.append("\n".join(personal_parts))
             elif market_syms:
                 shown = "、".join(f"`{sym}`" for sym in market_syms[:10])
-                sections.append(
+                personal_sections.append(
                     "\n".join(
                         [
-                            "## ✅ 我的自选平安回执（今日无重大异动）",
+                            "## 🎯 我的自选平安回执（本窗口无重大异动）",
                             "",
-                            f"- 已完成扫描：{shown}（共 {len(market_syms)} 只），本周期暂未触发重大公告或机构异动，可安心关注下方全市场精选。",
+                            f"- 📌 已完成扫描：{shown}（共 {len(market_syms)} 只），本周期暂未触发重大公告或机构异动，可安心关注下方全市场精选。",
                         ]
                     )
                 )
         elif market in {"us", "cn"}:
             if user.plan == "pro_19_9":
                 mkt_name = "美股" if market == "us" else "A股"
-                sections.append(
-                    f"> 💡 提示：您尚未在控制台添加{mkt_name}自选，绑定后可获得专属异动置顶与盘中预警。"
+                personal_sections.append(
+                    f"> 📌 提示：您尚未在控制台添加{mkt_name}自选，绑定后可获得专属异动置顶与盘中预警。"
                 )
             else:
-                sections.append(
-                    "> 💡 提示：9.9 元 A 股标准版含 **3 只 A 股自选**额度，添加后日报会置顶命中项；"
+                personal_sections.append(
+                    "> 📌 提示：9.9 元 A 股标准版含 **3 只 A 股自选**额度，添加后日报会置顶命中项；"
                     "美股自选与盘中预警属于 19.9 专业版。"
                 )
-        if vol_md:
-            if vol_red:
-                sections.insert(0, vol_md)
+
+        v1_header, rest_public = split_leading_v1_header(public_body)
+        if v1_header:
+            # Keep Spec 4.6 top-3 header lines in Part 1 *before* personal watchlist block
+            sections.append(v1_header)
+            if vol_md and vol_red:
+                sections.append(vol_md)
                 if not final_title.startswith("🔴"):
                     final_title = f"🔴 {final_title}"
-            else:
+            sections.extend(personal_sections)
+            if vol_md and not vol_red:
                 sections.append(vol_md)
-        sections.append(public_body.rstrip())
+            if rest_public:
+                sections.append(rest_public)
+        else:
+            if vol_md and vol_red:
+                sections.append(vol_md)
+                if not final_title.startswith("🔴"):
+                    final_title = f"🔴 {final_title}"
+            sections.extend(personal_sections)
+            if vol_md and not vol_red:
+                sections.append(vol_md)
+            sections.append(public_body.rstrip())
 
     # 标题钩子：把「自选命中几项」写进标题，比中性标题更容易被点开。
     # 只在真命中时追加，没命中就保持干净标题，不硬凑数字。
@@ -486,9 +570,10 @@ def build_user_message(
         hits = len(_match_user_signals(user, market, signals, urgent_only=False))
         if hits:
             word = "更新" if market == "us" else "命中"
-            final_title = f"{final_title}｜自选 {hits} 项{word}"
+            sep = " · " if "｜" in final_title else "｜"
+            final_title = f"{final_title}{sep}自选 {hits} 项{word}"
 
-    if DISCLAIMER_LINE not in public_body:
+    if DISCLAIMER_LINE not in public_body and "不构成任何投资建议" not in public_body:
         sections.append(DISCLAIMER_LINE)
 
     footer = _expiry_footer(user, renew_url, now=now)
@@ -588,8 +673,14 @@ def _send_one_user(
         if market == "dca":
             if mode == "brief":
                 tag = batch_id
+            elif mode == "weekly":
+                tag = f"dca:weekly:{day_tag}"
+            elif batch_id.startswith("dca:trigger:us:"):
+                tag = f"dca:trigger:us:{day_tag}"
+            elif batch_id.startswith("dca:trigger:cn:"):
+                tag = f"dca:trigger:cn:{day_tag}"
             else:
-                tag = f"dca:weekly:{day_tag}" if mode == "weekly" else f"dca:trigger:*:{day_tag}"
+                tag = f"dca:trigger:*:{day_tag}"
             if store.has_delivery_since(user.id, "dca", since_iso, batch_like=tag):
                 counts["skipped_locked"] = 1
                 return counts
@@ -651,7 +742,7 @@ def _send_one_user(
             store.update_delivery_status(user.id, batch_id, market, shash, final_status, last_code, now=now)
         return counts
 
-    built = build_user_message(
+    msgs = build_user_messages(
         user=user,
         market=market,
         mode=mode,
@@ -665,28 +756,28 @@ def _send_one_user(
         alt_body=alt_body,
         watchlist_ai_note=watchlist_ai_note,
     )
-    if built is None:
+    if not msgs:
         counts["no_match"] = 1
         return counts
 
-    title, body = built
-    frags = _format_13f_fragments(target.channel, title, body) if mode == "13f" else fragments(target.channel, title, body)
-    for frag_title, frag_body in frags:
-        phash = _part_hash(frag_title, frag_body)
-        if dry_run:
-            counts["sent_parts"] += 1
-            continue
-        acquired = store.claim_delivery_lock(user.id, batch_id, market, phash, now=now)
-        if not acquired and not force:
-            counts["skipped_locked"] += 1
-            continue
-        receipt: Receipt = _send_with_pacing(target, frag_title, frag_body, market)
-        final_status = receipt.status if receipt.status in {"accepted", "retry", "failed"} else "failed"
-        store.update_delivery_status(user.id, batch_id, market, phash, final_status, receipt.code, now=now)
-        if final_status == "accepted":
-            counts["sent_parts"] += 1
-        else:
-            counts["failed_parts"] += 1
+    for title, body in msgs:
+        frags = _format_13f_fragments(target.channel, title, body) if mode == "13f" else fragments(target.channel, title, body)
+        for frag_title, frag_body in frags:
+            phash = _part_hash(frag_title, frag_body)
+            if dry_run:
+                counts["sent_parts"] += 1
+                continue
+            acquired = store.claim_delivery_lock(user.id, batch_id, market, phash, now=now)
+            if not acquired and not force:
+                counts["skipped_locked"] += 1
+                continue
+            receipt: Receipt = _send_with_pacing(target, frag_title, frag_body, market)
+            final_status = receipt.status if receipt.status in {"accepted", "retry", "failed"} else "failed"
+            store.update_delivery_status(user.id, batch_id, market, phash, final_status, receipt.code, now=now)
+            if final_status == "accepted":
+                counts["sent_parts"] += 1
+            else:
+                counts["failed_parts"] += 1
     return counts
 
 

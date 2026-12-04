@@ -650,18 +650,56 @@ def validate_brief_sections(
     return result, used_ai
 
 
+def generate_structured_brief_sections(
+    fact_pack: dict[str, Any],
+    *,
+    enable_llm: bool = True,
+    gemini_key: str | None = None,
+    deepseek_key: str | None = None,
+    guidance: str = "",
+    call_gemini: Any = None,
+    call_deepseek: Any = None,
+) -> tuple[dict[str, Any], str]:
+    """Generate validated 3-section brief dict + normalized v1 engine (`Gemini`/`DeepSeek`/`规则`)."""
+    rule_sections = build_rule_sections(fact_pack)
+    if not enable_llm or not fact_pack.get("tickers"):
+        return rule_sections, "规则"
+
+    from src.llm_summarizer import _call_deepseek, _call_gemini
+
+    g_key = (gemini_key if gemini_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
+    d_key = (deepseek_key if deepseek_key is not None else os.getenv("DEEPSEEK_API_KEY", "")).strip()
+    fn_g = call_gemini or _call_gemini
+    fn_d = call_deepseek or _call_deepseek
+    prompt = build_brief_prompt(fact_pack, guidance=guidance)
+
+    for eng_name, key_str, fn in (("Gemini", g_key, fn_g), ("DeepSeek", d_key, fn_d)):
+        if not key_str:
+            continue
+        try:
+            sections, _ = validate_brief_sections(fn(prompt, key_str), fact_pack, rule_sections)
+            if sections is not None:
+                return sections, eng_name
+        except Exception:  # noqa: BLE001
+            continue
+    return rule_sections, "规则"
+
+
 def render_brief_markdown(
     sections: dict[str, Any],
     *,
     engine_label: str,
-    title: str = "## 买方 AI 结构化速览",
-    disclaimer: str = "> 仅对公开披露与已核实资金事实做归纳，不构成投资建议。",
+    title: str = "## 🧭 买方 AI 结构化速览",
+    disclaimer: str = "",
 ) -> str:
     """Format validated 3-section brief into concise Markdown."""
+    from src.v1_format import UNIFIED_DISCLAIMER
+
+    disc = disclaimer or UNIFIED_DISCLAIMER
     lines = [f"{title}（{engine_label}）", ""]
     theme = str(sections.get("market_theme") or "").strip()
     if theme:
-        lines.append(f"**今日主线**：{theme}")
+        lines.append(f"**本窗口主线**：{theme}")
         lines.append("")
     cross = [str(x).strip() for x in (sections.get("cross_signals") or []) if str(x).strip()]
     if cross:
@@ -678,7 +716,7 @@ def render_brief_markdown(
             if tk and sm:
                 lines.append(f"- **`{tk}`**：{sm}")
         lines.append("")
-    lines.append(disclaimer)
+    lines.append(disc)
     return "\n".join(lines)
 
 
@@ -768,7 +806,7 @@ def render_watchlist_analysis(
 ) -> str:
     if not items:
         return ""
-    lines = [f"**自选标的一句话分析（{engine_label}）**"]
+    lines = [f"**🧭 自选标的一句话定性（{engine_label}）**"]
     for it in items:
         tk = str(it.get("ticker") or "").strip()
         co = str(it.get("company") or "").strip()

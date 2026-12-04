@@ -20,6 +20,7 @@ from typing import Any, Iterable
 
 from src.analyzer import SmartSignal
 from src.cn_analyzer import HIGH_RISK_NOTICE_KWS, CnMarketClient, _fmt_cny
+from src.v1_format import UNIFIED_DISCLAIMER
 
 CST = timezone(timedelta(hours=8))
 WEEKDAY_CN = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
@@ -376,7 +377,7 @@ def render_weekly(
     for key, status in coverage.items():
         lines.append(f"- {names.get(key, key)}：{status}")
     lines.append("- 周报按「本周一至本周最后交易日」统计，跨周记录不计入；同一只股票一周内多条证据合并展示。")
-    lines += ["", "> 周报只做证据复盘与资金方向判断，不构成投资建议。"]
+    lines += ["", UNIFIED_DISCLAIMER]
     return "\n".join(lines)
 
 

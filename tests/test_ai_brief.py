@@ -270,8 +270,14 @@ class AiBriefV2Tests(unittest.TestCase):
             non_watchlist_consensus=[top_opp],
         )
         compact_us, _ = summarize_with_fallback(us_bundle, mode="daily", enable_llm=False, compact_digest=True)
-        self.assertIn("今日机会最大 Top 5", compact_us)
-        self.assertIn("今日最需避雷 Top 5", compact_us)
+        self.assertIn("## 🎯 机会 Top 5", compact_us)
+        self.assertIn("## ⚠️ 避雷 Top 5", compact_us)
+        self.assertIn("数据窗口：", compact_us)
+        self.assertIn("引擎：规则", compact_us)
+        self.assertIn("## 🧭 买方行动总结", compact_us)
+        self.assertIn("本简报基于公开数据自动整理", compact_us)
+        self.assertNotIn("近期", compact_us)
+        self.assertNotIn("今日", compact_us)
         self.assertIn("NVDA", compact_us)
         self.assertIn("TSLA", compact_us)
         self.assertIn("已自动精简折叠 `60` 条", compact_us)
@@ -291,8 +297,14 @@ class AiBriefV2Tests(unittest.TestCase):
             stats={"notices_scanned": 500, "lhb_rows": 20},
         )
         compact_cn, _ = summarize_cn_with_fallback(cn_bundle, mode="daily", enable_llm=False, deep=True, compact_digest=True)
-        self.assertIn("今日机会最大 Top 5", compact_cn)
-        self.assertIn("今日最需避雷 Top 5", compact_cn)
+        self.assertIn("## 🎯 机会 Top 5", compact_cn)
+        self.assertIn("## ⚠️ 避雷 Top 5", compact_cn)
+        self.assertIn("数据窗口：", compact_cn)
+        self.assertIn("引擎：规则", compact_cn)
+        self.assertIn("## 🧭 买方行动总结", compact_cn)
+        self.assertIn("本简报基于公开数据自动整理", compact_cn)
+        self.assertNotIn("近期", compact_cn)
+        self.assertNotIn("今日", compact_cn)
         self.assertNotIn("其余市场记录", compact_cn)
         self.assertIn("平高电气", compact_cn)
         self.assertIn("收到立案告知书", compact_cn)
@@ -371,6 +383,66 @@ class AiBriefV2Tests(unittest.TestCase):
         self.assertIn("我的自选关注与专属解读", body)
         self.assertIn("AI · Gemini", body)
         self.assertIn("其余自选（002156）本周期暂未触发重大公告或资金异动", body)
+
+    def test_v1_header_stays_on_first_fragment_and_disclaimer_on_last(self):
+        from types import SimpleNamespace
+        from src.notifier import fragments
+        from src.saas.dispatcher import build_user_message
+
+        u1 = SimpleNamespace(
+            id=102,
+            sub_code="AP-U2",
+            plan="pro_19_9",
+            expires_at="2099-01-01T00:00:00+00:00",
+            days_remaining=lambda now=None: 30,
+            ai_analysis_enabled=False,
+            policy_alert_enabled=True,
+            vol_monitor_enabled=False,
+            us_dca_enabled=False,
+            watchlists=[{"market": "us", "symbol": "NVDA"}],
+        )
+        sig = SmartSignal(
+            signal_type="OPPORTUNITY",
+            source="CLUSTER_BUY",
+            ticker="NVDA",
+            company="NVIDIA",
+            actor="3位高管",
+            actor_tier="cluster_buy",
+            summary="集群买入 $10,000,000",
+            event_date="2026-12-03",
+            action_label="集群买入",
+            value_usd=10_000_000.0,
+            score=96,
+        )
+        long_opp = "\n".join(
+            f"- 🧾 **[增持 · 证据{i}]** **`T{i}`**\n  - 主体：机构{i}｜时间：2026-12-03\n  - 变动：买入 ${100 + i}M" + ("x" * 180)
+            for i in range(25)
+        )
+        public_v1 = (
+            "# 📊 12-04 美股聪明钱早报｜NVDA集群买入\n"
+            "数据窗口：2026-12-02 ~ 2026-12-04 ｜ 生成：2026-12-04 09:00 CST ｜ 引擎：规则\n"
+            "覆盖：美股聪明钱核心池\n"
+            "一句话：NVDA 获机构集群增持。\n\n"
+            f"## 🎯 机会 Top 5（本窗口高置信度）\n\n{long_opp}\n\n"
+            "> ⚠️ 本简报基于公开数据自动整理，仅为信息效率工具，不构成任何投资建议；数据存在滞后与口径误差，据此操作风险自担。"
+        )
+        built = build_user_message(
+            user=u1,
+            market="us",
+            mode="daily",
+            base_title="📊 12-04 美股聪明钱早报｜NVDA集群买入",
+            signals=[sig],
+            public_body=public_v1,
+        )
+        self.assertIsNotNone(built)
+        title, body = built  # type: ignore[misc]
+        self.assertEqual(title, "📊 12-04 美股聪明钱早报｜NVDA集群买入 · 自选 1 项更新")
+        self.assertLess(body.index("数据窗口："), body.index("## 🎯 我的自选关注与专属解读"))
+        parts = fragments("wecom", title, body)
+        self.assertGreater(len(parts), 1)
+        self.assertIn("(1/", parts[0][0])
+        self.assertIn("数据窗口：", parts[0][1])
+        self.assertIn("本简报基于公开数据自动整理", parts[-1][1])
 
 
 if __name__ == "__main__":

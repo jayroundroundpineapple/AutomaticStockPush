@@ -5,11 +5,13 @@ from __future__ import annotations
 from collections import defaultdict
 import os
 import sys
+from typing import Any
 
 from src.ai_brief import (
     build_brief_prompt,
     build_cn_fact_pack,
     build_rule_sections,
+    generate_structured_brief_sections,
     json_allowed_numbers,
     json_allowed_times,
     render_brief_markdown,
@@ -20,6 +22,18 @@ from src.analyzer import SmartSignal
 from src.cn_commentary import Case, choose_cases, group_cases, model_prompt, parse_analysis, render_intro
 from src.cn_analyzer import CnAnalysisBundle, _fmt_cny
 from src.llm_summarizer import _call_deepseek, _call_gemini
+from src.v1_format import (
+    UNIFIED_DISCLAIMER,
+    engine_label_v1,
+    evidence_emoji_for_source,
+    format_v1_buy_side_l5,
+    format_v1_header,
+    format_v1_title,
+    mmdd_from_iso,
+    normalize_time_token,
+    normalize_window,
+    top_title_conclusion,
+)
 
 
 def _time_evidence(sig: SmartSignal) -> str:
@@ -197,15 +211,25 @@ _STANCE_WEIGHTS: dict[str, float] = {
 }
 
 
-def _compact_cn_when(sig: SmartSignal) -> str:
-    day = sig.event_date or sig.filing_date or "近期"
+def _compact_cn_when(sig: SmartSignal, fallback_day: str = "") -> str:
+    day = normalize_time_token(sig.event_date or sig.filing_date or "", fallback_date=fallback_day)
     if sig.period_start and sig.event_date and sig.period_start != sig.event_date:
-        when = f"{sig.period_start}至{sig.event_date}"
+        when = f"{sig.period_start} ~ {sig.event_date}"
     else:
         when = day
     if sig.filing_at:
-        return f"{when}（披露 {sig.filing_at}）"
+        return f"{when}｜披露 {sig.filing_at}"
     return when
+
+
+def _format_cn_v1_card(sig: SmartSignal, fallback_day: str) -> list[str]:
+    link = f" · [查看原文]({sig.sec_url})" if sig.sec_url else ""
+    ev_emoji = evidence_emoji_for_source(sig.source)
+    when = _compact_cn_when(sig, fallback_day=fallback_day)
+    return [
+        f"- {ev_emoji} **{sig.ticker} {sig.company}｜{sig.action_label}**（`{when}`）",
+        f"  - {sig.actor}：{sig.summary}{link}",
+    ]
 
 
 def _stance(signals: list[SmartSignal]) -> tuple[str, list[str]]:
@@ -367,6 +391,51 @@ def _ai_buy_side(
     return "## 买方行动总结（规则版）\n\n" + "\n".join(rule_lines) + "\n\n> 规则版仅罗列证据定性，不构成投资建议。", "template"
 
 
+def _cn_l5_from_sections(
+    bundle: CnAnalysisBundle,
+    top_opps: list[SmartSignal],
+    top_risks: list[SmartSignal],
+    sections: dict[str, Any] | None,
+    eng_v1: str,
+) -> str:
+    sec = sections or {}
+    briefs = sec.get("watchlist_briefs") or []
+    cross = [str(x).strip() for x in (sec.get("cross_signals") or []) if str(x).strip()]
+    theme = str(sec.get("market_theme") or "").strip()
+
+    if briefs:
+        wl_note = "；".join(f"{b.get('ticker', '')}：{b.get('summary', '')}" for b in briefs[:2] if b.get("ticker"))
+    elif top_opps or top_risks:
+        wl_note = f"精选机会 {len(top_opps)} 项、避雷警示 {len(top_risks)} 项，自选股异动见上方专属区块。"
+    else:
+        wl_note = "本窗口自选与高分市场池均无重大增减持或席位异动。"
+
+    mkt_note = theme or (
+        f"偏多高分机会 {len(top_opps)} 项对高危避雷 {len(top_risks)} 项，"
+        + ("机构买盘相对占优。" if len(top_opps) > len(top_risks) else "减持及风险公告占比较高，防范高位接盘。")
+    )
+
+    if bundle.etf_flows:
+        net_flow = sum(float(f.est_flow_cny or 0.0) for f in bundle.etf_flows if f.est_flow_cny is not None)
+        dir_word = "净申购" if net_flow > 0 else ("净赎回" if net_flow < 0 else "持平")
+        flow_note = f"核心宽基/行业 ETF 估算{dir_word} **{_fmt_cny(abs(net_flow))}**" if net_flow else "核心 ETF 份额整体平稳。"
+        if cross:
+            flow_note += f"；{cross[0]}"
+    elif cross:
+        flow_note = cross[0]
+    else:
+        flow_note = "本窗口无大额核心 ETF 份额突变记录。"
+
+    discipline_note = "龙虎榜重点核查「净买占买入额比」与涨跌停位置，涨停单边出货与折价大宗不追高。"
+    return format_v1_buy_side_l5(
+        watchlist_note=wl_note,
+        market_note=mkt_note,
+        flow_note=flow_note,
+        discipline_note=discipline_note,
+        engine=eng_v1,
+    )
+
+
 def _compact_cn_digest(
     bundle: CnAnalysisBundle,
     *,
@@ -374,7 +443,7 @@ def _compact_cn_digest(
     deepseek_key: str | None = None,
     enable_llm: bool = True,
 ) -> tuple[str, str]:
-    """High-signal SaaS evening digest capped strictly to top opportunities, risks, AI summary, and ETF flow."""
+    """High-signal SaaS evening digest conforming strictly to 推送模板规范 v1."""
     fact_pack = build_cn_fact_pack(bundle, max_tickers=12)
     opps = sorted(
         _unique(bundle.non_watchlist_consensus + bundle.opportunity_signals + bundle.watchlist_signals),
@@ -388,33 +457,60 @@ def _compact_cn_digest(
     )
     top_opps = [s for s in opps if s.signal_type != "RISK"][:5]
     top_risks = risks[:5]
-    filtered_n = max(0, (bundle.stats.get("notices_scanned", 0) + bundle.stats.get("lhb_rows", 0) + bundle.stats.get("holder_rows", 0) + bundle.stats.get("exec_rows", 0)) - len(top_opps) - len(top_risks))
+    notices_n = int(bundle.stats.get("notices_scanned", 0) or 0)
+    holders_n = int(bundle.stats.get("holder_rows", 0) or 0) + int(bundle.stats.get("exec_rows", 0) or 0)
+    lhb_n = int(bundle.stats.get("lhb_rows", 0) or 0)
+    block_n = int(bundle.stats.get("block_rows", 0) or 0)
+    filtered_n = max(0, (notices_n + lhb_n + holders_n) - len(top_opps) - len(top_risks))
 
-    summary, buy_engine = (
-        _ai_buy_side([], gemini_key, deepseek_key, fact_pack=fact_pack, prefer_rule_brief=True)
-        if enable_llm
-        else (
-            render_brief_markdown(
-                build_rule_sections(fact_pack),
-                engine_label="规则精选版",
-                title="## 买方行动总结",
-                disclaimer="> 规则版基于已核实高分信号自动归纳，不构成投资建议。",
-            ),
-            "template",
-        )
+    sections, eng_v1 = generate_structured_brief_sections(
+        fact_pack,
+        enable_llm=enable_llm,
+        gemini_key=gemini_key,
+        deepseek_key=deepseek_key,
+        guidance=os.environ.get("CN_LLM_PROMPT", "").strip(),
+        call_gemini=_call_gemini,
+        call_deepseek=_call_deepseek,
+    )
+    buy_engine = {"Gemini": "gemini", "DeepSeek": "deepseek"}.get(eng_v1, "template")
+
+    win = normalize_window(getattr(bundle, "lookback_window", ""), fallback_day=bundle.generated_at[:10])
+    end_day = win.split("~")[-1].strip()
+    mmdd = mmdd_from_iso(end_day or bundle.generated_at)
+    title = format_v1_title("📊", mmdd, "A股聪明钱晚报", top_title_conclusion(top_opps, top_risks))
+
+    headline = str(sections.get("market_theme") or "").strip()
+    if not headline:
+        if top_opps and top_risks:
+            headline = f"机会 {len(top_opps)} 项（{top_opps[0].company}）对避雷 {len(top_risks)} 项（{top_risks[0].company}）"
+        elif top_opps:
+            headline = f"偏多机会 {len(top_opps)} 项，领衔 {top_opps[0].company}"
+        elif top_risks:
+            headline = f"避雷提示 {len(top_risks)} 项，重点防范 {top_risks[0].company}"
+        else:
+            headline = "本窗口无达到精选门槛的高危公告与强机构席位"
+
+    cov = f"公告({notices_n}) / 股东高管({holders_n}) / 龙虎榜({lhb_n}) / 大宗({block_n})"
+    header = format_v1_header(
+        window=win,
+        generated_at=bundle.generated_at,
+        engine=eng_v1,
+        coverage=cov,
+        headline=headline,
     )
 
+    opp_body = "\n".join(line for s in top_opps for line in _format_cn_v1_card(s, end_day)) or "- 本窗口暂无高置信度偏多机会。"
+    risk_body = "\n".join(line for s in top_risks for line in _format_cn_v1_card(s, end_day)) or "- 本窗口暂无新增高危避雷信号。"
     parts = [
-        f"# A股聪明钱精选晚报\n精选最大机会 {len(top_opps)} 项 · 重点避雷 {len(top_risks)} 项 · 扫描完成 {bundle.generated_at}",
-        summary,
-        "## 🟢 今日机会最大 Top 5\n\n" + ("\n".join(line for s in top_opps for line in _format_cn_card(s)) or "本周期暂无高置信度偏多机会。"),
-        "## 🔴 今日最需避雷 Top 5\n\n" + ("\n".join(line for s in top_risks for line in _format_cn_card(s)) or "本周期暂无新增高危避雷信号。"),
+        f"# {title}\n{header}",
+        f"## 🎯 机会 Top 5（本窗口高置信度）\n\n{opp_body}",
+        f"## ⚠️ 避雷 Top 5（本窗口高危信号）\n\n{risk_body}",
     ]
     if bundle.etf_flows:
-        etf_lines = ["## ETF 资金风向（精简）"]
+        etf_lines = ["## 📈 核心 ETF 资金流"]
         net_flow = sum(float(f.est_flow_cny or 0.0) for f in bundle.etf_flows if f.est_flow_cny is not None)
         if net_flow != 0:
-            etf_lines.append(f"- 宽基/行业 ETF 合计估算{'净申购' if net_flow > 0 else '净赎回'} **{_fmt_cny(abs(net_flow))}**")
+            etf_lines.append(f"- 📈 宽基/行业 ETF 合计估算{'净申购' if net_flow > 0 else '净赎回'} **{_fmt_cny(abs(net_flow))}**")
         sorted_flows = sorted(
             bundle.etf_flows,
             key=lambda f: abs(float(f.est_flow_cny or 0.0)),
@@ -426,13 +522,16 @@ def _compact_cn_digest(
                 fl_txt = f"估算{'净申购' if flow.est_flow_cny > 0 else '净赎回'} {_fmt_cny(abs(flow.est_flow_cny))}"
             else:
                 fl_txt = "份额无变化/待对比"
-            etf_lines.append(f"- **{flow.code} {flow.name}**（{chg}）：{fl_txt}（{flow.quote_at or flow.date or '日内'}）")
+            ev_t = normalize_time_token(str(flow.quote_at or flow.date or ""), fallback_date=end_day)
+            etf_lines.append(f"- 📈 **{flow.code} {flow.name}**（{chg}）：{fl_txt}（{ev_t}）")
         parts.append("\n".join(etf_lines))
 
+    parts.append(_cn_l5_from_sections(bundle, top_opps, top_risks, sections, eng_v1))
     parts.append(
-        f"> 降噪统计：全市场扫描公告 {bundle.stats.get('notices_scanned', 0)} 条 / 股东高管 {bundle.stats.get('holder_rows', 0) + bundle.stats.get('exec_rows', 0)} 条 / "
-        f"龙虎榜 {bundle.stats.get('lhb_rows', 0)} 条 / 大宗 {bundle.stats.get('block_rows', 0)} 条；已自动折叠 {filtered_n} 条低分常规进展与多日重复项，仅推高信噪比精选。"
+        f"📌 降噪统计：全市场扫描公告 {notices_n} 条 / 股东高管 {holders_n} 条 / "
+        f"龙虎榜 {lhb_n} 条 / 大宗 {block_n} 条；已自动折叠 {filtered_n} 条低分常规进展与多日重复项，仅推高信噪比精选。"
     )
+    parts.append(UNIFIED_DISCLAIMER)
     return "\n\n".join(p for p in parts if p), buy_engine
 
 

@@ -36,7 +36,9 @@ DEFAULT_ENDPOINTS = {
         "fltt=2&fields=f104,f105,f106&secids=1.000001,0.399001", "",
     )),
 }
-POLICY_DISCLAIMER = "> ⚠️ 以上内容基于公开新闻快讯与行情数据自动整理，仅为信息效率工具，不构成任何投资建议。"
+from src.v1_format import UNIFIED_DISCLAIMER
+
+POLICY_DISCLAIMER = UNIFIED_DISCLAIMER
 
 
 @dataclass

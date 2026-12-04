@@ -162,6 +162,10 @@ class DcaMonitorTests(unittest.TestCase):
         self.assertIn("半年高点", md)
         self.assertIn("MA200", md)
         self.assertIn("RSI(14)", md)
+        self.assertIn("引擎：规则", md)
+        self.assertIn("## 🧭 买方行动总结", md)
+        self.assertIn("本简报基于公开数据自动整理", md)
+        self.assertIn("[█", md)
 
 
 if __name__ == "__main__":
