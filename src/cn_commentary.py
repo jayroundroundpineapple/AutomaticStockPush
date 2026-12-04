@@ -231,7 +231,7 @@ def parse_analysis(raw: str, cases: list[Case]) -> dict[int, tuple[str, str, str
             restricted += [r"(?:机构|主力)(?:整体|大举|正在|明显)?(?:净买入|净卖出|抢筹|吸筹|出逃|出货)"]
         if c.source == "CN_ETF":
             restricted += [r"(?:资金|机构)(?:已|正在)?(?:买入|卖出)(?:所有|全部|每只)?成分股"]
-        if c.source == "CN_NOTICE":
+        if c.source in ("CN_NOTICE", "CN_STAKE"):
             restricted += [r"(?:已|已经)(?:获批|批准|退市|定罪|受罚|完成增持|完成减持)"]
         if c.source == "CN_LHB" and "多日累计" in c.when:
             restricted += [r"(?:当日|当天|今日)(?:机构|席位|资金)*(?:净买|净卖)"]

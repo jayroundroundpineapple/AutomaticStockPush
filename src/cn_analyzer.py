@@ -11,6 +11,7 @@ from typing import Any
 
 from src.analyzer import AnalysisBundle, SmartSignal
 from src.cn_client import CnMarketClient
+from src.cn_stake import classify_event, extract_equity_change, is_stake_notice, stake_summary
 
 CST = timezone(timedelta(hours=8))
 
@@ -252,38 +253,73 @@ def run_cn_analysis(
             if key.startswith("watermark:feed:"):
                 _, _, source, day = key.split(":", 3)
                 client.source_dates[source] = max(day, client.source_dates.get(source, ""))
+    stake_budget = max(0, int(th.get("max_stake_fetch", 6)))
+    stake_pages = max(1, int(th.get("max_stake_pages", 2)))
+    stake_pages_deep = max(stake_pages, int(th.get("max_stake_pages_deep", 4)))
+    stake_fetched = stake_hits = stake_structured = 0
     notices = client.fetch_major_notices(page_size=60, pages=max(2, int(th.get("max_notice_pages", 20))))
     for n in notices:
-        ev_id = f"notice:{n['id']}"
-        rev = _revision(ev_id, n)
-        if rev in new_seen:
-            continue
         code = n["code"]
         title = n["title"]
         is_watched = code in core_codes
         hit_risk = next((k for k in HIGH_RISK_NOTICE_KWS if k in title), None)
         hit_opp = next((k for k in HIGH_OPP_NOTICE_KWS if k in title), None)
+        is_stake = is_stake_notice(title)
         progress = next((k for k in ("申请撤销", "申请解除", "撤销退市风险警示", "解除退市风险警示", "解除留置", "终止调查", "更正", "进展") if k in title), "")
-        if not (is_watched or hit_risk or hit_opp):
+        if not (is_watched or hit_risk or hit_opp or is_stake):
             continue
-        if progress:
+
+        # Only stake-change filings need the body download; the budget keeps a burst of
+        # 权益变动 notices from turning into an unbounded crawl of the content API.
+        stake_ev = None
+        if is_stake:
+            stake_hits += 1
+            if stake_fetched < stake_budget and hasattr(client, "fetch_notice_text"):
+                stake_fetched += 1
+                # 详式 reports run 4-6 upstream pages and keep the 变动表 in 第四节,
+                # so they need more headroom than the 2-page 简式 default.
+                depth = stake_pages_deep if "详式" in title else stake_pages
+                body = client.fetch_notice_text(n["id"], max_pages=depth)
+                if body:
+                    stake_ev = extract_equity_change(title, body)
+            if stake_ev is not None:
+                stake_structured += 1
+
+        ev_id = f"notice:{n['id']}"
+        rev = _revision(ev_id, {**n, "stake": stake_ev.key_facts() if stake_ev else ""})
+        if rev in new_seen:
+            continue
+
+        # Progress wording ("申请撤销退市风险警示") must outrank the risk keyword it
+        # contains, but a structured stake event must not be demoted by "更正 / 进展".
+        if progress and stake_ev is None:
             sig_type, action_lbl, score = "WATCHLIST_INFO", f"事项进展（{progress}）", 55
         elif hit_risk:
             sig_type, action_lbl = "RISK", f"风险公告（{hit_risk}）"
             score = 96 if (is_watched or hit_risk in ("立案调查", "立案告知书", "留置", "退市风险")) else 88
+        elif stake_ev is not None:
+            sig_type, action_lbl, score = classify_event(stake_ev)
         elif hit_opp:
             sig_type, action_lbl = "OPPORTUNITY", f"公司事项（{hit_opp}）"
             score = 90 if is_watched else 82
         else:
             sig_type, action_lbl, score = "WATCHLIST_INFO", "自选常规公告", 50
 
+        evidence: dict[str, Any] = {"stage": _notice_stage(title, progress), "notice_title": title}
+        if stake_ev is not None:
+            evidence["stake"] = stake_ev.key_facts()
+
         sig = SmartSignal(
-            signal_type=sig_type, source="CN_NOTICE", ticker=code, company=n["name"],
-            actor=n["name"], actor_tier="cn_notice", summary=title,
+            signal_type=sig_type, source="CN_STAKE" if stake_ev is not None else "CN_NOTICE",
+            ticker=code, company=n["name"],
+            actor=(stake_ev.holder or n["name"]) if stake_ev is not None else n["name"],
+            actor_tier="cn_stake" if stake_ev is not None else "cn_notice",
+            summary=stake_summary(stake_ev) if stake_ev is not None else title,
             filing_date=n["notice_date"], filing_at=n.get("published_at", ""),
-            action_label=action_lbl, source_label="上市公司公告",
+            action_label=action_lbl,
+            source_label="举牌 / 权益变动报告书" if stake_ev is not None else "上市公司公告",
             is_watchlist=is_watched, sec_url=n["url"], score=score, source_id=ev_id,
-            evidence={"stage": _notice_stage(title, progress)},
+            evidence=evidence,
         )
         if is_watched:
             bundle.watchlist_signals.append(sig)
@@ -294,6 +330,11 @@ def run_cn_analysis(
         elif not is_watched:
             bundle.market_news.append(sig)
         new_seen.update((ev_id, rev))
+
+    if stake_hits:
+        coverage = getattr(client, "coverage", None)
+        if isinstance(coverage, dict):
+            coverage["举牌/权益变动"] = f"命中 {stake_hits} 条，取正文 {stake_fetched} 条，结构化 {stake_structured} 条"
 
     if isinstance(getattr(client, "next_notice_state", None), dict) and client.next_notice_state:
         encoded = json.dumps(client.next_notice_state, ensure_ascii=False, separators=(",", ":"))

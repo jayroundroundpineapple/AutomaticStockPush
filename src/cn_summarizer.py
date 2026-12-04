@@ -15,7 +15,7 @@ from src.llm_summarizer import _call_deepseek, _call_gemini
 
 def _time_evidence(sig: SmartSignal) -> str:
     day = sig.event_date or "未披露"
-    if sig.source == "CN_NOTICE":
+    if sig.source in ("CN_NOTICE", "CN_STAKE"):
         parts = [f"公告日期 {sig.filing_date or '未披露'}"]
         if sig.filing_at:
             parts.append("公开展示时间 " + sig.filing_at)

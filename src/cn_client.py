@@ -73,6 +73,7 @@ class CnMarketClient:
         self.next_notice_state: dict[str, Any] = {}
         self.source_dates: dict[str, str] = {}
         self.completed_dates: dict[str, str] = {}
+        self._notice_text_cache: dict[str, str] = {}
 
     def _throttle(self) -> None:
         elapsed = time.monotonic() - self._last_ts
@@ -92,7 +93,7 @@ class CnMarketClient:
                 with urllib.request.urlopen(req, timeout=self.timeout_sec, context=get_ssl_context()) as resp:
                     raw = resp.read().decode("utf-8", errors="replace")
                 return json.loads(raw)
-            except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
+            except (urllib.error.URLError, urllib.error.HTTPError, ConnectionError, TimeoutError, json.JSONDecodeError) as exc:
                 last_err = exc
                 if isinstance(exc, urllib.error.HTTPError) and exc.code in (400, 403, 404):
                     break
@@ -350,6 +351,42 @@ class CnMarketClient:
             status += f"，尚有 {len(pending)} 个日期待补采，最早 {min(pending)}"
         self.coverage["公告"] = status
         return list(result.values())
+
+    def fetch_notice_text(self, art_code: str, max_pages: int = 2) -> str:
+        """Fetch notice body text. The upstream API returns ~5000 chars per page as plain text.
+
+        Bodies are already text-extracted upstream, so no PDF library is required. Page 1
+        carries 信息披露义务人 / 变动性质 / 变动前后持股表, which is all the stake parser
+        needs; page 2 is fetched only as headroom for longer 详式 reports.
+        """
+        art = str(art_code or "").strip()
+        if not art:
+            return ""
+        if art in self._notice_text_cache:
+            return self._notice_text_cache[art]
+        template = self.endpoints.get("notice_content_api", "").strip()
+        if not template:
+            return ""
+        chunks: list[str] = []
+        total = 1
+        for page in range(1, max(1, max_pages) + 1):
+            url = template.format(art_code=urllib.parse.quote(art), page=page)
+            try:
+                payload = self.get_json(url)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[CN] notice text {art} page {page}: {type(exc).__name__}", file=sys.stderr)
+                break
+            data = payload.get("data") or {}
+            chunks.append(str(data.get("notice_content") or ""))
+            try:
+                total = max(1, int(data.get("page_size") or 1))
+            except (TypeError, ValueError):
+                total = 1
+            if page >= total:
+                break
+        text = "".join(chunks)
+        self._notice_text_cache[art] = text
+        return text
 
     def _tencent_etfs(self, configs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         base = self.endpoints.get("etf_tencent_quote_api")

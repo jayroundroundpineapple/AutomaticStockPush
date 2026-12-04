@@ -2,6 +2,7 @@
   "endpoints": {
     "datacenter_api": "https://datacenter-web.eastmoney.com/api/data/v1/get",
     "notice_api": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "notice_content_api": "https://np-cnotice-stock.eastmoney.com/api/content/ann?art_code={art_code}&client_source=web&page_index={page}",
     "etf_quote_api": "https://push2.eastmoney.com/api/qt/ulist.np/get",
     "etf_quote_backup_api": "https://33.push2.eastmoney.com/api/qt/ulist.np/get",
     "etf_tencent_quote_api": "https://qt.gtimg.cn/",
@@ -37,6 +38,9 @@
     "filter_inst_flat_cross": true,
     "inst_flat_cross_max_abs_pct": 0.5,
     "max_notice_pages": 40,
+    "max_stake_fetch": 6,
+    "max_stake_pages": 2,
+    "max_stake_pages_deep": 4,
     "max_telegraph_items": 40
   },
   "fast_channel": {
