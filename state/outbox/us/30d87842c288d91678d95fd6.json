@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:1cd977f76b889ee39d14bd75",
+  "created_at": "2026-12-04T08:57:21+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "ed89093761ba9fc3331e9dda/c1d182a7fab4f567b1e2cd3e"
+    ],
+    "report": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`KRSP`（Rice Acquisition Corporation）**\n  - 👤 **主体**：Oaktree Capital Management (Howard Marks)\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:25 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **8.02%**（`2,799,999` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`KRSP`（Rice Acquisition Corporation）**\n  - 👤 **主体**：Oaktree Capital Management (Howard Marks)\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:25 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **8.02%**（`2,799,999` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Rice Acquisition Corporation 3 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`KRSP`（Rice Acquisition Corporation）**\n  - 👤 **主体**：Oaktree Capital Management (Howard Marks)\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:25 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **8.02%**（`2,799,999` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Rice Acquisition Corporation 3 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [大股东修订 · SEC 13G 大股东] KRSP（Rice Acquisition Corporation）\n  - 👤 主体：Oaktree Capital Management (Howard Marks)\n  - 📅 时间：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:25 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 8.02%（2,799,999 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Rice Acquisition Corporation 3 大股东修订"
+    }
+  ]
+}

@@ -35,6 +35,42 @@
       "supersedes": 0
     }
   ],
+  "01336b182944b12e7d05405f": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f7413180266278d144b3c2b7",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "OCM Growth Holdings, LLC, Oaktree Capital Management, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Runway Growth Finance Corp.",
+        "delta_pct": 17.07,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1653384/000119312526487514/0001193125-26-487514-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487514",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **17.07%**（`7,029,668` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to include the following at the end thereof:\n\nOn August 3, 2026, OCM and its a...",
+        "ticker": "RWAY",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "020e0743edbaf368a301b32b": [
     {
       "daily": "us:daily:2026-12-02",
@@ -102,6 +138,43 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **9.45%**（`9,540,353` 股） ｜ 声明意图: On November 27, 2026, Dustin DeMaria, who served as a designee of the Reporting Persons, notified the Issuer of his resignation from the Boa...",
         "ticker": "CTRI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "06648a136980d1c41b2c42a9": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:fc34138e8ffca0a1a44225d3",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "316946ae4c62cf0e8444900f",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "Mayfair Gold Corp.",
+        "delta_pct": 8.55,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:02:24.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046862/0001140361-26-046862-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046862",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **8.55%**（`7,307,500` 股）",
+        "ticker": "MINE",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -323,6 +396,42 @@
       "supersedes": 0
     }
   ],
+  "16f4f69dc01be76465ed8cc2": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "07c740dc5f8957770cdf06f1",
+      "signal": {
+        "action_label": "非计划卖出",
+        "actor": "Lifshin Marc Chanin (董事 / 10%大股东)",
+        "actor_tier": "insider_discretionary",
+        "company": "Core University Living Real Estate Income Trust",
+        "delta_pct": -15.897652229368322,
+        "event_date": "2026-10-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 75,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2141763/000119312526487536/0001193125-26-487536-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM4",
+        "source_id": "0001193125-26-487536:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "非10b5-1临时卖出 **496,322 股** @ $9.87（套现 **$4,898,698**，占其个人持股 **-15.9%**，剩余 `2,625,661` 股）",
+        "ticker": "NONE",
+        "value_usd": 4898698.14
+      },
+      "supersedes": 0
+    }
+  ],
   "176c66fa89398741bc13aa3d": [
     {
       "daily": "us:daily:2026-12-03",
@@ -359,6 +468,79 @@
       "supersedes": 0
     }
   ],
+  "18ca9953507b20bc7ff3dbd2": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5d14b6d19c7b56bf4a197afd",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Hellman & Friedman Capital Partners VIII, L.P., Hellman & Friedman Capital Partners VIII (Parallel), L.P.",
+        "actor_tier": "activist_13d",
+        "company": "CLARITEV CORPORATION",
+        "delta_pct": 16.9,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1793229/000119312526487553/0001193125-26-487553-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487553",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **16.90%**（`2,887,858` 股）",
+        "ticker": "CTEV",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "19756bc48abbd8ddfaf087d5": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:702d87516e72f253671ec3b1",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "9705069ea0ddd4c9769cc26e",
+      "signal": {
+        "action_label": "非计划卖出",
+        "actor": "Spinks Mark Gregory (President Beauty Systems Group)",
+        "actor_tier": "insider_discretionary",
+        "company": "Sally Beauty Holdings, Inc.",
+        "delta_pct": -50.81276859861252,
+        "event_date": "2026-11-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 95,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1649404/000164940426000006/0001649404-26-000006-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM4",
+        "source_id": "0001649404-26-000006:3",
+        "source_label": "SEC Form 4 公告",
+        "summary": "非10b5-1临时卖出 **129,350 股** @ $18.82（套现 **$2,434,367**，占其个人持股 **-50.8%**，剩余 `125,212` 股）",
+        "ticker": "SBH",
+        "value_usd": 2434367.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1ac2f05871056416f5298da6": [
     {
       "daily": "us:daily:2026-12-02",
@@ -390,6 +572,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **19.90%**（`66,400,322` 股） ｜ 声明意图: Item 4 of the Prior Schedule 13D is hereby amended and supplemented by adding the following paragraphs immediately after the first paragraph...",
         "ticker": "OGG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1b2e4c90b7fe42787e82c48f": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "42650da71e73222a01d8deb6",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Invesco Realty, Inc., Invesco Advisers, Inc.",
+        "actor_tier": "activist_13d",
+        "company": "Invesco Commercial Real Estate Finance Trust, Inc.",
+        "delta_pct": 10.07,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1976927/000119312526487342/0001193125-26-487342-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487342",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **10.07%**（`6,235,484` 股）",
+        "ticker": "Invesco Comm",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1116,6 +1334,43 @@
       "supersedes": 0
     }
   ],
+  "44c622a454272bec995620e5": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:18e56f6358bb31f5e6a24ffc",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "85474a5710b41a72cc8077ab",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "ITG, Inc.",
+        "delta_pct": 81.91,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:00:37.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046860/0001140361-26-046860-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046860",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **81.91%**（`101,718,194` 股）",
+        "ticker": "ITG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "450688987d2241595096d7c5": [
     {
       "daily": "",
@@ -1255,6 +1510,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **2.20%**（`1,072,900` 股）",
         "ticker": "SLE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5022f97012c0230e85c6bfc0": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "03557c270973bd2fb7330175",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "CS RE Holdings, LLC, Core Spaces, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Core University Living Real Estate Income Trust",
+        "delta_pct": 16.56,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2119505/000119312526487521/0001193125-26-487521-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487521",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **16.56%**（`2,638,685` 股）",
+        "ticker": "Core Univers",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1656,6 +1947,42 @@
       "supersedes": 0
     }
   ],
+  "649115286f717e7a0e515d82": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "48970a8f601f4b7206cc8934",
+      "signal": {
+        "action_label": "非计划卖出",
+        "actor": "CS RE Holdings, LLC (10%大股东)",
+        "actor_tier": "insider_discretionary",
+        "company": "Core University Living Real Estate Income Trust",
+        "delta_pct": -15.897652229368322,
+        "event_date": "2026-10-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 75,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2140787/000119312526487524/0001193125-26-487524-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM4",
+        "source_id": "0001193125-26-487524:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "非10b5-1临时卖出 **496,322 股** @ $9.87（套现 **$4,898,698**，占其个人持股 **-15.9%**，剩余 `2,625,661` 股）",
+        "ticker": "NONE",
+        "value_usd": 4898698.14
+      },
+      "supersedes": 0
+    }
+  ],
   "661641ce17fcfe479678348a": [
     {
       "daily": "",
@@ -1832,6 +2159,43 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **6.31%**（`56,667` 股）",
         "ticker": "SMX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6efe0d70b4188e504e0a175c": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:1abd0ed3f721eb5eba9a3ba1",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "be2c15b5ae911cc9757a1043",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "TELEPHONE AND DATA SYSTEMS, INC.",
+        "delta_pct": 6.73,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:04:03.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046864/0001140361-26-046864-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046864",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **6.73%**（`6,846,273` 股）",
+        "ticker": "TDSPRV",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2163,6 +2527,42 @@
       "supersedes": 0
     }
   ],
+  "8182877a27710fa76025edc6": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4ccc7cce49e22857a10cf0a3",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Acquisition Holdings III LS, LLC, Oaktree Capital Management, L.P.",
+        "actor_tier": "holder_13g",
+        "company": "Oaktree Acquisition Corp. III Life Sciences",
+        "delta_pct": 41.15,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2029769/000119312526487324/0001193125-26-487324-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-487324",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **41.15%**（`5,500,535` 股）",
+        "ticker": "OACC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "81d07b1758dc3b58ee9df1a5": [
     {
       "daily": "us:daily:2026-12-03",
@@ -2195,6 +2595,43 @@
         "summary": "买入 **2,074 股** @ $17.89（金额 **$37,114**，持仓变动 **+1.5%**，交易后持 `138,020` 股，非计划主动买入）",
         "ticker": "VTVT",
         "value_usd": 37114.229999999996
+      },
+      "supersedes": 0
+    }
+  ],
+  "8243ac101817c1cae67fa978": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:2390ba891441cf4a1402a11c",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "11c37b080543c039ecd9cc57",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "MATTHEWS INTERNATIONAL CORPORATION",
+        "delta_pct": 9.68,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:00:11.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046858/0001140361-26-046858-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046858",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.68%**（`3,020,171` 股）",
+        "ticker": "MATW",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -2302,6 +2739,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **87.10%**（`39,792,534` 股）",
         "ticker": "LOCL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8a3445f600d5765c9fce2d25": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cb112cc0c0d6f0014ffe31fc",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Apollo Principal Holdings A GP, Ltd, AP Dakota Co-Invest, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Hilton Grand Vacations Inc.",
+        "delta_pct": 9.2,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1674168/000110465926134505/0001104659-26-134505-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-134505",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.20%**（`6,995,825` 股）",
+        "ticker": "HGV",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2667,6 +3140,42 @@
       "supersedes": 0
     }
   ],
+  "9a33ce6863bf007d16feb616": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ee6c88e7bd9ba12d5f80c132",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "Ionic Digital Inc.",
+        "delta_pct": 7.72,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:06:55.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046866/0001140361-26-046866-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046866",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **7.72%**（`3,541,777` 股）",
+        "ticker": "IOND",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9a590c34d7d6a1f3cb2b4aa1": [
     {
       "daily": "us:daily:2026-12-02",
@@ -2739,6 +3248,42 @@
       "supersedes": 0
     }
   ],
+  "9d93c7fbed29fe0a17428c30": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6f2f43440b0cf30a7713b8bd",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Gardens OLP SPV, L.P., Oaktree OLPG GP, L.P.",
+        "actor_tier": "holder_13g",
+        "company": "Oaktree Gardens OLP, LLC",
+        "delta_pct": 100.0,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1974793/000119312526487325/0001193125-26-487325-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-487325",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **100.00%**（`24,016,830` 股）",
+        "ticker": "Oaktree Gard",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9ddeca93609103e4c540e9de": [
     {
       "daily": "",
@@ -2806,6 +3351,78 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **4.00 个百分点** → 持股 **9.72%**（`340,000` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following at the end thereof:\n\nOn December 2, 2026, the Issuer filed an appeal of th...",
         "ticker": "PRFX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a2cde6da528c7204281cc992": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3db99953f7d933dbe9ef06e7",
+      "signal": {
+        "action_label": "微调",
+        "actor": "DD REVOCABLE TRUST, DOUGLAS R. DEASON",
+        "actor_tier": "activist_13d",
+        "company": "Conduent Incorporated",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1677703/000110465926134507/0001104659-26-134507-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-134507",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **7.65%**（`12,321,307` 股） ｜ 声明意图: The last three paragraphs of Item 4 of the Schedule 13D are hereby amended and restated in their entirety as follows:\n\n\"On December 1, 2026,...",
+        "ticker": "CNDT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a54c0e1787f7227d658e58a6": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "be6aaf6d65bc8e65bb235a81",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Gregory Bennett Barnes, Rimbal Pty Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Critical Metals Corp.",
+        "delta_pct": 6.4,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1951089/000119312526487471/0001193125-26-487471-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487471",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.40%**（`12,386,949` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following:\n\nThe information set forth in item 3 of this Amendmen...",
+        "ticker": "CRML",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -3099,6 +3716,42 @@
       "supersedes": 0
     }
   ],
+  "b4a0a2ba4806a5bd265ffc82": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1aac8f4f1b2f432c152ebff0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Oaktree Capital I, L.P., Oaktree Capital Management, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Oaktree Specialty Lending Corporation",
+        "delta_pct": 8.94,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1414932/000119312526487515/0001193125-26-487515-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487515",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.94%**（`7,872,199` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to include the following at the end thereof:\n\nOn August 3, 2026, OCM and its a...",
+        "ticker": "OCSL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b5e2436a87c70512cdff5c49": [
     {
       "daily": "us:daily:2026-12-02",
@@ -3387,6 +4040,42 @@
       "supersedes": 0
     }
   ],
+  "c76189e1722fa708519c343a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4c0273c8b2b94893515ba212",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Hummingbird Ventures Management NV, Hummingbird Opportunity Fund II CommV",
+        "actor_tier": "activist_13d",
+        "company": "BillionToOne, Inc.",
+        "delta_pct": 17.2,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2070849/000110465926134451/0001104659-26-134451-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-134451",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **17.20%**（`7,440,872` 股） ｜ 声明意图: Item 4 of the Statement is hereby amended and supplemented as follows: The distributions described in Item 3 returned capital and investment...",
+        "ticker": "BLLN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c9e1865cd68d1caaa9fea5a2": [
     {
       "daily": "us:daily:2026-12-02",
@@ -3456,6 +4145,80 @@
         "source_label": "盘中价格异动",
         "summary": "最新价 **$771.11**（昨收 $719.51，涨跌幅 **`+7.17%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-04 00:11 CST）",
         "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "cd89646eeac8343b2c863f45": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:df79301ea44ffa01fdc02ff8",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7bfeffb1501474a13ad14732",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "QVC GROUP, INC.",
+        "delta_pct": 14.41,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:01:02.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046861/0001140361-26-046861-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046861",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **14.41%**（`7,205,667` 股）",
+        "ticker": "QVCG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ce388e62a0753347573a0bc2": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:0bf582f75596cb7605fa55e2",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "32182151525c84be05cf4565",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "Battalion Oil Corporation",
+        "delta_pct": 19.13,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-04T02:00:16.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 98,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046890/0001140361-26-046890-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-046890",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **19.13%**（`13,136,568` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to include the following at the end thereof:\n\nOn August 3, 2026, OCM and its a...",
+        "ticker": "BATL",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -3930,6 +4693,43 @@
       "supersedes": 0
     }
   ],
+  "ed89093761ba9fc3331e9dda": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "us:intraday:1cd977f76b889ee39d14bd75",
+      "fast_at": "2026-12-04T08:57:21+00:00",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c1d182a7fab4f567b1e2cd3e",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Oaktree Capital Management (Howard Marks)",
+        "actor_tier": "value_alpha",
+        "company": "Rice Acquisition Corporation 3",
+        "delta_pct": 8.02,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-03T23:00:25.000Z",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001140361-26-046859",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **8.02%**（`2,799,999` 股）",
+        "ticker": "KRSP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f0ad8eaeb855653fde5eb68a": [
     {
       "daily": "us:daily:2026-12-02",
@@ -3997,6 +4797,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.70%**（`61,213,158` 股） ｜ 声明意图: Item 4 of the Amended Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 30, 2026, the Issuer completed a merger with ...",
         "ticker": "ASR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f2100cbeca1817fdaaf6476c": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b7e2ec45554e35deb32cc545",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Hunt Companies Equity Holdings, LLC, Hunt Capital Holdings Investments, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Lument Finance Trust, Inc.",
+        "delta_pct": 10.99,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1547546/000095014226003202/0000950142-26-003202-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003202",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **10.99%**（`577,475` 股）",
+        "ticker": "LFT",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -4110,6 +4946,42 @@
       "supersedes": 0
     }
   ],
+  "f63f627fc1bd71960f5464c0": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "878305a96309cb1df6c93027",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "OCO Capital GP LLC",
+        "actor_tier": "holder_13g",
+        "company": "UWM Holdings Corp",
+        "delta_pct": 11.41,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1783398/000094562126001496/0000945621-26-001496-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000945621-26-001496",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **11.41%**（`39,400,000` 股）",
+        "ticker": "UWMC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f6869451efd768daf7d56fc2": [
     {
       "daily": "us:daily:2026-12-02",
@@ -4177,6 +5049,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **25.00%**（`10,000,000` 股） ｜ 声明意图: Founder Shares. In connection with the organization of the Issuer, on August 22, 2025, the Sponsor paid $25,000, or approximately $0.003 per...",
         "ticker": "MEVO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f902753af9aa0eaea77faf7e": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "1a2aca3ea14b8b5b85a6b2fc",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Thomas Keck",
+        "actor_tier": "activist_13d",
+        "company": "StepStone Group Inc.",
+        "delta_pct": 4.9,
+        "event_date": "2026-06-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1796022/000119312526487533/0001193125-26-487533-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487533",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.90%**（`4,235,961` 股）",
+        "ticker": "STEP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -4285,6 +5193,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.10%**（`1,190,285` 股）",
         "ticker": "GHM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ff3e3efda3b745e494422cbd": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T08:57:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b2ceedbad58bddaffa3d9f43",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "BROOKFIELD CORPORATION LTD., BROOKFIELD WEALTH SOLUTIONS LTD.",
+        "actor_tier": "activist_13d",
+        "company": "BROOKFIELD REAL ESTATE INCOME TRUST INC.",
+        "delta_pct": 39.33,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1713407/000119312526487571/0001193125-26-487571-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-487571",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **39.33%**（`40,343,990` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated as follows:\n\nThe Shares reported herein held by BUSI II-C, the Adviser and BPG wer...",
+        "ticker": "BROOKFIELD R",
         "value_usd": 0.0
       },
       "supersedes": 0
