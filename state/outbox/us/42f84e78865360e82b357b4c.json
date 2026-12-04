@@ -13,11 +13,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "86609890d73a485c9b75c2a5c595b899",
+          "started_at": "2026-12-04T13:35:08+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`SBH`（Sally Beauty Holdings, Inc.）**\n  - 👤 **主体**：Spinks Mark Gregory (President Beauty Systems Group)\n  - 📅 **时间**：非计划卖出日 2026-11-18（具体时刻未披露）｜SEC 披露日 2026-12-03\n  - 📦 **变动详情**：非10b5-1临时卖出 **129,350 股** @ $18.82（套现 **$2,434,367**，占其个人持股 **-50.8%**，剩余 `125,212` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1649404/000164940426000006/0001649404-26-000006-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Sally Beauty Holdings, Inc. 非计划卖出"
     },
     {
