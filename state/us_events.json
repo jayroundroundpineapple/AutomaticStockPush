@@ -180,6 +180,42 @@
       "supersedes": 0
     }
   ],
+  "082b4f64d1fc41fe9bf9272e": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "39a6896c87647f2ca12e2c2c",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "AllianceBernstein L.P.",
+        "actor_tier": "holder_13g",
+        "company": "Strattec Security Corp",
+        "delta_pct": 10.4,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/933034/000110944826000352/0001109448-26-000352-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001109448-26-000352",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.40%**（`419,021` 股）",
+        "ticker": "STRT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0884040673e4b1809da64b82": [
     {
       "daily": "us:daily:2026-12-02",
@@ -360,6 +396,42 @@
       "supersedes": 0
     }
   ],
+  "0df112c917c072b1a1f434cb": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3bd17a277c1a3d3b20503af0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Ehrlichman Matt",
+        "actor_tier": "activist_13d",
+        "company": "Porch Group, Inc.",
+        "delta_pct": 20.2,
+        "event_date": "2026-12-03",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1784535/000091228226001602/0000912282-26-001602-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000912282-26-001602",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **20.20%**（`23,625,662` 股） ｜ 声明意图: Other than as previously reported or reported below, Mr. Ehrlichman does not have any plan or proposal that would relate to or would results...",
+        "ticker": "PRCH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "12fe65f5a70eb74a50081ade": [
     {
       "daily": "us:daily:2026-12-04",
@@ -392,6 +464,42 @@
         "summary": "买入 **161,290 股** @ $0.93（金额 **$150,000**，持仓变动 **+10.2%**，交易后持 `1,740,742` 股，非计划主动买入）",
         "ticker": "NTRP",
         "value_usd": 149999.7
+      },
+      "supersedes": 0
+    }
+  ],
+  "13e2f7fb767325fdc63e9b69": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "09916edf3850ab3a459737dc",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Kopernik Global Investors, LLC, David B. Iben",
+        "actor_tier": "holder_13g",
+        "company": "Seabridge Gold Inc.",
+        "delta_pct": 12.3,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1231346/000093041326003624/0000930413-26-003624-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000930413-26-003624",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **12.30%**（`13,306,972` 股）",
+        "ticker": "SA",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1012,6 +1120,42 @@
       "supersedes": 0
     }
   ],
+  "2b8d322148dc087d4efcdb0c": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0adfd3f2b1c3e83c18bafacc",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "AllianceBernstein L.P.",
+        "actor_tier": "holder_13g",
+        "company": "Cardinal Infrastructure Group Inc",
+        "delta_pct": 10.6,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2079999/000110944826000349/0001109448-26-000349-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001109448-26-000349",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.60%**（`2,263,107` 股）",
+        "ticker": "CDNL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2c335512b2bd655c2f56f636": [
     {
       "daily": "us:daily:2026-12-03",
@@ -1115,6 +1259,78 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.64%**（`2,007,600` 股） ｜ 声明意图: The Reporting Person, formerly the sponsor of Black Hawk and currently a shareholder of the Issuer, holds the securities reported herein for...",
         "ticker": "VESI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2db5a944d0109a237148311c": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "8557f3f5d6350792bc95ac5e",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "Mithaq Capital SPC, Turki Saleh A. Alrajhi",
+        "actor_tier": "activist_13d",
+        "company": "Nexxen International Ltd.",
+        "delta_pct": -1.0,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1849396/000183460026000049/0001834600-26-000049-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001834600-26-000049",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **1.00 个百分点** → 降至 **24.60%**（`13,876,679` 股）",
+        "ticker": "NEXN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "31235514c741409d37ffbaca": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "196836fe5b74aea35cb5feb3",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Cohen & Steers, Inc., Cohen & Steers Capital Management, Inc.",
+        "actor_tier": "holder_13g",
+        "company": "Extra Space Storage Inc.",
+        "delta_pct": 4.51,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1289490/000119312526487854/0001193125-26-487854-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001193125-26-487854",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.51%**（`9,407,692` 股）",
+        "ticker": "EXR",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1662,6 +1878,42 @@
       "supersedes": 0
     }
   ],
+  "3ee5ad3c34d1ab5faa1d7e21": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a85336fe6bbc8e60005cc6ef",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "JPMORGAN CHASE & CO.",
+        "actor_tier": "holder_13g",
+        "company": "SILGAN HOLDINGS INC.",
+        "delta_pct": 4.4,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/849869/000001961726000421/0000019617-26-000421-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000019617-26-000421",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.40%**（`4,709,851` 股）",
+        "ticker": "SLGN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "42fca20a31bb792d3c460a0f": [
     {
       "daily": "us:daily:2026-12-04",
@@ -1694,6 +1946,42 @@
         "summary": "持股数减少 **-29,478 股**（约 $4,438,502，当前权重 2.33%）",
         "ticker": "NVDA",
         "value_usd": 4438502.46
+      },
+      "supersedes": 0
+    }
+  ],
+  "4476f027c65a38698cdf669a": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f274ce8198fa25db9dece970",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Hudson Bay Capital Management LP, Sander Gerber",
+        "actor_tier": "holder_13g",
+        "company": "Jackson Acquisition Co II",
+        "delta_pct": 8.6,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2039058/000139382526000086/0001393825-26-000086-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001393825-26-000086",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **8.60%**（`710,505` 股）",
+        "ticker": "JACS",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -2060,6 +2348,42 @@
       "supersedes": 0
     }
   ],
+  "53b903bb4205efe8c2951725": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "145f6f192f62f12bc972a4ff",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Powell Anderson Capital Partners LLC, PACP Acadia LLC",
+        "actor_tier": "activist_13d",
+        "company": "FRANKLIN STREET PROPERTIES CORP /MA/",
+        "delta_pct": 8.0,
+        "event_date": "2026-12-03",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1031316/000121465926015101/0001214659-26-015101-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001214659-26-015101",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.00%**（`8,304,084` 股） ｜ 声明意图: On December 3, 2026, after a series of engagements with the Issuer, PACP Acadia LLC submitted a letter advising the Company that PACP Acadia...",
+        "ticker": "FSP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "54172787d5790c9d15823eaa": [
     {
       "daily": "us:daily:2026-12-02",
@@ -2386,6 +2710,42 @@
       "supersedes": 0
     }
   ],
+  "5d5ddf154fd3d8c8d5e2e1ec": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "2a8497968277679a97e9b56f",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "JPMORGAN CHASE & CO.",
+        "actor_tier": "holder_13g",
+        "company": "Post Holdings, Inc.",
+        "delta_pct": 3.4,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1530950/000001961726000420/0000019617-26-000420-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000019617-26-000420",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **3.40%**（`1,484,003` 股）",
+        "ticker": "POST",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5ee7dd69d12718d2393982af": [
     {
       "daily": "us:daily:2026-12-03",
@@ -2530,6 +2890,42 @@
       "supersedes": 0
     }
   ],
+  "63e4169d1d5513265f0f4512": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f7e17c5a07df7019120ec76f",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "AllianceBernstein L.P.",
+        "actor_tier": "holder_13g",
+        "company": "New Fortress Energy Inc",
+        "delta_pct": 13.4,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1749723/000110944826000351/0001109448-26-000351-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001109448-26-000351",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **13.40%**（`2,192,017` 股）",
+        "ticker": "NFE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "649115286f717e7a0e515d82": [
     {
       "daily": "us:daily:2026-12-04",
@@ -2639,6 +3035,42 @@
       "supersedes": 0
     }
   ],
+  "6641a88c9a5647643ad92250": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "694a126882b4864dbc7eec24",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Vanguard Portfolio Management",
+        "actor_tier": "holder_13g",
+        "company": "Global Net Lease Inc",
+        "delta_pct": 10.05,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1526113/000210012126001151/0002100121-26-001151-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002100121-26-001151",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.05%**（`22,416,745` 股）",
+        "ticker": "GNL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "67da6f2835e9fc7ac18daadb": [
     {
       "daily": "us:daily:2026-12-04",
@@ -2706,6 +3138,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **11.80%**（`4,164,467` 股）",
         "ticker": "DTI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6b7538b4f7a9646ca9ee010f": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "8a3a0f1b86c6040c9a0f423f",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Cohen & Steers, Inc., Cohen & Steers Capital Management, Inc.",
+        "actor_tier": "holder_13g",
+        "company": "Equity Lifestyle Properties, Inc.",
+        "delta_pct": 4.72,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/895417/000119312526487807/0001193125-26-487807-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001193125-26-487807",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.72%**（`9,188,370` 股）",
+        "ticker": "ELS",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2924,6 +3392,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **25.50%**（`5,979,783` 股） ｜ 声明意图: On November 30, 2026, the Reporting Person received an issuer grant of 400,000 restricted shares which vested 100% on the grant date....",
         "ticker": "ZSTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "754d793452933b1a8cb460ae": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7487d17925640d2fe33e969e",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "TRUIST FINANCIAL CORP",
+        "actor_tier": "holder_13g",
+        "company": "Federated Hermes ETF Trust",
+        "delta_pct": 3.8,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1849998/000009223026000132/0000092230-26-000132-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000092230-26-000132",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **3.80%**（`1,121,680` 股）",
+        "ticker": "Federated He",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -3583,6 +4087,42 @@
       "supersedes": 0
     }
   ],
+  "9136eb077887078fd9ab7664": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "28622c8cde6a29dd464ca541",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Frasers Group plc, Mash Beta Ltd",
+        "actor_tier": "holder_13g",
+        "company": "Under Armour, Inc.",
+        "delta_pct": 10.1,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1336917/000203406726000006/0002034067-26-000006-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002034067-26-000006",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.10%**（`19,000,000` 股）",
+        "ticker": "UAA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "92012ed938ff56d0fb24740c": [
     {
       "daily": "us:daily:2026-12-02",
@@ -4084,6 +4624,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **18.70%**（`9,773,045` 股） ｜ 声明意图: The information set forth in Item 3 is hereby incorporated by reference into this Item 4.\n\nThe Reporting Persons acquired the securities for...",
         "ticker": "BSIN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9d63d393ff2bea793ec6be6a": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "aaf8ed3137ff56ad21b41468",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Chivers Limited, Chivers Trust",
+        "actor_tier": "activist_13d",
+        "company": "Super Group (SGHC) Limited",
+        "delta_pct": 16.2,
+        "event_date": "2026-11-27",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1878057/000101143826000745/0001011438-26-000745-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001011438-26-000745",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **16.20%**（`82,476,349` 股） ｜ 声明意图: Item 4 of this Schedule 13D is supplemented and superseded, as the case may be, as follows:\n\nOn November 27, 2026, the Settlement occurred a...",
+        "ticker": "SGHC",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -4849,6 +5425,42 @@
       "supersedes": 0
     }
   ],
+  "b61628cf1dbb2892e5565cfa": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b68cd0072fa7962a1dad449b",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "GoldenTree Asset Management LP, GoldenTree Asset Management LLC",
+        "actor_tier": "activist_13d",
+        "company": "Keenova Therapeutics plc",
+        "delta_pct": 24.1,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1567892/000149315226055420/0001493152-26-055420-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-055420",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **24.10%**（`9,571,195` 股）",
+        "ticker": "Keenova Ther",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b6f2e33f39eb04887b86abe5": [
     {
       "daily": "us:daily:2026-12-02",
@@ -5211,6 +5823,42 @@
       "supersedes": 0
     }
   ],
+  "c8004617659055134e86ed99": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "45ae2adbb67a0e05e248cd0e",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "JPMORGAN CHASE & CO.",
+        "actor_tier": "holder_13g",
+        "company": "ARTHUR J. GALLAGHER & CO.",
+        "delta_pct": 4.5,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/354190/000001961726000418/0000019617-26-000418-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000019617-26-000418",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.50%**（`11,756,745` 股）",
+        "ticker": "AJG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c87005fda44574abe666aca0": [
     {
       "daily": "us:daily:2026-12-04",
@@ -5353,6 +6001,42 @@
         "source_label": "盘中价格异动",
         "summary": "最新价 **$771.11**（昨收 $719.51，涨跌幅 **`+7.17%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-04 00:11 CST）",
         "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "cb828397429f1cf480900012": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f45079dee5bfb58bea5dda65",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "JPMORGAN CHASE & CO.",
+        "actor_tier": "holder_13g",
+        "company": "Fidelity National Information Services, Inc.",
+        "delta_pct": 1.6,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1136893/000001961726000419/0000019617-26-000419-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0000019617-26-000419",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **1.60%**（`8,395,583` 股）",
+        "ticker": "FIS",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5609,6 +6293,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$8,115,587**",
         "ticker": "META",
         "value_usd": 8115586.83
+      },
+      "supersedes": 0
+    }
+  ],
+  "d203dec2853cac4cf0f02629": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a130b2ec8ef2f192e6e0565f",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Alberta Investment Management Corp",
+        "actor_tier": "holder_13g",
+        "company": "Vestis Corp",
+        "delta_pct": 4.2,
+        "event_date": "2026-06-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1967649/000112329226001606/0001123292-26-001606-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001123292-26-001606",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.20%**（`5,500,000` 股）",
+        "ticker": "VSTS",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -6080,6 +6800,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$5,931,260**",
         "ticker": "AMD",
         "value_usd": 5931260.42
+      },
+      "supersedes": 0
+    }
+  ],
+  "e74a5d02172e1300d5547ca0": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f2398e9bc64d3c75c23b60e9",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Sit Investment Associates, Inc., Sit Fixed Income Advisors II, LLC",
+        "actor_tier": "holder_13g",
+        "company": "Virtus Global Multi-Sector Income Fund",
+        "delta_pct": 23.4,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1528811/000121390026126695/0001213900-26-126695-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001213900-26-126695",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **23.40%**（`2,649,589` 股）",
+        "ticker": "VGI",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -6586,6 +7342,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **25.00%**（`10,000,000` 股） ｜ 声明意图: Founder Shares. In connection with the organization of the Issuer, on August 22, 2025, the Sponsor paid $25,000, or approximately $0.003 per...",
         "ticker": "MEVO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f8b479dd368a2243788d5485": [
+    {
+      "daily": "",
+      "day": "2026-12-05",
+      "fast": "",
+      "first_seen": "2026-12-04T21:45:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "20b42fdd585959a01dabc267",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "AllianceBernstein L.P.",
+        "actor_tier": "holder_13g",
+        "company": "Gibraltar Industries Inc",
+        "delta_pct": 10.3,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-04",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/912562/000110944826000350/0001109448-26-000350-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001109448-26-000350",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.30%**（`3,059,368` 股）",
+        "ticker": "ROCK",
         "value_usd": 0.0
       },
       "supersedes": 0
