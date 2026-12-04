@@ -10,7 +10,7 @@ import os
 from typing import Any
 
 from src.analyzer import SmartSignal
-from src.notifier import PUSHPLUS_ENDPOINT, Receipt, Target, card_blocks, fragments, send_fragment
+from src.notifier import PUSHPLUS_ENDPOINT, Receipt, Target, _split_utf8_bytes, card_blocks, fragments, send_fragment
 from src.providers.volatility import render_volatility_card
 from src.saas.store import PLAN_LIMITS, SqliteSaasStore, Subscriber, SupabaseSaasStore, _utc_now
 
@@ -452,6 +452,65 @@ def build_user_message(
     return final_title, "\n\n".join(s for s in sections if s)
 
 
+def _format_13f_fragments(channel: str, title: str, body: str) -> list[tuple[str, str]]:
+    """Split long 13F reports cleanly: carry period banner across all parts and restore fund header if split."""
+    if channel == "bark":
+        return fragments(channel, title, body)
+    clean_title = " ".join(title.splitlines())[:76]
+    limit = {"wecom": 4096, "telegram": 4096, "pushplus": 18000, "feishu": 16000}.get(channel, 3800)
+    raw_frags = fragments(channel, clean_title, body)
+    if len(raw_frags) <= 1:
+        return raw_frags
+
+    period_banner = ""
+    for line in body.splitlines():
+        if line.startswith("> 报告期末 "):
+            period_banner = line.strip()
+            break
+    if not period_banner:
+        return raw_frags
+
+    # Re-chunk preserving card boundaries while reserving bytes for continuation headers
+    reserve = len(period_banner.encode()) + 280
+    budget = max(600, limit - len(clean_title.encode()) - 32 - reserve)
+    parts = _split_utf8_bytes(body, budget)
+
+    annotated: list[str] = []
+    cur_fund_head = ""
+    cur_fund_meta = ""
+    for idx, part in enumerate(parts, 1):
+        prefix_blocks: list[str] = []
+        stripped = part.lstrip()
+        if idx > 1:
+            if period_banner not in part:
+                prefix_blocks.append(period_banner)
+            if cur_fund_head and stripped and not stripped.startswith(("# ", "## ", "### ", "> ⚠️", "⚠️")):
+                cont = f"{cur_fund_head}（续）"
+                if cur_fund_meta:
+                    cont += f"\n{cur_fund_meta}"
+                prefix_blocks.append(cont)
+        annotated.append(("\n\n".join(prefix_blocks) + "\n\n" + stripped) if prefix_blocks else part)
+
+        for ln in part.splitlines():
+            if ln.startswith("## "):
+                if ln.startswith("## 🔥") or ln.startswith("## 🧭") or ln.startswith("## 🎯"):
+                    cur_fund_head = ""
+                    cur_fund_meta = ""
+                else:
+                    cur_fund_head = ln.strip()
+                    cur_fund_meta = ""
+            elif ln.startswith("### "):
+                cur_fund_head = ""
+                cur_fund_meta = ""
+            elif cur_fund_head and not cur_fund_meta and ln.startswith("> "):
+                cur_fund_meta = ln.strip()
+
+    return [
+        (clean_title if len(annotated) == 1 else f"{clean_title} ({i}/{len(annotated)})", frag_body)
+        for i, frag_body in enumerate(annotated, 1)
+    ]
+
+
 def _send_one_user(
     store: SqliteSaasStore | SupabaseSaasStore,
     user: Subscriber,
@@ -563,7 +622,8 @@ def _send_one_user(
         return counts
 
     title, body = built
-    for frag_title, frag_body in fragments(target.channel, title, body):
+    frags = _format_13f_fragments(target.channel, title, body) if mode == "13f" else fragments(target.channel, title, body)
+    for frag_title, frag_body in frags:
         phash = _part_hash(frag_title, frag_body)
         if dry_run:
             counts["sent_parts"] += 1

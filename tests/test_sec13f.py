@@ -722,6 +722,84 @@ class WaveFreshnessAndMapperTests(unittest.TestCase):
             out = ai_conclusion(profile, gemini_key="g-key")
         self.assertEqual(out, ["Fund A等3家同向加仓AAPL合计约2.50亿美元"])
 
+    def test_non_us_figi_rejected_sec_title_rescued_and_clear_wording_split(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from src.saas.dispatcher import _format_13f_fragments
+        from src.sec13f import CusipMapper, _display_ticker
+
+        # 1) _pick_figi_entry never returns foreign tickers like K7X (GR) or EAGBP (ER)
+        k7x_resp = {
+            "data": [
+                {"ticker": "K7X", "exchCode": "GR", "marketSector": "Equity", "securityType2": "Common Stock", "name": "BROOKFIELD CORP"}
+            ]
+        }
+        picked = _pick_figi_entry("11271J107", k7x_resp)
+        self.assertEqual(picked["ticker"], "")
+        self.assertEqual(picked["reason"], "non_us_listing")
+        self.assertIn("未映射美股代码", _display_ticker("", "BROOKFIELD CORP"))
+
+        # Legacy poisoned cache with foreign exch re-queries & gets cleared
+        poisoned_cache = {
+            "11271J107": {"ticker": "K7X", "name": "BROOKFIELD CORP", "type": "Common Stock", "exch": "GR"}
+        }
+        mapper = CusipMapper(poisoned_cache)
+        with patch.object(mapper, "_post", return_value=[k7x_resp]), patch("src.sec13f.time.sleep"):
+            res_map = mapper.map_many(["11271J107"])
+        self.assertEqual(res_map["11271J107"]["ticker"], "")
+
+        # 2) SEC company_tickers rescues BROOKFIELD CORP -> BN cleanly and renders clear time/position copy
+        client = FakeClient(
+            {
+                "1": {
+                    "F1-Q3": ("2026-09-30", "2026-11-14", [
+                        ("11271J107", 100, 50_000_000),
+                        ("02079K305", 50, 10_000_000),
+                    ]),
+                    "F1-Q2": ("2026-06-30", "2026-08-14", [
+                        ("02079K305", 1000, 180_000_000),
+                    ]),
+                }
+            }
+        )
+        client.load_company_tickers = lambda: {  # type: ignore[attr-defined]
+            "BN": {"ticker": "BN", "title": "BROOKFIELD Corp /ON/"},
+            "BAMGF": {"ticker": "BAMGF", "title": "BROOKFIELD Corp /ON/"},
+            "GOOGL": {"ticker": "GOOGL", "title": "Alphabet Inc."},
+        }
+        empty_figi = CusipMapper({})
+        cfg = {"elite_ciks": [{"cik": "1", "name": "Pershing Test", "track_13f_holdings": True}]}
+        fixed_now = datetime(2026, 12, 4, 6, 0, tzinfo=timezone.utc)
+        with patch.object(empty_figi, "_post", return_value=[k7x_resp, {"data": [{"ticker": "GOOGL", "exchCode": "US", "marketSector": "Equity", "securityType2": "Common Stock", "name": "ALPHABET INC"}]}]), \
+                patch("src.sec13f.time.sleep"):
+            prof = build_thirteen_f_profile(cfg, TCFG, client, table_cache={}, mapper=empty_figi, now=fixed_now, progress=False)
+
+        md = render_profile_markdown(prof)
+        self.assertIn("BN", md)
+        self.assertNotIn("K7X", md)
+        self.assertIn("2026-07-01~2026-09-30", md)
+        self.assertIn("滞后 65 天", md)
+        self.assertIn("不披露具体哪一天买卖", md)
+        self.assertIn("相当于上季全组合", md)
+        self.assertIn("100.00% →", md)
+        self.assertIn("几近清仓", md)
+
+        # 3) Multi-fragment WeCom splitting keeps period banner & adds (续) header if card splits, staying <= 4096B
+        long_rows = "\n".join(f"- 🔵 **TICK{i}** 估算净买入 $50M（相当于上季全组合 1.00%）｜个股仓位 1.00% → 2.00%｜股数 +20.0%" for i in range(60))
+        long_md = (
+            "# 🏦 2026Q3 13F 季度画像（2 家机构：A层2+B层0）\n"
+            "> 报告期末 **2026-09-30**（调仓区间 2026-07-01~2026-09-30，较报告期末滞后 65 天） ｜ 生成 2026-12-04 14:50 CST\n\n"
+            "## 1. Fund One\n> 报告期末 2026-09-30（变动区间 2026-07-01~2026-09-30，不披露具体交易日）｜申报披露 2026-11-14｜组合 $1.00B\n\n"
+            + long_rows
+            + "\n\n## 2. Fund Two\n> 报告期末 2026-09-30｜申报披露 2026-11-14｜组合 $2.00B\n\n- 🟢 **NVDA** 新建 $50M（占本季组合 2.50%）\n"
+        )
+        frags = _format_13f_fragments("wecom", "🏦 2026Q3(截至09-30) 13F 季度画像", long_md)
+        self.assertGreater(len(frags), 1)
+        for ft, fb in frags:
+            self.assertIn("2026-09-30", fb)
+            self.assertLessEqual(len(f"### {ft}\n{fb}".encode("utf-8")), 4096)
+        self.assertTrue(any("Fund One（续）" in fb for _, fb in frags[1:]))
+
 
 if __name__ == "__main__":
     unittest.main()

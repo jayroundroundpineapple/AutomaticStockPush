@@ -222,17 +222,64 @@ def quarter_label(period: str) -> str:
     return _quarter_label(period)
 
 
+def _quarter_window(period: str) -> tuple[str, str]:
+    """返回报告期所属季度的起止日，如 ('2026-07-01', '2026-09-30')。"""
+    try:
+        end = datetime.fromisoformat(period).date()
+    except ValueError:
+        return "", ""
+    q_start_month = ((end.month - 1) // 3) * 3 + 1
+    start = end.replace(month=q_start_month, day=1)
+    return start.isoformat(), end.isoformat()
+
+
 def _display_ticker(ticker: str, issuer: str) -> str:
     if ticker:
         return ticker
     name = re.sub(r"\s+", " ", str(issuer or "")).strip()
     name = re.sub(r"\b(INC|CORP|CORPORATION|CO|LTD|PLC|NV|SA|AG|HOLDINGS?|GROUP|CL [A-Z])\b\.?$", "", name)
-    return (name.strip() or "未映射").title()[:28]
+    clean = (name.strip() or "未映射").title()[:28]
+    return f"{clean}（未映射美股代码）"
 
 
 # --------------------------------------------------------------------------- #
 # CUSIP → 股票代码（OpenFIGI + 本地缓存）
 # --------------------------------------------------------------------------- #
+
+
+_US_EXCH_CODES = frozenset({"US", "UN", "UW", "UQ", "UA", "UP", "UR", "UF"})
+_CORP_SUFFIX_RE = re.compile(
+    r"\b(INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|PLC|NV|LP|LLC|SA|AG|SE|"
+    r"HOLDINGS?|GROUP|INDUSTRIES|ADR|ADS|SPON(?:SORED)?|SP|DEPOSITARY|THE|OF)\b\.?"
+)
+
+
+def _normalize_company_title(title: str) -> str:
+    clean = re.sub(r"\s*/[A-Z0-9]+/?\s*$", "", str(title or "").upper())
+    clean = re.sub(r"[^A-Z0-9 ]+", " ", clean)
+    clean = _CORP_SUFFIX_RE.sub(" ", clean)
+    return re.sub(r"\s+", " ", clean).strip()
+
+
+def _build_sec_name_index(raw_tickers: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """Build {normalized_company_name: canonical_us_ticker} preferring primary tickers over OTC variants."""
+    candidates: dict[str, list[str]] = {}
+    for row in raw_tickers.values():
+        tk = re.sub(r"[^A-Z0-9.\-]", "", str(row.get("ticker") or "").upper())
+        key = _normalize_company_title(str(row.get("title") or ""))
+        if not tk or not key or len(key) < 3:
+            continue
+        # Skip 5-letter OTC/foreign ADR suffixes like BAMGF when ranking primary listings
+        if len(tk) == 5 and tk.endswith(("F", "Y", "Q")):
+            continue
+        candidates.setdefault(key, []).append(tk)
+    out: dict[str, str] = {}
+    for key, tks in candidates.items():
+        # Prefer shortest canonical symbol when multiple classes exist cleanly
+        uniq = sorted(set(tks), key=lambda t: (len(t), t))
+        if uniq:
+            out[key] = uniq[0]
+    return out
 
 
 class CusipMapper:
@@ -282,7 +329,15 @@ class CusipMapper:
 
     def map_many(self, cusips: list[str]) -> dict[str, dict[str, Any]]:
         """返回 {cusip: {"ticker","name","type"}}；未命中也会写入空值缓存，避免反复重查。"""
-        wanted = [c for c in dict.fromkeys(cusips) if c and c not in self.cache]
+        wanted: list[str] = []
+        for c in dict.fromkeys(cusips):
+            if not c:
+                continue
+            cached = self.cache.get(c)
+            if not isinstance(cached, dict):
+                wanted.append(c)
+            elif cached.get("ticker") and cached.get("exch") and cached.get("exch") not in _US_EXCH_CODES:
+                wanted.append(c)
         step = max(1, self.batch_size)
         for start in range(0, len(wanted), step):
             chunk = wanted[start:start + step]
@@ -303,7 +358,10 @@ class CusipMapper:
         for cusip in cusips:
             entry = self.cache.get(cusip)
             if isinstance(entry, dict):
-                out[cusip] = entry
+                if entry.get("exch") and entry.get("exch") not in _US_EXCH_CODES:
+                    out[cusip] = {"ticker": "", "name": entry.get("name", ""), "type": entry.get("type", ""), "exch": "", "reason": "non_us_listing"}
+                else:
+                    out[cusip] = entry
         return out
 
     def unresolved(self) -> int:
@@ -311,20 +369,23 @@ class CusipMapper:
 
 
 def _pick_figi_entry(cusip: str, item: dict[str, Any]) -> dict[str, Any]:
-    """一个 CUSIP 常返回多个挂牌地（本地 + ADR + 海外），必须挑美国主板那一条。"""
+    """一个 CUSIP 常返回多个挂牌地（本地 + ADR + 海外），严禁退回德国/伦敦等非美股代码。"""
     rows = item.get("data") if isinstance(item, dict) else None
     if not rows:
-        return {"ticker": "", "name": "", "type": "", "reason": "not_found"}
+        return {"ticker": "", "name": "", "type": "", "exch": "", "reason": "not_found"}
     best: dict[str, Any] | None = None
     best_score = -1
+    fallback_eq: dict[str, Any] | None = None
     for row in rows:
         if str(row.get("marketSector") or "") != "Equity":
             continue
-        exch = str(row.get("exchCode") or "")
+        if fallback_eq is None:
+            fallback_eq = row
+        exch = str(row.get("exchCode") or "").upper()
+        if exch not in _US_EXCH_CODES:
+            continue
         sec_type = str(row.get("securityType2") or row.get("securityType") or "")
-        score = 0
-        if exch == "US":
-            score += 3
+        score = 4 if exch == "US" else 2
         if sec_type in {"Common Stock", "ADR", "REIT", "Depositary Receipt"}:
             score += 2
         if str(row.get("ticker") or ""):
@@ -332,11 +393,20 @@ def _pick_figi_entry(cusip: str, item: dict[str, Any]) -> dict[str, Any]:
         if score > best_score:
             best, best_score = row, score
     if best is None:
-        return {"ticker": "", "name": "", "type": "", "reason": "non_equity"}
+        if fallback_eq is not None:
+            return {
+                "ticker": "",
+                "name": str(fallback_eq.get("name") or ""),
+                "type": str(fallback_eq.get("securityType2") or fallback_eq.get("securityType") or ""),
+                "exch": "",
+                "reason": "non_us_listing",
+            }
+        return {"ticker": "", "name": "", "type": "", "exch": "", "reason": "non_equity"}
     return {
         "ticker": re.sub(r"[^A-Z0-9.\-]", "", str(best.get("ticker") or "").upper()),
         "name": str(best.get("name") or ""),
         "type": str(best.get("securityType2") or best.get("securityType") or ""),
+        "exch": str(best.get("exchCode") or "").upper(),
     }
 
 
@@ -844,9 +914,13 @@ def _fund_block(index: int, diff: FundDiff) -> list[str]:
     head = f"## {index}. {diff.name}"
     meta = []
     if diff.period:
-        meta.append(f"报告期末 {diff.period}")
+        q_start, q_end = _quarter_window(diff.period)
+        if q_start and q_end:
+            meta.append(f"报告期末 {diff.period}（变动区间 {q_start}~{q_end}，不披露具体交易日）")
+        else:
+            meta.append(f"报告期末 {diff.period}")
     if diff.filed:
-        meta.append(f"披露 {diff.filed}")
+        meta.append(f"申报披露 {diff.filed}")
     if diff.total:
         meta.append(f"组合 {_money(diff.total)}")
     lines = [head, f"> {' ｜ '.join(meta)}", ""]
@@ -864,18 +938,17 @@ def _fund_block(index: int, diff: FundDiff) -> list[str]:
         if row.option_value >= 50_000_000:
             tag += "（另有期权敞口）"
         if row.kind == _KIND_NEW:
-            return f"- 🟢 {tag} 新建 {_money(row.value_now)}（占比 {row.weight_now:.2f}%）"
+            return f"- 🟢 {tag} 新建 {_money(row.value_now)}（占本季组合 {row.weight_now:.2f}%）"
         if row.kind == _KIND_EXIT:
-            return f"- ⚪ {tag} 上期占比 {row.weight_prev:.2f}%（{_money(row.value_prev)}）"
-        action = "净买入" if row.flow_value > 0 else "净卖出"
-        parts = [f"{action} {_money(abs(row.flow_value))}（期初组合 {abs(row.flow_pct):.2f}%）"]
-        # 权重变化受股价和组合规模影响，加减仓时可能反向（加仓但占比下降）。
-        # 这里只给绝对占比与上期值，不画箭头，避免"加仓却显示 -0.03pct"看起来像 bug。
-        parts.append(f"｜占比 {row.weight_now:.2f}%（上期 {row.weight_prev:.2f}%）")
+            return f"- ⚪ {tag} 本期未再出现｜上季占组合 {row.weight_prev:.2f}%（{_money(row.value_prev)}）"
+        action = "估算净买入" if row.flow_value > 0 else "估算净卖出"
+        parts = [f"{action} {_money(abs(row.flow_value))}（相当于上季全组合 {abs(row.flow_pct):.2f}%）"]
+        parts.append(f"｜个股仓位 {row.weight_prev:.2f}% → {row.weight_now:.2f}%")
         if row.shares_pct is None:
             parts.append("｜股数口径存疑（疑似拆股）")
         else:
-            parts.append(f"｜股数 {row.shares_pct:+.1f}%")
+            near_exit = "（几近清仓）" if row.shares_pct <= -90.0 else ""
+            parts.append(f"｜股数 {row.shares_pct:+.1f}%{near_exit}")
         return f"- {'🔵' if row.flow_value > 0 else '🔴'} {tag} " + "".join(parts)
 
     if diff.new:
@@ -965,17 +1038,29 @@ def render_profile_markdown(
     resonance_n = len(profile.resonance)
     fresh_n = profile.stats.get("funds_fresh", len(profile.fresh_ciks))
     total_n = profile.stats.get("funds_total", len(profile.funds))
+    a_total = sum(1 for f in profile.funds if f.layer == "a")
+    b_total = sum(1 for f in profile.funds if f.layer == "b")
+    q_start, q_end = _quarter_window(profile.period) if profile.period else ("", "")
+    lag_txt = ""
+    try:
+        if q_end and profile.generated_at[:10]:
+            lag_days = (datetime.fromisoformat(profile.generated_at[:10]).date() - datetime.fromisoformat(q_end).date()).days
+            if lag_days >= 0:
+                lag_txt = f"，较报告期末滞后 {lag_days} 天"
+    except ValueError:
+        lag_txt = ""
+    window_txt = f"（调仓区间 {q_start}~{q_end}{lag_txt}）" if q_start and q_end else ""
     if only_ciks is not None:
         title_line = f"# 🏦 {period_label} 13F 补充披露（新增 {len(delta_names)} 家交表｜累计 {fresh_n}/{total_n} 家）"
     elif is_partial:
         title_line = f"# 🏦 {period_label} 13F 季度画像（部分披露 {fresh_n}/{total_n} 家 · 持续更新）"
     else:
-        title_line = f"# 🏦 {period_label} 13F 季度画像（{len(profile.funds)} 家机构）"
+        title_line = f"# 🏦 {period_label} 13F 季度画像（{len(profile.funds)} 家机构：A层{a_total}+B层{b_total}）"
     lines: list[str] = [
         title_line,
-        f"> 报告期末 **{profile.period or '未知'}** ｜ 生成 {profile.generated_at}",
+        f"> 报告期末 **{profile.period or '未知'}**{window_txt} ｜ 生成 {profile.generated_at}",
         "> 口径：13F-HR 只反映 **美股多头** 与申报的期权名义敞口，不含空头、港股、A 股；"
-        "法定披露滞后最多 45 天，这是「季度画像」，不是「当下持仓」。",
+        "季报法定只报季末持仓快照，**不披露具体哪一天买卖**（这是季度背景板，不代表当下最新动作）。",
         "",
     ]
     if delta_names:
@@ -1015,9 +1100,12 @@ def render_profile_markdown(
         lines.extend(_fund_block(i, diff))
 
     if compact_funds:
-        lines.append(f"### 其余 {len(compact_funds)} 家（摘要，按组合规模排序）")
+        b_note = f"；另有 B 层 {b_total} 家仅计入共振" if b_total else ""
+        lines.append(f"### 其余 {len(compact_funds)} 家 A 层机构（摘要，按组合规模排序{b_note}）")
         for diff in compact_funds:
             bits = []
+            if diff.filed and not diff.stale:
+                bits.append(f"披露 {diff.filed}")
             if diff.new:
                 biggest = diff.new[0]
                 bits.append(f"🟢 新建 {len(diff.new)} 项（最大 {biggest.display} {_money(biggest.value_now)}）")
@@ -1210,6 +1298,42 @@ def build_thirteen_f_profile(
         mapping = mapper_fn(need)
     elif mapper is not None:
         mapping = mapper.map_many(need)
+
+    # OpenFIGI 缺美股代码（如跨市场上市或已并购标的）时，尝试用 SEC 官方 company_tickers 公司名兜底救回美股主代码
+    if mapper_fn is None and hasattr(client, "load_company_tickers"):
+        unresolved = [c for c in need if not (mapping.get(c) or {}).get("ticker")]
+        if unresolved:
+            try:
+                sec_idx = _build_sec_name_index(client.load_company_tickers())
+            except Exception:  # noqa: BLE001
+                sec_idx = {}
+            if sec_idx:
+                issuer_by_cusip: dict[str, str] = {}
+                for diff in parsed:
+                    for row in diff.new + diff.add + diff.trim + diff.exit + diff.top_now:
+                        if row.cusip and row.issuer and row.cusip not in issuer_by_cusip:
+                            issuer_by_cusip[row.cusip] = row.issuer
+                for cusip in unresolved:
+                    entry = dict(mapping.get(cusip) or {})
+                    sec_tk = ""
+                    for cand_name in (entry.get("name", ""), issuer_by_cusip.get(cusip, "")):
+                        norm_k = _normalize_company_title(str(cand_name))
+                        if norm_k and norm_k in sec_idx:
+                            sec_tk = sec_idx[norm_k]
+                            break
+                    if sec_tk:
+                        rescued = {
+                            "ticker": sec_tk,
+                            "name": entry.get("name") or issuer_by_cusip.get(cusip, ""),
+                            "type": entry.get("type") or "Common Stock",
+                            "exch": "US",
+                            "source": "sec_title",
+                        }
+                        mapping[cusip] = rescued
+                        if mapper is not None:
+                            mapper.cache[cusip] = rescued
+                            mapper.dirty = True
+
     resolved = sum(1 for v in mapping.values() if v.get("ticker"))
     profile.stats = {
         "funds_total": len(funds),

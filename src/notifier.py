@@ -112,12 +112,29 @@ def card_blocks(content: str):
         yield block
 
 
+def _section_blocks(content: str) -> list[str]:
+    """Split markdown at top-level heading sections (## / ### ) while keeping raw text lossless."""
+    sections: list[str] = []
+    cur: list[str] = []
+    for line in content.splitlines(keepends=True):
+        if cur and (line.startswith("## ") or line.startswith("### ")):
+            sections.append("".join(cur))
+            cur = [line]
+        else:
+            cur.append(line)
+    if cur:
+        sections.append("".join(cur))
+    return sections or [content]
+
+
 def _split_utf8_bytes(content: str, max_bytes: int = 3600) -> list[str]:
-    """Prefer card/line boundaries and keep ordinary Markdown links intact."""
+    """Prefer ##/### card boundaries first, then line/link boundaries, keeping bytes lossless."""
     if max_bytes < 4:
         raise ValueError("max_bytes must allow one Unicode character")
     chunks, current, used = [], "", 0
-    for line in card_blocks(content):
+
+    def _push_line(line: str) -> None:
+        nonlocal current, used
         if current and used + len(line.encode()) > max_bytes:
             chunks.append(current)
             current, used = "", 0
@@ -136,6 +153,18 @@ def _split_utf8_bytes(content: str, max_bytes: int = 3600) -> list[str]:
                     current, used = current + char, used + n
             else:
                 current, used = current + token, used + size
+
+    for section in _section_blocks(content):
+        sec_bytes = len(section.encode())
+        if current and used + sec_bytes > max_bytes:
+            chunks.append(current)
+            current, used = "", 0
+        if sec_bytes <= max_bytes:
+            current += section
+            used += sec_bytes
+        else:
+            for line in card_blocks(section):
+                _push_line(line)
     if current or not chunks:
         chunks.append(current)
     return chunks

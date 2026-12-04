@@ -946,11 +946,11 @@ def _run_thirteen_f_cycle(
     min_funds = profile.resonance_min
     if is_incremental:
         title = (
-            f"🏦 {quarter_label(profile.period)} 13F 晚交机构增补｜"
+            f"🏦 {quarter_label(profile.period)}(截至{profile.period[5:]}) 13F 晚交机构增补｜"
             f"+{len(new_ciks)} 家（累计 {len(fresh_set)}/{total_funds}）"
         )
     else:
-        title = f"🏦 {quarter_label(profile.period)} 13F 季度画像｜{len(fresh_set)}/{total_funds} 家已披露"
+        title = f"🏦 {quarter_label(profile.period)}(截至{profile.period[5:]}) 13F 季度画像｜{len(fresh_set)}/{total_funds} 家已披露"
         if resonance_n:
             title += f" · {resonance_n} 只标的被 {min_funds} 家以上同向"
         if is_partial:
