@@ -47,11 +47,17 @@
       "title": "美股｜Rice Acquisition Corporation 3 大股东修订"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "f2a0a32b44bc435b9df8cd1eed16398f",
+          "started_at": "2026-12-04T12:06:42+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [大股东修订 · SEC 13G 大股东] KRSP（Rice Acquisition Corporation）\n  - 👤 主体：Oaktree Capital Management (Howard Marks)\n  - 📅 时间：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:25 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 8.02%（2,799,999 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/0001140361-26-046859-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Rice Acquisition Corporation 3 大股东修订"
     }
   ]
