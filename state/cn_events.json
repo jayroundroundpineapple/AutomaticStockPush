@@ -262,6 +262,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "伯特利:伯特利关于以集中竞价交易方式回购公司股份进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:38:57 北京时间",
@@ -452,6 +453,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "伯特利:伯特利关于以集中竞价交易方式回购公司股份进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:38:57 北京时间",
@@ -1076,6 +1078,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "瑞可达:2026-117关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:34:26 北京时间",
@@ -1709,6 +1712,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "康缘药业:江苏康缘药业股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:38:57 北京时间",
@@ -2076,6 +2080,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "欧派家居:欧派家居关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:55:57 北京时间",
@@ -2247,6 +2252,43 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "4465720678c6016c845b120d",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:关于回购公司股份的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-01 16:22:36 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612011832255499.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612011832255499",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:关于回购公司股份的进展公告",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "1bbed95fb5155d5436465285": [
@@ -2895,6 +2937,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "帝奥微:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:37:09 北京时间",
@@ -4378,6 +4421,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "林洋能源:江苏林洋能源股份有限公司关于第四期以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:04:46 北京时间",
@@ -4454,6 +4498,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "福元医药:北京福元医药股份有限公司关于以集中竞价交易方式回购公司股份比例达到3%暨回购进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:07 北京时间",
@@ -4548,6 +4593,43 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "32aa7745f42a29d2b2b2ba75",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "安德利",
+        "actor_tier": "cn_notice",
+        "company": "安德利",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "安德利:关于以集中竞价交易方式回购公司A股股份的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-01 16:10:24 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605198/AN202612011832255006.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612011832255006",
+        "source_label": "上市公司公告",
+        "summary": "安德利:关于以集中竞价交易方式回购公司A股股份的进展公告",
+        "ticker": "605198",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "3385cb0dbd3a2c0207212a1a": [
@@ -4957,6 +5039,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "上海凤凰:上海凤凰关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:38:53 北京时间",
@@ -5111,6 +5194,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "上海凤凰:上海凤凰关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:38:53 北京时间",
@@ -5226,6 +5310,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第三次风险提示公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:51:40 北京时间",
@@ -5616,6 +5701,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "道通科技:道通科技关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:54:07 北京时间",
@@ -5670,6 +5756,45 @@
         "source_label": "上市公司公告",
         "summary": "兴通股份:兴通海运股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603209",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "405c0d327140998e4062e3c7": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "2c0ac78d38d48dbc900875a3",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "武汉天源",
+        "actor_tier": "cn_notice",
+        "company": "武汉天源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "武汉天源:关于日常经营重大合同进展暨重新签订合同的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-03 19:21:08 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301127/AN202612031832347689.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832347689",
+        "source_label": "上市公司公告",
+        "summary": "武汉天源:关于日常经营重大合同进展暨重新签订合同的公告",
+        "ticker": "301127",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5732,6 +5857,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "艾迪精密:艾迪精密关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:01 北京时间",
@@ -6115,6 +6241,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "吉祥航空:上海吉祥航空股份有限公司关于以集中竞价交易方式回购公司股份的回购进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:35:32 北京时间",
@@ -6631,6 +6758,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "天安新材:天安新材关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:06:25 北京时间",
@@ -6669,6 +6797,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "海光信息:海光信息技术股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:29:21 北京时间",
@@ -6707,6 +6836,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "致远互联:北京致远互联软件股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:50:42 北京时间",
@@ -7950,6 +8080,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "长龄液压:江苏长龄液压股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:23:30 北京时间",
@@ -8259,6 +8390,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "会通股份:会通新材料股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:01:03 北京时间",
@@ -9049,6 +9181,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "冠石科技:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:07 北京时间",
@@ -9167,6 +9300,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "杭电股份:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:14:48 北京时间",
@@ -9320,6 +9454,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "龙迅股份:龙迅股份关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:52:42 北京时间",
@@ -9479,6 +9614,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "海尔智家:海尔智家股份有限公司关于以集中竞价交易方式回购A股股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:25:27 北京时间",
@@ -9710,6 +9846,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "安杰思:安杰思关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:57:08 北京时间",
@@ -9900,6 +10037,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "宁波韵升:宁波韵升关于回购注销公司2025年员工持股计划部分未解锁股份的公告",
           "stage": "plan"
         },
         "filing_at": "2026-12-01 16:43:01 北京时间",
@@ -11407,6 +11545,45 @@
       "supersedes": 0
     }
   ],
+  "839cf9dee2bae6af548112a3": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "44f6857b9a5dc16eb111efdf",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "比亚迪",
+        "actor_tier": "cn_notice",
+        "company": "比亚迪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "比亚迪:2026年12月3日投资者关系活动记录表（一）",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 19:12:09 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002594/AN202612031832347398.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832347398",
+        "source_label": "上市公司公告",
+        "summary": "比亚迪:2026年12月3日投资者关系活动记录表（一）",
+        "ticker": "002594",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "83efa9cb0569fecc13dccba7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -11508,6 +11685,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "台华新材:浙江台华新材料集团股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:12 北京时间",
@@ -11743,6 +11921,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "海立股份:海立股份关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:44:23 北京时间",
@@ -11859,6 +12038,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "金田股份:金田股份关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:33:33 北京时间",
@@ -11935,6 +12115,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:01:15 北京时间",
@@ -12167,6 +12348,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "迎丰股份:迎丰股份关于以集中竞价交易方式回购股份方案的公告暨回购报告书",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:14:50 北京时间",
@@ -12245,6 +12427,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "壹石通:壹石通关于2026年以集中竞价交易方式回购公司股份方案的回购进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:02:28 北京时间",
@@ -12513,6 +12696,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "合合信息:上海合合信息科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:52:42 北京时间",
@@ -12862,6 +13046,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "天岳先进:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:54:05 北京时间",
@@ -12976,6 +13161,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "海立股份:海立股份关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:44:23 北京时间",
@@ -13598,6 +13784,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "华丰股份:华丰动力股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:57:22 北京时间",
@@ -13636,6 +13823,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "道通科技:道通科技关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:54:07 北京时间",
@@ -13751,6 +13939,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "英诺特:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:31:59 北京时间",
@@ -13766,6 +13955,45 @@
         "source_label": "上市公司公告",
         "summary": "英诺特:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688253",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a2d32727f5ac7cebb6fe54fd": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "91c11ac86468650f9c4a4b6a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "派诺科技",
+        "actor_tier": "cn_notice",
+        "company": "派诺科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "派诺科技:关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:58:17 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920375/AN202612031832346946.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346946",
+        "source_label": "上市公司公告",
+        "summary": "派诺科技:关于回购注销部分限制性股票的公告",
+        "ticker": "920375",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14370,6 +14598,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "亚宝药业:亚宝药业集团股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:56:52 北京时间",
@@ -14610,6 +14839,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "广信股份:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:33:01 北京时间",
@@ -14843,6 +15073,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "欧派家居:欧派家居关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:55:57 北京时间",
@@ -15303,6 +15534,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "龙旗科技:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:10:09 北京时间",
@@ -15318,6 +15550,45 @@
         "source_label": "上市公司公告",
         "summary": "龙旗科技:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "603341",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b8eaa3f18f5208ee5b22dfaa": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "ca532a0ee378b586216a96fb",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "天源转债",
+        "actor_tier": "cn_notice",
+        "company": "天源转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "武汉天源:关于日常经营重大合同进展暨重新签订合同的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-03 19:21:08 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123213/AN202612031832347689.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832347689",
+        "source_label": "上市公司公告",
+        "summary": "武汉天源:关于日常经营重大合同进展暨重新签订合同的公告",
+        "ticker": "123213",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -15379,6 +15650,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "奥精医疗:关于立案调查进展暨风险提示公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:14 北京时间",
@@ -15417,6 +15689,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "瑞可达:2026-117关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:34:26 北京时间",
@@ -15697,6 +15970,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "南亚新材:关于以集中竞价交易方式回购股份的回购报告书",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:47:36 北京时间",
@@ -16178,6 +16452,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "交控科技:交控科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:41:48 北京时间",
@@ -16299,6 +16574,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "清源股份:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:44 北京时间",
@@ -16567,6 +16843,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "高测股份:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:02:50 北京时间",
@@ -16605,6 +16882,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "奥比中光:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:51:51 北京时间",
@@ -16643,6 +16921,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "卧龙电驱:卧龙电驱关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:33:01 北京时间",
@@ -16819,6 +17098,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "清源股份:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:44 北京时间",
@@ -16973,6 +17253,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "广电电气:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:40:48 北京时间",
@@ -17088,6 +17369,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "沪光股份:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:35:50 北京时间",
@@ -17224,6 +17506,45 @@
       "supersedes": 0
     }
   ],
+  "d303c62b46983273ffe1f7ab": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "8ba622cd747a39d09345ef02",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "比亚迪",
+        "actor_tier": "cn_notice",
+        "company": "比亚迪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "比亚迪:2026年12月3日投资者关系活动记录表（二）",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 19:12:09 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002594/AN202612031832347397.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832347397",
+        "source_label": "上市公司公告",
+        "summary": "比亚迪:2026年12月3日投资者关系活动记录表（二）",
+        "ticker": "002594",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d3d91ed514e7a4fe2ab4ced5": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -17242,6 +17563,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "新坐标:新坐标2024年员工持股计划部分股份回购注销实施公告",
           "stage": "plan"
         },
         "filing_at": "2026-12-01 16:09:44 北京时间",
@@ -17356,6 +17678,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "燕麦科技:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:32:44 北京时间",
@@ -17822,6 +18145,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "华兴源创:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:22:21 北京时间",
@@ -18275,6 +18599,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "映翰通:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:43 北京时间",
@@ -18313,6 +18638,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:01:15 北京时间",
@@ -18427,6 +18753,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "海兴电力:杭州海兴电力科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:28:10 北京时间",
@@ -18867,6 +19194,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "博隆技术:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:47:55 北京时间",
@@ -19077,6 +19405,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "广钢气体:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:50:53 北京时间",
@@ -19472,6 +19801,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "精达股份:精达股份关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:28 北京时间",
@@ -19510,6 +19840,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "三星电气:三星电气关于子公司经营合同预中标的提示性公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 16:10:43 北京时间",
@@ -19548,6 +19879,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "捷昌驱动:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:32:28 北京时间",
@@ -20147,6 +20479,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "基蛋生物:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:47:11 北京时间",
@@ -20303,6 +20636,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "华正新材:浙江华正新材料股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:54:33 北京时间",
@@ -20670,6 +21004,45 @@
       "supersedes": 0
     }
   ],
+  "fd79aedbd9683fd00e484950": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T15:46:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ba6b58fffa9a0b1c766a7991",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "派诺科技",
+        "actor_tier": "cn_notice",
+        "company": "派诺科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "派诺科技:北京汉坤律师事务所关于珠海派诺科技股份有限公司回购注销部分限制性股票的法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-03 18:58:17 北京时间",
+        "filing_date": "2026-12-03",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920375/AN202612031832346952.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612031832346952",
+        "source_label": "上市公司公告",
+        "summary": "派诺科技:北京汉坤律师事务所关于珠海派诺科技股份有限公司回购注销部分限制性股票的法律意见书",
+        "ticker": "920375",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "fdd6c22e5289b2ee793ee16e": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -20726,6 +21099,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "井松智能:井松智能关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 15:48:14 北京时间",
