@@ -999,6 +999,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "航天环宇:航天环宇关于以集中竞价交易方式回购公司股份进展的公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:25:30 北京时间",
@@ -2189,6 +2190,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "永和股份:浙江永和制冷股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:46:54 北京时间",
@@ -2265,6 +2267,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "三孚新科:关于2026年第二次以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:01:16 北京时间",
@@ -2533,6 +2536,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "中炬高新:中炬高新关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:56:44 北京时间",
@@ -2732,6 +2736,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "九号公司:九号有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:06:31 北京时间",
@@ -3402,6 +3407,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "世运电路:世运电路关于2026年第二期以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:37:44 北京时间",
@@ -3618,6 +3624,45 @@
       "supersedes": 0
     }
   ],
+  "2ad070137f31f68e0d885e1a": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T13:51:54+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "58951f5f6c2245484e7ea7dd",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于收到要约收购报告书的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-01 17:24:49 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612011832259871.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612011832259871",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于收到要约收购报告书的提示性公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2adfdcac43770b7b57964364": [
     {
       "daily": "",
@@ -3690,6 +3735,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "金冠电气:产品中标的自愿性披露公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 18:13:52 北京时间",
@@ -4174,6 +4220,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "荣昌生物:荣昌生物关于2026年第一次以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:25:03 北京时间",
@@ -4757,6 +4804,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "荣昌生物:荣昌生物关于2026年第二次以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:24:56 北京时间",
@@ -5116,6 +5164,45 @@
         "source_label": "上市公司公告",
         "summary": "潍柴动力:潍柴动力股份有限公司关于回购注销部分A股限制性股票减少注册资本通知债权人的公告",
         "ticker": "000338",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3a80c04365083ea5a4fad0cf": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T13:51:54+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "e1cee3a0fd4dfb4dca0028e3",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:山鹰国际控股股份公司要约收购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-01 17:24:49 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612011832259868.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612011832259868",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:山鹰国际控股股份公司要约收购报告书",
+        "ticker": "600567",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5567,6 +5654,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "兴通股份:兴通海运股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:18:01 北京时间",
@@ -5836,6 +5924,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "华大智造:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:51:05 北京时间",
@@ -6694,6 +6783,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "金发科技:金发科技关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:22:32 北京时间",
@@ -6732,6 +6822,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "*ST国中:关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:15:07 北京时间",
@@ -7315,6 +7406,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "颀中科技:合肥颀中科技股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:26:21 北京时间",
@@ -7590,6 +7682,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "凯因科技:凯因科技关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:16:50 北京时间",
@@ -8480,6 +8573,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "派能科技:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:58:02 北京时间",
@@ -9149,6 +9243,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "均胜电子:均胜电子关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:32:54 北京时间",
@@ -9499,6 +9594,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "天臣医疗:天臣医疗关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:22:39 北京时间",
@@ -10622,6 +10718,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "芯朋微:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:03:29 北京时间",
@@ -11684,6 +11781,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "东鹏饮料:东鹏饮料(集团)股份有限公司关于以集中竞价交易方式回购A股股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:37:22 北京时间",
@@ -11991,6 +12089,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "金橙子:关于以集中竞价交易方式回购公司股份的回购报告书",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 17:57:18 北京时间",
@@ -12029,6 +12128,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "宝立食品:简式权益变动报告书(胡珊、周琦)",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 17:23:56 北京时间",
@@ -12221,6 +12321,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "虹软科技:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:33:56 北京时间",
@@ -12529,6 +12630,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "恒林股份:恒林股份关于以集中竞价交易方式回购股份的回购报告书",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 18:20:35 北京时间",
@@ -12605,6 +12707,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "新洁能:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:04:15 北京时间",
@@ -13609,6 +13712,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "南芯科技:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:15:58 北京时间",
@@ -13762,6 +13866,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "三生国健:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:25:05 北京时间",
@@ -14073,6 +14178,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "晨光股份:上海晨光文具股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:03:33 北京时间",
@@ -14340,6 +14446,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "威胜信息:关于2026年11月中标合同情况的自愿性披露公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 18:22:39 北京时间",
@@ -15043,6 +15150,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "圆通速递:圆通速递股份有限公司关于以集中竞价交易方式回购股份进展的公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:40:17 北京时间",
@@ -15627,6 +15735,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "通富微电:关于以集中竞价交易方式回购公司股份方案的公告",
           "stage": "disclosure"
         },
         "filing_at": "2026-12-01 17:53:10 北京时间",
@@ -15992,6 +16101,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "春秋电子:关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:58:50 北京时间",
@@ -16303,6 +16413,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "洛阳钼业:洛阳钼业关于以集中竞价交易方式回购公司A股股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:37:16 北京时间",
@@ -16785,6 +16896,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "华光新材:华光新材关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:53:26 北京时间",
@@ -17091,6 +17203,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "安凯微:广州安凯微电子股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 17:10:04 北京时间",
@@ -17594,6 +17707,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "颀中科技:合肥颀中科技股份有限公司关于以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:26:21 北京时间",
@@ -18546,6 +18660,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "中恒集团:广西梧州中恒集团股份有限公司关于2026年以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:03:14 北京时间",
@@ -19860,6 +19975,45 @@
       "supersedes": 0
     }
   ],
+  "f325df3b62525a95a1ce8024": [
+    {
+      "daily": "",
+      "day": "2026-12-04",
+      "fast": "",
+      "first_seen": "2026-12-04T13:51:54+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "20aac792504c7e379715dcb5",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:北京德恒(杭州)律师事务所关于《山鹰国际控股股份公司要约收购报告书》之法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-01 17:24:52 北京时间",
+        "filing_date": "2026-12-02",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612011832259879.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612011832259879",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:北京德恒(杭州)律师事务所关于《山鹰国际控股股份公司要约收购报告书》之法律意见书",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f32e9ed5d087628f0dc52087": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -20416,6 +20570,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "阿特斯:阿特斯阳光电力集团股份有限公司关于2026年度以集中竞价交易方式回购股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 16:56:43 北京时间",
@@ -20609,6 +20764,7 @@
         "delta_pct": 0.0,
         "event_date": "",
         "evidence": {
+          "notice_title": "南芯科技:关于以集中竞价交易方式回购公司股份的进展公告",
           "stage": "progress"
         },
         "filing_at": "2026-12-01 18:15:58 北京时间",
