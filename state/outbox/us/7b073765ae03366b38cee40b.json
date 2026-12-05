@@ -47,11 +47,17 @@
       "title": "美股｜ITG, Inc. 大股东修订"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "94c892c270914c39b042a0c2e43020b1",
+          "started_at": "2026-12-05T09:09:11+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [大股东修订 · SEC 13G 大股东] ITG（ITG, Inc.）\n  - 👤 主体：Oaktree Capital Management (Howard Marks)\n  - 📅 时间：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:00:37 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 81.91%（101,718,194 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/949509/000114036126046860/0001140361-26-046860-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜ITG, Inc. 大股东修订"
     }
   ]
