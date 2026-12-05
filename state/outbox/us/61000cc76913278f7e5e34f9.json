@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-05T03:08:52+00:00",
           "id": "a9ebfd65082b414fa82b679c3c2dc56a",
+          "reference": "",
           "started_at": "2026-12-05T03:08:50+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`GMRS`（GMR Solutions Inc.）**\n  - 👤 **主体**：Jacoba Lisa (执行副总裁 / 副总裁)\n  - 📅 **时间**：非计划卖出日 2026-09-14（具体时刻未披露）｜SEC 披露日 2026-12-04\n  - 📦 **变动详情**：非10b5-1临时卖出 **92,680 股** @ $12.20（套现 **$1,130,696**，占其个人持股 **-31.8%**，剩余 `198,603` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1654465/000110465926134843/0001104659-26-134843-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜GMR Solutions Inc. 非计划卖出"
     },
     {
