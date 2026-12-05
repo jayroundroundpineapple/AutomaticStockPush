@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-05T05:17:37+00:00",
           "id": "b072093e1f214b8a82c79a87d5a7f127",
+          "reference": "193b291fd0b848b2a2d50b1c59ca4783",
           "started_at": "2026-12-05T05:17:35+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`QVCG`（QVC GROUP, INC.）**\n  - 👤 **主体**：Oaktree Capital Management (Howard Marks)\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-03｜EDGAR 受理 2026-12-03 18:01:02 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **14.41%**（`7,205,667` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/949509/000114036126046861/0001140361-26-046861-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜QVC GROUP, INC. 大股东修订"
     },
     {
