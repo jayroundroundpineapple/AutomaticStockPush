@@ -3177,6 +3177,45 @@
       "supersedes": 0
     }
   ],
+  "1932785986ffb1f8f231934d": [
+    {
+      "daily": "",
+      "day": "2026-12-07",
+      "fast": "",
+      "first_seen": "2026-12-07T10:56:35+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "05eea114d4dac45220a3e8ca",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "深圳瑞捷",
+        "actor_tier": "cn_notice",
+        "company": "深圳瑞捷",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "深圳瑞捷:简式权益变动报告书(转出方)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-07 18:39:20 北京时间",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300977/AN202612071832453425.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612071832453425",
+        "source_label": "上市公司公告",
+        "summary": "深圳瑞捷:简式权益变动报告书(转出方)",
+        "ticker": "300977",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "194de7ee401a07fe85ea4597": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -12825,6 +12864,45 @@
       "supersedes": 0
     }
   ],
+  "59e51f3ffae606f2d37cb34a": [
+    {
+      "daily": "",
+      "day": "2026-12-07",
+      "fast": "",
+      "first_seen": "2026-12-07T10:56:35+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "eff9877a84e9fd7f76859f19",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "均普智能",
+        "actor_tier": "cn_notice",
+        "company": "均普智能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "均普智能:宁波均普智能制造股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-07 18:45:32 北京时间",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688306/AN202612071832453601.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612071832453601",
+        "source_label": "上市公司公告",
+        "summary": "均普智能:宁波均普智能制造股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "688306",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5a680f34783f05fe517dc00a": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -18139,6 +18217,60 @@
       "supersedes": 0
     }
   ],
+  "8590615709d10cc920ab8aab": [
+    {
+      "daily": "",
+      "day": "2026-12-07",
+      "fast": "",
+      "first_seen": "2026-12-07T10:56:35+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "87524870c28bf953b5769e2c",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "韩飞",
+        "actor_tier": "cn_stake",
+        "company": "深圳瑞捷",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "深圳瑞捷:简式权益变动报告书(受让方)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "韩飞",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "协议转让",
+            "ratio_delta": null,
+            "ratio_from": 0.0,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-07 18:39:20 北京时间",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300977/AN202612071832453424.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612071832453424",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜协议转让｜疑似自然人",
+        "ticker": "300977",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "864cd8ef73383f30672a3a4e": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -20281,6 +20413,46 @@
       "supersedes": 0
     }
   ],
+  "94ec209b2e73fbf3707207f3": [
+    {
+      "daily": "",
+      "day": "2026-12-07",
+      "fast": "cn:intraday:47d9ee1d277393da9c38ecf4",
+      "fast_at": "2026-12-07T10:56:36+00:00",
+      "first_seen": "2026-12-07T10:56:35+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "06e1651c554f14d307523924",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST瑞茂",
+        "actor_tier": "cn_notice",
+        "company": "*ST瑞茂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST瑞茂:关于公司股票存在可能因股价低于1元而终止上市的第七次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-07 18:41:55 北京时间",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600180/AN202612071832453540.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612071832453540",
+        "source_label": "上市公司公告",
+        "summary": "*ST瑞茂:关于公司股票存在可能因股价低于1元而终止上市的第七次风险提示公告",
+        "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "94f36e9e5d7fd06bcb934317": [
     {
       "daily": "",
@@ -20776,6 +20948,45 @@
         "source_label": "上市公司公告",
         "summary": "艾力斯:上海艾力斯医药科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688578",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9b01891f39b7b35d0ac1a409": [
+    {
+      "daily": "",
+      "day": "2026-12-07",
+      "fast": "",
+      "first_seen": "2026-12-07T10:56:35+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "5c67cf5bd77e97690c7cae7f",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "湖北能源",
+        "actor_tier": "cn_notice",
+        "company": "湖北能源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "湖北能源:关于公司控股股东增持计划进展暨权益变动触及1%整数倍的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-07 18:49:11 北京时间",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000883/AN202612071832453750.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612071832453750",
+        "source_label": "上市公司公告",
+        "summary": "湖北能源:关于公司控股股东增持计划进展暨权益变动触及1%整数倍的公告",
+        "ticker": "000883",
         "value_usd": 0.0
       },
       "supersedes": 0
