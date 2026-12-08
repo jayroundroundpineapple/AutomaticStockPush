@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-08T09:04:37+00:00",
           "id": "1d648709631247ab81068827d0e7da65",
+          "reference": "9e7aa11481f84e69bc047d5ac932f126",
           "started_at": "2026-12-08T09:04:34+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：VAIBHAV TANEJA (高管)\n  - 📅 **时间**：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,898 股**（申报市值 **$1,056,965**） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜TESLA, INC. 非计划拟减持"
     },
     {
