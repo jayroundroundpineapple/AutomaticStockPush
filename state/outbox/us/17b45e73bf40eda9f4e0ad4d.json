@@ -47,11 +47,17 @@
       "title": "美股｜Dick's Sporting Goods, Inc. 多方同步举牌"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "ce5ade577d9f44d98ae4d317d031fc7c",
+          "started_at": "2026-12-08T03:18:01+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] DKS（Dick's Sporting Goods, Inc.）\n  - 👤 主体：4 家大股东同步（Wellington Management Group LLP(7.60%)，COLOMBO WILLIAM J(17.10%)，Overbrook235 LLC(16.80%)）\n  - 📅 时间：SEC 披露日 2026-12-07｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Wellington Management Group LLP(7.60%) ； COLOMBO WILLIAM J(17.10%) ； Overbrook235 LLC(16.80%) ； Stack Michael E.(16.90%) · 查看原文 https://www.sec.gov/Archives/edgar/data/1089063/000090221926000402/0000902219-26-000402-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Dick's Sporting Goods, Inc. 多方同步举牌"
     }
   ]
