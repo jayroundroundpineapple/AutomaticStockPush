@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:ffd0f681f167693e4c68b0fe",
+  "created_at": "2026-12-08T03:17:50+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "7893f5079260bc71989a42be/9968fa41952e4c2ff2cb9794"
+    ],
+    "report": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：VAIBHAV TANEJA (高管)\n  - 📅 **时间**：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,898 股**（申报市值 **$1,056,965**） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：VAIBHAV TANEJA (高管)\n  - 📅 **时间**：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,898 股**（申报市值 **$1,056,965**） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TESLA, INC. 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：VAIBHAV TANEJA (高管)\n  - 📅 **时间**：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,898 股**（申报市值 **$1,056,965**） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TESLA, INC. 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] TSLA（特斯拉 · 电动车/自动驾驶）\n  - 👤 主体：VAIBHAV TANEJA (高管)\n  - 📅 时间：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 2,898 股（申报市值 $1,056,965） · 查看原文 https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TESLA, INC. 非计划拟减持"
+    }
+  ]
+}
