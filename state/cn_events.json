@@ -2145,6 +2145,45 @@
       "supersedes": 0
     }
   ],
+  "0fb8df5e8984f3de144838a0": [
+    {
+      "daily": "",
+      "day": "2026-12-08",
+      "fast": "",
+      "first_seen": "2026-12-08T13:48:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d25f390bb0f44fa89ca26f7d",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "保龄宝",
+        "actor_tier": "cn_notice",
+        "company": "保龄宝",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "保龄宝:简式权益变动报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-08 20:52:11 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002286/AN202612081832492582.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612081832492582",
+        "source_label": "上市公司公告",
+        "summary": "保龄宝:简式权益变动报告书",
+        "ticker": "002286",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1018d06410b95fa2d672ec64": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -23146,6 +23185,45 @@
         "source_label": "上市公司公告",
         "summary": "中际旭创:H股公告(翌日披露报表)",
         "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8dd3cc5ed923872bfe41a1c0": [
+    {
+      "daily": "",
+      "day": "2026-12-08",
+      "fast": "",
+      "first_seen": "2026-12-08T13:48:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e8ee70c866ef649cc50eb7d5",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "恒玄科技",
+        "actor_tier": "cn_notice",
+        "company": "恒玄科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "恒玄科技:恒玄科技(上海)股份有限公司简式权益变动报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-08 21:28:25 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688608/AN202612081832493222.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612081832493222",
+        "source_label": "上市公司公告",
+        "summary": "恒玄科技:恒玄科技(上海)股份有限公司简式权益变动报告书",
+        "ticker": "688608",
         "value_usd": 0.0
       },
       "supersedes": 0
