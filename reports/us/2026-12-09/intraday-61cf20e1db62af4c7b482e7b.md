@@ -1,0 +1,4 @@
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`BLBD`（Blue Bird Corporation）**
+  - 👤 **主体**：Millennium Management
+  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm)

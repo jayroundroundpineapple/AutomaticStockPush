@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:50464fc4752fe907e4e2bf9a",
+  "created_at": "2026-12-09T00:27:36+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "90cd6e5afec648e84eda361f/a4a392154d892b23f0ba9ffb"
+    ],
+    "report": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：公司公告 (META)\n  - 📅 **时间**：SEC 动态更新 2026-12-08 16:38:52 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：公司公告 (META)\n  - 📅 **时间**：SEC 动态更新 2026-12-08 16:38:52 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta Platforms, Inc. 核心高管/董事变动"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：公司公告 (META)\n  - 📅 **时间**：SEC 动态更新 2026-12-08 16:38:52 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta Platforms, Inc. 核心高管/董事变动"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [核心高管/董事变动 · SEC Form 8-K 重大事项] META（Meta · 社交平台与AI）\n  - 👤 主体：公司公告 (META)\n  - 📅 时间：SEC 动态更新 2026-12-08 16:38:52 EST\n  - 📦 变动详情：发布 SEC Form 8-K 重大事项：Item 5.02（核心高管/董事变动） · 查看原文 https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta Platforms, Inc. 核心高管/董事变动"
+    }
+  ]
+}

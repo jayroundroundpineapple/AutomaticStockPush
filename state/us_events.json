@@ -504,6 +504,42 @@
       "supersedes": 0
     }
   ],
+  "0a68985b13dd0b5456b01dae": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4ccd9f17fd4964c37e194c63",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Sun Life Assurance Co of Canada, SUN LIFE FINANCIAL INC",
+        "actor_tier": "holder_13g",
+        "company": "Carlyle Tactical Private Credit Fund",
+        "delta_pct": 7.2,
+        "event_date": "2025-09-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1725472/000094562126001510/0000945621-26-001510-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000945621-26-001510",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **7.20%**（`2,720,000` 股）",
+        "ticker": "Carlyle Tact",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0b841c7895c8d203da7be0db": [
     {
       "daily": "us:daily:2026-12-08",
@@ -571,6 +607,43 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **11.00%**（`14,211,573` 股）",
         "ticker": "RNGE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0bf2ad66504ac782c9a49c90": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "us:intraday:e66c9237eeac28bdce22d3b7",
+      "fast_at": "2026-12-09T00:27:36+00:00",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "d8f32c951dd0a3497a4eb82b",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "2 家大股东同步（Sun Life Assurance Co of Canada(7.20%)，Sun Life Assurance Co of Canada(7.20%)）",
+        "actor_tier": "multi_13dg",
+        "company": "Carlyle Tactical Private Credit Fund",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1725472/000094562126001510/0000945621-26-001510-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0000945621-26-001510:0000945621-26-001513",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：Sun Life Assurance Co of Canada(7.20%) ； Sun Life Assurance Co of Canada(7.20%)",
+        "ticker": "Carlyle Tact",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -934,6 +1007,42 @@
         "summary": "非10b5-1临时卖出 **129,350 股** @ $18.82（套现 **$2,434,367**，占其个人持股 **-50.8%**，剩余 `125,212` 股）",
         "ticker": "SBH",
         "value_usd": 2434367.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1a1e13a790cf5e48a8f865c3": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7512781aa06433276d6760d6",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Royal Bank of Canada",
+        "actor_tier": "holder_13g",
+        "company": "COLLIERS INTERNATIONAL GROUP INC",
+        "delta_pct": 4.89,
+        "event_date": "2026-09-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/913353/000121465926015219/0001214659-26-015219-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001214659-26-015219",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.89%**（`2,432,173` 股）",
+        "ticker": "CIGI",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1335,6 +1444,42 @@
       "supersedes": 0
     }
   ],
+  "227753458844557b6719065d": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "2ef567e29205759f3016d802",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Heinrich Michael, Zero Gravity Labs Inc.",
+        "actor_tier": "activist_13d",
+        "company": "ZeroStack Corp.",
+        "delta_pct": -25.5,
+        "event_date": "2026-12-05",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1790169/000091228226001620/0000912282-26-001620-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000912282-26-001620",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **25.50 个百分点** → 降至 **0.00%**（`0` 股） ｜ 声明意图: On December 5, 2026, the Reporting Person, 0G and the Issuer entered into a Stock Repurchase, Option Surrender and Asset Sale Agreement, pur...",
+        "ticker": "ZSTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "231d3ce12a9b1c3d6d3537e8": [
     {
       "daily": "us:daily:2026-12-08",
@@ -1407,6 +1552,42 @@
       "supersedes": 0
     }
   ],
+  "2596d2c1aec03cb6e32102e3": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a081a2971de03a2620620268",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Reis-Faria Daniel",
+        "actor_tier": "activist_13d",
+        "company": "ZeroStack Corp.",
+        "delta_pct": 5.599999999999998,
+        "event_date": "2026-12-05",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1790169/000091228226001621/0000912282-26-001621-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000912282-26-001621",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **5.60 个百分点** → 持股 **36.80%**（`7,325,951` 股） ｜ 声明意图: On November 30, 2026, the Reporting Person received an issuer grant of 400,000 restricted shares, which vested 100% on the grant date.\n\nOn D...",
+        "ticker": "ZSTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "25a52e4ee93ae694b3fae6c1": [
     {
       "daily": "us:daily:2026-12-08",
@@ -1438,6 +1619,43 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **4.31%**（`5,235,011` 股）",
         "ticker": "TXG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "265187e84eb25451882d2d8b": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "us:intraday:d1540f06cdc522304158c519",
+      "fast_at": "2026-12-09T00:27:36+00:00",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4cc92f4d8d9f9fad9c387b67",
+      "signal": {
+        "action_label": "首次披露",
+        "actor": "Point72 Asset Management",
+        "actor_tier": "quant_multi",
+        "company": "Helus Pharma Inc.",
+        "delta_pct": 5.1,
+        "event_date": "2026-12-03",
+        "evidence": {},
+        "filing_at": "2026-12-08T21:10:37.000Z",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1603466/000091957426008389/0000919574-26-008389-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000919574-26-008389",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G`] 持股 **5.10%**（`5,002,721` 股）",
+        "ticker": "HELP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -3284,6 +3502,42 @@
       "supersedes": 0
     }
   ],
+  "4f51f4aeb0985a8c69a8e9cb": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "4c32ae7fa84296f42d5196d0",
+      "signal": {
+        "action_label": "非计划卖出",
+        "actor": "Estate of Alvin Libin (10%大股东)",
+        "actor_tier": "insider_discretionary",
+        "company": "Riley Exploration Permian, Inc.",
+        "delta_pct": -1.2660409675204054,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 75,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1880365/000121390026127748/0001213900-26-127748-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM4",
+        "source_id": "0001213900-26-127748:4",
+        "source_label": "SEC Form 4 公告",
+        "summary": "非10b5-1临时卖出 **27,985 股** @ $39.27（套现 **$1,098,901**，占其个人持股 **-1.3%**，剩余 `2,182,449` 股）",
+        "ticker": "REPX",
+        "value_usd": 1098900.9875
+      },
+      "supersedes": 0
+    }
+  ],
   "5022f97012c0230e85c6bfc0": [
     {
       "daily": "us:daily:2026-12-04",
@@ -3892,6 +4146,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股比例上升 **2.77 个百分点** → 持股 **90.20%**（`248,062` 股）",
         "ticker": "First Trust ",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "58b4319cb1b072f31da71765": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1563b1ce53c3c84a5822f34d",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Hyperscale Data, Inc., Ault & Company, Inc.",
+        "actor_tier": "activist_13d",
+        "company": "DeFi Capital Markets, Inc.",
+        "delta_pct": 42.0,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/102109/000092189526003325/0000921895-26-003325-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003325",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **42.00%**（`1,293,603` 股）",
+        "ticker": "DCM",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -4655,6 +4945,42 @@
       "supersedes": 0
     }
   ],
+  "699ced088ee9b4b22cf7a679": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ba83497eba8aa7815b3bc1b2",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Bravemorning Limited, Weike Sun",
+        "actor_tier": "activist_13d",
+        "company": "Tron Inc.",
+        "delta_pct": 59.6,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1956744/000149315226055864/0001493152-26-055864-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-055864",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **59.60%**（`282,959,000` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following: On December 4, 2026, Bravemorning entered into separa...",
+        "ticker": "TRON",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6a6c3998edc63050232850cb": [
     {
       "daily": "us:daily:2026-12-08",
@@ -4688,6 +5014,43 @@
         "summary": "非10b5-1临时卖出 **3,500 股** @ $59.00（套现 **$206,500**，占其个人持股 **-20.7%**，剩余 `13,410` 股）",
         "ticker": "VIRT",
         "value_usd": 206500.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6b2214faafea10c69ca3f192": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "us:intraday:695f7a49b42dfa0e3b064303",
+      "fast_at": "2026-12-09T00:27:36+00:00",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "970fb27f66ad05aac12dfce6",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Millennium Management",
+        "actor_tier": "quant_multi",
+        "company": "Blue Bird Corporation",
+        "delta_pct": 5.2,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "2026-12-08T22:43:15.000Z",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001104659-26-135650",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股）",
+        "ticker": "BLBD",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -5162,6 +5525,42 @@
       "supersedes": 0
     }
   ],
+  "773fce8f5942f65e652e0091": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ea66527c8cd0541b72a37b73",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Sun Life Assurance Co of Canada, SUN LIFE FINANCIAL INC",
+        "actor_tier": "holder_13g",
+        "company": "Carlyle Tactical Private Credit Fund",
+        "delta_pct": 7.2,
+        "event_date": "2025-09-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1725472/000094562126001513/0000945621-26-001513-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000945621-26-001513",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **7.20%**（`2,720,000` 股）",
+        "ticker": "Carlyle Tact",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "77b6a5ce8e77c0151e1be017": [
     {
       "daily": "us:daily:2026-12-08",
@@ -5193,6 +5592,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **16.90%**（`12,092,540` 股） ｜ 声明意图: Michael E. Stack does not have any plans or proposals which relate to or would result in any of the matters listed in Item 4 of Schedule 13D...",
         "ticker": "DKS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "77bc563747e3200a4af7a012": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a435586f3c15db58a0fab605",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Royal Bank of Canada",
+        "actor_tier": "holder_13g",
+        "company": "ATS Corporation",
+        "delta_pct": 4.43,
+        "event_date": "2026-09-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1394832/000121465926015218/0001214659-26-015218-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001214659-26-015218",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **4.43%**（`4,292,886` 股）",
+        "ticker": "ATS",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5592,6 +6027,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股比例上升 **75.92 个百分点** → 持股 **86.39%**（`259,176` 股）",
         "ticker": "First Trust ",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7fc70d779e325028b137792a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ea6a2f95192728695b4234c3",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Strategic EP, LLC, Alexander Chase Deitch",
+        "actor_tier": "holder_13g",
+        "company": "GridAI Power Corp.",
+        "delta_pct": 9.99,
+        "event_date": "2026-11-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1604191/000121390026127719/0001213900-26-127719-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001213900-26-127719",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.99%**（`1,353,238` 股）",
+        "ticker": "GRDX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -6246,6 +6717,44 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **2.00%**（`2,315,499` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nDecember 2026 Stock Purchase Agreements\n\nOn December 3, 2026, the...",
         "ticker": "GDRX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "90cd6e5afec648e84eda361f": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "us:intraday:50464fc4752fe907e4e2bf9a",
+      "fast_at": "2026-12-09T00:27:36+00:00",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "a4a392154d892b23f0ba9ffb",
+      "signal": {
+        "action_label": "核心高管/董事变动",
+        "actor": "公司公告 (META)",
+        "actor_tier": "issuer_8k",
+        "company": "Meta Platforms, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "2026-12-08T16:38:52-05:00",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 79,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0001628280-26-077948",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动）",
+        "ticker": "META",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -7256,6 +7765,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **4.00 个百分点** → 持股 **9.72%**（`340,000` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following at the end thereof:\n\nOn December 2, 2026, the Issuer filed an appeal of th...",
         "ticker": "PRFX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a05539aec8899fda559d3235": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "9d1f7c5a705cc75a4162191f",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Risa K. Scott including affiliated shareholders, James R. Scott including affiliated shareholders",
+        "actor_tier": "activist_13d",
+        "company": "FIRST INTERSTATE BANCSYSTEM INC",
+        "delta_pct": 4.052,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/860413/000149315226055803/0001493152-26-055803-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001493152-26-055803",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.05%**（`3,751,357` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nSince May 23rd, 2024 (Amendment No. 22), numerous and substantive...",
+        "ticker": "FIBK",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -9798,6 +10343,42 @@
       "supersedes": 0
     }
   ],
+  "d94e2fae841d75c81d9998ec": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6e7fb2400869679243ddbd48",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "GATES CAPITAL MANAGEMENT, L.P., GATES CAPITAL MANAGEMENT GP, LLC",
+        "actor_tier": "activist_13d",
+        "company": "XBP Global Holdings, Inc.",
+        "delta_pct": 26.1,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1839530/000090266426004781/0000902664-26-004781-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000902664-26-004781",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **26.10%**（`3,708,199` 股） ｜ 声明意图: Item 4 is amended and supplemented as follows:\n\nOn June 30, 2026, the Issuer entered into an amendment to the Super Senior Term Loan (previo...",
+        "ticker": "XBP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d9e6c41afea1c4d7cbe02dc5": [
     {
       "daily": "us:daily:2026-12-08",
@@ -10154,6 +10735,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **16.40%**（`8,167,505` 股）",
         "ticker": "AIP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e8b84d9e0843b068b285648c": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "642ccc720bf436c0608d19dd",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Sino Lion Ventures Ltd, Chenhao Xu",
+        "actor_tier": "activist_13d",
+        "company": "Indaptus Therapeutics, Inc.",
+        "delta_pct": 21.481,
+        "event_date": "2026-11-27",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1857044/000182912626013245/0001829126-26-013245-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001829126-26-013245",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **21.48%**（`32,995,000` 股） ｜ 声明意图: The information set forth in Item 4 in the Initial Schedule 13D is incorporated herein by reference.\n\nThis Amendment No. 4 is being filed to...",
+        "ticker": "INDP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11129,6 +11746,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.10%**（`1,190,285` 股）",
         "ticker": "GHM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fdd9638724304a56cdbf1481": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T00:27:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "527150693472db78e1dcdfff",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Fung & Tun Limited",
+        "actor_tier": "activist_13d",
+        "company": "Masonglory Ltd",
+        "delta_pct": 16.4,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-08",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2020228/000118518526005850/0001185185-26-005850-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001185185-26-005850",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **16.40%**（`682,500` 股） ｜ 声明意图: The information set forth in Item 3 is hereby incorporated by reference in this Item 4. The purpose of the aforementioned acquisitions is fo...",
+        "ticker": "FFTT",
         "value_usd": 0.0
       },
       "supersedes": 0

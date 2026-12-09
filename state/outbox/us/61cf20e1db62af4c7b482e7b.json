@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:695f7a49b42dfa0e3b064303",
+  "created_at": "2026-12-09T00:27:36+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "6b2214faafea10c69ca3f192/970fb27f66ad05aac12dfce6"
+    ],
+    "report": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`BLBD`（Blue Bird Corporation）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`BLBD`（Blue Bird Corporation）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Blue Bird Corporation 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`BLBD`（Blue Bird Corporation）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Blue Bird Corporation 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [大股东修订 · SEC 13G 大股东] BLBD（Blue Bird Corporation）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 5.20%（1,626,750 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Blue Bird Corporation 大股东修订"
+    }
+  ]
+}
