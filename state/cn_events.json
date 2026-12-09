@@ -448,6 +448,46 @@
       "supersedes": 0
     }
   ],
+  "03e9ce823db1cca05c38cf10": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "cn:intraday:4873553642579122b3b66f89",
+      "fast_at": "2026-12-09T14:12:36+00:00",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "637a19608f21f65be6e18fd0",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST东珠",
+        "actor_tier": "cn_notice",
+        "company": "*ST东珠",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第九次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 16:53:46 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603359/AN202612091832524971.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832524971",
+        "source_label": "上市公司公告",
+        "summary": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第九次风险提示公告",
+        "ticker": "603359",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "04d249f6aaae98ba5f9869a6": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -1866,6 +1906,45 @@
       "supersedes": 0
     }
   ],
+  "0afaf17e111a8c88d240989a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "6764cb569035bb6cfac72270",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "复星医药",
+        "actor_tier": "cn_notice",
+        "company": "复星医药",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "复星医药:复星医药关于A股回购进展暨以集中竞价交易方式回购A股比例累计达1%的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-09 17:32:24 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600196/AN202612091832526497.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832526497",
+        "source_label": "上市公司公告",
+        "summary": "复星医药:复星医药关于A股回购进展暨以集中竞价交易方式回购A股比例累计达1%的公告",
+        "ticker": "600196",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0b908230538ca9b47e9524ef": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -1903,6 +1982,46 @@
         "summary": "二级市场增持 3,717,400 股，按披露均价估算 4,241 万元，变动占总股本 0.68%，变动后持股 1.00%",
         "ticker": "600955",
         "value_usd": 42407727.46
+      },
+      "supersedes": 0
+    }
+  ],
+  "0c503ba676584fe3ac99d09f": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "cn:intraday:22fef3edaccca38563ddfc1f",
+      "fast_at": "2026-12-09T14:12:34+00:00",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "320cb833fefb6a95ee8e294e",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST美丽",
+        "actor_tier": "cn_notice",
+        "company": "*ST美丽",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST美丽:关于股票可能被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:38:09 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000010/AN202612091832530236.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832530236",
+        "source_label": "上市公司公告",
+        "summary": "*ST美丽:关于股票可能被终止上市的风险提示公告",
+        "ticker": "000010",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -2097,6 +2216,45 @@
         "summary": "机构+北向共振买。买方前五合计 20.19 亿元，卖方前五合计 14.78 亿元（买前三：深股通专用净买3.18 亿元；机构专用净买1.80 亿元；联储证券股份有限公司杭州净买2,866 万元）。上榜日涨跌 +10.00%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "002281",
         "value_usd": 318202951.49
+      },
+      "supersedes": 0
+    }
+  ],
+  "0dd663955c933d9361a4a4a2": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5486b50f6ed820eacd4fc168",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "恒坤新材",
+        "actor_tier": "cn_notice",
+        "company": "恒坤新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "恒坤新材:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 16:59:05 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688727/AN202612091832525192.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832525192",
+        "source_label": "上市公司公告",
+        "summary": "恒坤新材:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "688727",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -3174,6 +3332,60 @@
         "summary": "机构+北向共振买。买方前五合计 3.81 亿元，卖方前五合计 2.99 亿元（买前三：深股通专用净买6,393 万元；机构专用净买197 万元；机构专用净买36 万元）。上榜日涨跌 -9.99%。上榜原因：日跌幅偏离值达到7%的前5只证券。",
         "ticker": "002222",
         "value_usd": 63925146.75
+      },
+      "supersedes": 0
+    }
+  ],
+  "155d1f0cf71181d7ddfce941": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "40f36b22baecb71a3df033e3",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "李振生",
+        "actor_tier": "cn_stake",
+        "company": "生物谷",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "生物谷:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "李振生",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:41:33 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920266/AN202612091832532132.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532132",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人",
+        "ticker": "920266",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -5929,6 +6141,60 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 0.00% → 6.50%（+6.50pct）｜协议转让｜疑似自然人｜资金来源 自有资金",
         "ticker": "002805",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "232320577bc778b8a344b9c8": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "7d61442d4aa6efc9ff57faff",
+      "signal": {
+        "action_label": "权益变动",
+        "actor": "深圳市纳微科技有限公司",
+        "actor_tier": "cn_stake",
+        "company": "纳微科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "纳微科技:苏州纳微科技股份有限公司简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "不排除继续增持",
+            "fund_source": "",
+            "holder": "深圳市纳微科技有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": 40.0
+          }
+        },
+        "filing_at": "2026-12-09 16:11:50 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 58,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688690/AN202612091832517637.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832517637",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜未来12个月 不排除继续增持",
+        "ticker": "688690",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -10072,6 +10338,45 @@
       "supersedes": 0
     }
   ],
+  "366bee27e3da5f1742a26938": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1373879cabdf62f99d3e3cb9",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "正川股份",
+        "actor_tier": "cn_notice",
+        "company": "正川股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "正川股份:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 17:27:10 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603976/AN202612091832526465.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832526465",
+        "source_label": "上市公司公告",
+        "summary": "正川股份:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "603976",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "36a16f42c3eef47320b5ed3a": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -10609,6 +10914,60 @@
         "summary": "北向席位主导。买方前五合计 9.94 亿元，卖方前五合计 11.18 亿元（买前三：沪股通专用净买4.66 亿元；国信证券股份有限公司浙江净买1.44 亿元；摩根大通证券(中国)有限净买1.37 亿元）。上榜日涨跌 +3.60%。上榜原因：有价格涨跌幅限制的日换手率达到20%的前五只证券。",
         "ticker": "600410",
         "value_usd": 63164224.05000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "393d6cd2b828d13ad8bf1129": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "c74ed4d2ce7356c77f73d67b",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "黄天火",
+        "actor_tier": "cn_stake",
+        "company": "闽发铝业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "闽发铝业:闽发铝业简式权益变动报告书(转让方)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "黄天火",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 14.71,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:31:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002578/AN202612091832530101.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530101",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人｜被动稀释，非主动买入",
+        "ticker": "002578",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -14964,6 +15323,46 @@
       "supersedes": 0
     }
   ],
+  "4cb0a695e4c72a4702248ccb": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "cn:intraday:dd8bb361d407982a87bf115e",
+      "fast_at": "2026-12-09T14:12:35+00:00",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "16a3e2511dec5a47112b03b5",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST瑞茂",
+        "actor_tier": "cn_notice",
+        "company": "*ST瑞茂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST瑞茂:关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:11:18 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600180/AN202612091832529142.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832529142",
+        "source_label": "上市公司公告",
+        "summary": "*ST瑞茂:关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+        "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4cd1bf65ba9da96880ae69e0": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -15037,6 +15436,45 @@
         "source_label": "上市公司公告",
         "summary": "固德威:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688390",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4d7df3c22efce42cc29a3dd2": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "fa2fd2e61cf2c53f29dc4ba5",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "舍得酒业",
+        "actor_tier": "cn_notice",
+        "company": "舍得酒业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "舍得酒业:舍得酒业关于回购注销2023年员工持股计划部分股份的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-09 15:36:18 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600702/AN202612091832516306.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832516306",
+        "source_label": "上市公司公告",
+        "summary": "舍得酒业:舍得酒业关于回购注销2023年员工持股计划部分股份的公告",
+        "ticker": "600702",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -15816,6 +16254,45 @@
       "supersedes": 0
     }
   ],
+  "4fd8017b17573de26e569210": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "02d097b193f555eb5ba97811",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "比亚迪",
+        "actor_tier": "cn_notice",
+        "company": "比亚迪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "比亚迪:2026年12月8日投资者关系活动记录表",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 19:01:57 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002594/AN202612091832530860.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832530860",
+        "source_label": "上市公司公告",
+        "summary": "比亚迪:2026年12月8日投资者关系活动记录表",
+        "ticker": "002594",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4ff2c040334aa2d8100a65bd": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -16053,6 +16530,45 @@
         "summary": "机构席位净卖出 8,748 万元。买入 2.76 亿元，卖出 3.64 亿元。上榜日涨跌 +9.99%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002436",
         "value_usd": 87475645.61
+      },
+      "supersedes": 0
+    }
+  ],
+  "52272e7a07569b414c3f86c3": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "48d54b4c8e861c249bd24e08",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "张裕A",
+        "actor_tier": "cn_notice",
+        "company": "张裕A",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "张裕Ａ:关于部分激励对象已获授但尚未解除限售的限制性股票回购注销完成的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:39:30 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000869/AN202612091832530241.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832530241",
+        "source_label": "上市公司公告",
+        "summary": "张裕Ａ:关于部分激励对象已获授但尚未解除限售的限制性股票回购注销完成的公告",
+        "ticker": "000869",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -17570,6 +18086,45 @@
         "source_label": "上市公司公告",
         "summary": "会通股份:会通新材料股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688219",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5d955221111e90b58d318d5d": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2befaa752d0f248a8c683576",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "晋亿实业",
+        "actor_tier": "cn_notice",
+        "company": "晋亿实业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "晋亿实业:晋亿实业股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:03:07 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601002/AN202612091832528816.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832528816",
+        "source_label": "上市公司公告",
+        "summary": "晋亿实业:晋亿实业股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "601002",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -22008,6 +22563,45 @@
       "supersedes": 0
     }
   ],
+  "77f21088a8b957b578cc6a9d": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "edd0d4f5c5ce578c659b7da5",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "南网科技",
+        "actor_tier": "cn_notice",
+        "company": "南网科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南网科技:关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:05:28 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688248/AN202612091832528874.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832528874",
+        "source_label": "上市公司公告",
+        "summary": "南网科技:关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688248",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "783aac1c1c67db866e7defe4": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -22762,6 +23356,60 @@
         "summary": "竞价交易减持 1,600,000 股，均价 ¥8.69，成交额 1,390 万元，占总股本 0.22%，变动后持 25,995,000 股",
         "ticker": "002298",
         "value_usd": 13904000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7e5468151155ac6e3617409a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "df961da9efb8b959b8e9f613",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "华夏晟大智算（北京）能源科技有限公司",
+        "actor_tier": "cn_stake",
+        "company": "闽发铝业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "闽发铝业:闽发铝业简式权益变动报告书(受让方)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "华夏晟大智算（北京）能源科技有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:30:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002578/AN202612091832530025.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530025",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜资金来源 自有资金｜被动稀释，非主动买入",
+        "ticker": "002578",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -23961,6 +24609,45 @@
       "supersedes": 0
     }
   ],
+  "85fa1d59f3715f6de2f40ffe": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "85328cbf176f630fa2ab1f03",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "科达制造",
+        "actor_tier": "cn_notice",
+        "company": "科达制造",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "科达制造:科达制造股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 17:27:59 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600499/AN202612091832526498.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832526498",
+        "source_label": "上市公司公告",
+        "summary": "科达制造:科达制造股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "600499",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "864cd8ef73383f30672a3a4e": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -24819,6 +25506,45 @@
         "source_label": "上市公司公告",
         "summary": "东亚药业:东亚药业关于回购注销部分激励对象已获授但尚未解除限售的限制性股票的公告",
         "ticker": "111015",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8a49a100e10d55deac33079b": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d489dfd601e35ba4d2cc2aec",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "张裕B",
+        "actor_tier": "cn_notice",
+        "company": "张裕B",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "张裕Ａ:关于部分激励对象已获授但尚未解除限售的限制性股票回购注销完成的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:39:30 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/200869/AN202612091832530241.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832530241",
+        "source_label": "上市公司公告",
+        "summary": "张裕Ａ:关于部分激励对象已获授但尚未解除限售的限制性股票回购注销完成的公告",
+        "ticker": "200869",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -26584,6 +27310,45 @@
       "supersedes": 0
     }
   ],
+  "964f3af0d1f4f3d95c941916": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9a073a6b310b7aab3d26c517",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "康德莱",
+        "actor_tier": "cn_notice",
+        "company": "康德莱",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "康德莱:上海康德莱企业发展集团股份有限公司关于控股股东增持计划实施完毕暨增持结果公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-09 17:25:11 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603987/AN202612091832526392.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832526392",
+        "source_label": "上市公司公告",
+        "summary": "康德莱:上海康德莱企业发展集团股份有限公司关于控股股东增持计划实施完毕暨增持结果公告",
+        "ticker": "603987",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "96e46715dfb36c19b405b7d7": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -27358,6 +28123,60 @@
         "source_label": "上市公司公告",
         "summary": "特锐德:关于公司预中标国网项目的提示性公告",
         "ticker": "300001",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9cf6b907167f47a812479090": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1b6cc4a78e5c4691fc63320f",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "刘柏杉",
+        "actor_tier": "cn_stake",
+        "company": "科士达",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "科士达:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "不排除继续增持",
+            "fund_source": "",
+            "holder": "刘柏杉",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 59.37,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 17:13:07 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002518/AN202612091832525894.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832525894",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人｜未来12个月 不排除继续增持",
+        "ticker": "002518",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -29648,6 +30467,60 @@
       "supersedes": 0
     }
   ],
+  "ac3121b66a3719e13aab0fd9": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c0584fc27a8597d06681c6b7",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "海南省国有资本运营有限公司",
+        "actor_tier": "cn_stake",
+        "company": "海南橡胶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海南橡胶:海南天然橡胶产业集团股份有限公司简式权益变动报告书(海南省国有资本运营有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "海南省国有资本运营有限公司",
+            "holder_kind": "国资",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:35:48 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601118/AN202612091832530198.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530198",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似国资｜资金来源 自有资金",
+        "ticker": "601118",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ac65f40fe78bc6ef54339009": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -30128,6 +31001,45 @@
         "source_label": "上市公司公告",
         "summary": "老凤祥:老凤祥股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "600612",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "af09997a00968817bcaff3b4": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "714875f9ac15d5c0df53270d",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "山东路桥",
+        "actor_tier": "cn_notice",
+        "company": "山东路桥",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山东路桥:关于投标项目中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 17:54:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000498/AN202612091832527810.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832527810",
+        "source_label": "上市公司公告",
+        "summary": "山东路桥:关于投标项目中标的公告",
+        "ticker": "000498",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -31216,6 +32128,45 @@
         "source_label": "上市公司公告",
         "summary": "中际旭创:H股公告(翌日披露报表)",
         "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b53752c74d487aacb421936a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bf8142e8e6817d8a717738d5",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "中无人机",
+        "actor_tier": "cn_notice",
+        "company": "中无人机",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中无人机:关于签订日常经营重大合同暨关联交易的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:01:35 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688297/AN202612091832528752.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832528752",
+        "source_label": "上市公司公告",
+        "summary": "中无人机:关于签订日常经营重大合同暨关联交易的公告",
+        "ticker": "688297",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -34522,6 +35473,45 @@
         "summary": "机构席位净买入 6,611 万元。买入 1.13 亿元，卖出 4,668 万元。上榜日涨跌 -1.47%。 席位结构：机构+北向共振买（买前三：深股通专用净买6,862 万元；国信证券股份有限公司浙江净卖479 万元；机构专用净买2,706 万元）。上榜原因：日换手率达到20%的前5只证券。",
         "ticker": "002579",
         "value_usd": 66107627.47
+      },
+      "supersedes": 0
+    }
+  ],
+  "c7943c8744eb2d9c17d8e9ec": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6e82117fc5cfe177605b1dc5",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "蓝丰生化",
+        "actor_tier": "cn_notice",
+        "company": "蓝丰生化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "蓝丰生化:江苏蓝丰生物化工股份有限公司董事会薪酬与考核委员会关于回购注销部分限制性股票的审核意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:12:09 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002513/AN202612091832529151.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832529151",
+        "source_label": "上市公司公告",
+        "summary": "蓝丰生化:江苏蓝丰生物化工股份有限公司董事会薪酬与考核委员会关于回购注销部分限制性股票的审核意见",
+        "ticker": "002513",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -39045,6 +40035,45 @@
       "supersedes": 0
     }
   ],
+  "e430918bc18bef09adec41c4": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "77860c32d33e90ff53a0dddb",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "爱科赛博",
+        "actor_tier": "cn_notice",
+        "company": "爱科赛博",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "爱科赛博:西安爱科赛博电气股份有限公司关于2026年第二期以集中竞价交易方式回购公司股份比例达到总股本1%的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 15:49:05 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688719/AN202612091832516735.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832516735",
+        "source_label": "上市公司公告",
+        "summary": "爱科赛博:西安爱科赛博电气股份有限公司关于2026年第二期以集中竞价交易方式回购公司股份比例达到总股本1%的公告",
+        "ticker": "688719",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e46447e1d0cb38968f5f2d20": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -39218,6 +40247,45 @@
         "source_label": "上市公司公告",
         "summary": "世华科技:关于2026年度以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688093",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e5d0f74e2070ff63723cb28f": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9273c8cd735c20594c127610",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "蓝丰生化",
+        "actor_tier": "cn_notice",
+        "company": "蓝丰生化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "蓝丰生化:关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:12:09 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002513/AN202612091832529154.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832529154",
+        "source_label": "上市公司公告",
+        "summary": "蓝丰生化:关于回购注销部分限制性股票的公告",
+        "ticker": "002513",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -39456,6 +40524,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第七次风险提示公告",
         "ticker": "603359",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e73543333326de134e2ff604": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8d91090c32aba42e15eea48e",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "舍得酒业",
+        "actor_tier": "cn_notice",
+        "company": "舍得酒业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "舍得酒业:国浩律师(成都)事务所关于舍得酒业回购注销2023年员工持股计划部分股份之法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-09 15:36:18 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600702/AN202612091832516303.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832516303",
+        "source_label": "上市公司公告",
+        "summary": "舍得酒业:国浩律师(成都)事务所关于舍得酒业回购注销2023年员工持股计划部分股份之法律意见书",
+        "ticker": "600702",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -41637,6 +42744,100 @@
       "supersedes": 0
     }
   ],
+  "f1728fe4a8cb13fe2192dd99": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "cn:intraday:cd7e72c1a108d2be8e0cfbab",
+      "fast_at": "2026-12-09T14:12:33+00:00",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c1e98f302fa980913b573b06",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 18:39:09 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612091832530258.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832530258",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+        "ticker": "000656",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f1cd15f80605fdde2420e696": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "e64dcd85e1a649e100a010b8",
+      "signal": {
+        "action_label": "权益变动",
+        "actor": "海南省农垦投资控股集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "海南橡胶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海南橡胶:海南天然橡胶产业集团股份有限公司简式权益变动报告书(海南省农垦投资控股集团有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "海南省农垦投资控股集团有限公司",
+            "holder_kind": "国资",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:35:48 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 58,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601118/AN202612091832530200.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530200",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似国资｜资金来源 自有资金",
+        "ticker": "601118",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f286a9c1a30d1f8ea54f8d85": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -41677,6 +42878,60 @@
         "summary": "竞价交易减持 950,000 股，均价 ¥7.52，成交额 714 万元，占总股本 0.06%，变动后持 9,082,500 股",
         "ticker": "300009",
         "value_usd": 7144000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f2b231f5ee1d53e59bc271e0": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "2a334c6019fc477e5fddfe34",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "张品光",
+        "actor_tier": "cn_stake",
+        "company": "宇瞳光学",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "宇瞳光学:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "张品光",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 17.11,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:49:08 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300790/AN202612091832532310.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532310",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人｜被动稀释，非主动买入",
+        "ticker": "300790",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -42068,6 +43323,45 @@
         "summary": "二级市场减持 7,941,853 股，未给出成交均价，金额待核实，变动占总股本 2.27%",
         "ticker": "688361",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f50cf2444e4af51680133143": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ca238833d4cb647099f0c9ea",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "蓝丰生化",
+        "actor_tier": "cn_notice",
+        "company": "蓝丰生化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "蓝丰生化:北京市万商天勤律师事务所关于江苏蓝丰生物化工股份有限公司2025年限制性股票激励计划第一个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-09 18:10:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002513/AN202612091832529081.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832529081",
+        "source_label": "上市公司公告",
+        "summary": "蓝丰生化:北京市万商天勤律师事务所关于江苏蓝丰生物化工股份有限公司2025年限制性股票激励计划第一个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "002513",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -42848,6 +44142,45 @@
         "summary": "营业部主导。买方前五合计 4.89 亿元，卖方前五合计 4.73 亿元（买前三：沪股通专用净买1.60 亿元；东北证券股份有限公司佛山净买9,045 万元；高盛(中国)证券有限责任净买8,887 万元）。上榜日涨跌 +7.95%。上榜原因：有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券。",
         "ticker": "688262",
         "value_usd": 45486873.98999998
+      },
+      "supersedes": 0
+    }
+  ],
+  "f9d32cd391074a1b73fb757a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T14:12:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b75c29ef48325661083fd6f4",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "南网能源",
+        "actor_tier": "cn_notice",
+        "company": "南网能源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南网能源:《上海市锦天城律师事务所关于南方电网综合能源股份有限公司以集中竞价交易方式回购股份的法律意见书》",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 17:29:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/003035/AN202612091832526557.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832526557",
+        "source_label": "上市公司公告",
+        "summary": "南网能源:《上海市锦天城律师事务所关于南方电网综合能源股份有限公司以集中竞价交易方式回购股份的法律意见书》",
+        "ticker": "003035",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
