@@ -30,11 +30,17 @@
       "title": "美股｜Tesla, Inc. 非计划卖出"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "7766522389cd409690d8a71b38ad5c89",
+          "started_at": "2026-12-09T08:39:07+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：Taneja Vaibhav (首席财务官(CFO) / 高管)\n  - 📅 **时间**：非计划卖出日 2026-12-07（具体时刻未披露）｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 21:42:40 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **2,898 股** @ $364.72（套现 **$1,056,782**，占其个人持股 **-8.9%**，剩余 `29,613` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/0001104659-26-135696-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Tesla, Inc. 非计划卖出"
     },
     {
