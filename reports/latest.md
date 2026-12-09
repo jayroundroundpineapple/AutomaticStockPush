@@ -2,403 +2,361 @@
 
 ## 🧭 买方 AI 结构化速览（DeepSeek）
 
-**本窗口主线**：12月7日披露主线为ARKK集中调仓减持科技龙头、高管非计划减持与DKS多方同步举牌并存，VIX升至23.26进入波动警戒。
+**本窗口主线**：2026-12-07至12-08主动ETF对大型科技股普遍减仓，ARK系减持META、AMZN、NVDA、GOOG，仅加仓AMD与SPCX；同期13G/D密集举牌PGY、HELP等小盘标的。
 
 **关键共振与信号交叉**
-- ARKK于12月4日至7日减持TSLA、SPCX、AMZN、AMD、META、NVDA、GOOG，同时12月7日买入SPCX、AMD，多空信号并存、需跟踪后续披露
-- TSLA高管12月7日非计划拟减持106万美元，叠加ARKK同期减持3090万美元，减持信号共振
+- 2026-12-07至12-08 ARKF与ARKK同步减持META、AMZN、NVDA、GOOG，多ETF持股减少信号共振
+- 2026-12-08 ARKK加仓AMD约764万美元、SPCX约691万美元，与同日ARKF减持AMD形成多空信号并存
 
 **核心标的一句话归纳**
-- **`TSLA`**：高管Vaibhav Taneja于2026-12-07非计划拟减持2,898股约106万美元（EDGAR受理12-07 16:18:35 EST）；ARKK于12-04至12-07持股减少75,240股约3,090万美元，权重13.00%
-- **`SPCX`**：ARKK于2026-12-04至12-07持股减少157,014股约2,073万美元，权重8.72%；但12-07同日ARKK另有买入61,024股记录，多空信号并存、需跟踪后续披露
-- **`AMZN`**：ARKK于2026-12-04至12-07持股减少38,746股约986万美元，当前权重2.43%
-- **`AMD`**：ARKK于2026-12-04至12-07持股减少12,012股约542万美元，权重2.28%；12-07同日ARKK另有买入18,358股记录，多空信号并存、需跟踪后续披露
-- **`META`**：ARKK于2026-12-04至12-07持股减少8,514股约533万美元，权重2.24%；12-07同日ARKK另有卖出12,771股记录，方向一致偏减
-- **`NVDA`**：ARKK于2026-12-04至12-07持股减少38,148股约530万美元，当前权重2.23%
-- **`GOOG`**：ARKK于2026-12-04至12-07持股减少10,560股约297万美元，当前权重1.26%
+- **`TSLA`**：CFO Taneja Vaibhav于2026-12-07非计划卖出2,898股@$364.72，套现约106万美元；ARKK于2026-12-07至12-08减持3,420股，约126万美元，权重11.97%
+- **`META`**：2026-12-07至12-08 ARKK减持13,158股约856万美元、ARKF减持3,864股约251万美元；2026-12-08 16:38:52 EST披露8-K Item 5.02高管/董事变动
+- **`AMZN`**：2026-12-07至12-08 ARKF减持8,556股约218万美元、ARKK减持1,029股约26.3万美元，两只主动ETF同区间合计减少约245万美元
+- **`NVDA`**：2026-12-07至12-08 ARKF减持6,877股约90.0万美元、ARKK减持1,734股约22.7万美元；2026-12-08 ARKQ与ARKF合计卖出37,209股，方向一致偏减
+- **`GOOG`**：2026-12-07至12-08 ARKF减持1,564股约44.4万美元、ARKK减持480股约13.6万美元，两只主动ETF同区间合计减少约58.0万美元
+- **`AMD`**：2026-12-08 16:09:08 EST披露8-K Item 5.02高管/董事变动；2026-12-07至12-08 ARKK增持17,812股约764万美元，ARKF减持1,702股约73.0万美元，多空信号并存
+- **`SPCX`**：2026-12-07至12-08 ARKK增持53,887股约691万美元，当前权重8.85%，为当日ARK系加仓金额较大的标的之一
 
 > ⚠️ 本简报基于公开数据自动整理，仅为信息效率工具，不构成任何投资建议；数据存在滞后与口径误差，据此操作风险自担。
 
-> 报告生成 2026-12-08 19:53:27 CST
+> 报告生成 2026-12-09 20:49:46 CST
 
 ### 我的关注
-- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**
-  - 👤 **主体**：VAIBHAV TANEJA (高管)
-  - 📅 **时间**：拟售日 2026-12-07｜实际成交待确认｜SEC 申报日 2026-12-07｜EDGAR 受理 2026-12-07 16:18:35 EST
-  - 📦 **变动详情**：【已发快讯（渠道受理）】非10b5-1临时拟卖出 **2,898 股**（申报市值 **$1,056,965**） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)
-- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**
-  - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-75,240 股**（约 $30,897,306，当前权重 13.00%）
-- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`SPCX`（SpaceX · 商业航天/星链）**
-  - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-157,014 股**（约 $20,727,418，当前权重 8.72%）
-- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`AMZN`（亚马逊 · 电商与AWS云）**
-  - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-38,746 股**（约 $9,861,632，当前权重 2.43%）
-- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`AMD`（超威半导体 · CPU/AI芯片）**
-  - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-12,012 股**（约 $5,419,094，当前权重 2.28%）
+- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**
+  - 👤 **主体**：Taneja Vaibhav (首席财务官(CFO) / 高管)
+  - 📅 **时间**：非计划卖出日 2026-12-07（具体时刻未披露）｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 21:42:40 EST
+  - 📦 **变动详情**：【已发快讯（渠道受理）】非10b5-1临时卖出 **2,898 股** @ $364.72（套现 **$1,056,782**，占其个人持股 **-8.9%**，剩余 `29,613` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/0001104659-26-135696-index.htm)
+- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`META`（Meta · 社交平台与AI）**
+  - 👤 **主体**：公司公告 (META)
+  - 📅 **时间**：SEC 动态更新 2026-12-08 16:38:52 EST
+  - 📦 **变动详情**：【快讯已登记】发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/0001628280-26-077948-index.htm)
+- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`AMD`（超威半导体 · CPU/AI芯片）**
+  - 👤 **主体**：公司公告 (AMD)
+  - 📅 **时间**：SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 16:09:08 EST
+  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/0000002488-26-000223-index.htm)
 - 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`META`（Meta · 社交平台与AI）**
   - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-8,514 股**（约 $5,327,210，当前权重 2.24%）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-13,158 股**（约 $8,560,595，当前权重 2.23%）
+- 🟢 **[持股数增加 · 主动管理 ETF (ARKK)]** **`AMD`（超威半导体 · CPU/AI芯片）**
+  - 👤 **主体**：主动ETF ARKK
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数增加 **+17,812 股**（约 $7,635,826，当前权重 2.38%）
+- 🟢 **[持股数增加 · 主动管理 ETF (ARKK)]** **`SPCX`（SpaceX · 商业航天/星链）**
+  - 👤 **主体**：主动ETF ARKK
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数增加 **+53,887 股**（约 $6,908,313，当前权重 8.85%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKF)]** **`META`（Meta · 社交平台与AI）**
+  - 👤 **主体**：主动ETF ARKF
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-3,864 股**（约 $2,513,918，当前权重 5.64%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKF)]** **`AMZN`（亚马逊 · 电商与AWS云）**
+  - 👤 **主体**：主动ETF ARKF
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-8,556 股**（约 $2,184,005，当前权重 4.88%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**
+  - 👤 **主体**：主动ETF ARKK
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-3,420 股**（约 $1,258,970，当前权重 11.97%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKF)]** **`NVDA`（英伟达 · AI算力芯片）**
+  - 👤 **主体**：主动ETF ARKF
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-6,877 股**（约 $899,993，当前权重 2.02%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKF)]** **`AMD`（超威半导体 · CPU/AI芯片）**
+  - 👤 **主体**：主动ETF ARKF
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-1,702 股**（约 $729,630，当前权重 1.64%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKF)]** **`GOOG`（谷歌 · 搜索与云计算）**
+  - 👤 **主体**：主动ETF ARKF
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-1,564 股**（约 $444,145，当前权重 0.99%）
+- 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`AMZN`（亚马逊 · 电商与AWS云）**
+  - 👤 **主体**：主动ETF ARKK
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-1,029 股**（约 $262,663，当前权重 2.50%）
 - 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`NVDA`（英伟达 · AI算力芯片）**
   - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-38,148 股**（约 $5,295,324，当前权重 2.23%）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-1,734 股**（约 $226,929，当前权重 2.16%）
 - 🔴 **[持股数减少 · 主动管理 ETF (ARKK)]** **`GOOG`（谷歌 · 搜索与云计算）**
   - 👤 **主体**：主动ETF ARKK
-  - 📅 **时间**：持仓快照 2026-12-04 至 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：持股数减少 **-10,560 股**（约 $2,972,957，当前权重 1.26%）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：持股数减少 **-480 股**（约 $136,310，当前权重 1.30%）
+- 🟢 **[明日重磅宏观 · 宏观经济日历]** **`MACRO`（美国重磅宏观事件）**
+  - 👤 **主体**：宏观日历雷达
+  - 📅 **时间**：预定日期 2026-12-10
+  - 📦 **变动详情**：**明日重磅宏观**：美国11月 CPI 消费者物价指数（`2026-12-10` 21:30 CST，通胀核心风向标，美股盘前高波动）
 
 ### 市场重要变化 · 多方披露
-- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`DKS`（Dick's Sporting Goods, Inc.）**
-  - 👤 **主体**：4 家大股东同步（Wellington Management Group LLP(7.60%)，COLOMBO WILLIAM J(17.10%)，Overbrook235 LLC(16.80%)）
-  - 📅 **时间**：SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：【已发快讯（渠道受理）】密集披露 5%+ 权益举牌：Wellington Management Group LLP(7.60%) ； COLOMBO WILLIAM J(17.10%) ； Overbrook235 LLC(16.80%) ； Stack Michael E.(16.90%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1089063/000090221926000402/0000902219-26-000402-index.htm)
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`Carlyle Tact`（Carlyle Tactical Private Cre）**
+  - 👤 **主体**：2 家大股东同步（Sun Life Assurance Co of Canada(7.20%)，Sun Life Assurance Co of Canada(7.20%)）
+  - 📅 **时间**：SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：【快讯已登记】密集披露 5%+ 权益举牌：Sun Life Assurance Co of Canada(7.20%) ； Sun Life Assurance Co of Canada(7.20%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1725472/000094562126001510/0000945621-26-001510-index.htm)
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`PGY`（Pagaya Technologies Ltd.）**
+  - 👤 **主体**：3 家大股东同步（Gal Krubiner(13.40%)，Avital Pardo(13.80%)，Yahav Yulzari(12.00%)）
+  - 📅 **时间**：SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：【快讯已登记】密集披露 5%+ 权益举牌：Gal Krubiner(13.40%) ； Avital Pardo(13.80%) ； Yahav Yulzari(12.00%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1883085/000162828026077997/0001628280-26-077997-index.htm)
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`SHOP`（Shopify · 独立站电商SaaS）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$18,343,685**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`XYZ`（BLOCK INC）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$4,613,486**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`PLTR`（Palantir · 企业AI数据平台）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$4,136,260**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`HOOD`（Robinhood · 散户券商平台）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$2,352,860**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`CRCL`（CIRCLE INTERNET GROUP INC）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$2,278,318**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`COIN`（Coinbase · 加密资产交易）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$2,130,355**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`TEM`（Tempus AI · AI精准医疗）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$2,060,150**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`TWST`（Twist生物 · 合成DNA制造）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,729,008**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`TXG`（10X GENOMICS INC-CLASS A）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,589,131**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`ANT`（Anthropic · AI大模型）**
+  - 👤 **主体**：3 只主动ETF（ARKF, ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,485,563**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`NET`（CLOUDFLARE INC - CLASS A）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,455,721**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`SOFI`（SOFI TECHNOLOGIES INC）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,040,707**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`NTRA`（NATERA INC）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$889,175**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`BLSH`（BULLISH）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$862,676**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`NTLA`（INTELLIA THERAPEUTICS INC）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$839,199**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`BEAM`（Beam医疗 · 碱基基因编辑）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$812,900**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`BMNR`（BITMINE IMMERSION TECHNOLOGI）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$684,306**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`VCYT`（VERACYTE INC）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$594,745**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`WGS`（GENEDX HOLDINGS CORP）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$491,964**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`PACB`（PACIFIC BIOSCIENCES OF CALIF）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$213,360**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`CERS`（CERUS CORP）**
+  - 👤 **主体**：2 只主动ETF（ARKG, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$196,791**
 
 ### 市场重要变化 · 卖出及风险事项
-- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`VIRT`（Virtu Financial, Inc.）**
-  - 👤 **主体**：Gambale Virginia (董事)
-  - 📅 **时间**：非计划卖出日 2026-11-19（具体时刻未披露）｜SEC 披露日 2026-12-07
-  - 📦 **变动详情**：【快讯已登记】非10b5-1临时卖出 **3,500 股** @ $59.00（套现 **$206,500**，占其个人持股 **-20.7%**，剩余 `13,410` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1298598/000129859826000014/0001298598-26-000014-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`KNOP`（KNOT Offshore Partners LP）**
-  - 👤 **主体**：683 Capital Partners, LP, 683 Capital GP, LLC
-  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持仓微调至 **4.80%**（`1,606,000` 股） ｜ 声明意图: On December 4, 2026, the Reporting Persons began distributing the proxy statement attached hereto as Exhibit 99.7 with respect to the Issuer... · [查看原文](https://www.sec.gov/Archives/edgar/data/1564180/000108514626000965/0001085146-26-000965-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`GDRX`（GoodRx Holdings, Inc.）**
-  - 👤 **主体**：Douglas Joseph Hirsch
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **4.60%**（`5,267,780` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`META`（Meta · 社交平台与AI）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$11,074,513**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`AMZN`（亚马逊 · 电商与AWS云）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$2,446,667**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`NVDA`（英伟达 · AI算力芯片）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$1,126,922**
+- 🔴 **[多ETF持股减少 · 主动管理 ETF 共振]** **`GOOG`（谷歌 · 搜索与云计算）**
+  - 👤 **主体**：2 只主动ETF（ARKF, ARKK）
+  - 📅 **时间**：持仓快照 2026-12-07 至 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：同区间持股减少，按快照价格估算约 **$580,455**
+- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`REPX`（Riley Exploration Permian, I）**
+  - 👤 **主体**：Estate of Alvin Libin (10%大股东)
+  - 📅 **时间**：非计划卖出日 2026-12-04（具体时刻未披露）｜SEC 披露日 2026-12-08
+  - 📦 **变动详情**：非10b5-1临时卖出 **27,985 股** @ $39.27（套现 **$1,098,901**，占其个人持股 **-1.3%**，剩余 `2,182,449` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1880365/000121390026127748/0001213900-26-127748-index.htm)
+- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`ZSTK`（ZeroStack Corp.）**
+  - 👤 **主体**：Heinrich Michael, Zero Gravity Labs Inc.
+  - 📅 **时间**：权益披露触发日 2026-12-05｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股比例下降 **25.50 个百分点** → 降至 **0.00%**（`0` 股） ｜ 声明意图: On December 5, 2026, the Reporting Person, 0G and the Issuer entered into a Stock Repurchase, Option Surrender and Asset Sale Agreement, pur... · [查看原文](https://www.sec.gov/Archives/edgar/data/1790169/000091228226001620/0000912282-26-001620-index.htm)
+- 🔴 **[持股比例下降 · SEC 13D 举牌]** **`CTRI`（Centuri Holdings, Inc.）**
+  - 👤 **主体**：Icahn Enterprises L.P., Carl C. Icahn
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股比例下降 **1.39 个百分点** → 降至 **8.06%**（`8,142,310` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1981599/000153949726003272/0001539497-26-003272-index.htm)
+- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`STKH`（Steakholder Foods Ltd.）**
+  - 👤 **主体**：Lee Keng Jie
+  - 📅 **时间**：权益披露触发日 2026-11-23｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **2.10%**（`14,516` 股） ｜ 声明意图: There has been no material change to the information previously reported in Item 2 of the Schedule 13D.... · [查看原文](https://www.sec.gov/Archives/edgar/data/1828098/000215949026000002/0002159490-26-000002-index.htm)
+- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`FIBK`（FIRST INTERSTATE BANCSYSTEM ）**
+  - 👤 **主体**：Risa K. Scott including affiliated shareholders, James R. Scott including affiliated shareholders
+  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **4.05%**（`3,751,357` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:
 
-December 2026 Stock Purchase Agreements
-
-On December 3, 2026, the... · [查看原文](https://www.sec.gov/Archives/edgar/data/1809519/000180951926000240/0001809519-26-000240-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`AIOS`（AIOS Tech Inc.）**
-  - 👤 **主体**：Lamor Blossom Limited, Yanto
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **2.90%**（`1,059,250` 股） ｜ 声明意图: The information set forth in Item 5 is hereby incorporated by reference into this Item 4.
-
-Item 4 of the Previous Schedule 13D is hereby ame... · [查看原文](https://www.sec.gov/Archives/edgar/data/1603993/000121390026127290/0001213900-26-127290-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`GDRX`（GoodRx Holdings, Inc.）**
-  - 👤 **主体**：Trevor Bezdek
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **2.00%**（`2,315,499` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:
-
-December 2026 Stock Purchase Agreements
-
-On December 3, 2026, the... · [查看原文](https://www.sec.gov/Archives/edgar/data/1809519/000180951926000241/0001809519-26-000241-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`BC Partners `（BC Partners Lending Corp）**
-  - 👤 **主体**：First Trust Alternative Opportunities Fund, First Trust Capital Management L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.58%**（`567,120` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1726548/000160448826000128/0001604488-26-000128-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`MTRI`（Mentari Therapeutics, Inc.）**
-  - 👤 **主体**：ADAR1 Capital Management, LLC, Daniel Schneeberger
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **2.90%**（`1,526,240` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1728328/000110465926135274/0001104659-26-135274-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`TXG`（10x Genomics, Inc.）**
-  - 👤 **主体**：ARK Investment Management LLC, Catherine D. Wood
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.31%**（`5,235,011` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1770787/000110465926135261/0001104659-26-135261-index.htm)
-- 🔴 **[持股比例下降 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例下降 **12.71 个百分点** → 降至 **13.30%**（`192,920` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1667919/000144554626009183/0001445546-26-009183-index.htm)
-- 🔴 **[持股比例下降 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例下降 **11.71 个百分点** → 降至 **74.68%**（`242,727` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009186/0001445546-26-009186-index.htm)
-- 🔴 **[持股比例下降 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例下降 **6.33 个百分点** → 降至 **83.87%**（`251,619` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009189/0001445546-26-009189-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`ACCH`（ACCENDRA HEALTH INC/VA/）**
-  - 👤 **主体**：BANK OF AMERICA CORP /DE/
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.20%**（`3,241,901` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/75252/000007085826000618/0000070858-26-000618-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`MASS`（908 Devices Inc.）**
-  - 👤 **主体**：ARK Investment Management LLC, Catherine D. Wood
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.78%**（`1,988,805` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1555279/000110465926135260/0001104659-26-135260-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`ACGC`（ACP Holdings Acquisition Cor）**
-  - 👤 **主体**：KARPUS MANAGEMENT, INC.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.64%**（`1,347,065` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2111542/000107261326000959/0001072613-26-000959-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`TWST`（Twist生物 · 合成DNA制造）**
-  - 👤 **主体**：ARK Investment Management LLC, Catherine D. Wood
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.95%**（`3,375,378` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1581280/000110465926135264/0001104659-26-135264-index.htm)
-- 🔴 **[持股比例下降 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例下降 **4.52 个百分点** → 降至 **81.80%**（`245,395` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009191/0001445546-26-009191-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`EVRL`（Everli Global Holdings Inc.）**
-  - 👤 **主体**：KARPUS MANAGEMENT, INC.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **2.82%**（`160,680` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2016221/000107261326000963/0001072613-26-000963-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`NSTR`（NorthStar Earth & Space Ente）**
-  - 👤 **主体**：Morgan Stanley, Morgan Stanley AIP GP LP
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **2.20%**（`919,791` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2080023/000089542126000361/0000895421-26-000361-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`ANDG`（Andersen Group Inc.）**
-  - 👤 **主体**：BROWN ADVISORY INC, BROWN INVESTMENT ADVISORY & TRUST CO
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.70%**（`927,920` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2065708/000134592926000050/0001345929-26-000050-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`AZI`（Autozi Internet Technology (）**
-  - 👤 **主体**：ATW Opportunities Master Fund II, LP, JAK Opportunities XII LLC
-  - 📅 **时间**：权益披露触发日 2026-06-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.90%**（`3,458,581` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1959726/000194797526000029/0001947975-26-000029-index.htm)
-- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`ERO`（ERO COPPER CORP）**
-  - 👤 **主体**：FIL Limited, Pandanus Partners, L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **2.80%**（`2,961,022` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1853860/000031898926000206/0000318989-26-000206-index.htm)
+Since May 23rd, 2024 (Amendment No. 22), numerous and substantive... · [查看原文](https://www.sec.gov/Archives/edgar/data/860413/000149315226055803/0001493152-26-055803-index.htm)
+- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`CIGI`（COLLIERS INTERNATIONAL GROUP）**
+  - 👤 **主体**：Royal Bank of Canada
+  - 📅 **时间**：权益披露触发日 2026-09-30｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.89%**（`2,432,173` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/913353/000121465926015219/0001214659-26-015219-index.htm)
+- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`ATS`（ATS Corporation）**
+  - 👤 **主体**：Royal Bank of Canada
+  - 📅 **时间**：权益披露触发日 2026-09-30｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **4.43%**（`4,292,886` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1394832/000121465926015218/0001214659-26-015218-index.htm)
 
 ### 市场重要变化 · 买入及其他事项
-- 🟢 **[买入 · SEC Form 4 公告]** **`ARQQ`（Arqit Quantum Inc.）**
-  - 👤 **主体**：Bers Jennifer (高管)
-  - 📅 **时间**：买入日 2026-07-01（具体时刻未披露）｜SEC 披露日 2026-12-07
-  - 📦 **变动详情**：买入 **8,288 股** @ $21.42（金额 **$177,529**，持仓变动 **+0.0%**，交易后持 `0` 股，非计划主动买入） · [查看原文](https://www.sec.gov/Archives/edgar/data/2119424/000185969026000201/0001859690-26-000201-index.htm)
-- 🟢 **[买入 · SEC Form 4 公告]** **`FLNA`（FILANA THERAPEUTICS, INC.）**
-  - 👤 **主体**：Barry Richard (董事)
-  - 📅 **时间**：买入日 2026-11-30（具体时刻未披露）｜SEC 披露日 2026-12-07
-  - 📦 **变动详情**：买入 **90,083 股** @ $0.83（金额 **$74,769**，持仓变动 **+4.5%**，交易后持 `2,076,073` 股，非计划主动买入） · [查看原文](https://www.sec.gov/Archives/edgar/data/1562371/000143774926039044/0001437749-26-039044-index.htm)
-- 🟢 **[微调 · SEC 13D 举牌]** **`SAFX`（XCF Global, Inc.）**
-  - 👤 **主体**：EEME Energy SPV I, LLC, Majique Ladnier
-  - 📅 **时间**：权益披露触发日 2026-12-06｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持仓微调至 **45.10%**（`271,899,978` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following:
+- 🟢 **[首次披露 · SEC 13G 大股东]** **`HELP`（Helus Pharma Inc.）**
+  - 👤 **主体**：Point72 Asset Management
+  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 16:10:37 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：【快讯已登记】[`SCHEDULE 13G`] 持股 **5.10%**（`5,002,721` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1603466/000091957426008389/0000919574-26-008389-index.htm)
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`BLBD`（Blue Bird Corporation）**
+  - 👤 **主体**：Millennium Management
+  - 📅 **时间**：权益披露触发日 2026-12-01｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 17:43:15 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：【已发快讯（渠道受理）】[`SCHEDULE 13G/A`] 持股 **5.20%**（`1,626,750` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926135650/0001104659-26-135650-index.htm)
+- 🟢 **[持股比例上升 · SEC 13D 举牌]** **`ZSTK`（ZeroStack Corp.）**
+  - 👤 **主体**：Reis-Faria Daniel
+  - 📅 **时间**：权益披露触发日 2026-12-05｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股比例上升 **5.60 个百分点** → 持股 **36.80%**（`7,325,951` 股） ｜ 声明意图: On November 30, 2026, the Reporting Person received an issuer grant of 400,000 restricted shares, which vested 100% on the grant date.
 
-On December 6, 2026, EEME Energy SPV I LLC ("EEME" o... · [查看原文](https://www.sec.gov/Archives/edgar/data/2019793/000210657226000009/0002106572-26-000009-index.htm)
-- 🟢 **[持股比例上升 · SEC 13D 举牌]** **`EMPD`（Empery Digital Inc.）**
-  - 👤 **主体**：ATG Capital Opportunities Fund LP, ATG Capital Management LP
-  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股比例上升 **1.00 个百分点** → 持股 **18.10%**（`4,500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1829794/000092189526003319/0000921895-26-003319-index.htm)
-- 🟢 **[微调 · SEC 13D 举牌]** **`CMCT`（Creative Media & Community T）**
-  - 👤 **主体**：McDonald Robert W. IV
-  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持仓微调至 **5.10%**（`175,353` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:
-
-On December 4, 2026, Mr. McDonald delivered a letter to the Issuer's Board of Directors (the... · [查看原文](https://www.sec.gov/Archives/edgar/data/908311/000092189526003314/0000921895-26-003314-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`GFAI`（Guardforce AI Co., Ltd.）**
-  - 👤 **主体**：Lei Wang
-  - 📅 **时间**：权益披露触发日 2026-11-24｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **10.01%**（`80,034` 股） ｜ 声明意图: The Reporting Person acquired beneficial ownership of the Ordinary Shares previously reported, and of the additional Ordinary Shares describ... · [查看原文](https://www.sec.gov/Archives/edgar/data/1804469/000121390026127274/0001213900-26-127274-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`WIA`（Western Asset Inflation-Link）**
-  - 👤 **主体**：KARPUS MANAGEMENT, INC.
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **39.85%**（`9,292,831` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1254370/000107261326000954/0001072613-26-000954-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`CELZ`（Creative Medical Technology ）**
-  - 👤 **主体**：Warbington Timothy, Creative Acquisition Corp.
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **14.80%**（`1,126,575` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1187953/000147793226007431/0001477932-26-007431-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`EHSI`（Elite Health Systems Inc.）**
-  - 👤 **主体**：jeereddi Prasad Anjaneya, Jeereddi Praveena
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.40%**（`4,858,257` 股） ｜ 声明意图: See response to Item 3 above.... · [查看原文](https://www.sec.gov/Archives/edgar/data/1089815/000143774926039049/0001437749-26-039049-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`LKNCY`（Luckin Coffee Inc.）**
-  - 👤 **主体**：Centurium Holdings Ltd., Hui Li
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **20.70%**（`535,539,509` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1767582/000110465926134966/0001104659-26-134966-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`DKS`（DICK'S SPORTING GOODS, INC.）**
-  - 👤 **主体**：Stack Michael E.
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.90%**（`12,092,540` 股） ｜ 声明意图: Michael E. Stack does not have any plans or proposals which relate to or would result in any of the matters listed in Item 4 of Schedule 13D... · [查看原文](https://www.sec.gov/Archives/edgar/data/1089063/000210002826000003/0002100028-26-000003-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`AIOS`（AIOS Tech Inc.）**
-  - 👤 **主体**：Swift Prime Limited, Guo Li
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **12.00%**（`5,000,000` 股） ｜ 声明意图: The information set forth in Item 5 of this Schedule 13D is incorporated herein by reference into this Item 4. On December 3, 2026, the Issu... · [查看原文](https://www.sec.gov/Archives/edgar/data/1603993/000121390026127289/0001213900-26-127289-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`DKS`（DICK'S SPORTING GOODS, INC.）**
-  - 👤 **主体**：Overbrook235 LLC
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.80%**（`12,056,390` 股） ｜ 声明意图: Overbrook235 LLC does not have any plans or proposals that relate to or would result in any of the matters listed in Item 4 of Schedule 13D ... · [查看原文](https://www.sec.gov/Archives/edgar/data/1089063/000209964626000002/0002099646-26-000002-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`SEZL`（Sezzle Inc.）**
-  - 👤 **主体**：Charles Youakim, Cerro Gordo LLC
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **39.60%**（`13,410,237` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented by adding the following:
-
-On December 3, 2026, Mr. Youakim adopted a trading plan with Oppenheimer... · [查看原文](https://www.sec.gov/Archives/edgar/data/1662991/000166299126000196/0001662991-26-000196-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`DKS`（DICK'S SPORTING GOODS, INC.）**
-  - 👤 **主体**：COLOMBO WILLIAM J
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **17.10%**（`12,238,228` 股） ｜ 声明意图: William J. Colombo does not have any plans or proposals which relate to or would result in any of the matters listed in Item 4 of Schedule 1... · [查看原文](https://www.sec.gov/Archives/edgar/data/1089063/000119890626000010/0001198906-26-000010-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`CNNE`（Cannae Holdings, Inc.）**
-  - 👤 **主体**：CARRONADE CAPITAL MANAGEMENT, LP, Carronade Capital Master, LP
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **9.10%**（`3,533,733` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:
-
-On December 3, 2026, Carronade issued a press release announcing its intention to vote again... · [查看原文](https://www.sec.gov/Archives/edgar/data/1704720/000092189526003322/0000921895-26-003322-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`TOP`（TOP Financial Group Limited）**
-  - 👤 **主体**：Junli Yang, Quantum Leap Limited
-  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **17.10%**（`20,813,524` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1848275/000121390026127148/0001213900-26-127148-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`AMBR`（Amber International Holding ）**
-  - 👤 **主体**：Yuao Wu, Mars Wayfinder Limited
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.80%**（`82,881,299` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended by adding the following paragraphs:
-
-The information set forth in or incorporated by reference ... · [查看原文](https://www.sec.gov/Archives/edgar/data/1697818/000110465926134992/0001104659-26-134992-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`NATR`（NATURES SUNSHINE PRODUCTS IN）**
-  - 👤 **主体**：Wynnefield Partners Small Cap Value, L.P. I, Wynnefield Partners Small Cap Value, L.P.
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **14.30%**（`2,483,504` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/275053/000110465926135230/0001104659-26-135230-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`RH`（RH）**
-  - 👤 **主体**：Gary G. Friedman
-  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **23.88%**（`4,926,337` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1528849/000110465926134954/0001104659-26-134954-index.htm)
-- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`BIO`（Bio-Rad Laboratories, Inc.）**
-  - 👤 **主体**：Norman D. Schwartz, Alice N. Schwartz Revocable Trust
+On D... · [查看原文](https://www.sec.gov/Archives/edgar/data/1790169/000091228226001621/0000912282-26-001621-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`PGY`（Pagaya Technologies Ltd.）**
+  - 👤 **主体**：Yahav Yulzari
   - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **14.80%**（`3,239,498` 股） ｜ 声明意图: Item 4 to the Prior Filing is hereby amended and restated in its entirety as follows:
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **12.00%**（`9,922,774` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated as follows:
 
-The reporting persons hold shares of Class A Common S... · [查看原文](https://www.sec.gov/Archives/edgar/data/12208/000001220826000069/0000012208-26-000069-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CGAU`（Centerra Gold Inc.）**
-  - 👤 **主体**：L1 Capital Pty Ltd
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.40%**（`20,195,723` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1854640/000181764626000037/0001817646-26-000037-index.htm)
-- 🟢 **[持股比例上升 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例上升 **4.49 个百分点** → 持股 **42.37%**（`635,524` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1510337/000144554626009177/0001445546-26-009177-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`RACD`（Research Alliance Corp IV）**
-  - 👤 **主体**：Commodore Capital LP, Commodore Capital Master LP
-  - 📅 **时间**：权益披露触发日 2026-09-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **6.40%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2137777/000149315226055719/0001493152-26-055719-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`RLAY`（RELAY THERAPEUTICS INC）**
-  - 👤 **主体**：T. Rowe Price Investment Management, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.70%**（`23,635,983` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1812364/000189761226000769/0001897612-26-000769-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`VYX`（NCR Voyix Corp）**
-  - 👤 **主体**：SHAPIRO CAPITAL MANAGEMENT LLC
-  - 📅 **时间**：权益披露触发日 2026-03-31｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.40%**（`10,325,760` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/70866/000137647426000746/0001376474-26-000746-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **37.88%**（`549,281` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1510337/000144554626009176/0001445546-26-009176-index.htm)
-- 🟢 **[持股比例上升 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例上升 **2.45 个百分点** → 持股 **86.32%**（`237,393` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009190/0001445546-26-009190-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`TXG`（10X GENOMICS INC-CLASS A）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **9.00%**（`10,882,694` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1770787/000008025526000749/0000080255-26-000749-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`THC`（TENET HEALTHCARE CORP）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.10%**（`8,062,064` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/70318/000008025526000745/0000080255-26-000745-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`FN`（FABRINET）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.90%**（`3,902,832` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1408710/000008025526000748/0000080255-26-000748-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`HMH`（HMH HOLDING INC CL-A）**
-  - 👤 **主体**：T. Rowe Price Investment Management, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **12.30%**（`1,500,710` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2021880/000189761226000770/0001897612-26-000770-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`JMIA`（Jumia Technologies AG）**
-  - 👤 **主体**：Sustainable Capital Ltd
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.69%**（`28,578,018` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1756708/000092963826004576/0000929638-26-004576-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`ISHARES TR`（ISHARES TR）**
-  - 👤 **主体**：CIBC Global Asset Managment Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.66%**（`533,193` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1100663/000117266126005483/0001172661-26-005483-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`AGCO`（AGCO CORP）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.30%**（`7,084,240` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/880266/000008025526000744/0000080255-26-000744-index.htm)
-- 🟢 **[持股比例上升 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例上升 **2.77 个百分点** → 持股 **90.20%**（`248,062` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009188/0001445546-26-009188-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`ELS`（EQUITY LIFESTYLE PROPERTIES）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.10%**（`19,742,002` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/895417/000008025526000746/0000080255-26-000746-index.htm)
-- 🟢 **[持股比例上升 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例上升 **12.75 个百分点** → 持股 **87.43%**（`262,288` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009187/0001445546-26-009187-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`IBTA`（Ibotta, Inc.）**
-  - 👤 **主体**：KDT Ibotta Holdings, LLC, Koch, Inc.
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **12.10%**（`2,472,337` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1538379/000119312526489672/0001193125-26-489672-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`JBIO`（Jade Biosciences, Inc.）**
-  - 👤 **主体**：Bellevue Group AG, Bellevue Asset Management AG
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.90%**（`7,517,968` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1798749/000110465926135141/0001104659-26-135141-index.htm)
-- 🟢 **[持股比例上升 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股比例上升 **75.92 个百分点** → 持股 **86.39%**（`259,176` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009185/0001445546-26-009185-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`ENTG`（ENTEGRIS INC）**
-  - 👤 **主体**：T. Rowe Price Associates, Inc.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.40%**（`15,951,863` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1101302/000008025526000747/0000080255-26-000747-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`IMCC`（IM Cannabis Corp.）**
-  - 👤 **主体**：Pipitone Edmund Demeo
-  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **16.50%**（`101,471` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1792030/000216551226000002/0002165512-26-000002-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **64.14%**（`34,825,848` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1383496/000144554626009180/0001445546-26-009180-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`WHR`（Whirlpool Corporation）**
-  - 👤 **主体**：RWWM, Inc., Roseman Wagner GP, LLC
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.70%**（`7,020,364` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/106640/000123191926001682/0001231919-26-001682-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`DKS`（Dick's Sporting Goods, Inc.）**
-  - 👤 **主体**：Wellington Management Group LLP, Wellington Group Holdings LLP
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.60%**（`4,508,376` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1089063/000090221926000402/0000902219-26-000402-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **68.91%**（`17,297,326` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1552740/000144554626009179/0001445546-26-009179-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.47%**（`465,885` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1517936/000144554626009182/0001445546-26-009182-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`First Trust `（First Trust Exchange-Traded ）**
-  - 👤 **主体**：First Trust Portfolios L.P., First Trust Advisors L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **26.01%**（`2,165,139` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1667919/000144554626009181/0001445546-26-009181-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`AIP`（Arteris, Inc.）**
-  - 👤 **主体**：Bayview Legacy, LLC, K. Charles Janac
-  - 📅 **时间**：权益披露触发日 2026-09-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **16.40%**（`8,167,505` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1667011/000188886226000020/0001888862-26-000020-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`EE`（Excelerate Energy, Inc.）**
-  - 👤 **主体**：Wellington Management Group LLP, Wellington Group Holdings LLP
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **12.30%**（`3,783,638` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1888447/000090221926000400/0000902219-26-000400-index.htm)
-- 🟢 **[大股东修订 · SEC 13G 大股东]** **`RBA`（RB GLOBAL INC）**
-  - 👤 **主体**：FIL Limited, Pandanus Partners, L.P.
-  - 📅 **时间**：权益披露触发日 2026-11-30｜SEC 披露日 2026-12-07｜逐笔买卖时间未知
-  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **10.10%**（`18,246,590` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1046102/000031898926000208/0000318989-26-000208-index.htm)
+The Reporting Person owns the securities reported herein for investme... · [查看原文](https://www.sec.gov/Archives/edgar/data/1883085/000162828026078006/0001628280-26-078006-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`DCM`（DeFi Capital Markets, Inc.）**
+  - 👤 **主体**：Hyperscale Data, Inc., Ault & Company, Inc.
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **42.00%**（`1,293,603` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/102109/000092189526003325/0000921895-26-003325-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`TRON`（Tron Inc.）**
+  - 👤 **主体**：Bravemorning Limited, Weike Sun
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **59.60%**（`282,959,000` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following: On December 4, 2026, Bravemorning entered into separa... · [查看原文](https://www.sec.gov/Archives/edgar/data/1956744/000149315226055864/0001493152-26-055864-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`PGY`（Pagaya Technologies Ltd.）**
+  - 👤 **主体**：Gal Krubiner
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **13.40%**（`11,121,290` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated as follows:
+
+The Reporting Person owns the securities reported herein for investme... · [查看原文](https://www.sec.gov/Archives/edgar/data/1883085/000162828026077997/0001628280-26-077997-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`MNRO`（MONRO, INC.）**
+  - 👤 **主体**：Icahn Enterprises L.P., Carl C. Icahn
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **7.27%**（`2,278,573` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/876427/000153949726003274/0001539497-26-003274-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`NFE`（New Fortress Energy Inc.）**
+  - 👤 **主体**：Strategic Value Partners, L.P., Victor Khosla
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.30%**（`21,298,567` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1749723/000119312526491298/0001193125-26-491298-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`PGY`（Pagaya Technologies Ltd.）**
+  - 👤 **主体**：Avital Pardo
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **13.80%**（`11,675,792` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated as follows:
+
+The Reporting Person owns the securities reported herein for investme... · [查看原文](https://www.sec.gov/Archives/edgar/data/1883085/000162828026078003/0001628280-26-078003-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`AMG Pantheon`（AMG Pantheon Infrastructure ）**
+  - 👤 **主体**：BlueArc Capital Management, LLC, BlueArc Core Alternatives Management, LLC
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **30.10%**（`17,285,425` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2046200/000110465926135694/0001104659-26-135694-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`GUER`（Guerrilla RF, Inc.）**
+  - 👤 **主体**：NR-PRL Partners, LP, NR-PRL Partners GP, LLC
+  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **42.40%**（`10,144,817` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1832487/000143774926039168/0001437749-26-039168-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`ECF`（Ellsworth Growth and Income ）**
+  - 👤 **主体**：Saba Capital Management, L.P., Boaz R. Weinstein
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **14.63%**（`1,977,430` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/793040/000106299326006446/0001062993-26-006446-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`XBP`（XBP Global Holdings, Inc.）**
+  - 👤 **主体**：GATES CAPITAL MANAGEMENT, L.P., GATES CAPITAL MANAGEMENT GP, LLC
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **26.10%**（`3,708,199` 股） ｜ 声明意图: Item 4 is amended and supplemented as follows:
+
+On June 30, 2026, the Issuer entered into an amendment to the Super Senior Term Loan (previo... · [查看原文](https://www.sec.gov/Archives/edgar/data/1839530/000090266426004781/0000902664-26-004781-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`INDP`（Indaptus Therapeutics, Inc.）**
+  - 👤 **主体**：Sino Lion Ventures Ltd, Chenhao Xu
+  - 📅 **时间**：权益披露触发日 2026-11-27｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **21.48%**（`32,995,000` 股） ｜ 声明意图: The information set forth in Item 4 in the Initial Schedule 13D is incorporated herein by reference.
+
+This Amendment No. 4 is being filed to... · [查看原文](https://www.sec.gov/Archives/edgar/data/1857044/000182912626013245/0001829126-26-013245-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`FFTT`（Masonglory Ltd）**
+  - 👤 **主体**：Fung & Tun Limited
+  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **16.40%**（`682,500` 股） ｜ 声明意图: The information set forth in Item 3 is hereby incorporated by reference in this Item 4. The purpose of the aforementioned acquisitions is fo... · [查看原文](https://www.sec.gov/Archives/edgar/data/2020228/000118518526005850/0001185185-26-005850-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`LI`（Li Auto Inc.）**
+  - 👤 **主体**：Xing Wang, Zijin Global Inc.
+  - 📅 **时间**：权益披露触发日 2026-12-04｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **17.10%**（`353,098,477` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented by incorporating by reference therein the information set forth in Item 3 of this Amendment.... · [查看原文](https://www.sec.gov/Archives/edgar/data/1791706/000181859926000006/0001818599-26-000006-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`LU`（Lufax Holding Ltd）**
+  - 👤 **主体**：An Ke Technology Company Limited, China Ping An Insurance Overseas (Holdings) Limited
+  - 📅 **时间**：权益披露触发日 2026-10-08｜SEC 披露日 2026-12-09｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **66.80%**（`1,158,690,488` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1816007/000119312526491484/0001193125-26-491484-index.htm)
+- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`PETS`（PETMED EXPRESS INC）**
+  - 👤 **主体**：SilverCape Investments Limited, Peter Kennedy
+  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 披露日 2026-12-09｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **11.60%**（`2,579,696` 股） ｜ 声明意图: Item 4 of the Prior Statement is hereby amended and supplemented to add the following:
+
+On December 8, 2026, SilverCape issued a press relea... · [查看原文](https://www.sec.gov/Archives/edgar/data/1040130/000121390026127852/0001213900-26-127852-index.htm)
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CTSO`（Cytosorbents Corp）**
+  - 👤 **主体**：Avenue Venture Opportunities Fund, L.P., Avenue Venture Opportunities Fund II, L.P.
+  - 📅 **时间**：权益披露触发日 2026-11-20｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **9.99%**（`1,042,947` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1175151/000182912626013249/0001829126-26-013249-index.htm)
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`Carlyle Tact`（Carlyle Tactical Private Cre）**
+  - 👤 **主体**：Sun Life Assurance Co of Canada, SUN LIFE FINANCIAL INC
+  - 📅 **时间**：权益披露触发日 2025-09-08｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`2,720,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1725472/000094562126001510/0000945621-26-001510-index.htm)
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`Carlyle Tact`（Carlyle Tactical Private Cre）**
+  - 👤 **主体**：Sun Life Assurance Co of Canada, SUN LIFE FINANCIAL INC
+  - 📅 **时间**：权益披露触发日 2025-09-08｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`2,720,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1725472/000094562126001513/0000945621-26-001513-index.htm)
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`GRDX`（GridAI Power Corp.）**
+  - 👤 **主体**：Strategic EP, LLC, Alexander Chase Deitch
+  - 📅 **时间**：权益披露触发日 2026-11-24｜SEC 披露日 2026-12-08｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **9.99%**（`1,353,238` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1604191/000121390026127719/0001213900-26-127719-index.htm)
 
 ### 数据覆盖
-- SEC 查询窗口 `2026-12-05 ~ 2026-12-08`。本次解析 Form 4 0 份、0 笔交易，入选 0 笔。13D/13G 1 份。
-- EFTS SCHEDULE 13D · 2026-12-05 至 2026-12-08 · 2 页，读取 111 / 111 条，已读完返回结果
-- EFTS 4 · 2026-12-05 至 2026-12-08 · 1 页，读取 9 / 9 条，已读完返回结果
-- ARKW 数据截至 2026-10-06，落后于其他基金 2026-12-07
-- ARKK 交易披露最近日期 2026-12-07
-- ARKW 交易披露最近日期 2026-12-03
-- ARKQ 交易披露最近日期 2026-12-02
-- ARKG 交易披露最近日期 2026-12-04
-- ARKF 交易披露最近日期 2026-12-07
-- ARKX 交易披露最近日期 2026-11-25
-- SEC 8-K Atom · 40 条 · 最近更新日期 2026-12-08 · 达到单页上限，可能有更早记录
+- SEC 查询窗口 `2026-12-06 ~ 2026-12-09`。本次解析 Form 4 0 份、0 笔交易，入选 0 笔。13D/13G 2 份。
+- EFTS SCHEDULE 13D · 2026-12-06 至 2026-12-09 · 2 页，读取 140 / 140 条，已读完返回结果
+- EFTS 4 · 2026-12-06 至 2026-12-09 · 1 页，读取 24 / 24 条，已读完返回结果
+- ARKW 数据截至 2026-10-06，落后于其他基金 2026-12-08
+- ARKK 交易披露最近日期 2026-12-08
+- ARKW 交易披露最近日期 2026-12-08
+- ARKQ 交易披露最近日期 2026-12-08
+- ARKG 交易披露最近日期 2026-12-08
+- ARKF 交易披露最近日期 2026-12-08
+- ARKX 交易披露最近日期 2026-12-08
+- SEC 8-K Atom · 40 条 · 最近更新日期 2026-12-09 · 达到单页上限，可能有更早记录
 - 随包宏观日历最后列出 2027-01-28
 - Finnhub 财报与实时宏观日历未配置，宏观事件仅取自本地日历
-- Put/Call 截至 2019-10-04，应有收盘日 2026-12-07，保留历史读数并暂停新提醒
-- 🌡️ **宏观恐慌温度计 (VIX)**：`23.26`（日涨跌 `+7.34%`，**波动警戒**，20日分位 `55%`，数据 `2026-12-07`）
+- Put/Call 截至 2019-10-04，应有收盘日 2026-12-08，保留历史读数并暂停新提醒
+- 🌡️ **宏观恐慌温度计 (VIX)**：`21.83`（日涨跌 `-6.15%`，**波动警戒**，20日分位 `40%`，数据 `2026-12-08`）
 - ⚖️ **期权情绪温度计 (Put/Call)**：`0.65`（5日均值 `0.732`，**情绪中性**，来源 `Cboe Equity PCR`，截至 `2019-10-04`）
 
 ### 📅 未来 7 天关键事件日历（财报 / 宏观）
-- 🏛️ **[T-2]** **美国11月 CPI 消费者物价指数**（`2026-12-10` 21:30 CST · 通胀核心风向标，美股盘前高波动）
+- 🏛️ **[T-1]** **美国11月 CPI 消费者物价指数**（`2026-12-10` 21:30 CST · 通胀核心风向标，美股盘前高波动）
 
 ### 🎯 重点自选深度官方档案（NVDA · MU · SPCX · TSLA · SNDK｜含精确日期）
 - **`NVDA`（英伟达 · AI算力芯片）**
@@ -420,7 +378,7 @@ The reporting persons hold shares of Class A Common S... · [查看原文](https
   - 📋 **最新 Form 144（限售股/拟减持）**：拟售日 `2026-12-07`（实际成交待确认） ｜ SEC披露 `2026-12-07 16:43:21 EST`：Dabiri John（**董事**）拟卖出 `439` 股（申报市值 `$56,947`），10b5-1预设计划（签于 `2025-12-10`） [原文](https://www.sec.gov/Archives/edgar/data/1045810/000192109426001293/0001921094-26-001293-index.htm)
   - 📋 **最新 Form 144（限售股/拟减持）**：拟售日 `2026-11-19`（实际成交待确认） ｜ SEC披露 `2026-11-19 16:45:59 EST`：Teter Timothy S.（**高管**）拟卖出 `30,000` 股（申报市值 `$4,542,782`），10b5-1预设计划（签于 `2026-05-22`） [原文](https://www.sec.gov/Archives/edgar/data/1045810/000192109426001223/0001921094-26-001223-index.htm)
   - 🏦 **最新 13F 对冲基金**：Third Point LLC · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 本期新增持仓 1,500,000 股；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/0001040273-26-000004-index.htm) ； Appaloosa LP · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 持 2,000,000 股（较上季 **+31.1%**，占比 6.04%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.htm) ； Bridgewater Associates · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 持 2,688,221 股（较上季 **-30.5%**，占比 2.67%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.htm) ； Altimeter Capital · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 持 10,006,069 股（较上季 **+6.3%**，占比 22.17%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1541617/000154161726000010/0001541617-26-000010-index.htm) ； Coatue Management · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 持 6,252,100 股（较上季 **+3.3%**，占比 2.62%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1135730/000091957426007862/0000919574-26-007862-index.htm) ； Tiger Global Management · 报告期末 2026-09-30 · COM 67066G104 · 披露 2026-11-16 · 持 12,000,000 股（较上季 **+7.2%**，占比 13.59%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/0000919574-26-008062-index.htm)
-  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKF 截至 2026-12-07，2.16%(`108,530`股)；ARKK 截至 2026-12-07，2.23%(`861,099`股)；ARKQ 截至 2026-12-07，4.25%(`480,029`股)；ARKW 截至 2026-10-06，4.39%(`415,897`股)；ARKX 截至 2026-12-07，3.88%(`170,841`股)
+  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKF 截至 2026-12-08，2.02%(`101,653`股)；ARKK 截至 2026-12-08，2.16%(`859,365`股)；ARKQ 截至 2026-12-08，4.18%(`480,029`股)；ARKW 截至 2026-10-06，4.39%(`415,897`股)；ARKX 截至 2026-12-08，3.76%(`170,841`股) ｜ 交易披露（具体时刻未披露）：2026-12-08 ARKQ Sell `29,024` 股；2026-12-08 ARKF Sell `8,185` 股
 - **`MU`（美光科技 · DRAM/HBM存储）**
   - 🧾 **最新 Form 4**：二级市场卖出日 2026-10-16（具体时刻未披露） ｜ SEC 披露 2026-10-20 19:03:21 EDT · Deboer Scott J（技术与产品总裁）28,444 股 @ $900.00（$25,599,600），10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/723125/000156823826000003/0001568238-26-000003-index.htm)
   - 🧾 **最新 Form 4**：二级市场卖出日 2026-10-16（具体时刻未披露） ｜ SEC 披露 2026-10-20 19:03:21 EDT · Deboer Scott J（技术与产品总裁）100 股 @ $901.00（$90,100），10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/723125/000156823826000003/0001568238-26-000003-index.htm)
@@ -441,12 +399,13 @@ The reporting persons hold shares of Class A Common S... · [查看原文](https
   - 🏛️ **最新 13D/13G**：SEC 披露 `2026-11-16 16:31:03 EST` · 逐笔交易时间未知：[`SCHEDULE 13G/A`] **Antonio J. Gracias** 持股 **5.50%**（`457,614,684` 股） [原文](https://www.sec.gov/Archives/edgar/data/1181412/000121390026120715/0001213900-26-120715-index.htm)
   - 🏛️ **最新 13D/13G**：SEC 披露 `2026-11-13 21:05:20 EST` · 逐笔交易时间未知：[`SCHEDULE 13G/A`] **The Founders Fund II, LP, The Founders Fund II Principals Fund, LP** 持股 **3.80%**（`314,357,058` 股） [原文](https://www.sec.gov/Archives/edgar/data/1181412/000142601226000007/0001426012-26-000007-index.htm)
   - 🏦 **最新 13F 对冲基金**：Third Point LLC · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 980,415 股（较上季 **+443.4%**，占比 3.22%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/0001040273-26-000004-index.htm) ； Duquesne Family Office · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 本期新增持仓 202,125 股；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1536411/000153641126000011/0001536411-26-000011-index.htm) ； Appaloosa LP · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 3,883,329 股（较上季 **+1625.9%**，占比 7.36%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.htm) ； Bridgewater Associates · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 5,783 股（较上季 **-50.1%**，占比 0.00%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.htm) ； Altimeter Capital · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 1,056,138 股（较上季 **-40.5%**，占比 1.55%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1541617/000154161726000010/0001541617-26-000010-index.htm) ； Coatue Management · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 19,456,346 股（较上季 **+4.8%**，占比 5.39%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1135730/000091957426007862/0000919574-26-007862-index.htm) ； Tiger Global Management · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 375,000 股（较上季 **+0.0%**，占比 0.28%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1167483/000091957426008062/0000919574-26-008062-index.htm) ； Viking Global Investors · 报告期末 2026-09-30 · CLASS A COM STK 84615Q103 · 披露 2026-11-16 · 持 0 股（较上季 **-100.0%**，占比 0.00%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1103804/000110380426000010/0001103804-26-000010-index.htm)
-  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKK 截至 2026-12-07，8.72%(`3,543,171`股)；ARKQ 截至 2026-12-07，9.86%(`1,170,810`股)；ARKW 截至 2026-10-06，4.94%(`652,774`股)；ARKX 截至 2026-12-07，10.91%(`505,433`股) ｜ 交易披露（具体时刻未披露）：2026-12-07 ARKK Buy `61,024` 股
+  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKK 截至 2026-12-08，8.85%(`3,597,058`股)；ARKQ 截至 2026-12-08，9.98%(`1,170,810`股)；ARKW 截至 2026-10-06，4.94%(`652,774`股)；ARKX 截至 2026-12-08，10.89%(`505,433`股)
 - **`TSLA`（特斯拉 · 电动车/自动驾驶）**
+  - 🧾 **最新 Form 4**：二级市场卖出日 2026-12-07（具体时刻未披露） ｜ SEC 披露 2026-12-08 21:42:40 EST · Taneja Vaibhav（首席财务官(CFO) / 高管）2,898 股 @ $364.72（$1,056,782），未标注 10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/0001104659-26-135696-index.htm)
   - 🧾 **最新 Form 4**：二级市场卖出日 2026-09-08（具体时刻未披露） ｜ SEC 披露 2026-09-09 19:00:10 EDT · Taneja Vaibhav（首席财务官(CFO) / 高管）2,606 股 @ $360.13（$938,419），未标注 10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/1318605/000110465926106432/0001104659-26-106432-index.htm)
   - 📋 **最新 Form 144（限售股/拟减持）**：拟售日 `2026-12-07`（实际成交待确认） ｜ SEC披露 `2026-12-07 16:18:35 EST`：VAIBHAV TANEJA（**高管**）拟卖出 `2,898` 股（申报市值 `$1,056,965`），**非计划临时拟减持** [原文](https://www.sec.gov/Archives/edgar/data/1318605/000195004726011959/0001950047-26-011959-index.htm)
   - 🏦 **最新 13F 对冲基金**：Bridgewater Associates · 报告期末 2026-09-30 · COM 88160R101 · 披露 2026-11-16 · 本期新增持仓 7,220 股；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.htm) ； Altimeter Capital · 报告期末 2026-09-30 · COM 88160R101 · 披露 2026-11-16 · 本期新增持仓 1,915,440 股；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1541617/000154161726000010/0001541617-26-000010-index.htm) ； Coatue Management · 报告期末 2026-09-30 · COM 88160R101 · 披露 2026-11-16 · 持 179,934 股（较上季 **+200.1%**，占比 0.12%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1135730/000091957426007862/0000919574-26-007862-index.htm) ； Viking Global Investors · 报告期末 2026-09-30 · COM 88160R101 · 披露 2026-11-16 · 持 2,341,160 股（较上季 **+327.4%**，占比 2.54%）；逐笔买卖时间未知 [原文](https://www.sec.gov/Archives/edgar/data/1103804/000110380426000010/0001103804-26-000010-index.htm)
-  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKK 截至 2026-12-07，13.00%(`1,698,590`股)；ARKQ 截至 2026-12-07，14.40%(`549,540`股)；ARKW 截至 2026-10-06，7.51%(`448,379`股)；ARKX 截至 2026-12-07，4.43%(`65,940`股)
+  - 📈 **主动 ETF (ARK)**：逐基金持仓：ARKK 截至 2026-12-08，11.97%(`1,695,170`股)；ARKQ 截至 2026-12-08，13.45%(`549,540`股)；ARKW 截至 2026-10-06，7.51%(`448,379`股)；ARKX 截至 2026-12-08，4.08%(`65,940`股) ｜ 交易披露（具体时刻未披露）：2026-12-08 ARKW Buy `8,154` 股
 - **`SNDK`（闪迪 · NAND存储芯片）**
   - 🧾 **最新 Form 4**：二级市场卖出日 2026-11-27（具体时刻未披露） ｜ SEC 披露 2026-11-30 18:02:44 EST · Ilkbahar Alper（技术与产品总裁 / 执行副总裁）190 股 @ $78.01（$14,822），10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/2023554/000124264826000063/0001242648-26-000063-index.htm)
   - 🧾 **最新 Form 4**：二级市场卖出日 2026-11-27（具体时刻未披露） ｜ SEC 披露 2026-11-30 18:02:44 EST · Ilkbahar Alper（技术与产品总裁 / 执行副总裁）200 股 @ $79.02（$15,804），10b5-1 计划 [原文](https://www.sec.gov/Archives/edgar/data/2023554/000124264826000063/0001242648-26-000063-index.htm)
@@ -464,109 +423,245 @@ The reporting persons hold shares of Class A Common S... · [查看原文](https
   - 📈 **主动 ETF (ARK)**：可用 ARK 快照中未查到持仓
 
 ### 📈 主动管理 ETF 持仓股数变化（两次快照对比）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`TSLA`（特斯拉 · 电动车/自动驾驶）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-75,240 股`（约 `$30,897,306`，权重 `13.00%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`SPCX`（SpaceX · 商业航天/星链）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-157,014 股`（约 `$20,727,418`，权重 `8.72%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`TEM`（Tempus AI · AI精准医疗）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-204,468 股`（约 `$12,899,886`，权重 `5.42%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`SHOP`（Shopify · 独立站电商SaaS）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-83,082 股`（约 `$11,770,227`，权重 `3.23%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`AMZN`（亚马逊 · 电商与AWS云）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-38,746 股`（约 `$9,861,632`，权重 `2.43%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`ANT`（Anthropic · AI大模型）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-70,290 股`（约 `$8,856,540`，权重 `3.73%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`CRCL`（CIRCLE INTERNET GROUP INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-182,028 股`（约 `$8,136,652`，权重 `3.42%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`TWST`（Twist生物 · 合成DNA制造）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-71,280 股`（约 `$7,846,502`，权重 `3.30%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`PLTR`（Palantir · 企业AI数据平台）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-41,804 股`（约 `$7,437,768`，权重 `2.67%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`NET`（CLOUDFLARE INC - CLASS A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-18,427 股`（约 `$7,076,152`，权重 `1.26%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`COIN`（Coinbase · 加密资产交易）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-77,352 股`（约 `$7,063,785`，权重 `2.97%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`XYZ`（BLOCK INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-85,470 股`（约 `$6,576,062`，权重 `2.77%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`CRSP`（CRISPR · 基因编辑疗法）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-134,178 股`（约 `$6,203,049`，权重 `2.61%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`HOOD`（Robinhood · 散户券商平台）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-88,374 股`（约 `$6,103,108`，权重 `2.57%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`NTLA`（INTELLIA THERAPEUTICS INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-546,480 股`（约 `$6,071,393`，权重 `2.55%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`TXG`（10X GENOMICS INC-CLASS A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-99,792 股`（约 `$6,066,356`，权重 `2.55%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`CBRS`（CEREBRAS SYSTEMS INC - A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-55,968 股`（约 `$5,896,788`，权重 `2.48%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`CRWV`（COREWEAVE INC-CL A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-120,582 股`（约 `$5,780,701`，权重 `2.43%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`AMD`（超威半导体 · CPU/AI芯片）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-12,012 股`（约 `$5,419,094`，权重 `2.28%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`META`（Meta · 社交平台与AI）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,514 股`（约 `$5,327,210`，权重 `2.24%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`NVDA`（英伟达 · AI算力芯片）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-38,148 股`（约 `$5,295,324`，权重 `2.23%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`BEAM`（Beam医疗 · 碱基基因编辑）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-157,476 股`（约 `$4,373,109`，权重 `1.84%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`RKLB`（ROCKET LAB CORP）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-72,402 股`（约 `$4,049,444`，权重 `1.70%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`GOOG`（谷歌 · 搜索与云计算）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-10,560 股`（约 `$2,972,957`，权重 `1.26%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`BWXT`（BWX TECHNOLOGIES INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-21,318 股`（约 `$2,793,298`，权重 `1.18%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`WGS`（GENEDX HOLDINGS CORP）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-46,002 股`（约 `$2,767,940`，权重 `1.16%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`NTRA`（NATERA INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,976 股`（约 `$2,751,413`，权重 `1.16%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-96,342 股`（约 `$14,164,201`，权重 `3.18%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`ARKY`（ARK ACTIVE AUTOCALL INC ETF）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-151,404 股`（约 `$2,725,272`，权重 `1.15%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`BMNR`（BITMINE IMMERSION TECHNOLOGI）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-220,110 股`（约 `$2,700,750`，权重 `1.14%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-536,470 股`（约 `$9,699,378`，权重 `1.00%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`META`（Meta · 社交平台与AI）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-13,158 股`（约 `$8,560,595`，权重 `2.23%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`AMD`（超威半导体 · CPU/AI芯片）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+17,812 股`（约 `$7,635,826`，权重 `2.38%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`SPCX`（SpaceX · 商业航天/星链）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+53,887 股`（约 `$6,908,313`，权重 `8.85%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`XYZ`（BLOCK INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-55,361 股`（约 `$4,310,961`，权重 `9.63%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`SHOP`（Shopify · 独立站电商SaaS）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-28,428 股`（约 `$4,179,485`，权重 `9.34%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`PLTR`（Palantir · 企业AI数据平台）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-21,675 股`（约 `$3,848,613`，权重 `3.53%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`CBRS`（CEREBRAS SYSTEMS INC - A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+34,717 股`（约 `$3,411,987`，权重 `2.45%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`CRWV`（COREWEAVE INC-CL A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+73,946 股`（约 `$3,344,578`，权重 `2.42%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`META`（Meta · 社交平台与AI）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,864 股`（约 `$2,513,918`，权重 `5.64%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`AMZN`（亚马逊 · 电商与AWS云）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,556 股`（约 `$2,184,005`，权重 `4.88%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`TOST`（TOAST INC-CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-62,445 股`（约 `$2,169,339`，权重 `4.85%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`HOOD`（Robinhood · 散户券商平台）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-30,038 股`（约 `$2,075,325`，权重 `4.64%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`RBLX`（ROBLOX CORP -CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-31,971 股`（约 `$2,062,130`，权重 `2.90%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`CRCL`（CIRCLE INTERNET GROUP INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-41,722 股`（约 `$1,901,272`，权重 `4.25%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`COIN`（Coinbase · 加密资产交易）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-18,101 股`（约 `$1,783,854`，权重 `3.99%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`CRWD`（CROWDSTRIKE HOLDINGS INC - A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-6,135 股`（约 `$1,505,958`，权重 `1.68%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`TEM`（Tempus AI · AI精准医疗）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-24,248 股`（约 `$1,489,312`，权重 `8.34%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`ABNB`（AIRBNB INC-CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,004 股`（约 `$1,474,177`，权重 `3.30%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`MELI`（MERCADOLIBRE INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-943 股`（约 `$1,383,475`，权重 `3.15%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`TWST`（Twist生物 · 合成DNA制造）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-12,656 股`（约 `$1,376,593`，权重 `7.71%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`NET`（CLOUDFLARE INC - CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,664 股`（约 `$1,327,467`，权重 `1.31%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`TXG`（10X GENOMICS INC-CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-22,096 股`（约 `$1,318,468`，权重 `7.38%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`TSLA`（特斯拉 · 电动车/自动驾驶）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,420 股`（约 `$1,258,970`，权重 `11.97%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ABSI`（ABSCI CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-95,784 股`（约 `$1,039,256`，权重 `5.82%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`CRSP`（CRISPR · 基因编辑疗法）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-22,008 股`（约 `$1,015,009`，权重 `5.68%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`SPOT`（SPOTIFY TECHNOLOGY SA）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,564 股`（约 `$1,000,334`，权重 `2.25%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`SOFI`（SOFI TECHNOLOGIES INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-77,027 股`（约 `$977,473`，权重 `2.18%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`RXRX`（RECURSION PHARMACEUTICALS-A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+306,923 股`（约 `$954,531`，权重 `1.04%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`NU UN`（NU HOLDINGS LTD/CAYMAN ISL-A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-75,624 股`（约 `$913,538`，权重 `2.04%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`NVDA`（英伟达 · AI算力芯片）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-6,877 股`（约 `$899,993`，权重 `2.02%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`GH`（GUARDANT HEALTH INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-5,408 股`（约 `$877,556`，权重 `4.92%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`ADYEN`（ADYEN NV）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-920 股`（约 `$848,148`，权重 `1.92%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`ANT`（Anthropic · AI大模型）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-7,015 股`（约 `$811,495`，权重 `1.82%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ILMN`（因美纳 · 基因测序设备）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,736 股`（约 `$792,966`，权重 `4.44%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`DASH`（DOORDASH INC - A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-4,370 股`（约 `$789,178`，权重 `1.77%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`LLY`（ELI LILLY & CO）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-552 股`（约 `$788,554`，权重 `4.46%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`NTRA`（NATERA INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-2,520 股`（约 `$765,274`，权重 `4.29%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`KLAR`（KLARNA GROUP PLC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-52,739 股`（约 `$765,243`，权重 `1.71%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`BEAM`（Beam医疗 · 碱基基因编辑）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-26,776 股`（约 `$736,340`，权重 `4.12%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`AMD`（超威半导体 · CPU/AI芯片）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,702 股`（约 `$729,630`，权重 `1.64%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`BLSH`（BULLISH）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-36,409 股`（约 `$727,452`，权重 `1.63%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`SE`（SEA LTD-ADR）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-9,913 股`（约 `$700,453`，权重 `1.57%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`CDNA`（CAREDX INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-7,344 股`（约 `$628,353`，权重 `3.52%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`FUTU`（FUTU HOLDINGS LTD-ADR）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-6,992 股`（约 `$624,386`，权重 `1.40%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`TEM`（Tempus AI · AI精准医疗）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-9,294 股`（约 `$570,837`，权重 `5.42%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`BMNR`（BITMINE IMMERSION TECHNOLOGI）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-47,840 股`（约 `$565,947`，权重 `1.26%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`SDGR`（SCHRODINGER INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-21,640 股`（约 `$530,396`，权重 `2.97%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`CMPS`（COMPASS PATHWAYS PLC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-52,584 股`（约 `$506,910`，权重 `2.84%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`GENI`（GENIUS SPORTS LTD）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-85,445 股`（约 `$498,144`，权重 `1.11%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ADPT`（ADAPTIVE BIOTECHNOLOGIES）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-15,640 股`（约 `$495,006`，权重 `2.77%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`VCYT`（VERACYTE INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-16,512 股`（约 `$487,269`，权重 `2.73%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`NTLA`（INTELLIA THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-41,400 股`（约 `$447,948`，权重 `2.55%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`SECZ`（SECURITIZE CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-76,866 股`（约 `$444,285`，权重 `0.99%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`GOOG`（谷歌 · 搜索与云计算）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,564 股`（约 `$444,145`，权重 `0.99%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`RXRX`（RECURSION PHARMACEUTICALS-A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-138,384 股`（约 `$430,374`，权重 `2.41%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`PRME`（PRIME MEDICINE INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-90,040 股`（约 `$412,383`，权重 `2.31%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`NTLA`（INTELLIA THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-36,160 股`（约 `$391,251`，权重 `1.75%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`CRCL`（CIRCLE INTERNET GROUP INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,274 股`（约 `$377,046`，权重 `3.58%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`NRIX`（NURIX THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-24,856 股`（约 `$371,597`，权重 `2.08%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`ANT`（Anthropic · AI大模型）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,195 股`（约 `$369,598`，权重 `3.51%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`WGS`（GENEDX HOLDINGS CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-5,480 股`（约 `$356,090`，权重 `1.99%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`TWST`（Twist生物 · 合成DNA制造）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,240 股`（约 `$352,415`，权重 `3.35%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`COIN`（Coinbase · 加密资产交易）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,516 股`（约 `$346,502`，权重 `3.29%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ALMR`（ALAMAR BIOSCIENCES INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-10,760 股`（约 `$338,940`，权重 `1.90%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`ETOR`（ETORO GROUP LTD-A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-18,423 股`（约 `$329,772`，权重 `0.74%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ANT`（Anthropic · AI大模型）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-2,632 股`（约 `$304,470`，权重 `1.71%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`XYZ`（BLOCK INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,885 股`（约 `$302,525`，权重 `2.88%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`IAM`（IAMBIC THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-15,568 股`（约 `$298,283`，权重 `1.67%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`PLTR`（Palantir · 企业AI数据平台）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,620 股`（约 `$287,647`，权重 `2.74%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`BFLY`（BUTTERFLY NETWORK INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-47,288 股`（约 `$279,945`，权重 `1.57%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`HOOD`（Robinhood · 散户券商平台）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-4,017 股`（约 `$277,535`，权重 `2.64%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`TXG`（10X GENOMICS INC-CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-4,536 股`（约 `$270,663`，权重 `2.57%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`ARCT UQ`（ARCTURUS THERAPEUTICS HOLDIN）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-29,072 股`（约 `$264,555`，权重 `1.48%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`AMZN`（亚马逊 · 电商与AWS云）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,029 股`（约 `$262,663`，权重 `2.50%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`IONS`（IONIS PHARMACEUTICALS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,400 股`（约 `$248,808`，权重 `1.39%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`NVDA`（英伟达 · AI算力芯片）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,734 股`（约 `$226,929`，权重 `2.16%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`SCTX`（SCRIBE THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-14,328 股`（约 `$196,867`，权重 `1.10%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`PAYP`（PAYPAY CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-15,341 股`（约 `$194,064`，权重 `0.43%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`GENB`（GENERATE BIOMEDICINES INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-15,144 股`（约 `$192,026`，权重 `1.08%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`MASS`（908 DEVICES INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-18,888 股`（约 `$191,713`，权重 `1.07%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`PACB`（PACIFIC BIOSCIENCES OF CALIF）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-116,160 股`（约 `$189,341`，权重 `1.06%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`KYMR`（KYMERA THERAPEUTICS INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-1,128 股`（约 `$186,300`，权重 `1.05%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`RKLB`（ROCKET LAB CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,291 股`（约 `$179,327`，权重 `1.70%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`CERS`（CERUS CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-76,944 股`（约 `$176,202`，权重 `0.99%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`FRNM`（FREENOME INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-16,488 股`（约 `$149,546`，权重 `0.84%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`GOOG`（谷歌 · 搜索与云计算）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-480 股`（约 `$136,310`，权重 `1.30%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`WGS`（GENEDX HOLDINGS CORP）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-2,091 股`（约 `$135,873`，权重 `1.29%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`BLSH`（BULLISH）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-148,896 股`（约 `$2,605,680`，权重 `1.10%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-6,768 股`（约 `$135,225`，权重 `1.28%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`NET`（CLOUDFLARE INC - CLASS A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-354 股`（约 `$128,254`，权重 `1.22%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`BWXT`（BWX TECHNOLOGIES INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-969 股`（约 `$125,573`，权重 `1.19%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`NTRA`（NATERA INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-408 股`（约 `$123,901`，权重 `1.18%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`BMNR`（BITMINE IMMERSION TECHNOLOGI）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-10,005 股`（约 `$118,359`，权重 `1.12%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`KTOS`（KRATOS DEFENSE & SECURITY）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-81,246 股`（约 `$2,509,689`，权重 `1.06%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`ACHR`（ARCHER AVIATION INC-A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-734,976 股`（约 `$2,484,219`，权重 `1.04%`）
-- 🔴 [持股数减少] **主动ETF ARKK** → **`RXRX`（RECURSION PHARMACEUTICALS-A）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-761,310 股`（约 `$2,443,805`，权重 `1.03%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,693 股`（约 `$109,534`，权重 `1.04%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`VCYT`（VERACYTE INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-80,124 股`（约 `$2,416,540`，权重 `1.02%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-3,642 股`（约 `$107,475`，权重 `1.02%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`ACHR`（ARCHER AVIATION INC-A）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-33,408 股`（约 `$106,237`，权重 `1.01%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`TSM`（台积电 · 晶圆代工龙头）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-6,534 股`（约 `$2,341,851`，权重 `0.99%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-297 股`（约 `$101,218`，权重 `0.96%`）
+- 🔴 [持股数减少] **主动ETF ARKK** → **`BEAM`（Beam医疗 · 碱基基因编辑）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-2,784 股`（约 `$76,560`，权重 `1.87%`）
+- 🔴 [持股数减少] **主动ETF ARKG** → **`QSI`（QUANTUM-SI INC）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-67,016 股`（约 `$71,037`，权重 `0.40%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`XE`（X-ENERGY INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-207,108 股`（约 `$1,766,631`，权重 `0.74%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-9,414 股`（约 `$69,758`，权重 `0.66%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`SOFI`（SOFI TECHNOLOGIES INC）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-109,626 股`（约 `$1,418,560`，权重 `0.60%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-4,983 股`（约 `$63,234`，权重 `0.60%`）
+- 🟢 [持股数增加] **主动ETF ARKK** → **`CRSP`（CRISPR · 基因编辑疗法）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`+1,145 股`（约 `$52,807`，权重 `2.68%`）
+- 🔴 [持股数减少] **主动ETF ARKF** → **`CNTN`（CANTON STRATEGIC HOLDINGS IN）**
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-25,415 股`（约 `$27,957`，权重 `0.06%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`PACB`（PACIFIC BIOSCIENCES OF CALIF）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-324,192 股`（约 `$557,610`，权重 `0.23%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-14,736 股`（约 `$24,020`，权重 `0.23%`）
 - 🔴 [持股数减少] **主动ETF ARKK** → **`CERS`（CERUS CORP）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`-197,802 股`（约 `$460,879`，权重 `0.19%`）
-- 🟢 [持股数增加] **主动ETF ARKG** → **`BEAM`（Beam医疗 · 碱基基因编辑）**
-  - 📅 **快照区间**：2026-12-04 至 2026-12-07（逐笔买卖时间未知） ｜ 📦 **变动**：`+6,273 股`（约 `$174,201`，权重 `4.09%`）
+  - 📅 **快照区间**：2026-12-07 至 2026-12-08（逐笔买卖时间未知） ｜ 📦 **变动**：`-8,991 股`（约 `$20,589`，权重 `0.20%`）
 
 ### 主动 ETF 交易披露（各基金最近记录及本窗口明细，具体时刻未披露）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`ARKY`（ARK Active Autocallable Inco）** ｜ 合计 **`525,000` 股**（ARKK `525,000`股(0.17%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`RXRX`（Recursion Pharmaceuticals, I）** ｜ 合计 **`341,528` 股**（ARKK `341,528`股(0.02%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`SHOP`（Shopify · 独立站电商SaaS）** ｜ 合计 **`93,879` 股**（ARKK `93,879`股(0.25%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`CRWV`（CoreWeave, Inc.）** ｜ 合计 **`79,427` 股**（ARKK `79,427`股(0.06%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`SPCX`（SpaceX · 商业航天/星链）** ｜ 合计 **`61,024` 股**（ARKK `61,024`股(0.14%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`CBRS`（Cerebras Systems Inc）** ｜ 合计 **`37,261` 股**（ARKK `37,261`股(0.07%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`AMD`（超威半导体 · CPU/AI芯片）** ｜ 合计 **`18,358` 股**（ARKK `18,358`股(0.14%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`META`（Meta · 社交平台与AI）** ｜ 合计 **`12,771` 股**（ARKK `12,771`股(0.15%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`PLTR`（Palantir · 企业AI数据平台）** ｜ 合计 **`11,969` 股**（ARKF `11,969`股(0.30%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`RBLX`（Roblox Corporation）** ｜ 合计 **`11,110` 股**（ARKF `11,110`股(0.10%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`CRSP`（CRISPR · 基因编辑疗法）** ｜ 合计 **`7,244` 股**（ARKK `7,244`股(0.01%)）
-- 🟢 [买入 · 主动ETF] 2026-12-07 · **`BEAM`（Beam医疗 · 碱基基因编辑）** ｜ 合计 **`4,374` 股**（ARKK `4,374`股(0.00%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`CRWD`（CrowdStrike Holdings, Inc.）** ｜ 合计 **`2,869` 股**（ARKF `2,869`股(0.10%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-07 · **`NET`（Cloudflare, Inc.）** ｜ 合计 **`1,939` 股**（ARKF `1,939`股(0.10%)）
-- 🟢 [买入 · 主动ETF] 2026-12-04 · 往期记录 · **`BEAM`（Beam医疗 · 碱基基因编辑）** ｜ 合计 **`6,273` 股**（ARKG `6,273`股(0.01%)）
-- 🟢 [买入 · 主动ETF] 2026-12-03 · 往期记录 · **`ARKB`（ARK 21Shares Bitcoin ETF）** ｜ 合计 **`529,955` 股**（ARKW `529,955`股(0.60%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-03 · 往期记录 · **`RBRK`（Rubrik, Inc.）** ｜ 合计 **`25,577` 股**（ARKW `25,577`股(0.20%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-03 · 往期记录 · **`CRWD`（CrowdStrike Holdings, Inc.）** ｜ 合计 **`11,163` 股**（ARKW `11,163`股(0.20%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-03 · 往期记录 · **`NET`（Cloudflare, Inc.）** ｜ 合计 **`8,070` 股**（ARKW `8,070`股(0.20%)）
-- 🔴 [卖出 · 1只ETF] 2026-12-02 · 往期记录 · **`BYDDY`（BYD Company Limited）** ｜ 合计 **`100` 股**（ARKQ `100`股(0.00%)）
-- 🟢 [买入 · 主动ETF] 2026-11-25 · 往期记录 · **`ANT`（Anthropic · AI大模型）** ｜ 合计 **`9,744` 股**（ARKX `9,744`股(0.14%)）
+- 🟢 [买入 · 3只ETF齐买] 2026-12-08 · **`AMD`（超威半导体 · CPU/AI芯片）** ｜ 合计 **`25,860` 股**（ARKK `12,549`股(0.10%) / ARKQ `9,012`股(0.25%) / ARKX `4,299`股(0.30%)）
+- 🔴 [卖出 · 2只ETF] 2026-12-08 · **`ETHQ.U`（3iQ Ether Staking ETF）** ｜ 合计 **`100,000` 股**（ARKW `90,318`股(0.03%) / ARKF `9,682`股(0.01%)）
+- 🟢 [买入 · 2只ETF齐买] 2026-12-08 · **`KTOS`（Kratos Defense & Security So）** ｜ 合计 **`57,088` 股**（ARKK `26,651`股(0.02%) / ARKX `30,437`股(0.16%)）
+- 🔴 [卖出 · 2只ETF] 2026-12-08 · **`NVDA`（英伟达 · AI算力芯片）** ｜ 合计 **`37,209` 股**（ARKQ `29,024`股(0.25%) / ARKF `8,185`股(0.15%)）
+- 🔴 [卖出 · 2只ETF] 2026-12-08 · **`NET`（Cloudflare, Inc.）** ｜ 合计 **`9,836` 股**（ARKK `6,996`股(0.05%) / ARKF `2,840`股(0.15%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`XE`（X-Energy Inc）** ｜ 合计 **`173,040` 股**（ARKK `173,040`股(0.02%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`BEAM`（Beam医疗 · 碱基基因编辑）** ｜ 合计 **`112,665` 股**（ARKK `112,665`股(0.06%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`SDGR`（Schrodinger Inc）** ｜ 合计 **`45,582` 股**（ARKG `45,582`股(0.06%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`CRSP`（CRISPR · 基因编辑疗法）** ｜ 合计 **`45,009` 股**（ARKK `45,009`股(0.04%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`RKLB`（Rocket Lab Corp）** ｜ 合计 **`42,297` 股**（ARKX `42,297`股(0.41%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`SHOP`（Shopify · 独立站电商SaaS）** ｜ 合计 **`29,497` 股**（ARKK `29,497`股(0.09%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`RBRK`（Rubrik, Inc.）** ｜ 合计 **`24,819` 股**（ARKW `24,819`股(0.20%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`CRCL`（Circle Internet Group, Inc）** ｜ 合计 **`21,272` 股**（ARKF `21,272`股(0.14%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`AVAV`（AeroVironment, Inc.）** ｜ 合计 **`16,637` 股**（ARKX `16,637`股(0.29%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`HOOD`（Robinhood · 散户券商平台）** ｜ 合计 **`14,429` 股**（ARKF `14,429`股(0.14%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`COIN`（Coinbase · 加密资产交易）** ｜ 合计 **`10,139` 股**（ARKF `10,139`股(0.14%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`LHX`（L3Harris Technologies, Inc.）** ｜ 合计 **`9,493` 股**（ARKX `9,493`股(0.42%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`GRMN`（Garmin Ltd.）** ｜ 合计 **`8,347` 股**（ARKX `8,347`股(0.40%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`TSLA`（特斯拉 · 电动车/自动驾驶）** ｜ 合计 **`8,154` 股**（ARKW `8,154`股(0.20%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`HEI`（HEICO Corporation）** ｜ 合计 **`6,445` 股**（ARKX `6,445`股(0.39%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`PLTR`（Palantir · 企业AI数据平台）** ｜ 合计 **`5,796` 股**（ARKF `5,796`股(0.15%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`ARCT`（Arcturus Therapeutics Holdin）** ｜ 合计 **`5,066` 股**（ARKG `5,066`股(0.00%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`CRWD`（CrowdStrike Holdings, Inc.）** ｜ 合计 **`4,463` 股**（ARKF `4,463`股(0.16%)）
+- 🔴 [卖出 · 1只ETF] 2026-12-08 · **`META`（Meta · 社交平台与AI）** ｜ 合计 **`3,982` 股**（ARKK `3,982`股(0.05%)）
+- 🟢 [买入 · 主动ETF] 2026-12-08 · **`GOOG`（谷歌 · 搜索与云计算）** ｜ 合计 **`3,547` 股**（ARKF `3,547`股(0.14%)）
 
 ---
 AI 结构化总结 · DeepSeek
