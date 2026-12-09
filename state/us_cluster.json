@@ -29,6 +29,33 @@
       "transaction_date": "2026-12-07",
       "value_usd": 21995.0
     },
+    "0001104659-26-135696:2": {
+      "accession": "0001104659-26-135696",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-08",
+      "footnotes": [
+        "Shares of the Issuer's common stock were issued to the reporting person upon the vesting of restricted stock units on December 5, 2026.",
+        "PURSUANT TO THE ISSUER'S EQUITY PLAN AND POLICIES, THESE SHARES OF COMMON STOCK WERE AUTOMATICALLY WITHHELD AND SOLD BY THE ISSUER TO SATISFY THE REPORTING PERSON'S TAX WITHHOLDING OBLIGATIONS RELATED TO THE VESTING OF RESTRICTED STOCK UNITS REPORTED HEREIN.",
+        "41,546 shares are held by limited liability companies, of which the reporting person and the reporting person's spouse serve as managing members; the limited liability company interests are held by trusts, of which the reporting person and the reporting person's spouse are trustees. Accordingly, the reporting person has voting and dispositive control over the securities. 34,727 shares are held directly by the reporting person in GRATs, for which the reporting person is the trustee, and 34,727 shares are held directly by the spouse of the reporting person in GRATs, for which the spouse of the reporting person is a trustee."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001318605",
+      "issuer_name": "Tesla, Inc.",
+      "line_number": 2,
+      "owner_cik": "0001771340",
+      "owner_name": "Taneja Vaibhav",
+      "owner_role": "Chief Financial Officer",
+      "pct_of_position": 8.912573726747718,
+      "price": 364.722,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/0001104659-26-135696-index.htm",
+      "shares": 2897.5,
+      "shares_after": 29612.75,
+      "ticker": "TSLA",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-07",
+      "value_usd": 1056781.9949999999
+    },
     "0001213900-26-127748:1": {
       "accession": "0001213900-26-127748",
       "acquired_disposed": "D",
@@ -190,6 +217,33 @@
       "transaction_code": "S",
       "transaction_date": "2026-12-07",
       "value_usd": 795967.9924
+    },
+    "0001885246-26-000010:1": {
+      "accession": "0001885246-26-000010",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-08",
+      "footnotes": [
+        "The Form 4 filed on November 20, 2026 reported a sale of shares to cover the Reporting Person's tax liability in connection with the vesting of Restricted Stock Units. Such previously reported sale was canceled due to an administrative error, and the shares were instead sold on December 8, 2026 as reported herein. Column 2 and Column 4 have been amended to reflect the actual sale date, shares sold, and sale price.",
+        "This sale was mandated by the Issuer's election under its equity incentive plans to require the satisfaction of a tax withholding obligation to be funded by a \"sell to cover\" transaction and does not represent a discretionary trade by the reporting person.",
+        "The number reported in column 5 of this Form 4/ A represents the amount of securities beneficially owned by the Reporting Person as of December 8, 2026."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001477815",
+      "issuer_name": "Sweetgreen, Inc.",
+      "line_number": 1,
+      "owner_cik": "0001885246",
+      "owner_name": "Jammet Nicolas",
+      "owner_role": "Chief Concept Officer / 董事",
+      "pct_of_position": 0.09680227611995773,
+      "price": 13.55,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1885246/000188524626000010/0001885246-26-000010-index.htm",
+      "shares": 1758.0,
+      "shares_after": 1814315.0,
+      "ticker": "SG",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-08",
+      "value_usd": 23820.9
     }
   },
   "transactions": {
