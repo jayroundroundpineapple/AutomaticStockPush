@@ -4258,6 +4258,60 @@
       "supersedes": 0
     }
   ],
+  "1b65d2e17907a8a68fbd9bb7": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7eb9389f6545225473a5427d",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "上海勤学堂投资控股有限公司",
+        "actor_tier": "cn_stake",
+        "company": "友阿股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "友阿股份:简式权益变动报告书(修订稿)(上海勤学堂)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有+自筹",
+            "holder": "上海勤学堂投资控股有限公司",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 0.0,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:49:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002277/AN202612091832532313.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532313",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似私募/资管｜资金来源 自有+自筹",
+        "ticker": "002277",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1b9d4f27c6fee2c09ef60a8c": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -5782,6 +5836,45 @@
         "summary": "机构+北向共振买。买方前五合计 13.37 亿元，卖方前五合计 8.54 亿元（买前三：沪股通专用净买5.20 亿元；国泰海通证券股份有限公司净买3.66 亿元；机构专用净买1.81 亿元）。上榜日涨跌 +6.24%。上榜原因：非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券。",
         "ticker": "600186",
         "value_usd": 98615199.76999998
+      },
+      "supersedes": 0
+    }
+  ],
+  "22250b82049caac0a0d01403": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e015f0029067debe19b4a18f",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "凌钢股份",
+        "actor_tier": "cn_notice",
+        "company": "凌钢股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凌钢股份:北京市重光律师事务所关于凌源钢铁股份有限公司回购注销2024年限制性股票激励计划部分限制性股票事项之法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-09 20:20:05 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600231/AN202612091832532868.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832532868",
+        "source_label": "上市公司公告",
+        "summary": "凌钢股份:北京市重光律师事务所关于凌源钢铁股份有限公司回购注销2024年限制性股票激励计划部分限制性股票事项之法律意见书",
+        "ticker": "600231",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -8062,6 +8155,60 @@
       "supersedes": 0
     }
   ],
+  "2cab83779a09217d15f11c7a": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "e25d2181d94a0174ba9bfd50",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "湖南友谊阿波罗控股股份有限公司",
+        "actor_tier": "cn_stake",
+        "company": "友阿股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "友阿股份:简式权益变动报告书(修订稿)(友阿控股)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "自有+自筹",
+            "holder": "湖南友谊阿波罗控股股份有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "协议转让",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:47:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002277/AN202612091832532253.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532253",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜协议转让｜疑似产业资本｜资金来源 自有+自筹",
+        "ticker": "002277",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2d4725c30d256df2797d891d": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -9678,6 +9825,45 @@
         "summary": "拉萨散户席位活跃。买方前五合计 2.26 亿元，卖方前五合计 3.17 亿元（买前三：国泰海通证券股份有限公司净买3,008 万元；国信证券股份有限公司浙江净买959 万元；深股通专用净卖5,464 万元）。上榜日涨跌 -6.39%。上榜原因：日振幅值达到15%的前5只证券。",
         "ticker": "002086",
         "value_usd": 54644383.92
+      },
+      "supersedes": 0
+    }
+  ],
+  "351f255ac4820791c50351fc": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "ce10616cfff5b8e12816a1d3",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:H股公告(翌日披露报表)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 20:21:12 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612091832532877.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832532877",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -19772,6 +19958,46 @@
         "source_label": "上市公司公告",
         "summary": "安杰思:安杰思关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "688581",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6d02b043b314b1ee9ae20103": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "cn:intraday:32062111c909a76906d3e249",
+      "fast_at": "2026-12-09T13:07:34+00:00",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e0130cc04e6701cca76a17e5",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的首次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-09 19:12:05 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612091832531346.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832531346",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的首次风险提示公告",
+        "ticker": "600537",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -35332,6 +35558,45 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 比例未披露｜集中竞价｜疑似产业资本｜资金来源 自有资金",
         "ticker": "000796",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d04084d00bb30cbcc6a5d5ba": [
+    {
+      "daily": "",
+      "day": "2026-12-09",
+      "fast": "",
+      "first_seen": "2026-12-09T13:07:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4cba6a388c428f1f8a8f62e4",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "凌钢股份",
+        "actor_tier": "cn_notice",
+        "company": "凌钢股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凌钢股份:凌源钢铁股份有限公司关于回购注销2024年限制性股票激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-09 20:20:05 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600231/AN202612091832532867.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612091832532867",
+        "source_label": "上市公司公告",
+        "summary": "凌钢股份:凌源钢铁股份有限公司关于回购注销2024年限制性股票激励计划部分限制性股票的公告",
+        "ticker": "600231",
         "value_usd": 0.0
       },
       "supersedes": 0
