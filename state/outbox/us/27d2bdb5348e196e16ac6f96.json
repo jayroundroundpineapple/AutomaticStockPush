@@ -13,11 +13,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "dd8b79c21faf4f8bb36225f2de9a7c7a",
+          "started_at": "2026-12-10T04:49:51+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`RACV`（Research Alliance Corporatio）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Research Alliance Corporation V 首次披露"
     },
     {
