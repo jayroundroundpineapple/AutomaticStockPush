@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "holdings": {
     "159915": {
-      "change_pct": 1.29,
+      "change_pct": -1.28,
       "code": "159915",
       "name": "创业板ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -2.11,
@@ -21,32 +21,32 @@
           "turnover_cny": 15495511288.0
         }
       },
-      "price": 2.35,
+      "price": 2.32,
       "prior": {
-        "change_pct": -4.4,
+        "change_pct": 1.29,
         "code": "159915",
         "name": "创业板ETF",
-        "observed_on": "2026-12-05",
-        "price": 2.37,
+        "observed_on": "2026-12-09",
+        "price": 2.35,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 15:34:09 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 15:34:12 北京时间",
+        "quote_date": "2026-12-08",
         "role": "成长主线宽基",
-        "shares": 57817454848.0,
-        "turnover_cny": 19024241880.665
+        "shares": 58493454848.0,
+        "turnover_cny": 10044873192.11
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 15:34:12 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 15:34:48 北京时间",
+      "quote_date": "2026-12-09",
       "role": "成长主线宽基",
-      "shares": 58493454848.0,
-      "turnover_cny": 10044873192.11
+      "shares": 59938455040.0,
+      "turnover_cny": 8272310295.573
     },
     "510300": {
-      "change_pct": 0.62,
+      "change_pct": -0.46,
       "code": "510300",
       "name": "沪深300ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -0.42,
@@ -62,32 +62,32 @@
           "turnover_cny": 9715514941.0
         }
       },
-      "price": 4.088,
+      "price": 4.069,
       "prior": {
-        "change_pct": -1.19,
+        "change_pct": 0.62,
         "code": "510300",
         "name": "沪深300ETF",
-        "observed_on": "2026-12-05",
-        "price": 4.08,
+        "observed_on": "2026-12-09",
+        "price": 4.088,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:47 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:43 北京时间",
+        "quote_date": "2026-12-08",
         "role": "大盘蓝筹宽基",
-        "shares": 55731187712.0,
-        "turnover_cny": 15892235848.0
+        "shares": 57934387712.0,
+        "turnover_cny": 3503951965.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:43 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:41 北京时间",
+      "quote_date": "2026-12-09",
       "role": "大盘蓝筹宽基",
-      "shares": 57934387712.0,
-      "turnover_cny": 3503951965.0
+      "shares": 59453587712.0,
+      "turnover_cny": 2101922724.0
     },
     "510880": {
-      "change_pct": 0.62,
+      "change_pct": -0.2,
       "code": "510880",
       "name": "红利ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": 1.07,
@@ -103,32 +103,32 @@
           "turnover_cny": 506899050.0
         }
       },
-      "price": 3.43,
+      "price": 3.423,
       "prior": {
-        "change_pct": -0.18,
+        "change_pct": 0.62,
         "code": "510880",
         "name": "红利ETF",
-        "observed_on": "2026-12-05",
-        "price": 3.373,
+        "observed_on": "2026-12-09",
+        "price": 3.43,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:48 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:49 北京时间",
+        "quote_date": "2026-12-08",
         "role": "高股息防御",
-        "shares": 5516175616.0,
-        "turnover_cny": 394558265.0
+        "shares": 5542675712.0,
+        "turnover_cny": 522646420.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:49 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:39 北京时间",
+      "quote_date": "2026-12-09",
       "role": "高股息防御",
-      "shares": 5542675712.0,
-      "turnover_cny": 522646420.0
+      "shares": 5515175680.0,
+      "turnover_cny": 380678447.0
     },
     "512050": {
-      "change_pct": 0.88,
+      "change_pct": -0.39,
       "code": "512050",
       "name": "A500ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -0.19,
@@ -144,32 +144,32 @@
           "turnover_cny": 1003918567.0
         }
       },
-      "price": 1.034,
+      "price": 1.03,
       "prior": {
-        "change_pct": -1.82,
+        "change_pct": 0.88,
         "code": "512050",
         "name": "A500ETF",
-        "observed_on": "2026-12-05",
-        "price": 1.027,
+        "observed_on": "2026-12-09",
+        "price": 1.034,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:42 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:43 北京时间",
+        "quote_date": "2026-12-08",
         "role": "新一代核心宽基",
-        "shares": 17329992192.0,
-        "turnover_cny": 1089365303.0
+        "shares": 17209992192.0,
+        "turnover_cny": 971368485.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:43 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:34 北京时间",
+      "quote_date": "2026-12-09",
       "role": "新一代核心宽基",
-      "shares": 17209992192.0,
-      "turnover_cny": 971368485.0
+      "shares": 17242992128.0,
+      "turnover_cny": 953659049.0
     },
     "512480": {
-      "change_pct": 3.25,
+      "change_pct": 0.24,
       "code": "512480",
       "name": "半导体ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -2.68,
@@ -185,32 +185,32 @@
           "turnover_cny": 1073677865.0
         }
       },
-      "price": 0.825,
+      "price": 0.827,
       "prior": {
-        "change_pct": -2.38,
+        "change_pct": 3.25,
         "code": "512480",
         "name": "半导体ETF",
-        "observed_on": "2026-12-05",
-        "price": 0.821,
+        "observed_on": "2026-12-09",
+        "price": 0.825,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:42 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:38 北京时间",
+        "quote_date": "2026-12-08",
         "role": "半导体行业",
-        "shares": 20346007296.0,
-        "turnover_cny": 1432554072.0
+        "shares": 20478007296.0,
+        "turnover_cny": 1277952569.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:38 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:35 北京时间",
+      "quote_date": "2026-12-09",
       "role": "半导体行业",
-      "shares": 20478007296.0,
-      "turnover_cny": 1277952569.0
+      "shares": 20662007296.0,
+      "turnover_cny": 997050057.0
     },
     "515070": {
-      "change_pct": 2.58,
+      "change_pct": 0.23,
       "code": "515070",
       "name": "人工智能AIETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -2.62,
@@ -226,32 +226,32 @@
           "turnover_cny": 96203182.0
         }
       },
-      "price": 0.876,
+      "price": 0.878,
       "prior": {
-        "change_pct": -2.77,
+        "change_pct": 2.58,
         "code": "515070",
         "name": "人工智能AIETF",
-        "observed_on": "2026-12-05",
-        "price": 0.877,
+        "observed_on": "2026-12-09",
+        "price": 0.876,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:34 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:35 北京时间",
+        "quote_date": "2026-12-08",
         "role": "AI算力与应用",
-        "shares": 7012940288.0,
-        "turnover_cny": 134258671.0
+        "shares": 7038940416.0,
+        "turnover_cny": 74783439.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:35 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:56 北京时间",
+      "quote_date": "2026-12-09",
       "role": "AI算力与应用",
-      "shares": 7038940416.0,
-      "turnover_cny": 74783439.0
+      "shares": 7056940288.0,
+      "turnover_cny": 71838725.0
     },
     "588000": {
-      "change_pct": 3.35,
+      "change_pct": 1.04,
       "code": "588000",
       "name": "科创50ETF",
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "other_sources": {
         "腾讯": {
           "change_pct": -2.84,
@@ -267,26 +267,26 @@
           "turnover_cny": 10558032733.0
         }
       },
-      "price": 1.448,
+      "price": 1.463,
       "prior": {
-        "change_pct": -1.17,
+        "change_pct": 3.35,
         "code": "588000",
         "name": "科创50ETF",
-        "observed_on": "2026-12-05",
-        "price": 1.442,
+        "observed_on": "2026-12-09",
+        "price": 1.448,
         "provider": "东方财富",
-        "quote_at": "2026-12-04 16:11:58 北京时间",
-        "quote_date": "2026-12-04",
+        "quote_at": "2026-12-08 16:11:54 北京时间",
+        "quote_date": "2026-12-08",
         "role": "硬科技宽基",
-        "shares": 104765669376.0,
-        "turnover_cny": 13013321160.0
+        "shares": 104183668736.0,
+        "turnover_cny": 10491259641.0
       },
       "provider": "东方财富",
-      "quote_at": "2026-12-08 16:11:54 北京时间",
-      "quote_date": "2026-12-08",
+      "quote_at": "2026-12-09 16:11:52 北京时间",
+      "quote_date": "2026-12-09",
       "role": "硬科技宽基",
-      "shares": 104183668736.0,
-      "turnover_cny": 10491259641.0
+      "shares": 103778668544.0,
+      "turnover_cny": 9085263835.0
     }
   }
 }
