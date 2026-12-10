@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:88b1ab7ca49c1ea0dece05cc",
+  "created_at": "2026-12-10T04:49:49+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "e22d5b146d8d3dea10549972/8603f02c908018fe1a39559f"
+    ],
+    "report": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`NVDA`（英伟达 · AI算力芯片）**\n  - 👤 **主体**：公司公告 (NVDA)\n  - 📅 **时间**：SEC 动态更新 2026-12-09 16:39:34 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`NVDA`（英伟达 · AI算力芯片）**\n  - 👤 **主体**：公司公告 (NVDA)\n  - 📅 **时间**：SEC 动态更新 2026-12-09 16:39:34 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜NVIDIA CORP 核心高管/董事变动"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[核心高管/董事变动 · SEC Form 8-K 重大事项]** **`NVDA`（英伟达 · AI算力芯片）**\n  - 👤 **主体**：公司公告 (NVDA)\n  - 📅 **时间**：SEC 动态更新 2026-12-09 16:39:34 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动） · [查看原文](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜NVIDIA CORP 核心高管/董事变动"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [核心高管/董事变动 · SEC Form 8-K 重大事项] NVDA（英伟达 · AI算力芯片）\n  - 👤 主体：公司公告 (NVDA)\n  - 📅 时间：SEC 动态更新 2026-12-09 16:39:34 EST\n  - 📦 变动详情：发布 SEC Form 8-K 重大事项：Item 5.02（核心高管/董事变动） · 查看原文 https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜NVIDIA CORP 核心高管/董事变动"
+    }
+  ]
+}

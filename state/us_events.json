@@ -360,6 +360,42 @@
       "supersedes": 0
     }
   ],
+  "07f96f005bedb40a8b073a8f": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8814168f08f458d4edd15f59",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Elsztain Alejandro Gustavo (董事)",
+        "actor_tier": "insider",
+        "company": "CRESUD INC",
+        "delta_pct": 0.7179643117437242,
+        "event_date": "2026-10-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2119764/000211976426000047/0002119764-26-000047-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0002119764-26-000047:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **8,925 股** @ $11.18（金额 **$99,782**，持仓变动 **+0.7%**，交易后持 `1,252,023` 股，非计划主动买入）",
+        "ticker": "CRESY",
+        "value_usd": 99781.5
+      },
+      "supersedes": 0
+    }
+  ],
   "082b4f64d1fc41fe9bf9272e": [
     {
       "daily": "us:daily:2026-12-05",
@@ -608,6 +644,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.70%**（`23,635,983` 股）",
         "ticker": "RLAY",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0a3d98b0ddfdf2f4fbc526c3": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cb284940f33cd8f82ee48ba4",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "NorthStrive Fund II LP, Braeden Lichti",
+        "actor_tier": "holder_13g",
+        "company": "Lakewood-Amedex Biotherapeutics Inc.",
+        "delta_pct": 1.8,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2079272/000121390026128138/0001213900-26-128138-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001213900-26-128138",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **1.80%**（`9,053` 股）",
+        "ticker": "LABT",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -902,6 +974,42 @@
       "supersedes": 0
     }
   ],
+  "14d7e8dcc80598d592b71175": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "04316805b200dc493fc6ee32",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Gagnon Securities LLC, Gagnon Advisors, LLC",
+        "actor_tier": "holder_13g",
+        "company": "CNFinance Holdings Ltd.",
+        "delta_pct": 10.0,
+        "event_date": "2026-12-01",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1733868/000101905626000172/0001019056-26-000172-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001019056-26-000172",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.00%**（`137,498,200` 股）",
+        "ticker": "CNF",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "162f2052f0598e810f54b720": [
     {
       "daily": "us:daily:2026-12-09",
@@ -1007,6 +1115,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$4,613,486**",
         "ticker": "XYZ",
         "value_usd": 4613486.0200000005
+      },
+      "supersedes": 0
+    }
+  ],
+  "1696a5e4ecc340bb19a34508": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "0c7b9f4599e80b9d5dcf34a1",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "DST Global Advisors Ltd, DST Managers VI Ltd",
+        "actor_tier": "holder_13g",
+        "company": "Chime Financial, Inc.",
+        "delta_pct": 1.9,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1795586/000119312526492384/0001193125-26-492384-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001193125-26-492384",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **1.90%**（`6,711,357` 股）",
+        "ticker": "CHYM",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1409,6 +1553,42 @@
       "supersedes": 0
     }
   ],
+  "1e4ef7ec7c677994755a6435": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dbbc7346aae9bd40dc87fa72",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Sardano Joseph C (首席执行官(CEO) / 高管)",
+        "actor_tier": "insider",
+        "company": "Sensus Healthcare, Inc.",
+        "delta_pct": 1.9995313098609686,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1300111/000130011126000009/0001300111-26-000009-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001300111-26-000009:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **25,000 股** @ $2.10（金额 **$52,572**，持仓变动 **+2.0%**，交易后持 `1,275,293` 股，非计划主动买入）",
+        "ticker": "SRTS",
+        "value_usd": 52572.5
+      },
+      "supersedes": 0
+    }
+  ],
   "1e85d71ef59c5b8b36caadf7": [
     {
       "daily": "us:daily:2026-12-02",
@@ -1766,6 +1946,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **25.50 个百分点** → 降至 **0.00%**（`0` 股） ｜ 声明意图: On December 5, 2026, the Reporting Person, 0G and the Issuer entered into a Stock Repurchase, Option Surrender and Asset Sale Agreement, pur...",
         "ticker": "ZSTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "22b8dbfc4701fd298d276b7f": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3ef8610e56fdeb38f98a6220",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Cankut Durgun, Esra Unluaslan Durgun",
+        "actor_tier": "activist_13d",
+        "company": "Marti Technologies, Inc.",
+        "delta_pct": 19.2,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1852767/000121390026128057/0001213900-26-128057-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-128057",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **19.20%**（`17,108,421` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nThe purpose of filing this Amendment No. 3 is to report the acqui...",
+        "ticker": "MRT",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2567,6 +2783,78 @@
       "supersedes": 0
     }
   ],
+  "2ffc08f8cee00743d1a66e7a": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "53fe6f36b9e0e8c626914e70",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "LandBridge Holdings LLC, Five Point Energy Fund II AIV-VII LP",
+        "actor_tier": "activist_13d",
+        "company": "LandBridge Corporation",
+        "delta_pct": 59.4,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1995807/000119312526492407/0001193125-26-492407-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-492407",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **59.40%**（`45,595,190` 股） ｜ 声明意图: The information set forth in amended Item 6 below is incorporated by reference herein....",
+        "ticker": "LB",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3065c7a3824969cb3402abb7": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6bd0532f5cec1337289fac88",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Mark Comora, OPAL HoldCo LLC",
+        "actor_tier": "activist_13d",
+        "company": "OPAL Fuels Inc.",
+        "delta_pct": 83.4,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1842279/000121390026127879/0001213900-26-127879-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-127879",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **83.40%**（`147,591,060` 股）",
+        "ticker": "OPAL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "31235514c741409d37ffbaca": [
     {
       "daily": "us:daily:2026-12-05",
@@ -2634,6 +2922,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **8.97%**（`1,418,205` 股）",
         "ticker": "MDWD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "325843285b61abb48b992d0d": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "35be94a0b4a65bd09de1fb67",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "ANDREW AFRICK, ADA PARTNERS, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "CVD EQUIPMENT CORP",
+        "delta_pct": 22.0,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226056041/0001493152-26-056041-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-056041",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **22.00%**（`1,528,195` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented to add the following:\n\nOn December 7, 2026 and December 8, 2026, Partners acquired an aggregate of...",
+        "ticker": "CVV",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -2893,6 +3217,42 @@
       "supersedes": 0
     }
   ],
+  "365e2416bc59736d7217d36b": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1bda07b2fb4cd7d3be6275f7",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Oguz Alper Oktem",
+        "actor_tier": "activist_13d",
+        "company": "Marti Technologies, Inc.",
+        "delta_pct": 18.7,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1852767/000121390026128056/0001213900-26-128056-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-128056",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **18.70%**（`16,667,244` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nThe purpose of filing this Amendment No. 4 is to report the acqui...",
+        "ticker": "MRT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "36abb34640a62ed9211d6215": [
     {
       "daily": "us:daily:2026-12-04",
@@ -3106,6 +3466,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$889,175**",
         "ticker": "NTRA",
         "value_usd": 889175.04
+      },
+      "supersedes": 0
+    }
+  ],
+  "387524eb518290fb65ee9203": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "1108cdf26e0f0859b0e41896",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "SALEM INVESTMENT PARTNERS V, LIMITED PARTNERSHIP, SIP V Management LLC",
+        "actor_tier": "activist_13d",
+        "company": "Guerrilla RF, Inc.",
+        "delta_pct": 4.9,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926039284/0001437749-26-039284-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001437749-26-039284",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.90%**（`1,038,196` 股） ｜ 声明意图: The information set forth in Item 3 of this Schedule 13D is hereby incorporated by reference into this Item 4.\n\nOn August 11, 2022, the Issu...",
+        "ticker": "GUER",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -3974,6 +4370,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **4.20%**（`3,241,901` 股）",
         "ticker": "ACCH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4cf7894862aa0b5c9ba12296": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "734c233cdb778fe4b5f10abf",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Equinox Partners Investment Management LLC, Equinox Partners, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Silvercrest Asset Management Group Inc.",
+        "delta_pct": 11.7,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1549966/000101359426001259/0001013594-26-001259-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001013594-26-001259",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **11.70%**（`914,285` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated in its entirety as follows:\n\n\tThe Reporting Persons purchased the Shares based on ...",
+        "ticker": "SAMG",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5353,6 +5785,42 @@
       "supersedes": 0
     }
   ],
+  "63499f52d3ae34d5f2f026d2": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b93416ff11f5580dbe95ff3b",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Global Value Investment Corporation, Jeffrey R. Geygan",
+        "actor_tier": "activist_13d",
+        "company": "Liberty Defense Holdings Ltd.",
+        "delta_pct": 20.8,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1919776/000156986626000026/0001569866-26-000026-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001569866-26-000026",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **20.80%**（`1,181,960` 股） ｜ 声明意图: The Reporting Persons purchased the shares of Common Stock for investment purposes, and such purchases have been made in the ordinary course...",
+        "ticker": "DETX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "63e4169d1d5513265f0f4512": [
     {
       "daily": "us:daily:2026-12-05",
@@ -5601,6 +6069,114 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.05%**（`22,416,745` 股）",
         "ticker": "GNL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "66998826a83305b49b3ab183": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "72c6535f81589519e7d7cd5b",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Amster Howard, PLEASANT LAKE-SKOIEN INVESTMENTS LLC",
+        "actor_tier": "activist_13d",
+        "company": "CBL & ASSOCIATES PROPERTIES INC",
+        "delta_pct": 6.5,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/910612/000090485326000007/0000904853-26-000007-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000904853-26-000007",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.50%**（`2,017,981` 股）",
+        "ticker": "CBL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "66a7fb09b15db23b4abb88bf": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c110bbcbb1668180cafda8b0",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "D3 Fund, LP",
+        "actor_tier": "holder_13g",
+        "company": "Swarmer, Inc",
+        "delta_pct": 2.8,
+        "event_date": "2026-09-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2092574/000216404726000005/0002164047-26-000005-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0002164047-26-000005",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **2.80%**（`470,569` 股）",
+        "ticker": "SWMR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6741a173d43cfd02ce1dc331": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "20ffb78c4ee6469c8016118b",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "683 Capital Partners, LP, 683 Capital GP, LLC",
+        "actor_tier": "activist_13d",
+        "company": "KNOT Offshore Partners LP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1564180/000108514626000966/0001085146-26-000966-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001085146-26-000966",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **4.80%**（`1,606,000` 股） ｜ 声明意图: On December 9, 2026, the Reporting Persons are issuing a press release announcing the release of an investor presentation titled \"The Case f...",
+        "ticker": "KNOP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -6767,6 +7343,42 @@
       "supersedes": 0
     }
   ],
+  "7ac0eb7f427a0f0e7499f4c6": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "656622395e813dcf3fafd200",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "STEEL PARTNERS HOLDINGS L.P., Steel Partners Holdings GP Inc.",
+        "actor_tier": "activist_13d",
+        "company": "KLX Energy Services Holdings, Inc.",
+        "delta_pct": 9.9,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1738827/000092189526003327/0000921895-26-003327-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003327",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.90%**（`10,466,022` 股）",
+        "ticker": "KLXE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7b39c12033032de45774fffa": [
     {
       "daily": "us:daily:2026-12-02",
@@ -7632,6 +8244,43 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **14.80%**（`3,239,498` 股） ｜ 声明意图: Item 4 to the Prior Filing is hereby amended and restated in its entirety as follows:\n\nThe reporting persons hold shares of Class A Common S...",
         "ticker": "BIO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "88bab45e54a491b4f0945773": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "us:intraday:62f98275962e3d6c5231fdf0",
+      "fast_at": "2026-12-10T04:49:49+00:00",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4cb2b83d0f6e59c59304b548",
+      "signal": {
+        "action_label": "首次披露",
+        "actor": "Perceptive Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Research Alliance Corporation V",
+        "delta_pct": 6.6,
+        "event_date": "2026-12-02",
+        "evidence": {},
+        "filing_at": "2026-12-09T21:00:04.000Z",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-492016",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股）",
+        "ticker": "RACV",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -8574,6 +9223,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **3.20%**（`1,800,100` 股）",
         "ticker": "SEER",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9aed43d854455eec7b57fa6f": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4284ae9fca75e31e8a3e45ad",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "APMH Invest A/S, A.P. Moller Holding A/S",
+        "actor_tier": "activist_13d",
+        "company": "Noble Corp plc",
+        "delta_pct": 20.01,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1895262/000095010326019041/0000950103-26-019041-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950103-26-019041",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **20.01%**（`31,950,703` 股） ｜ 声明意图: The ninth paragraph of Item 4 of Schedule 13D is hereby amended and restated in its entirety as follows:\n\nSubsequent to the filing of the Or...",
+        "ticker": "NE",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11262,6 +11947,42 @@
       "supersedes": 0
     }
   ],
+  "ccd27f0fb6df161a0ed67844": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d8973d16604c8b18754ff890",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Gile Agnew, LLC",
+        "actor_tier": "activist_13d",
+        "company": "MESA ROYALTY TRUST/TX",
+        "delta_pct": 21.0,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/313364/000203053326000006/0002030533-26-000006-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0002030533-26-000006",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **21.00%**（`391,786` 股） ｜ 声明意图: The Reporting Person purchased shares based on their belief that the Issuer's stock represented an attractive investment opportunity. The Re...",
+        "ticker": "MTR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ccecef16fd34150821764575": [
     {
       "daily": "us:daily:2026-12-09",
@@ -12240,6 +12961,42 @@
       "supersedes": 0
     }
   ],
+  "dd228a5b1d0eb0531bfd7607": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3dbef23f1491a22ba1097c7d",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Data Center Holdings II LLC, IT Brazil Group II LLC",
+        "actor_tier": "activist_13d",
+        "company": "VTEX",
+        "delta_pct": 11.8,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1793663/000119312526492113/0001193125-26-492113-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-492113",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **11.80%**（`15,902,707` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nThe information provided or incorporated by reference in Items 3 ...",
+        "ticker": "VTEX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "dee10857a560d1d183a8f432": [
     {
       "daily": "us:daily:2026-12-04",
@@ -12380,6 +13137,44 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.50%**（`100,000` 股）",
         "ticker": "SMTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e22d5b146d8d3dea10549972": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "us:intraday:88b1ab7ca49c1ea0dece05cc",
+      "fast_at": "2026-12-10T04:49:49+00:00",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "8603f02c908018fe1a39559f",
+      "signal": {
+        "action_label": "核心高管/董事变动",
+        "actor": "公司公告 (NVDA)",
+        "actor_tier": "issuer_8k",
+        "company": "NVIDIA CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "2026-12-09T16:39:34-05:00",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0001045810-26-000100",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动）",
+        "ticker": "NVDA",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -12560,6 +13355,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **16.40%**（`8,167,505` 股）",
         "ticker": "AIP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e89cfe9294e8f179fd8e45b0": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "540f957fe71fa78bc1046dcf",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Wright Michael G.",
+        "actor_tier": "holder_13g",
+        "company": "Conexeu Sciences Inc.",
+        "delta_pct": 11.5,
+        "event_date": "2026-06-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2066836/000213718226000008/0002137182-26-000008-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002137182-26-000008",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **11.50%**（`3,131,643` 股）",
+        "ticker": "CNXU",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -12855,6 +13686,43 @@
       "supersedes": 0
     }
   ],
+  "eeaf7b85bf595fd7a3c79989": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "us:intraday:d9e7fd0a5d67600509a148fe",
+      "fast_at": "2026-12-10T04:49:49+00:00",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "150ba17aaf46f9cd3813d8a1",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "2 家大股东同步（Oguz Alper Oktem(18.70%)，Cankut Durgun(19.20%)）",
+        "actor_tier": "multi_13dg",
+        "company": "Marti Technologies, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1852767/000121390026128056/0001213900-26-128056-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0001213900-26-128056:0001213900-26-128057",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：Oguz Alper Oktem(18.70%) ； Cankut Durgun(19.20%)",
+        "ticker": "MRT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "eede94fcc62b5e63c5b96fc2": [
     {
       "daily": "us:daily:2026-12-04",
@@ -12924,6 +13792,42 @@
         "summary": "持股数减少 **-3,420 股**（约 $1,258,970，当前权重 11.97%）",
         "ticker": "TSLA",
         "value_usd": 1258970.4
+      },
+      "supersedes": 0
+    }
+  ],
+  "f085ab01fcfe533ea7b914b9": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "43956b7f655e81d1f1dea569",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "The D3 Family Fund, L.P., The D3 Family Bulldog Fund, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Riverview Bancorp Inc.",
+        "delta_pct": 9.7,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1041368/000101359426001257/0001013594-26-001257-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001013594-26-001257",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.70%**（`1,883,685` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following:\n\nCollectively, the D3 funds we manage make us Riverview's (RVSB) largest ...",
+        "ticker": "RVSB",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -13607,6 +14511,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **4.90%**（`4,235,961` 股）",
         "ticker": "STEP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fa342da333a4f972ed49c486": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "",
+      "first_seen": "2026-12-10T04:49:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e71a22882b2cff1309ea7ee9",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Bodford Alvin M., AMB Investments LLC",
+        "actor_tier": "activist_13d",
+        "company": "Guerrilla RF, Inc.",
+        "delta_pct": 9.8,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926039283/0001437749-26-039283-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001437749-26-039283",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.80%**（`2,060,677` 股） ｜ 声明意图: The purpose of the Private Placement was to raise additional capital to fund the ongoing operations of the Issuer.\n\nAs a result of the above...",
+        "ticker": "GUER",
         "value_usd": 0.0
       },
       "supersedes": 0

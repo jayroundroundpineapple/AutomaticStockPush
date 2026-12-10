@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`MRT`（Marti Technologies, Inc.）**
+  - 👤 **主体**：2 家大股东同步（Oguz Alper Oktem(18.70%)，Cankut Durgun(19.20%)）
+  - 📅 **时间**：SEC 披露日 2026-12-09｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Oguz Alper Oktem(18.70%) ； Cankut Durgun(19.20%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1852767/000121390026128056/0001213900-26-128056-index.htm)

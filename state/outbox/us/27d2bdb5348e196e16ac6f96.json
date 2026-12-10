@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:62f98275962e3d6c5231fdf0",
+  "created_at": "2026-12-10T04:49:49+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "88bab45e54a491b4f0945773/4cb2b83d0f6e59c59304b548"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`RACV`（Research Alliance Corporatio）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`RACV`（Research Alliance Corporatio）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Research Alliance Corporation V 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`RACV`（Research Alliance Corporatio）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Research Alliance Corporation V 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] RACV（Research Alliance Corporatio）\n  - 👤 主体：Perceptive Advisors\n  - 📅 时间：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 6.60%（500,000 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Research Alliance Corporation V 首次披露"
+    }
+  ]
+}

@@ -56,6 +56,32 @@
       "transaction_date": "2026-12-07",
       "value_usd": 1056781.9949999999
     },
+    "0001178913-26-005627:2": {
+      "accession": "0001178913-26-005627",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-09",
+      "footnotes": [
+        "To qualify for certain tax benefits under Section 102 of the Israeli Tax Ordinance, securities issued to an employee or director in connection with the Issuer's 2024 Share Incentive Plan must be registered in the name of a trustee.",
+        "On August 20, 2026 (the \"Grant Date\"), the reporting person was granted an option to purchase 5,000 Ordinary Shares of the Issuer, par value NIS 1.00 per share (the \"Shares\"). The option will vest with respect to 25% on the 12-month anniversary of the Grant Date, with the remainder vesting in equal monthly installments over the next 36 months until fully vested on the 4-year anniversary of the Grant Date, subject to the reporting person's continued service. Vesting of the option is subject to acceleration upon certain change of control events and upon certain qualifying terminations of employment following a change of control."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001684693",
+      "issuer_name": "Sol-Gel Technologies Ltd.",
+      "line_number": 2,
+      "owner_cik": "0001983274",
+      "owner_name": "Glezin Michael",
+      "owner_role": "Chief Business Officer",
+      "pct_of_position": 29.411764705882355,
+      "price": 230.0,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1983274/000117891326005627/0001178913-26-005627-index.htm",
+      "shares": 625.0,
+      "shares_after": 1500.0,
+      "ticker": "SLGL",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-02",
+      "value_usd": 143750.0
+    },
     "0001213900-26-127748:1": {
       "accession": "0001213900-26-127748",
       "acquired_disposed": "D",
@@ -810,6 +836,29 @@
       "transaction_date": "2026-12-02",
       "value_usd": 350.8064
     },
+    "0001300111-26-000009:1": {
+      "accession": "0001300111-26-000009",
+      "acquired_disposed": "A",
+      "filing_date": "2026-12-09",
+      "footnotes": [],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001494891",
+      "issuer_name": "Sensus Healthcare, Inc.",
+      "line_number": 1,
+      "owner_cik": "0001300111",
+      "owner_name": "Sardano Joseph C",
+      "owner_role": "CHIEF EXECUTIVE OFFICER / 董事",
+      "pct_of_position": 1.9995313098609686,
+      "price": 2.1029,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1300111/000130011126000009/0001300111-26-000009-index.htm",
+      "shares": 25000.0,
+      "shares_after": 1275293.0,
+      "ticker": "SRTS",
+      "transaction_code": "P",
+      "transaction_date": "2026-12-07",
+      "value_usd": 52572.5
+    },
     "0001437749-26-039039:1": {
       "accession": "0001437749-26-039039",
       "acquired_disposed": "A",
@@ -1042,6 +1091,56 @@
       "transaction_code": "P",
       "transaction_date": "2026-11-25",
       "value_usd": 3226448.5050000004
+    },
+    "0002119764-26-000049:1": {
+      "accession": "0002119764-26-000049",
+      "acquired_disposed": "A",
+      "filing_date": "2026-12-09",
+      "footnotes": [
+        "This Form 4/A is being filed solely to correct the number of American Depositary Shares (ADS) beneficially owned following each of the transactions reported in the original Form 4 filed on November 20, 2026 (Accession No. 0002119764-26-000037). The previously reported holdings were understated by 630 ADS as a result of an error in the number of ADS acquired on October 15, 2026, which has been corrected in a separate Form 4/A. All other details of the reported transactions remain unchanged."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001034957",
+      "issuer_name": "CRESUD INC",
+      "line_number": 1,
+      "owner_cik": "0002119764",
+      "owner_name": "Elsztain Alejandro Gustavo",
+      "owner_role": "董事",
+      "pct_of_position": 0.46564639786968764,
+      "price": 8.56,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/2119764/000211976426000049/0002119764-26-000049-index.htm",
+      "shares": 5830.0,
+      "shares_after": 1257853.0,
+      "ticker": "CRESY",
+      "transaction_code": "P",
+      "transaction_date": "2026-11-18",
+      "value_usd": 49904.8
+    },
+    "0002119764-26-000049:2": {
+      "accession": "0002119764-26-000049",
+      "acquired_disposed": "A",
+      "filing_date": "2026-12-09",
+      "footnotes": [
+        "This Form 4/A is being filed solely to correct the number of American Depositary Shares (ADS) beneficially owned following each of the transactions reported in the original Form 4 filed on November 20, 2026 (Accession No. 0002119764-26-000037). The previously reported holdings were understated by 630 ADS as a result of an error in the number of ADS acquired on October 15, 2026, which has been corrected in a separate Form 4/A. All other details of the reported transactions remain unchanged."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001034957",
+      "issuer_name": "CRESUD INC",
+      "line_number": 2,
+      "owner_cik": "0002119764",
+      "owner_name": "Elsztain Alejandro Gustavo",
+      "owner_role": "董事",
+      "pct_of_position": 0.4944933946971546,
+      "price": 8.02,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/2119764/000211976426000049/0002119764-26-000049-index.htm",
+      "shares": 6220.0,
+      "shares_after": 1264073.0,
+      "ticker": "CRESY",
+      "transaction_code": "P",
+      "transaction_date": "2026-11-20",
+      "value_usd": 49884.399999999994
     }
   }
 }

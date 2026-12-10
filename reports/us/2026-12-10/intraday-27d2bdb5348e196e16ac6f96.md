@@ -1,0 +1,4 @@
+- 🟢 **[首次披露 · SEC 13G 大股东]** **`RACV`（Research Alliance Corporatio）**
+  - 👤 **主体**：Perceptive Advisors
+  - 📅 **时间**：权益披露触发日 2026-12-02｜SEC 申报日 2026-12-09｜EDGAR 受理 2026-12-09 16:00:04 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.60%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526492016/0001193125-26-492016-index.htm)
