@@ -75,15 +75,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-10T15:26:18+00:00",
           "id": "754c04f3f9204f1d805c60877cd91516",
+          "reference": "9880e7525b914c82953b57a40585949f",
           "started_at": "2026-12-10T15:26:15+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：12月8日至10日主动ETF调仓分化：加仓AMD、GOOG、TSLA、SPCX，减持NVDA、AMZN、SHOP、PLTR；12月9日NVDA、AVGO披露8-K，LVWR披露破产程序。\n\n**关键共振与信号交叉**\n- 12月8日至10日ARK系ETF对TSLA、SPCX、AMD、GOOG增持，对NVDA、AMZN、SHOP、PLTR减持，AI与成长权重内部轮动\n- 12月9日NVDA披露8-K高管变动，同日ARKF减持NVDA，多空信号并存、需跟踪后续披露\n- 12月9日ARKX、ARKK增持KTOS，ARKX增持AVAV，防务与航天方向获资金关注\n\n**核心标的一句话归纳**\n- **`AMD`**：12月8日至10日ARKK、ARKQ、ARKX合计增持约1579万美元，ARKF减持约122万美元，多空信号并存、需跟踪后续披露\n- **`NVDA`**：12月9日16:39 EST披露8-K高管变动；12月8日至10日ARKF、ARKQ合计减持约818万美元，ARKK增持约399万美元\n- **`GOOG`**：12月8日至10日ARKK、ARKF合计增持约273万美元，ARKQ减持约20.7万美元，整体偏增持\n- **`AMZN`**：12月8日至10日ARKF、ARKQ合计减持约279万美元，ARKK增持约459万美元，多空信号并存、需跟踪后续披露\n- **`TSLA`**：12月8日至10日ARKK增持约2069万美元（权重11.09%），ARKQ减持约62.9万美元，多空信号并存\n- **`SPCX`**：12月8日至10日ARKK增持约1736万美元（权重9.30%），ARKQ减持约53.0万美元，多空信号并存\n- **`META`**：12月8日至10日ARKF减持约295万美元，ARKK增持约137万美元，多空信号并存、需跟踪后续披露\n- **`AVGO`**：12月9日16:17:56 EST EDGAR受理8-K业绩与财务状况披露（Item 2.02），无ETF调仓记录\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-10/daily-2f36ebb7ab4d6315405227e8.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 22 项更新 · 2026-12-10"
     },
     {
