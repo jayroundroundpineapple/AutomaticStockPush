@@ -49,15 +49,16 @@
     {
       "attempts": [
         {
+          "code": "interrupted-before-receipt",
           "id": "c07df0dfbb0042f18625dec87f260c59",
           "started_at": "2026-12-09T12:50:48+00:00",
-          "status": "sending"
+          "status": "unknown"
         }
       ],
       "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] PGY（Pagaya Technologies Ltd.）\n  - 👤 主体：3 家大股东同步（Gal Krubiner(13.40%)，Avital Pardo(13.80%)，Yahav Yulzari(12.00%)）\n  - 📅 时间：SEC 披露日 2026-12-08｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Gal Krubiner(13.40%) ； Avital Pardo(13.80%) ； Yahav Yulzari(12.00%) · 查看原文 https://www.sec.gov/Archives/edgar/data/1883085/000162828026077997/0001628280-26-077997-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "unknown",
       "title": "美股｜Pagaya Technologies Ltd. 多方同步举牌"
     }
   ]
