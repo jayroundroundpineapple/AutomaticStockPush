@@ -104,15 +104,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-10T12:08:01+00:00",
           "id": "88c56bb903b54fbb9c9d750155a118cb",
+          "reference": "",
           "started_at": "2026-12-10T12:07:59+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：2026-12-07至12-08主动ETF对大型科技股普遍减仓，ARK系减持META、AMZN、NVDA、GOOG，仅加仓AMD与SPCX；同期13G/D密集举牌PGY、HELP等小盘标的。\n\n**关键共振与信号交叉**\n- 2026-12-07至12-08 ARKF与ARKK同步减持META、AMZN、NVDA、GOOG，多ETF持股减少信号共振\n- 2026-12-08 ARKK加仓AMD约764万美元、SPCX约691万美元，与同日ARKF减持AMD形成多空信号并存\n\n**核心标的一句话归纳**\n- **`TSLA`**：CFO Taneja Vaibhav于2026-12-07非计划卖出2,898股@$364.72，套现约106万美元；ARKK于2026-12-07至12-08减持3,420股，约126万美元，权重11.97%\n- **`META`**：2026-12-07至12-08 ARKK减持13,158股约856万美元、ARKF减持3,864股约251万美元；2026-12-08 16:38:52 EST披露8-K Item 5.02高管/董事变动\n- **`AMZN`**：2026-12-07至12-08 ARKF减持8,556股约218万美元、ARKK减持1,029股约26.3万美元，两只主动ETF同区间合计减少约245万美元\n- **`NVDA`**：2026-12-07至12-08 ARKF减持6,877股约90.0万美元、ARKK减持1,734股约22.7万美元；2026-12-08 ARKQ与ARKF合计卖出37,209股，方向一致偏减\n- **`GOOG`**：2026-12-07至12-08 ARKF减持1,564股约44.4万美元、ARKK减持480股约13.6万美元，两只主动ETF同区间合计减少约58.0万美元\n- **`AMD`**：2026-12-08 16:09:08 EST披露8-K Item 5.02高管/董事变动；2026-12-07至12-08 ARKK增持17,812股约764万美元，ARKF减持1,702股约73.0万美元，多空信号并存\n- **`SPCX`**：2026-12-07至12-08 ARKK增持53,887股约691万美元，当前权重8.85%，为当日ARK系加仓金额较大的标的之一\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-09/daily-46d29fb98d4c41a084e89d1a.md)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 16 项更新 · 2026-12-09"
     }
   ]
