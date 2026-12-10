@@ -12961,6 +12961,43 @@
       "supersedes": 0
     }
   ],
+  "db954d5a8d47a76928bcc189": [
+    {
+      "daily": "",
+      "day": "2026-12-10",
+      "fast": "us:intraday:705a48968a21ff161dac4587",
+      "fast_at": "2026-12-10T12:07:53+00:00",
+      "first_seen": "2026-12-10T12:07:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e21e205e125f698ad898a46f",
+      "signal": {
+        "action_label": "破产或托管程序",
+        "actor": "公司公告 (LVWR)",
+        "actor_tier": "issuer_8k",
+        "company": "LiveWire Group, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "2026-12-10T06:22:57-05:00",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/0001898795-26-000141-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0001898795-26-000141",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 1.01（签署重大正式协议） / Item 1.03（破产或托管程序）",
+        "ticker": "LVWR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "dd228a5b1d0eb0531bfd7607": [
     {
       "daily": "",

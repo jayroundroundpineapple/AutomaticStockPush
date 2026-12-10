@@ -1,0 +1,4 @@
+- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`LVWR`（LiveWire Group, Inc.）**
+  - 👤 **主体**：公司公告 (LVWR)
+  - 📅 **时间**：SEC 动态更新 2026-12-10 06:22:57 EST
+  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.01（签署重大正式协议） / Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/0001898795-26-000141-index.htm)
