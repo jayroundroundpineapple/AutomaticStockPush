@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-10T12:08:08+00:00",
           "id": "753f6131ccc149268cd4c87cc35c72d1",
+          "reference": "",
           "started_at": "2026-12-10T12:08:06+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`LVWR`（LiveWire Group, Inc.）**\n  - 👤 **主体**：公司公告 (LVWR)\n  - 📅 **时间**：SEC 动态更新 2026-12-10 06:22:57 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.01（签署重大正式协议） / Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/0001898795-26-000141-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜LiveWire Group, Inc. 破产或托管程序"
     },
     {
