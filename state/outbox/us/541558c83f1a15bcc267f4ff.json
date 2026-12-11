@@ -48,15 +48,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-11T16:28:44+00:00",
           "id": "d180c679393043928218c1346de6372a",
+          "reference": "",
           "started_at": "2026-12-11T16:28:42+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n> 报告生成 2026-12-12 00:27:38 CST\n\n### 我的关注\n- 🔴 **[VIX 显著恐慌 · 宏观波动率 VIX]** **`VIX`（Cboe 恐慌指数 · 宏观波动率）**\n  - 👤 **主体**：宏观波动率雷达 (Cboe)\n  - 📅 **时间**：数据截至 2026-12-10\n  - 📦 **变动详情**：【快讯已登记】VIX 收于 **26.23**（日涨跌 `+26.53%`，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23） · [查看原文](https://www.cboe.com/tradable_products/vix/vix_historical_data)\n- 🟢 **[业绩与财务状况披露 · SEC Form 8-K 重大事项]** **`COST`（开市客 · 会员制零售）**\n  - 👤 **主体**：公司公告 (COST)\n  - 📅 **时间**：SEC 申报日 2026-12-10｜EDGAR 受理 2026-12-10 16:20:01 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 2.02（业绩与财务状况披露） · [查看原文](https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/0000909832-26-000181-index.htm)\n\n### 市场重要变化 · 卖出及风险事项\n- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`LAB`（Treeline Biosciences, Inc.）**\n  - 👤 **主体**：Viking Global Investors\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-10｜EDGAR 受理 2026-12-10 19:03:58 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：【已发快讯（渠道受理）】[`SCHEDULE 13D/A`] 持股 **2.50%**（`1,675,743` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 19, 2026, at a special meeting of the Issuer's stockh... · [查看原文](https://www.sec.gov/Archives/edgar/data/1103804/000090514826005276/0000905148-26-005276-index.htm)\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-12/daily-541558c83f1a15bcc267f4ff.md)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 2 项更新 · 2026-12-12"
     }
   ]
