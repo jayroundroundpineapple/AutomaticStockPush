@@ -3991,6 +3991,58 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T20:16:04+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "45b092981c291d2e3a0be23d",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "李振生\r",
+        "actor_tier": "cn_stake",
+        "company": "生物谷",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "生物谷:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "李振生\r",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:41:33 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920266/AN202612091832532132.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532132",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人",
+        "ticker": "920266",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "1595499a20d8a12ad4f46df3": [
@@ -52255,6 +52307,58 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T20:16:04+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "77e8ca6f888874cba1e258aa",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "张品光\r",
+        "actor_tier": "cn_stake",
+        "company": "宇瞳光学",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "宇瞳光学:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "张品光\r",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 17.11,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 19:49:08 北京时间",
+        "filing_date": "2026-12-09",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300790/AN202612091832532310.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832532310",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人｜被动稀释，非主动买入",
+        "ticker": "300790",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "f2c4c81fe106b150f5a3fa2e": [
