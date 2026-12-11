@@ -253,7 +253,7 @@
   ],
   "033fa34ede815249b51055a5": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -391,6 +391,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **8.55%**（`7,307,500` 股）",
         "ticker": "MINE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "07b8df8eb88824a3d79ae83c": [
+    {
+      "daily": "us:daily:2026-12-12",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T16:28:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "90b0e8d034e070e9c8ba7a19",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "FIL Ltd, Pandanus Partners, L.P.",
+        "actor_tier": "holder_13g",
+        "company": "EHang Holdings Ltd",
+        "delta_pct": 5.4,
+        "event_date": "2026-09-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1759783/000031898926000211/0000318989-26-000211-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000318989-26-000211",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **5.40%**（`6,044,942` 股）",
+        "ticker": "EH",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1012,7 +1048,7 @@
   ],
   "1007b340e88b89bcb79e412a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -1409,7 +1445,7 @@
   ],
   "170190337890bc45eea9533a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -1872,6 +1908,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **4.70%**（`1,751,837` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated in its entirety as follows:\n\nAs previously disclosed in Amendment No. 4 to the Sch...",
         "ticker": "BLKB",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1f865ff72a7bd173e3028f4e": [
+    {
+      "daily": "us:daily:2026-12-12",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T16:28:31+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "d2880da5b160d38181bd8cec",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "683 Capital Partners, LP, 683 Capital GP, LLC",
+        "actor_tier": "activist_13d",
+        "company": "KNOT Offshore Partners LP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-11",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1564180/000108514626000968/0001085146-26-000968-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001085146-26-000968",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **4.80%**（`1,606,000` 股） ｜ 声明意图: On December 11, 2026, the Reporting Persons issued the press release attached as Exhibit 99.12 hereto....",
+        "ticker": "KNOP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5786,7 +5858,7 @@
   ],
   "588722c0df41b338d7f31f69": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -8791,6 +8863,42 @@
       "supersedes": 0
     }
   ],
+  "84ba271508afbb89b2b14bb0": [
+    {
+      "daily": "us:daily:2026-12-12",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T16:28:31+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "4ff03f535ca2e1d4451fd99b",
+      "signal": {
+        "action_label": "业绩与财务状况披露",
+        "actor": "公司公告 (COST)",
+        "actor_tier": "issuer_8k",
+        "company": "COSTCO WHOLESALE CORP /NEW",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "2026-12-10T21:20:01.000Z",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 72,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/0000909832-26-000181-index.htm",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "FORM8K",
+        "source_id": "0000909832-26-000181",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 2.02（业绩与财务状况披露）",
+        "ticker": "COST",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "85adc627e317d81c43e64792": [
     {
       "daily": "us:daily:2026-12-09",
@@ -9482,7 +9590,7 @@
   ],
   "948e4e5bac4c974dd9276e5b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -13506,7 +13614,7 @@
   ],
   "d19e9f04d9b49bdca673b090": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "us:intraday:1553f4e77ca3beaeb5b7c88b",
       "fast_at": "2026-12-11T06:54:16+00:00",
@@ -13610,6 +13718,42 @@
         "summary": "同区间持股增加，按快照价格估算约 **$474,701**",
         "ticker": "BREADUMMY",
         "value_usd": 474700.83
+      },
+      "supersedes": 0
+    }
+  ],
+  "d26fa82acc11de718c3025cb": [
+    {
+      "daily": "us:daily:2026-12-12",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T16:28:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e521b2de46bf0acb5fa03907",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Paine Schwartz Food Chain Fund V GP, Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Suja Life, Inc.",
+        "delta_pct": 69.3,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1934114/000114036126047761/0001140361-26-047761-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-047761",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **69.30%**（`26,757,565` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to include the following at the end thereof:\n\nAs previously disclosed in the O...",
+        "ticker": "SUJA",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -14050,7 +14194,7 @@
   ],
   "d901b4c7ea6a2e387bf94def": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -14413,7 +14557,7 @@
   ],
   "e037b0e51860a2e201294998": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -14479,6 +14623,42 @@
         "summary": "持股数减少 **-9,282 股**（约 $4,552,171，当前权重 2.39%）",
         "ticker": "AMD",
         "value_usd": 4552171.26
+      },
+      "supersedes": 0
+    }
+  ],
+  "e0997c4f2692c7f331b4a92e": [
+    {
+      "daily": "us:daily:2026-12-12",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-11T16:28:31+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f4e143b9fa9b910dccb6c940",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Glen Anthony Whitefoord Steward, Muhammad Bilal Adam",
+        "actor_tier": "activist_13d",
+        "company": "Stewards, Inc.",
+        "delta_pct": 35.4,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000398/0001663577-26-000398-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001663577-26-000398",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **35.40%**（`108,477,295` 股） ｜ 声明意图: The Reporting Persons acquired and hold the securities reported in this Schedule 13D for investment and in connection with their financing o...",
+        "ticker": "SWRD",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -15174,7 +15354,7 @@
   ],
   "ede753aca31bd909e7ccf94b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -15246,7 +15426,7 @@
   ],
   "ee4660c63e42f86dfa2f5084": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -15500,7 +15680,7 @@
   ],
   "f1f1b1995c17f8496e34cdad": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "",
       "first_seen": "2026-12-11T06:54:16+00:00",
@@ -15968,7 +16148,7 @@
   ],
   "f6878f93a38b94528632a936": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-12",
       "day": "2026-12-11",
       "fast": "us:intraday:0b86e3525f4245c9b9785cc4",
       "fast_at": "2026-12-11T06:54:16+00:00",
