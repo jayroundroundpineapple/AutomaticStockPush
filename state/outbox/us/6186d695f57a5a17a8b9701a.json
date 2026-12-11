@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-11T06:54:24+00:00",
           "id": "3b38a338dfbd4b22b1477172913c4433",
+          "reference": "",
           "started_at": "2026-12-11T06:54:22+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`LAB`（Treeline Biosciences, Inc.）**\n  - 👤 **主体**：Viking Global Investors\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-10｜EDGAR 受理 2026-12-10 19:03:58 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **2.50%**（`1,675,743` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 19, 2026, at a special meeting of the Issuer's stockh... · [查看原文](https://www.sec.gov/Archives/edgar/data/1103804/000090514826005276/0000905148-26-005276-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Treeline Biosciences, Inc. 持股披露低于5%"
     },
     {
