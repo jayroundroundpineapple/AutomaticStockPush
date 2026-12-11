@@ -251,6 +251,42 @@
       "supersedes": 0
     }
   ],
+  "033fa34ede815249b51055a5": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "be7b9c7248024611d0ba6e27",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "State Farm Mutual Automobile Insurance Company",
+        "actor_tier": "activist_13d",
+        "company": "Hagerty, INC.",
+        "delta_pct": 39.7,
+        "event_date": "2026-11-12",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1840776/000119312526493277/0001193125-26-493277-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-493277",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **39.70%**（`56,040,881` 股）",
+        "ticker": "HGTY",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "038813025592c43e330fe766": [
     {
       "daily": "us:daily:2026-12-09",
@@ -974,6 +1010,42 @@
       "supersedes": 0
     }
   ],
+  "1007b340e88b89bcb79e412a": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b7b798b7d183329df17f5029",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Kevin Douglas, Michelle Douglas",
+        "actor_tier": "activist_13d",
+        "company": "Aetherion Technologies Inc.",
+        "delta_pct": 8.8,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1370416/000119312526493296/0001193125-26-493296-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-493296",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.80%**（`1,669,587` 股）",
+        "ticker": "AETR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "12fe65f5a70eb74a50081ade": [
     {
       "daily": "us:daily:2026-12-04",
@@ -1330,6 +1402,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **37.88%**（`549,281` 股）",
         "ticker": "First Trust ",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "170190337890bc45eea9533a": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1798e8bf51e16b2d7959124b",
+      "signal": {
+        "action_label": "微调",
+        "actor": "S.H.N. Financial Investments Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "PRF Technologies Ltd.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1801834/000107997326001604/0001079973-26-001604-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001079973-26-001604",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **9.72%**（`340,000` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following at the end thereof:\n\nOn December 9, 2026, the Supreme Court unanimously di...",
+        "ticker": "PRFX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -5676,6 +5784,42 @@
       "supersedes": 0
     }
   ],
+  "588722c0df41b338d7f31f69": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e55893df863fe725f7fa0347",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Pipitone Edmund Demeo",
+        "actor_tier": "holder_13g",
+        "company": "IM Cannabis Corp.",
+        "delta_pct": 3.3000000000000007,
+        "event_date": "2026-12-07",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1792030/000216551226000003/0002165512-26-000003-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002165512-26-000003",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例上升 **3.30 个百分点** → 持股 **19.80%**（`121,471` 股）",
+        "ticker": "IMCC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5898037a1430a63a58ce8099": [
     {
       "daily": "us:daily:2026-12-08",
@@ -9331,6 +9475,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **31.00%**（`2,808,972` 股） ｜ 声明意图: The Reporting Persons acquired and hold the Class I Shares for investment purposes. Depending on\nmarket conditions and other factors (includ...",
         "ticker": "CALAMOS AKSI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "948e4e5bac4c974dd9276e5b": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "17e886d879adc2736d1fa68c",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "ReposiTrak, Inc.",
+        "actor_tier": "activist_13d",
+        "company": "SPAR Group, Inc.",
+        "delta_pct": 49.8,
+        "event_date": "2026-11-13",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774926039419/0001437749-26-039419-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001437749-26-039419",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **49.80%**（`19,368,421` 股） ｜ 声明意图: Item 4 of the Original Schedule 13D is hereby amended and supplemented as follows:\n\nThe recapitalization transactions previously disclosed i...",
+        "ticker": "SGRP",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13324,6 +13504,43 @@
       "supersedes": 0
     }
   ],
+  "d19e9f04d9b49bdca673b090": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "us:intraday:1553f4e77ca3beaeb5b7c88b",
+      "fast_at": "2026-12-11T06:54:16+00:00",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cf53ffae488b4263b53cba9c",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Viking Global Investors",
+        "actor_tier": "growth_alpha",
+        "company": "Treeline Biosciences, Inc.",
+        "delta_pct": 2.5,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "2026-12-11T00:03:58.000Z",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 98,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1103804/000090514826005276/0000905148-26-005276-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000905148-26-005276",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **2.50%**（`1,675,743` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 19, 2026, at a special meeting of the Issuer's stockh...",
+        "ticker": "LAB",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d203dec2853cac4cf0f02629": [
     {
       "daily": "us:daily:2026-12-05",
@@ -13831,6 +14048,42 @@
       "supersedes": 0
     }
   ],
+  "d901b4c7ea6a2e387bf94def": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "75b746dd2e2265d993a89bbb",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Vega SAS, Maya SAS",
+        "actor_tier": "activist_13d",
+        "company": "VODAFONE GROUP PUBLIC LTD CO",
+        "delta_pct": 9.9,
+        "event_date": "2026-12-08",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/839923/000110465926136357/0001104659-26-136357-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-136357",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **9.90%**（`2,287,892,576` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following:\n\nThe information set forth in Item 3 of this Amendmen...",
+        "ticker": "VOD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d94d07bbabd0e04562d47066": [
     {
       "daily": "us:daily:2026-12-08",
@@ -14154,6 +14407,42 @@
         "summary": "非10b5-1临时卖出 **55,000 股** @ $356.26（套现 **$19,594,300**，占其个人持股 **-5.2%**，剩余 `1,010,919` 股）",
         "ticker": "AAPL",
         "value_usd": 19594300.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e037b0e51860a2e201294998": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "905c02fbb19024c484952f6a",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Islet Management, LP, Samuels, Joseph Aron",
+        "actor_tier": "activist_13d",
+        "company": "ORASURE TECHNOLOGIES INC",
+        "delta_pct": 5.7,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1116463/000094562126001520/0000945621-26-001520-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000945621-26-001520",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.70%**（`3,927,989` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 9, 2026, the Reporting Persons issued a press release (the \"Press Release\") and ...",
+        "ticker": "OSUR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -14883,6 +15172,42 @@
       "supersedes": 0
     }
   ],
+  "ede753aca31bd909e7ccf94b": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "546b91dfdde025eb02bf51e9",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "Blackstone Long-Short Credit Income Fund",
+        "delta_pct": 8.42,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1504234/000106299326006482/0001062993-26-006482-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006482",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.42%**（`1,070,254` 股）",
+        "ticker": "BGX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ee0157c423e7acc4215c9752": [
     {
       "daily": "us:daily:2026-12-10",
@@ -14914,6 +15239,42 @@
         "source_label": "SEC Form 8-K 重大事项",
         "summary": "发布 **SEC Form 8-K** 重大事项：Item 2.02（业绩与财务状况披露）",
         "ticker": "AVGO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ee4660c63e42f86dfa2f5084": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8898ca5b85159e5377a99779",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "BlackRock TCP Capital Corp.",
+        "delta_pct": 1.4600000000000009,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1370755/000106299326006481/0001062993-26-006481-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006481",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **1.46 个百分点** → 持股 **11.08%**（`9,299,601` 股）",
+        "ticker": "TCPC",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -15132,6 +15493,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.70%**（`61,213,158` 股） ｜ 声明意图: Item 4 of the Amended Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 30, 2026, the Issuer completed a merger with ...",
         "ticker": "ASR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f1f1b1995c17f8496e34cdad": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2b75916189713131a8469b18",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Williams Gregg, Gregg G. Williams 2006 Trust",
+        "actor_tier": "activist_13d",
+        "company": "Vivani Medical, Inc.",
+        "delta_pct": 51.5,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1266806/000175392626002379/0001753926-26-002379-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001753926-26-002379",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **51.50%**（`49,887,298` 股） ｜ 声明意图: The Reporting Persons, directly or indirectly through certain affiliates, acquired the shares of the Issuer for investment purposes. Neverth...",
+        "ticker": "VANI",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -15564,6 +15961,44 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **14.50%**（`15,652,196` 股）",
         "ticker": "IMSR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f6878f93a38b94528632a936": [
+    {
+      "daily": "",
+      "day": "2026-12-11",
+      "fast": "us:intraday:0b86e3525f4245c9b9785cc4",
+      "fast_at": "2026-12-11T06:54:16+00:00",
+      "first_seen": "2026-12-11T06:54:16+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "f5eaa5a383be98094fa4cbbc",
+      "signal": {
+        "action_label": "VIX 显著恐慌",
+        "actor": "宏观波动率雷达 (Cboe)",
+        "actor_tier": "macro_vix",
+        "company": "Cboe 恐慌指数",
+        "delta_pct": 26.531596719729862,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
+        "signal_type": "RISK",
+        "source": "MACRO_VIX",
+        "source_id": "",
+        "source_label": "宏观波动率 VIX",
+        "summary": "VIX 收于 **26.23**（日涨跌 `+26.53%`，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23）",
+        "ticker": "VIX",
         "value_usd": 0.0
       },
       "supersedes": 0

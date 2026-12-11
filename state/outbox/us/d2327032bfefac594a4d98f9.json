@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:0b86e3525f4245c9b9785cc4",
+  "created_at": "2026-12-11T06:54:16+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "f6878f93a38b94528632a936/f5eaa5a383be98094fa4cbbc"
+    ],
+    "report": "- 🔴 **[VIX 显著恐慌 · 宏观波动率 VIX]** **`VIX`（Cboe 恐慌指数 · 宏观波动率）**\n  - 👤 **主体**：宏观波动率雷达 (Cboe)\n  - 📅 **时间**：数据截至 2026-12-10\n  - 📦 **变动详情**：VIX 收于 **26.23**（日涨跌 `+26.53%`，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23） · [查看原文](https://www.cboe.com/tradable_products/vix/vix_historical_data)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[VIX 显著恐慌 · 宏观波动率 VIX]** **`VIX`（Cboe 恐慌指数 · 宏观波动率）**\n  - 👤 **主体**：宏观波动率雷达 (Cboe)\n  - 📅 **时间**：数据截至 2026-12-10\n  - 📦 **变动详情**：VIX 收于 **26.23**（日涨跌 `+26.53%`，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23） · [查看原文](https://www.cboe.com/tradable_products/vix/vix_historical_data)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cboe 恐慌指数 VIX 显著恐慌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[VIX 显著恐慌 · 宏观波动率 VIX]** **`VIX`（Cboe 恐慌指数 · 宏观波动率）**\n  - 👤 **主体**：宏观波动率雷达 (Cboe)\n  - 📅 **时间**：数据截至 2026-12-10\n  - 📦 **变动详情**：VIX 收于 **26.23**（日涨跌 `+26.53%`，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23） · [查看原文](https://www.cboe.com/tradable_products/vix/vix_historical_data)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cboe 恐慌指数 VIX 显著恐慌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [VIX 显著恐慌 · 宏观波动率 VIX] VIX（Cboe 恐慌指数 · 宏观波动率）\n  - 👤 主体：宏观波动率雷达 (Cboe)\n  - 📅 时间：数据截至 2026-12-10\n  - 📦 变动详情：VIX 收于 26.23（日涨跌 +26.53%，显著恐慌）：首次突破 25 警戒线（当前 26.23）；单日飙升 +26.53%（前收 20.73 → 26.23） · 查看原文 https://www.cboe.com/tradable_products/vix/vix_historical_data",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cboe 恐慌指数 VIX 显著恐慌"
+    }
+  ]
+}
