@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-11T12:53:16+00:00",
           "id": "b4ff61fc11c04ebd88efb9c9948d6370",
+          "reference": "bc1e1375966c44278f33eb6a49e9b34e",
           "started_at": "2026-12-11T12:53:13+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`HELP`（Helus Pharma Inc.）**\n  - 👤 **主体**：Point72 Asset Management\n  - 📅 **时间**：权益披露触发日 2026-12-03｜SEC 申报日 2026-12-08｜EDGAR 受理 2026-12-08 16:10:37 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.10%**（`5,002,721` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1603466/000091957426008389/0000919574-26-008389-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Helus Pharma Inc. 首次披露"
     },
     {
