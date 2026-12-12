@@ -13851,6 +13851,58 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-12T03:02:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "f19568a42bb568fc1123af25",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "黄天火\r",
+        "actor_tier": "cn_stake",
+        "company": "闽发铝业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "闽发铝业:闽发铝业简式权益变动报告书(转让方)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "黄天火\r",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 14.71,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:31:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002578/AN202612091832530101.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530101",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人｜被动稀释，非主动买入",
+        "ticker": "002578",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "39605acf07aa3eaaafb67f9f": [
@@ -30292,6 +30344,58 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-12",
+      "fast": "",
+      "first_seen": "2026-12-12T03:02:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4d93c4aa1db2fcaa6d49ad14",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "华夏晟大智算（北京）能源科技有限公司\r",
+        "actor_tier": "cn_stake",
+        "company": "闽发铝业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "闽发铝业:闽发铝业简式权益变动报告书(受让方)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "华夏晟大智算（北京）能源科技有限公司\r",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-09 18:30:08 北京时间",
+        "filing_date": "2026-12-10",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002578/AN202612091832530025.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612091832530025",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜资金来源 自有资金｜被动稀释，非主动买入",
+        "ticker": "002578",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "7e7402d1cef3a44229565cea": [
