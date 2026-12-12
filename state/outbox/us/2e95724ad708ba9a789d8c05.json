@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:c2f8e15b14c2af8e9bd9b88b",
+  "created_at": "2026-12-12T06:52:16+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "a94efb0736679da04c74be47/ce2e53c8da2619dbf9bbe53e"
+    ],
+    "report": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：PAUL DARREN GRASBY (高管)\n  - 📅 **时间**：拟售日 2026-12-11｜实际成交待确认｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:03:45 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **7,500 股**（申报市值 **$3,170,926**） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000195004726012150/0001950047-26-012150-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：PAUL DARREN GRASBY (高管)\n  - 📅 **时间**：拟售日 2026-12-11｜实际成交待确认｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:03:45 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **7,500 股**（申报市值 **$3,170,926**） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000195004726012150/0001950047-26-012150-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES, INC. 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：PAUL DARREN GRASBY (高管)\n  - 📅 **时间**：拟售日 2026-12-11｜实际成交待确认｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:03:45 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **7,500 股**（申报市值 **$3,170,926**） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000195004726012150/0001950047-26-012150-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES, INC. 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] AMD（超威半导体 · CPU/AI芯片）\n  - 👤 主体：PAUL DARREN GRASBY (高管)\n  - 📅 时间：拟售日 2026-12-11｜实际成交待确认｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:03:45 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 7,500 股（申报市值 $3,170,926） · 查看原文 https://www.sec.gov/Archives/edgar/data/2488/000195004726012150/0001950047-26-012150-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES, INC. 非计划拟减持"
+    }
+  ]
+}

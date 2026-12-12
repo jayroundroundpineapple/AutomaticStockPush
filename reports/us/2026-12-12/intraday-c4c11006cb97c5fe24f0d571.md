@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HESM`（Hess Midstream LP）**
+  - 👤 **主体**：2 家大股东同步（Alerian MLP ETF(23.51%)，ALPS Advisors, Inc.(23.51%)）
+  - 📅 **时间**：SEC 披露日 2026-12-11｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Alerian MLP ETF(23.51%) ； ALPS Advisors, Inc.(23.51%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1789832/000139834426021737/0001398344-26-021737-index.htm)

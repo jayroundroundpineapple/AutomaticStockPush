@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:db26d95622151ffe23cce5f8",
+  "created_at": "2026-12-12T06:52:16+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "02fa8efc761ba1ef0157a2b5/cb790ca45f36bcdb2b2d76a7"
+    ],
+    "report": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HESM`（Hess Midstream LP）**\n  - 👤 **主体**：2 家大股东同步（Alerian MLP ETF(23.51%)，ALPS Advisors, Inc.(23.51%)）\n  - 📅 **时间**：SEC 披露日 2026-12-11｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Alerian MLP ETF(23.51%) ； ALPS Advisors, Inc.(23.51%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1789832/000139834426021737/0001398344-26-021737-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HESM`（Hess Midstream LP）**\n  - 👤 **主体**：2 家大股东同步（Alerian MLP ETF(23.51%)，ALPS Advisors, Inc.(23.51%)）\n  - 📅 **时间**：SEC 披露日 2026-12-11｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Alerian MLP ETF(23.51%) ； ALPS Advisors, Inc.(23.51%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1789832/000139834426021737/0001398344-26-021737-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Hess Midstream LP 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HESM`（Hess Midstream LP）**\n  - 👤 **主体**：2 家大股东同步（Alerian MLP ETF(23.51%)，ALPS Advisors, Inc.(23.51%)）\n  - 📅 **时间**：SEC 披露日 2026-12-11｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Alerian MLP ETF(23.51%) ； ALPS Advisors, Inc.(23.51%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1789832/000139834426021737/0001398344-26-021737-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Hess Midstream LP 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] HESM（Hess Midstream LP）\n  - 👤 主体：2 家大股东同步（Alerian MLP ETF(23.51%)，ALPS Advisors, Inc.(23.51%)）\n  - 📅 时间：SEC 披露日 2026-12-11｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Alerian MLP ETF(23.51%) ； ALPS Advisors, Inc.(23.51%) · 查看原文 https://www.sec.gov/Archives/edgar/data/1789832/000139834426021737/0001398344-26-021737-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Hess Midstream LP 多方同步举牌"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+- 🔴 **[持股披露低于5% · SEC 13D 举牌]** **`MBX`（MBX Biosciences, Inc.）**
+  - 👤 **主体**：OrbiMed Advisors
+  - 📅 **时间**：权益披露触发日 2026-12-09｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:34:10 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **4.20%**（`2,063,206` 股） ｜ 声明意图: The Reporting Persons from time to time intend to review their investment in the Issuer on the basis of various factors, including the Issue... · [查看原文](https://www.sec.gov/Archives/edgar/data/1055951/000094787126001100/0000947871-26-001100-index.htm)
