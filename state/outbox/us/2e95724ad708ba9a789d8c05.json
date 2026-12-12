@@ -47,11 +47,17 @@
       "title": "美股｜ADVANCED MICRO DEVICES, INC. 非计划拟减持"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "6aa575ed5e414c4385d2b3a72b4f4b71",
+          "started_at": "2026-12-12T13:00:53+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] AMD（超威半导体 · CPU/AI芯片）\n  - 👤 主体：PAUL DARREN GRASBY (高管)\n  - 📅 时间：拟售日 2026-12-11｜实际成交待确认｜SEC 申报日 2026-12-11｜EDGAR 受理 2026-12-11 16:03:45 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 7,500 股（申报市值 $3,170,926） · 查看原文 https://www.sec.gov/Archives/edgar/data/2488/000195004726012150/0001950047-26-012150-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜ADVANCED MICRO DEVICES, INC. 非计划拟减持"
     }
   ]
