@@ -10429,6 +10429,45 @@
       "supersedes": 0
     }
   ],
+  "2b23cbbeda3c8e614ac38cdf": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "45fa281c71c9f608a2934e02",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "华信永道",
+        "actor_tier": "cn_notice",
+        "company": "华信永道",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华信永道:重大项目中标公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-11 17:47:16 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920592/AN202612111832630710.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832630710",
+        "source_label": "上市公司公告",
+        "summary": "华信永道:重大项目中标公告",
+        "ticker": "920592",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2b256714b651508902bf3ed6": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -22303,6 +22342,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST西旅:关于股东持股比例达到5%以上的权益变动提示性公告",
         "ticker": "000610",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "53de4426d05d760038aaff52": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "12c22fbe6a0af07f2e9b0187",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "科润智控",
+        "actor_tier": "cn_notice",
+        "company": "科润智控",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "科润智控:关于中标国网相关项目的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-11 17:56:22 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920062/AN202612111832631087.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832631087",
+        "source_label": "上市公司公告",
+        "summary": "科润智控:关于中标国网相关项目的提示性公告",
+        "ticker": "920062",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -35582,6 +35660,45 @@
       "supersedes": 0
     }
   ],
+  "8ee2e454de363efec0e88dc7": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "89f6bfc4e1dc5089834965b2",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "华康洁净",
+        "actor_tier": "cn_notice",
+        "company": "华康洁净",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华康洁净:关于收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-11 16:16:05 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301235/AN202612111832623812.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832623812",
+        "source_label": "上市公司公告",
+        "summary": "华康洁净:关于收到中标通知书的公告",
+        "ticker": "301235",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8eef1d4c88f9b1a89e49e277": [
     {
       "daily": "",
@@ -48060,6 +48177,45 @@
       "supersedes": 0
     }
   ],
+  "ca4f4b8566a915200c131229": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "166e96bfdb1dbf34f5475b42",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "威博液压",
+        "actor_tier": "cn_notice",
+        "company": "威博液压",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "威博液压:上海市锦天城律师事务所关于江苏威博液压股份有限公司2024年股权激励计划之回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-11 18:44:02 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/920245/AN202612111832633088.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832633088",
+        "source_label": "上市公司公告",
+        "summary": "威博液压:上海市锦天城律师事务所关于江苏威博液压股份有限公司2024年股权激励计划之回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "920245",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cab8dc68dcecedfff099416e": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -55627,6 +55783,60 @@
       "supersedes": 0
     }
   ],
+  "ea09a24c09ef0bb010a3aa15": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "16aa40dd530c84ea1fb3728d",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "铜陵明源循环经济产业创业投资基金中心（有限合伙）",
+        "actor_tier": "cn_stake",
+        "company": "洁雅股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "洁雅股份:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "不排除继续增持",
+            "fund_source": "",
+            "holder": "铜陵明源循环经济产业创业投资基金中心（有限合伙）",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-11 20:07:14 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301108/AN202612111832635809.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612111832635809",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似私募/资管｜未来12个月 不排除继续增持",
+        "ticker": "301108",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ea0d106d2d1b6416c3c8c255": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -58709,6 +58919,45 @@
         "source_label": "上市公司公告",
         "summary": "蓝丰生化:北京市万商天勤律师事务所关于江苏蓝丰生物化工股份有限公司2025年限制性股票激励计划第一个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项的法律意见书",
         "ticker": "002513",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f55e9e3ee0b86e8efb0d8272": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T16:48:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a514a7c8f016492bc9bf0fe5",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "金刚光伏",
+        "actor_tier": "cn_notice",
+        "company": "金刚光伏",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金刚光伏:关于签署日常经营重大合同的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-11 16:20:11 北京时间",
+        "filing_date": "2026-12-11",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300093/AN202612111832624010.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832624010",
+        "source_label": "上市公司公告",
+        "summary": "金刚光伏:关于签署日常经营重大合同的公告",
+        "ticker": "300093",
         "value_usd": 0.0
       },
       "supersedes": 0
