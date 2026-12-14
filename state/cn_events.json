@@ -32322,6 +32322,44 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "cn:intraday:37fbee2cc3d7f85df611bc55",
+      "fast_at": "2026-12-14T21:59:50+00:00",
+      "first_seen": "2026-12-14T21:59:49+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cf050e2325da110ab3f512dc",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "*ST晶华",
+        "actor_tier": "cn_notice",
+        "company": "*ST晶华",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "晶华微:晶华微关于实施退市风险警示暨停牌的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-11 20:17:14 北京时间",
+        "filing_date": "2026-12-12",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688130/AN202612111832635996.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832635996",
+        "source_label": "上市公司公告",
+        "summary": "晶华微:晶华微关于实施退市风险警示暨停牌的公告",
+        "ticker": "688130",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "806aa1240da937d952299c28": [
@@ -49248,6 +49286,43 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-14T21:59:49+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4205a295d5b954ddf7593203",
+      "signal": {
+        "action_label": "事项进展（撤销退市风险警示）",
+        "actor": "ST南置",
+        "actor_tier": "cn_notice",
+        "company": "ST南置",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST南置:关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-11 20:27:14 北京时间",
+        "filing_date": "2026-12-12",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002305/AN202612111832636128.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612111832636128",
+        "source_label": "上市公司公告",
+        "summary": "*ST南置:关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告",
+        "ticker": "002305",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "ced3f0c1ddd48b33d7ae415d": [
