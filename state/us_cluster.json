@@ -82,6 +82,32 @@
       "transaction_date": "2026-12-02",
       "value_usd": 143750.0
     },
+    "0001185533-26-000015:1": {
+      "accession": "0001185533-26-000015",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-15",
+      "footnotes": [
+        "The date reported reflects the correct transaction date of 12/10/26 instead of the originally reported 12/10/25 date.",
+        "The shares reported reflect the total shares owned by Associated Capital Group, Inc. (ACG).  Mario J. Gabelli is the Executive Chair and controlling shareholder of ACG.  Mr. Gabelli has less than a 100% interest in ACG and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001438893",
+      "issuer_name": "GAMCO Natural Resources, Gold & Income Trust",
+      "line_number": 1,
+      "owner_cik": "0001185533",
+      "owner_name": "GABELLI MARIO J",
+      "owner_role": "Control Person of Adviser",
+      "pct_of_position": 39.65164710336994,
+      "price": 7.8575,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1185533/000118553326000015/0001185533-26-000015-index.htm",
+      "shares": 5236.0,
+      "shares_after": 7969.0,
+      "ticker": "GNT",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-10",
+      "value_usd": 41141.87
+    },
     "0001193125-26-493639:1": {
       "accession": "0001193125-26-493639",
       "acquired_disposed": "D",
