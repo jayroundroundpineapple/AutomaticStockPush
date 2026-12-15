@@ -15839,6 +15839,43 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-15T07:21:02+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "0b367d2c063d176a3f3dd422",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "比亚迪",
+        "actor_tier": "cn_notice",
+        "company": "比亚迪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "比亚迪:投资者活动关系记录表",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-15 11:41:46 北京时间",
+        "filing_date": "2026-12-15",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002594/AN202612151832728838.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612151832728838",
+        "source_label": "上市公司公告",
+        "summary": "比亚迪:投资者活动关系记录表",
+        "ticker": "002594",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "3a52a94cb6da564b14676b3a": [
