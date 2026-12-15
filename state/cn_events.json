@@ -2768,6 +2768,45 @@
       "supersedes": 0
     }
   ],
+  "0c0552b565e36a32a47e88b3": [
+    {
+      "daily": "",
+      "day": "2026-12-15",
+      "fast": "",
+      "first_seen": "2026-12-15T03:23:09+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "d2c913f7714d047d1e4e221d",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:关于网络不实传闻的澄清公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-15 07:44:36 北京时间",
+        "filing_date": "2026-12-15",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612151832715360.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612151832715360",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:关于网络不实传闻的澄清公告",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0c503ba676584fe3ac99d09f": [
     {
       "daily": "cn:daily:2026-12-10",
