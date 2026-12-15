@@ -8775,6 +8775,60 @@
       "supersedes": 0
     }
   ],
+  "20d68280ff41ba17151ec2d5": [
+    {
+      "daily": "",
+      "day": "2026-12-16",
+      "fast": "",
+      "first_seen": "2026-12-15T21:09:27+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "de18f65d3951b7dd4ba16ca1",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "陈凌\r",
+        "actor_tier": "cn_stake",
+        "company": "天禄科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "天禄科技:简式权益变动报告书(陈凌)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "陈凌\r",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "司法拍卖",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-15 18:33:13 北京时间",
+        "filing_date": "2026-12-15",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301045/AN202612151832743890.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612151832743890",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜司法拍卖｜疑似自然人",
+        "ticker": "301045",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "21166394a272d9c095d19bc1": [
     {
       "daily": "cn:daily:2026-12-05",
