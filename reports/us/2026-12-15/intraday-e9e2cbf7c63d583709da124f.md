@@ -1,0 +1,4 @@
+- 🟢 **[首次披露 · SEC 13G 大股东]** **`GOSS`（Gossamer Bio, Inc.）**
+  - 👤 **主体**：RA Capital Management
+  - 📅 **时间**：权益披露触发日 2026-12-07｜SEC 申报日 2026-12-14｜EDGAR 受理 2026-12-14 16:40:43 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **9.90%**（`678,843` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000308/0001346824-26-000308-index.htm)
