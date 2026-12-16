@@ -26087,6 +26087,43 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-16",
+      "fast": "",
+      "first_seen": "2026-12-16T14:57:32+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7dd1ee48597db4d82d9e9774",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "达威股份",
+        "actor_tier": "cn_notice",
+        "company": "达威股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "达威股份:董事会薪酬与考核委员会关于回购注销部分限制性股票事项的核查意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-14 19:48:17 北京时间",
+        "filing_date": "2026-12-15",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300535/AN202612141832703979.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612141832703979",
+        "source_label": "上市公司公告",
+        "summary": "达威股份:董事会薪酬与考核委员会关于回购注销部分限制性股票事项的核查意见",
+        "ticker": "300535",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "52272e7a07569b414c3f86c3": [
