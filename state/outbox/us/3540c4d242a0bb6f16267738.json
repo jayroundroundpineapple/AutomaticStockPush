@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:6cf601c58d51d75d1ef7cba5",
+  "created_at": "2026-12-16T06:51:34+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "c6f32ccaac73008e92791377/51d5bfa90d08854f8f607a56"
+    ],
+    "report": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`PROK`（ProKidney Corp.）**\n  - 👤 **主体**：2 家大股东同步（Pablo Legorreta(33.50%)，Carlos Slim Helu(27.60%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Pablo Legorreta(33.50%) ； Carlos Slim Helu(27.60%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/0001011438-26-000757-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`PROK`（ProKidney Corp.）**\n  - 👤 **主体**：2 家大股东同步（Pablo Legorreta(33.50%)，Carlos Slim Helu(27.60%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Pablo Legorreta(33.50%) ； Carlos Slim Helu(27.60%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/0001011438-26-000757-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ProKidney Corp. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`PROK`（ProKidney Corp.）**\n  - 👤 **主体**：2 家大股东同步（Pablo Legorreta(33.50%)，Carlos Slim Helu(27.60%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Pablo Legorreta(33.50%) ； Carlos Slim Helu(27.60%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/0001011438-26-000757-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ProKidney Corp. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] PROK（ProKidney Corp.）\n  - 👤 主体：2 家大股东同步（Pablo Legorreta(33.50%)，Carlos Slim Helu(27.60%)）\n  - 📅 时间：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Pablo Legorreta(33.50%) ； Carlos Slim Helu(27.60%) · 查看原文 https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/0001011438-26-000757-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ProKidney Corp. 多方同步举牌"
+    }
+  ]
+}

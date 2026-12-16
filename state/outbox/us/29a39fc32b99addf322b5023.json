@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:47d5504a5043137e069cfd5d",
+  "created_at": "2026-12-16T06:51:34+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "7cc4c59901a6cf47a6e3ba2c/5e935e7fd026e3280f7c3fed"
+    ],
+    "report": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`AGRZ`（Agroz Inc.）**\n  - 👤 **主体**：2 家大股东同步（Lim Chun Hoo(6.98%)，Lim Gerard Kim Meng(14.18%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Lim Chun Hoo(6.98%) ； Lim Gerard Kim Meng(14.18%) · [查看原文](https://www.sec.gov/Archives/edgar/data/2009233/000121390026129698/0001213900-26-129698-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`AGRZ`（Agroz Inc.）**\n  - 👤 **主体**：2 家大股东同步（Lim Chun Hoo(6.98%)，Lim Gerard Kim Meng(14.18%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Lim Chun Hoo(6.98%) ； Lim Gerard Kim Meng(14.18%) · [查看原文](https://www.sec.gov/Archives/edgar/data/2009233/000121390026129698/0001213900-26-129698-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Agroz Inc. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`AGRZ`（Agroz Inc.）**\n  - 👤 **主体**：2 家大股东同步（Lim Chun Hoo(6.98%)，Lim Gerard Kim Meng(14.18%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Lim Chun Hoo(6.98%) ； Lim Gerard Kim Meng(14.18%) · [查看原文](https://www.sec.gov/Archives/edgar/data/2009233/000121390026129698/0001213900-26-129698-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Agroz Inc. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] AGRZ（Agroz Inc.）\n  - 👤 主体：2 家大股东同步（Lim Chun Hoo(6.98%)，Lim Gerard Kim Meng(14.18%)）\n  - 📅 时间：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Lim Chun Hoo(6.98%) ； Lim Gerard Kim Meng(14.18%) · 查看原文 https://www.sec.gov/Archives/edgar/data/2009233/000121390026129698/0001213900-26-129698-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Agroz Inc. 多方同步举牌"
+    }
+  ]
+}

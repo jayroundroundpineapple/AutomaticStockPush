@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:480afa43c5a6ff1a6718a7a9",
+  "created_at": "2026-12-16T06:51:34+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "40ab5ab4ea89c1d257cfe38f/6e7457ecfe6c92b49f303af0"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`TLWR`（Talawar Tx Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 17:26:41 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.90%**（`2,500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000312/0001346824-26-000312-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`TLWR`（Talawar Tx Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 17:26:41 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.90%**（`2,500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000312/0001346824-26-000312-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Talawar Tx Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`TLWR`（Talawar Tx Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 17:26:41 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.90%**（`2,500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000312/0001346824-26-000312-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Talawar Tx Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] TLWR（Talawar Tx Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 17:26:41 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 5.90%（2,500,000 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000134682426000312/0001346824-26-000312-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Talawar Tx Inc. 首次披露"
+    }
+  ]
+}

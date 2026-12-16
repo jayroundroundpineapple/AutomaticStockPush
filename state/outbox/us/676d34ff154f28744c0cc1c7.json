@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:e80345da7537fb9a6adf9990",
+  "created_at": "2026-12-16T06:51:34+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "d11c223f27d46e3dcfac7a4f/c2cda2f418631fe48a7cae05"
+    ],
+    "report": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：GRASBY PAUL DARREN (执行副总裁 / 副总裁)\n  - 📅 **时间**：非计划卖出日 2026-12-11（具体时刻未披露）｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 16:11:37 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **7,500 股** @ $422.79（套现 **$3,170,925**，占其个人持股 **-6.4%**，剩余 `110,470` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/0000002488-26-000225-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：GRASBY PAUL DARREN (执行副总裁 / 副总裁)\n  - 📅 **时间**：非计划卖出日 2026-12-11（具体时刻未披露）｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 16:11:37 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **7,500 股** @ $422.79（套现 **$3,170,925**，占其个人持股 **-6.4%**，剩余 `110,470` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/0000002488-26-000225-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES INC 非计划卖出"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划卖出 · SEC Form 4 公告]** **`AMD`（超威半导体 · CPU/AI芯片）**\n  - 👤 **主体**：GRASBY PAUL DARREN (执行副总裁 / 副总裁)\n  - 📅 **时间**：非计划卖出日 2026-12-11（具体时刻未披露）｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 16:11:37 EST\n  - 📦 **变动详情**：非10b5-1临时卖出 **7,500 股** @ $422.79（套现 **$3,170,925**，占其个人持股 **-6.4%**，剩余 `110,470` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/0000002488-26-000225-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES INC 非计划卖出"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [非计划卖出 · SEC Form 4 公告] AMD（超威半导体 · CPU/AI芯片）\n  - 👤 主体：GRASBY PAUL DARREN (执行副总裁 / 副总裁)\n  - 📅 时间：非计划卖出日 2026-12-11（具体时刻未披露）｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 16:11:37 EST\n  - 📦 变动详情：非10b5-1临时卖出 7,500 股 @ $422.79（套现 $3,170,925，占其个人持股 -6.4%，剩余 110,470 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/0000002488-26-000225-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜ADVANCED MICRO DEVICES INC 非计划卖出"
+    }
+  ]
+}

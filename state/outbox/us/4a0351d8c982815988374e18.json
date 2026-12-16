@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:4ef0d05b835a9cb16f531b25",
+  "created_at": "2026-12-16T06:51:34+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "c7cb9fedee46f228640d5a76/6c7063258edeb440fa467b67"
+    ],
+    "report": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`TRLN`（TREELINE BIOSCIENCES, INC.）**\n  - 👤 **主体**：OrbiMed Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 18:39:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **9.30%**（`6,080,585` 股） ｜ 声明意图: This Statement on Schedule 13D relates to the acquisition of Shares by the Reporting Persons. The Shares acquired by the Reporting Persons w... · [查看原文](https://www.sec.gov/Archives/edgar/data/1055951/000094787126001102/0000947871-26-001102-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`TRLN`（TREELINE BIOSCIENCES, INC.）**\n  - 👤 **主体**：OrbiMed Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 18:39:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **9.30%**（`6,080,585` 股） ｜ 声明意图: This Statement on Schedule 13D relates to the acquisition of Shares by the Reporting Persons. The Shares acquired by the Reporting Persons w... · [查看原文](https://www.sec.gov/Archives/edgar/data/1055951/000094787126001102/0000947871-26-001102-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TREELINE BIOSCIENCES, INC. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`TRLN`（TREELINE BIOSCIENCES, INC.）**\n  - 👤 **主体**：OrbiMed Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 18:39:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **9.30%**（`6,080,585` 股） ｜ 声明意图: This Statement on Schedule 13D relates to the acquisition of Shares by the Reporting Persons. The Shares acquired by the Reporting Persons w... · [查看原文](https://www.sec.gov/Archives/edgar/data/1055951/000094787126001102/0000947871-26-001102-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TREELINE BIOSCIENCES, INC. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次举牌 · SEC 13D 举牌] TRLN（TREELINE BIOSCIENCES, INC.）\n  - 👤 主体：OrbiMed Advisors\n  - 📅 时间：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 18:39:13 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13D] 持股 9.30%（6,080,585 股） ｜ 声明意图: This Statement on Schedule 13D relates to the acquisition of Shares by the Reporting Persons. The Shares acquired by the Reporting Persons w... · 查看原文 https://www.sec.gov/Archives/edgar/data/1055951/000094787126001102/0000947871-26-001102-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜TREELINE BIOSCIENCES, INC. 首次举牌"
+    }
+  ]
+}
