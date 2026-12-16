@@ -2996,6 +2996,7 @@
   "revision:lhb_seat:600103:2026-12-16:有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券:d2b90e0586bfd43c8a81",
   "revision:lhb_seat:603778:2026-12-16:非S证券连续三个交易日内收盘价格跌幅偏离值累计达到20%的证券:30ddbd6d050d87822cec",
   "revision:lhb_seat:603991:2026-12-15:非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券:89fe54140132a3bc7bc8",
+  "revision:notice:AN202612161832796187:eac4afbf0941372d8c10",
   "watermark:feed:RPT_BILLBOARD_DAILYDETAILSBUY:2026-12-17",
   "watermark:feed:RPT_BILLBOARD_DAILYDETAILSSELL:2026-12-17",
   "watermark:feed:RPT_DAILYBILLBOARD_DETAILSNEW:2026-12-17",
@@ -3003,5 +3004,5 @@
   "watermark:feed:RPT_EXECUTIVE_HOLD_DETAILS:2026-12-17",
   "watermark:feed:RPT_ORGANIZATION_TRADE_DETAILS:2026-12-17",
   "watermark:feed:RPT_SHARE_HOLDER_INCREASE:2026-12-17",
-  "notice_cursor:1797449701142325627:{\"head\":\"AN202612161832799348\",\"head_day\":\"2026-12-17\",\"backlog\":{\"2026-12-15\":{\"page\":43,\"tail\":\"AN202612141832695930\"},\"2026-12-16\":{\"page\":1,\"tail\":\"\"},\"2026-12-17\":{\"page\":1,\"tail\":\"\"}}}"
+  "notice_cursor:1797450422206911947:{\"head\":\"AN202612161832799348\",\"head_day\":\"2026-12-17\",\"backlog\":{\"2026-12-16\":{\"page\":6,\"tail\":\"AN202612161832784759\"},\"2026-12-17\":{\"page\":1,\"tail\":\"\"}}}"
 ]
