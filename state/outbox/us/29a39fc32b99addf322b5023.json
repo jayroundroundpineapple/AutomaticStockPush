@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-16T10:38:01+00:00",
           "id": "67cd435b596c47528755cb0203a08646",
+          "reference": "",
           "started_at": "2026-12-16T10:37:59+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`AGRZ`（Agroz Inc.）**\n  - 👤 **主体**：2 家大股东同步（Lim Chun Hoo(6.98%)，Lim Gerard Kim Meng(14.18%)）\n  - 📅 **时间**：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Lim Chun Hoo(6.98%) ； Lim Gerard Kim Meng(14.18%) · [查看原文](https://www.sec.gov/Archives/edgar/data/2009233/000121390026129698/0001213900-26-129698-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Agroz Inc. 多方同步举牌"
     },
     {
