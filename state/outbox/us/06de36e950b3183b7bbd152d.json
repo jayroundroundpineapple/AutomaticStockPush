@@ -49,15 +49,16 @@
     {
       "attempts": [
         {
+          "code": "interrupted-before-receipt",
           "id": "a312103b71ed41be885fe3e0c07d5bdd",
           "started_at": "2026-12-16T06:51:48+00:00",
-          "status": "sending"
+          "status": "unknown"
         }
       ],
       "body": "- 🟢 [首次披露 · SEC 13G 大股东] TLWR（Talawar Tx Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：权益披露触发日 2026-12-08｜SEC 申报日 2026-12-15｜EDGAR 受理 2026-12-15 17:26:41 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 5.90%（2,500,000 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000134682426000312/0001346824-26-000312-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "unknown",
       "title": "美股｜Talawar Tx Inc. 首次披露"
     }
   ]
