@@ -43205,6 +43205,60 @@
       "supersedes": 0
     }
   ],
+  "8db9fe0fbd70687d9f69e77f": [
+    {
+      "daily": "",
+      "day": "2026-12-16",
+      "fast": "",
+      "first_seen": "2026-12-16T13:50:55+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1ae138118d1381bed6b2ff9a",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "工融金投（北京）新兴产业股权投资基金合伙企业（有",
+        "actor_tier": "cn_stake",
+        "company": "立新能源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "立新能源:新疆立新能源股份有限公司简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "工融金投（北京）新兴产业股权投资基金合伙企业（有",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-13 15:32:08 北京时间",
+        "filing_date": "2026-12-14",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001258/AN202612131832672387.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612131832672387",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似私募/资管",
+        "ticker": "001258",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8dc1e3887a16e6c6ed285935": [
     {
       "daily": "cn:daily:2026-12-16",
