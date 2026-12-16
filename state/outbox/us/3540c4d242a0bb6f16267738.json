@@ -49,15 +49,16 @@
     {
       "attempts": [
         {
+          "code": "interrupted-before-receipt",
           "id": "174d8f24314a4017b8c6a0735eef9751",
           "started_at": "2026-12-16T12:28:29+00:00",
-          "status": "sending"
+          "status": "unknown"
         }
       ],
       "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] PROK（ProKidney Corp.）\n  - 👤 主体：2 家大股东同步（Pablo Legorreta(33.50%)，Carlos Slim Helu(27.60%)）\n  - 📅 时间：SEC 披露日 2026-12-15｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Pablo Legorreta(33.50%) ； Carlos Slim Helu(27.60%) · 查看原文 https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/0001011438-26-000757-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "unknown",
       "title": "美股｜ProKidney Corp. 多方同步举牌"
     }
   ]
