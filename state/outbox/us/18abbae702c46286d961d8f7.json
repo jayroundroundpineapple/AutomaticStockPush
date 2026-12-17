@@ -47,11 +47,17 @@
       "title": "美股｜美光科技 盘中急涨 +4.32%"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "2bbb8dca16e745548ad433abd0db5bff",
+          "started_at": "2026-12-17T18:46:28+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [盘中急涨 +4.32% · 盘中价格异动] MU（美光科技 · DRAM/HBM存储）\n  - 👤 主体：盘中行情雷达（腾讯美股行情）\n  - 📅 时间：数据截至 2026-12-18\n  - 📦 变动详情：最新价 $836.42（昨收 $801.79，涨跌幅 +4.32%，触发 ±4.0% 异动阈值；行情时间 2026-12-18 02:45 CST） · 查看原文 https://finance.yahoo.com/quote/MU",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜美光科技 盘中急涨 +4.32%"
     }
   ]
