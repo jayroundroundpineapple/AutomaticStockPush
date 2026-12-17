@@ -49,15 +49,16 @@
     {
       "attempts": [
         {
+          "code": "interrupted-before-receipt",
           "id": "10b79b25a5fc496380ffd91f84160f29",
           "started_at": "2026-12-17T03:56:51+00:00",
-          "status": "sending"
+          "status": "unknown"
         }
       ],
       "body": "- 🔴 [集群卖出 · SEC Form 4 集群] COST（开市客 · 会员制零售）\n  - 👤 主体：3 位高管非计划协同套现\n  - 📅 时间：涉及交易日 2026-12-14 至 2026-12-14（具体时刻未披露）｜最近SEC 披露日 2026-12-16\n  - 📦 变动详情：14 天内非 10b5-1 同步抛售，合计套现 $7,273,967 ｜ 明细：Riel Pierre(Executive Vice President, 2026-12-14, 减-27%, $3,974,629)；MILLERCHIP GARY(Executive Vice President, 2026-12-14, 减-10%, $2,056,092)；Barbre Tiffany Marie(高管, 2026-12-14, 减-18%, $1,243,245) · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000090983226000193/0000909832-26-000193-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "unknown",
       "title": "美股｜COSTCO WHOLESALE CORP /NEW 集群卖出"
     }
   ]
