@@ -3188,6 +3188,42 @@
       "supersedes": 0
     }
   ],
+  "2050eded8468fc2ea052d7c0": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a10922eb2cba06fbfd5b7d40",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Michael John O'Connor, Larchwood Management Partners Inc.",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": -0.7999999999999998,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057171/0001493152-26-057171-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057171",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **0.80 个百分点** → 降至 **4.70%**（`8,192,595` 股） ｜ 声明意图: This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-0...",
+        "ticker": "RAKR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2059fcbbd8409fe2b4b347d3": [
     {
       "daily": "us:daily:2026-12-16",
@@ -4124,6 +4160,44 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **0.00%**（`0` 股） ｜ 声明意图: On December 1, 2026, the Issuer consummated the transactions contemplated by that certain Agreement and Plan of Merger, by and among the Iss...",
         "ticker": "DSGR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "28074539059533ccae927809": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:1bb0085dae079d79dc38f20b",
+      "fast_at": "2026-12-17T18:46:17+00:00",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "b74fab545b9609890d1b3047",
+      "signal": {
+        "action_label": "盘中急涨 +5.96%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "闪迪",
+        "delta_pct": 5.96,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/SNDK",
+        "signal_type": "OPPORTUNITY",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:SNDK:2026-12-18:UP",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$97.49**（昨收 $92.01，涨跌幅 **`+5.96%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-18 02:45 CST）",
+        "ticker": "SNDK",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -7815,6 +7889,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **94.30%**（`67,442,392` 股） ｜ 声明意图: The information set forth in Item 3 above is incorporated by reference....",
         "ticker": "DSS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5380c823b8f8caea864a2433": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7ae588cabe72f1fd1d6e1c50",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "Kelly M. White, 2752128 Ontario Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": -3.3000000000000007,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057169/0001493152-26-057169-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057169",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **3.30 个百分点** → 降至 **20.20%**（`35,264,754` 股） ｜ 声明意图: This amendment amends and supplements the Schedule 13D as previously filed, most recently on December 2, 2026 (Accession No. 0001493152-26-0...",
+        "ticker": "RAKR",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11552,6 +11662,42 @@
       "supersedes": 0
     }
   ],
+  "7b08cc0f80b72ae5a46a2a01": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a31e91e2326ba7bbe521ff47",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Kakao Corp., Kakaopay Corp.",
+        "actor_tier": "activist_13d",
+        "company": "SIEBERT FINANCIAL CORP",
+        "delta_pct": 19.13,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130241/0001213900-26-130241-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-130241",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **19.13%**（`8,075,607` 股） ｜ 声明意图: As described in Item 3, pursuant to the Contribution Agreement, Kakaopay contributed 8,075,607 shares of Common Stock of the Issuer to Kakao...",
+        "ticker": "SIEB",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7b39c12033032de45774fffa": [
     {
       "daily": "us:daily:2026-12-02",
@@ -13836,6 +13982,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$2,278,318**",
         "ticker": "CRCL",
         "value_usd": 2278317.72
+      },
+      "supersedes": 0
+    }
+  ],
+  "93772de3ac967d0d7d6827cb": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e655f3fb338253944760f119",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "Ryan D. Moore, 1001336241 Ontario Incorporated",
+        "actor_tier": "activist_13d",
+        "company": "Rainmaker Worldwide Inc.",
+        "delta_pct": -1.7000000000000028,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057173/0001493152-26-057173-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057173",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **1.70 个百分点** → 降至 **27.40%**（`50,930,319` 股） ｜ 声明意图: On December 15, 2026, the Issuer completed the final closing of its Rule 506(b) offering and issued 8,200,000 restricted shares of Common St...",
+        "ticker": "RAKR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -16524,6 +16706,43 @@
       "supersedes": 0
     }
   ],
+  "af9f33387f891fb544ce77ef": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:659fa0effef94e7fa690cc6a",
+      "fast_at": "2026-12-17T18:46:17+00:00",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "76b1da2070b4bab99e6750ba",
+      "signal": {
+        "action_label": "财报不可依赖/重述风险",
+        "actor": "公司公告 (BRTX)",
+        "actor_tier": "issuer_8k",
+        "company": "BioRestorative Therapies, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "2026-12-17T09:25:13-05:00",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1505497/000121390026130310/0001213900-26-130310-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0001213900-26-130310",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 4.02（财报不可依赖/重述风险）",
+        "ticker": "BRTX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "afef234796372ae52832c87d": [
     {
       "daily": "us:daily:2026-12-17",
@@ -17395,6 +17614,42 @@
       "supersedes": 0
     }
   ],
+  "b8770dc7734913589faef724": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f535cc5212e8dc3837a80843",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Magnolia Capital Fund, LP, Magnolia BOC I, LP",
+        "actor_tier": "activist_13d",
+        "company": "Boston Omaha Corporation",
+        "delta_pct": 16.1,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1494582/000139834426021909/0001398344-26-021909-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001398344-26-021909",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **16.10%**（`4,356,842` 股） ｜ 声明意图: The purpose of the acquisition of the Common Stock is for investment, and the acquisitions of the Common Stock were made in the ordinary cou...",
+        "ticker": "BOC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b8781c1b9530f4248f947f9d": [
     {
       "daily": "us:daily:2026-12-09",
@@ -17499,6 +17754,42 @@
         "summary": "持股数减少 **-322 股**（约 $133,884，当前权重 2.70%）",
         "ticker": "AMD",
         "value_usd": 133884.38
+      },
+      "supersedes": 0
+    }
+  ],
+  "bac5b74b650e1330907bb7b1": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7648c01d24f684dfbc64fbe3",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Equinor ASA",
+        "actor_tier": "holder_13g",
+        "company": "Vista Energy, S.A.B. de C.V.",
+        "delta_pct": 2.83,
+        "event_date": "2026-12-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1762506/000117184326008126/0001171843-26-008126-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001171843-26-008126",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **2.83%**（`3,111,611` 股）",
+        "ticker": "VIST",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -19754,6 +20045,44 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **2.50%**（`1,675,743` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nOn November 19, 2026, at a special meeting of the Issuer's stockh...",
         "ticker": "LAB",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d1b114267e6f49dc587dc446": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:d4037da90ecacb4afdc49eef",
+      "fast_at": "2026-12-17T18:46:17+00:00",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "1dcf602ce534d732ba64b8b1",
+      "signal": {
+        "action_label": "盘中急涨 +4.32%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "美光科技",
+        "delta_pct": 4.32,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "OPPORTUNITY",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:MU:2026-12-18:UP",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$836.42**（昨收 $801.79，涨跌幅 **`+4.32%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-18 02:45 CST）",
+        "ticker": "MU",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -22736,6 +23065,44 @@
       "supersedes": 0
     }
   ],
+  "f222a30b876b472f2b6f0e59": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:6cd887dc22834a4628d1bbd0",
+      "fast_at": "2026-12-17T18:46:17+00:00",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "27192fd3e977485826c616ca",
+      "signal": {
+        "action_label": "盘中急涨 +11.55%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "英伟达",
+        "delta_pct": 11.55,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "OPPORTUNITY",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:NVDA:2026-12-18:UP",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$137.52**（昨收 $123.28，涨跌幅 **`+11.55%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-18 02:45 CST）",
+        "ticker": "NVDA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f2799afac4c647e3b59b9ec4": [
     {
       "daily": "us:daily:2026-12-17",
@@ -23128,6 +23495,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.10%**（`18,246,590` 股）",
         "ticker": "RBA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f44104f7d807dd517b5350cc": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T18:46:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "fc59deae05e8ef213c54bd41",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "JS Capital Management LLC, Jonathan Soros",
+        "actor_tier": "activist_13d",
+        "company": "Ranpak Holdings Corp.",
+        "delta_pct": 41.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1712463/000199937126027856/0001999371-26-027856-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001999371-26-027856",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **41.00%**（`35,161,189` 股） ｜ 声明意图: Item 4 of the Amended Schedule 13D is amended as follows:\n\n1. To add the following paragraph:\n\nPrivate Acquisition of Shares\n\nOn December 15...",
+        "ticker": "PACK",
         "value_usd": 0.0
       },
       "supersedes": 0
