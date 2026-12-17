@@ -23267,6 +23267,45 @@
       "supersedes": 0
     }
   ],
+  "47aa1d0a94cb66faf10ac7a3": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T09:03:55+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b9157dd75c299e8396f8a665",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "围海股份",
+        "actor_tier": "cn_notice",
+        "company": "围海股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "围海股份:关于工程项目中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 16:05:15 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002586/AN202612171832828233.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832828233",
+        "source_label": "上市公司公告",
+        "summary": "围海股份:关于工程项目中标的公告",
+        "ticker": "002586",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "47dbe6212552c416fa95eb06": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -27658,6 +27697,45 @@
         "source_label": "上市公司公告",
         "summary": "燕东微:关于以集中竞价交易方式回购股份方案暨回购报告书",
         "ticker": "688172",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "534b85891b4d8c4914046171": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T09:03:55+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7a7deed2da329cd77a8e40ad",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "上海机电",
+        "actor_tier": "cn_notice",
+        "company": "上海机电",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "上海机电:上海机电关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 16:37:27 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600835/AN202612171832830329.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832830329",
+        "source_label": "上市公司公告",
+        "summary": "上海机电:上海机电关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "600835",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -35755,6 +35833,45 @@
         "summary": "北向席位主导。买方前五合计 2.70 亿元，卖方前五合计 1.75 亿元（买前三：深股通专用净买1.19 亿元；机构专用净买1,942 万元；中信证券华南股份有限公司净买2,969 万元）。上榜日涨跌 +5.75%。上榜原因：日换手率达到30%的前5只证券。",
         "ticker": "300047",
         "value_usd": 118921369.21
+      },
+      "supersedes": 0
+    }
+  ],
+  "6e3ad9b361b4c5e9fd2303b8": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T09:03:55+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4431d055bd594b2a3c31139a",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "机电B股",
+        "actor_tier": "cn_notice",
+        "company": "机电B股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "上海机电:上海机电关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 16:37:27 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/900925/AN202612171832830329.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832830329",
+        "source_label": "上市公司公告",
+        "summary": "上海机电:上海机电关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "900925",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -63128,6 +63245,58 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T09:03:55+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "d99f7835e22d8b7540047a59",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "中国轻工集团有限公司\r",
+        "actor_tier": "cn_stake",
+        "company": "中国海诚",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中国海诚:简式权益变动报告书(中轻集团)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "借款",
+            "holder": "中国轻工集团有限公司\r",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": 46.58,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-16 19:11:22 北京时间",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002116/AN202612161832796135.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612161832796135",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜资金来源 借款｜被动稀释，非主动买入",
+        "ticker": "002116",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "d012d6ed25b37cdefc1f694a": [
