@@ -47,11 +47,17 @@
       "title": "美股｜DS Smith plc 首次披露"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "9a776438c4c94ab2aee7e61bcb80b880",
+          "started_at": "2026-12-17T07:20:59+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [首次披露 · SEC 13G 大股东] SMDS（DS Smith plc）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-09｜SEC 申报日 2026-12-16｜EDGAR 受理 2026-12-16 17:51:17 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 5.40%（63,660,220 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926137953/0001104659-26-137953-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜DS Smith plc 首次披露"
     }
   ]
