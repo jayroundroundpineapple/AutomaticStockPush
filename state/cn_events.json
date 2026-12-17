@@ -46562,6 +46562,45 @@
       "supersedes": 0
     }
   ],
+  "90ade2dac8e2eb176a6fbf84": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T08:01:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "01d7c68322c8be5177ef6ea1",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "博迈科",
+        "actor_tier": "cn_notice",
+        "company": "博迈科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "博迈科:博迈科海洋工程股份有限公司关于签订重大合同的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 15:40:37 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603727/AN202612171832827362.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832827362",
+        "source_label": "上市公司公告",
+        "summary": "博迈科:博迈科海洋工程股份有限公司关于签订重大合同的公告",
+        "ticker": "603727",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "90d6e9dd8f74408eb71533fd": [
     {
       "daily": "cn:daily:2026-12-03",
