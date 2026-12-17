@@ -715,6 +715,60 @@
       "supersedes": 0
     }
   ],
+  "0203c82aeef7ad6f0de97e89": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9ce241caffb7bdd6cd9f601a",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "谭 政",
+        "actor_tier": "cn_stake",
+        "company": "声迅股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "声迅股份:简式权益变动报告书(谭政)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "谭 政",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-17 20:17:10 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/003004/AN202612171832837988.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612171832837988",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似自然人",
+        "ticker": "003004",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0237f5c3e97af046354bdf2a": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -20622,6 +20676,45 @@
       "supersedes": 0
     }
   ],
+  "3d549dc4ee560c317ff92967": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "18e124d3b963f69b58e69f28",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "元力股份",
+        "actor_tier": "cn_notice",
+        "company": "元力股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "元力股份:关于公司董事、高级管理人员首次增持公司股份及后续增持计划的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-17 19:54:06 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300174/AN202612171832837369.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832837369",
+        "source_label": "上市公司公告",
+        "summary": "元力股份:关于公司董事、高级管理人员首次增持公司股份及后续增持计划的公告",
+        "ticker": "300174",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3d6ee97eef3643228305a47a": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -29058,6 +29151,45 @@
         "source_label": "上市公司公告",
         "summary": "汇成股份:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688403",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "55fbd7a9e4d28ab2336c4133": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "dbc283d783e698df95c355dd",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "士兰微",
+        "actor_tier": "cn_notice",
+        "company": "士兰微",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "士兰微:杭州士兰微电子股份有限公司关于控股股东首次增持股份暨增持计划进展的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-17 19:36:22 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600460/AN202612171832836940.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832836940",
+        "source_label": "上市公司公告",
+        "summary": "士兰微:杭州士兰微电子股份有限公司关于控股股东首次增持股份暨增持计划进展的公告",
+        "ticker": "600460",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -64557,6 +64689,45 @@
       "supersedes": 0
     }
   ],
+  "cf5c04cd2b0e7d5e7e48f9a6": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e058392320148e4024207aca",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "同方股份",
+        "actor_tier": "cn_notice",
+        "company": "同方股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "同方股份:同方股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 19:45:32 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600100/AN202612171832837091.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832837091",
+        "source_label": "上市公司公告",
+        "summary": "同方股份:同方股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "600100",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cf7934d01527cfbd43b4e44e": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -67694,6 +67865,46 @@
       "supersedes": 0
     }
   ],
+  "da416eaf25a12af8b73413da": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "cn:intraday:ddd269167b883893c832edce",
+      "fast_at": "2026-12-17T14:04:14+00:00",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "18260f9208329e9d81e60ccf",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-17 20:17:10 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612171832838001.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832838001",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+        "ticker": "000656",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "da9432a2c4cad5b7f259a385": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -68715,6 +68926,45 @@
       "supersedes": 0
     }
   ],
+  "ddc3d136f67a8d76e062156f": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "5681b3e650068eadec6a8e7a",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "海安集团",
+        "actor_tier": "cn_notice",
+        "company": "海安集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海安集团:关于控股股东增持计划进展暨权益变动触及1%整数倍的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-17 19:30:09 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001233/AN202612171832836803.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612171832836803",
+        "source_label": "上市公司公告",
+        "summary": "海安集团:关于控股股东增持计划进展暨权益变动触及1%整数倍的公告",
+        "ticker": "001233",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ddf01dbb4cfc4298c070d5b2": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -69109,6 +69359,60 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
         "ticker": "113681",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "df604c0028252d27ad6856dc": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T14:04:13+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8384444efd11fa6a0e720c91",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "广西天福投资有限公司",
+        "actor_tier": "cn_stake",
+        "company": "声迅股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "声迅股份:简式权益变动报告书(聂蓉、谭天、广西天福投资有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "广西天福投资有限公司",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-17 20:17:10 北京时间",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/003004/AN202612171832837991.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612171832837991",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似私募/资管",
+        "ticker": "003004",
         "value_usd": 0.0
       },
       "supersedes": 0
