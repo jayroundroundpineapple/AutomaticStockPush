@@ -1847,6 +1847,42 @@
       "supersedes": 0
     }
   ],
+  "1553dfe9b4b06c542d4fcfe9": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T03:56:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ff337a4278e985abe030f0c2",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Wealthford Capital Ltd., Huajian Xu",
+        "actor_tier": "activist_13d",
+        "company": "LOBO TECHNOLOGIES LTD.",
+        "delta_pct": 20.05,
+        "event_date": "2026-12-14",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-16",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1932072/000149315226057101/0001493152-26-057101-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057101",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **20.05%**（`5,320,862` 股） ｜ 声明意图: The information furnished in Item 3 is hereby incorporated into this Item 4 by reference.\n\nThe Reporting Persons acquired the Class A Ordina...",
+        "ticker": "LOBO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1585df7c545e4f61ca88aec2": [
     {
       "daily": "us:daily:2026-12-16",
@@ -19578,6 +19614,42 @@
       "supersedes": 0
     }
   ],
+  "d648293a0c5482d0311df896": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T03:56:40+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "28d98def8bc8b3e928797f80",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Irrevocable Larson Family Investment Trust, Scott A. Larson",
+        "actor_tier": "activist_13d",
+        "company": "IMMERSION CORP",
+        "delta_pct": 0.1,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-16",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526500196/0001193125-26-500196-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001193125-26-500196",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.10%**（`200` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented with the addition of the following:\n\nThe Reporting Persons' recent sales of Common Stock of the Is...",
+        "ticker": "IMMR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d6aa1b91840d87f0b6573593": [
     {
       "daily": "us:daily:2026-12-04",
@@ -20625,6 +20697,42 @@
         "summary": "买入 **100,000 股** @ $5.49（金额 **$549,000**，持仓变动 **+0.0%**，交易后持 `100,000` 股，非计划主动买入）",
         "ticker": "GRNT",
         "value_usd": 549000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e53d21be6b04176b7b2ed6f4": [
+    {
+      "daily": "",
+      "day": "2026-12-17",
+      "fast": "",
+      "first_seen": "2026-12-17T03:56:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1eabe5fdd3eadceb0fc0e819",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "The New Germany Fund, Inc.",
+        "delta_pct": 2.2399999999999984,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-16",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/858706/000106299326006584/0001062993-26-006584-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006584",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **2.24 个百分点** → 持股 **28.93%**（`4,718,287` 股）",
+        "ticker": "GF",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
