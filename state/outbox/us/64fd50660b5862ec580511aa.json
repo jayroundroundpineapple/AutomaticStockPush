@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:c0cddf12b3e13a63f43df5c5",
+  "created_at": "2026-12-17T02:03:53+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "90d1d54442a2e8ef63176aca/b358fba5db008288a3015fa9"
+    ],
+    "report": "- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`Slate Medici`（Slate Medicines, Inc. (f/k/a）**\n  - 👤 **主体**：TANG CAPITAL MANAGEMENT, LLC, KEVIN TANG\n  - 📅 **时间**：权益披露触发日 2026-12-14｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **0.50%**（`243,196` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2117806/000121465926015522/0001214659-26-015522-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`Slate Medici`（Slate Medicines, Inc. (f/k/a）**\n  - 👤 **主体**：TANG CAPITAL MANAGEMENT, LLC, KEVIN TANG\n  - 📅 **时间**：权益披露触发日 2026-12-14｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **0.50%**（`243,196` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2117806/000121465926015522/0001214659-26-015522-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Slate Medicines, Inc. (f/k/a Fulcrum Therapeutics, Inc.) 持股披露低于5%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`Slate Medici`（Slate Medicines, Inc. (f/k/a）**\n  - 👤 **主体**：TANG CAPITAL MANAGEMENT, LLC, KEVIN TANG\n  - 📅 **时间**：权益披露触发日 2026-12-14｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **0.50%**（`243,196` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2117806/000121465926015522/0001214659-26-015522-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Slate Medicines, Inc. (f/k/a Fulcrum Therapeutics, Inc.) 持股披露低于5%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [持股披露低于5% · SEC 13G 大股东] Slate Medici（Slate Medicines, Inc. (f/k/a）\n  - 👤 主体：TANG CAPITAL MANAGEMENT, LLC, KEVIN TANG\n  - 📅 时间：权益披露触发日 2026-12-14｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 0.50%（243,196 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/2117806/000121465926015522/0001214659-26-015522-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Slate Medicines, Inc. (f/k/a Fulcrum Therapeutics, Inc.) 持股披露低于5%"
+    }
+  ]
+}

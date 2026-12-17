@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`RBCAA`（REPUBLIC BANCORP INC /KY/）**
+  - 👤 **主体**：5 家大股东同步（Trager Trust of 2012(45.40%)，Steven E. Trager(53.20%)，TEEBANK FAMILY LIMITED PARTNERSHIP(41.10%)）
+  - 📅 **时间**：SEC 披露日 2026-12-16｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Trager Trust of 2012(45.40%) ； Steven E. Trager(53.20%) ； TEEBANK FAMILY LIMITED PARTNERSHIP(41.10%) ； GILMAN SHELDON G(45.70%) ； A. Scott Trager(47.10%) · [查看原文](https://www.sec.gov/Archives/edgar/data/921557/000110465926137776/0001104659-26-137776-index.htm)

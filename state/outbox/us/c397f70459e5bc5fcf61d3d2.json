@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:53d8db3a570f221303f343f0",
+  "created_at": "2026-12-17T02:03:53+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "23577a87ed2471444716971d/859b1267a40a3feb682bd05d"
+    ],
+    "report": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CRDL`（Cardiol Therapeutics Inc.）**\n  - 👤 **主体**：Tejara Capital Ltd\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`8,880,460` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CRDL`（Cardiol Therapeutics Inc.）**\n  - 👤 **主体**：Tejara Capital Ltd\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`8,880,460` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cardiol Therapeutics Inc. 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CRDL`（Cardiol Therapeutics Inc.）**\n  - 👤 **主体**：Tejara Capital Ltd\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`8,880,460` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cardiol Therapeutics Inc. 大股东修订"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [大股东修订 · SEC 13G 大股东] CRDL（Cardiol Therapeutics Inc.）\n  - 👤 主体：Tejara Capital Ltd\n  - 📅 时间：权益披露触发日 2026-12-11｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G/A] 持股 7.20%（8,880,460 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Cardiol Therapeutics Inc. 大股东修订"
+    }
+  ]
+}

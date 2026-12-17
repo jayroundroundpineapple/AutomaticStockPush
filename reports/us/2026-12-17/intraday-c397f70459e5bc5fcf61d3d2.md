@@ -1,0 +1,4 @@
+- 🟢 **[大股东修订 · SEC 13G 大股东]** **`CRDL`（Cardiol Therapeutics Inc.）**
+  - 👤 **主体**：Tejara Capital Ltd
+  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 披露日 2026-12-16｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **7.20%**（`8,880,460` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1702123/000187971326000004/0001879713-26-000004-index.htm)
