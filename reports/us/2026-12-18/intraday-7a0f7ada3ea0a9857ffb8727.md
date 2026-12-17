@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`PYYX`（PYXUS INTERNATIONAL, INC.）**
+  - 👤 **主体**：4 家大股东同步（INTERMARKET CORP/NY(12.00%)，Owl Creek Asset Management, L.P.(13.80%)，Glendon Capital Management L.P.(37.00%)）
+  - 📅 **时间**：SEC 披露日 2026-12-17｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：INTERMARKET CORP/NY(12.00%) ； Owl Creek Asset Management, L.P.(13.80%) ； Glendon Capital Management L.P.(37.00%) ； Monarch Alternative Capital LP(6.60%) · [查看原文](https://www.sec.gov/Archives/edgar/data/939930/000089914026001436/0000899140-26-001436-index.htm)

@@ -3,6 +3,7 @@
   "active_sell": {
     "0000909832": [
       "0001771770",
+      "0001852700",
       "0001916969",
       "0002076006"
     ]
@@ -131,6 +132,31 @@
       "transaction_code": "S",
       "transaction_date": "2026-12-14",
       "value_usd": 1243245.041045
+    },
+    "0000909832-26-000195:1": {
+      "accession": "0000909832-26-000195",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-17",
+      "footnotes": [
+        "677 shares were transferred by the reporting person pursuant to a transaction exempt under Rule 16a-12."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0000909832",
+      "issuer_name": "COSTCO WHOLESALE CORP /NEW",
+      "line_number": 1,
+      "owner_cik": "0001852700",
+      "owner_name": "POLIT JAVIER",
+      "owner_role": "Executive Vice President",
+      "pct_of_position": 7.0288944442886985,
+      "price": 1021.28,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000195/0000909832-26-000195-index.htm",
+      "shares": 865.0,
+      "shares_after": 11441.345,
+      "ticker": "COST",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-15",
+      "value_usd": 883407.2
     },
     "0001104659-26-135696:2": {
       "accession": "0001104659-26-135696",

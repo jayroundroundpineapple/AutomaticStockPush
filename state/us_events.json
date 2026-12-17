@@ -35,6 +35,42 @@
       "supersedes": 0
     }
   ],
+  "00417225d833aa66e356ff92": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7475179d58eb840caafe0713",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Mudrick Capital Management, L.P., Mudrick Capital Management, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Vertical Aerospace Ltd.",
+        "delta_pct": 65.8,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926138462/0001104659-26-138462-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-138462",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **65.80%**（`223,776,356` 股） ｜ 声明意图: This Item 4 of the Schedule 13D is amended and supplemented as follows:\n\nOn December 15, 2026, the Company paid interest on the Convertible ...",
+        "ticker": "EVTL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "00ecbf5c642a04922e557f09": [
     {
       "daily": "us:daily:2026-12-17",
@@ -104,6 +140,42 @@
         "summary": "持股数增加 **+23,053 股**（约 $10,093,756，当前权重 2.47%）",
         "ticker": "AMD",
         "value_usd": 10093756.05
+      },
+      "supersedes": 0
+    }
+  ],
+  "013071e6d4f0700f8fc17fc3": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "77439e5e44a8db8d8c004541",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "KKR Alternative Assets LLC, KKR Group Assets Holdings II L.P.",
+        "actor_tier": "activist_13d",
+        "company": "KKR Real Estate Select Trust Inc.",
+        "delta_pct": 25.3,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1803958/000114036126048569/0001140361-26-048569-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001140361-26-048569",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **25.30%**（`8,126,856` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nThe information set forth in Item 6 of this Schedule 13D is hereb...",
+        "ticker": "KKR Real Est",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -1446,6 +1518,43 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.20%**（`23,625,662` 股） ｜ 声明意图: Other than as previously reported or reported below, Mr. Ehrlichman does not have any plan or proposal that would relate to or would results...",
         "ticker": "PRCH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0e9be16b45c235b447a6adbf": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:825c90409e8758b2867e8ca7",
+      "fast_at": "2026-12-17T22:32:33+00:00",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "998666413cdaf77d92b4d248",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "4 家大股东同步（INTERMARKET CORP/NY(12.00%)，Owl Creek Asset Management, L.P.(13.80%)，Glendon Capital Management L.P.(37.00%)）",
+        "actor_tier": "multi_13dg",
+        "company": "PYXUS INTERNATIONAL, INC.",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/939930/000089914026001436/0000899140-26-001436-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0000899140-26-001436:0000902664-26-004883:0001104659-26-138432:0001213900-26-130519",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：INTERMARKET CORP/NY(12.00%) ； Owl Creek Asset Management, L.P.(13.80%) ； Glendon Capital Management L.P.(37.00%) ； Monarch Alternative Capital LP(6.60%)",
+        "ticker": "PYYX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -6155,6 +6264,42 @@
       "supersedes": 0
     }
   ],
+  "3c881fee9d04d45ae0a4c88b": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "92f8db10235ee91247be7632",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "BFI Co., LLC, Jack C. Bendheim",
+        "actor_tier": "activist_13d",
+        "company": "Phibro Animal Health Corporation",
+        "delta_pct": 48.2,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1069899/000110465926138459/0001104659-26-138459-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-138459",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **48.20%**（`19,555,496` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby supplemented as follows:\n\nOn December 16, 2026, BFI entered into a Rule 10b5-1 sales plan (the \"Sales P...",
+        "ticker": "PAHC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3cac21a2ae0061770fcb84bd": [
     {
       "daily": "us:daily:2026-12-08",
@@ -6591,6 +6736,42 @@
       "supersedes": 0
     }
   ],
+  "4179a025108c0fc35f89c1ee": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9816ff5e4d6360a8f094f56f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Glendon Capital Management L.P., Holly Kim Olson",
+        "actor_tier": "activist_13d",
+        "company": "Pyxus International, Inc.",
+        "delta_pct": 37.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/939930/000110465926138432/0001104659-26-138432-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-138432",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **37.00%**（`34,127,442` 股） ｜ 声明意图: Item 4 in the Prior Schedule 13D is hereby amended and supplemented by adding the following paragraphs immediately above the last paragraph ...",
+        "ticker": "PYYX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "42fca20a31bb792d3c460a0f": [
     {
       "daily": "us:daily:2026-12-04",
@@ -6623,6 +6804,42 @@
         "summary": "持股数减少 **-29,478 股**（约 $4,438,502，当前权重 2.33%）",
         "ticker": "NVDA",
         "value_usd": 4438502.46
+      },
+      "supersedes": 0
+    }
+  ],
+  "43febe6011e2c1ec12094bac": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bbb9b709e1a8df8690ebd1b0",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Alta Partners LLC",
+        "actor_tier": "holder_13g",
+        "company": "Real Messenger Corp",
+        "delta_pct": 9.3,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1983324/000109489126000345/0001094891-26-000345-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001094891-26-000345",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.30%**（`1,001,578` 股）",
+        "ticker": "RMSG",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -6803,6 +7020,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **9.90%**（`5,359,475` 股） ｜ 声明意图: The information set forth in or incorporated by reference in Item 3 of this Schedule 13D is incorporated by reference in its entirety into t...",
         "ticker": "SLE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "45e6f759afb603946a411aa6": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "165b9edb9786b1059d3dc4a0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Monarch Alternative Capital LP, MDRA GP LP",
+        "actor_tier": "activist_13d",
+        "company": "PYXUS INTERNATIONAL, INC.",
+        "delta_pct": 6.6,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/939930/000121390026130519/0001213900-26-130519-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-130519",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.60%**（`6,125,071` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following:\n\nOn December 15, 2026, Pyxus International, Inc. (the...",
+        "ticker": "PYYX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -8034,6 +8287,42 @@
         "summary": "持股数减少 **-14,136 股**（约 $3,658,114，当前权重 4.90%）",
         "ticker": "AMZN",
         "value_usd": 3658114.0799999996
+      },
+      "supersedes": 0
+    }
+  ],
+  "54a3341d62c37e912c4cd93c": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c69831412ffc70a24b7d4e77",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Apollo Direct Lending Fund II (Unlevered AIV), L.P., Apollo Direct Lending Advisors II, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Origination II (UL) Capital Trust",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2052153/000119312526501531/0001193125-26-501531-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-501531",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **100.00%**（`31,961,984` 股）",
+        "ticker": "Apollo Origi",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -11191,6 +11480,42 @@
       "supersedes": 0
     }
   ],
+  "74ece09d2ed82c61d2f31848": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "fed82bd55147b73488856cc5",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Liberty 77 Capital L.P., Liberty Strategic Capital (CEN) Holdings, LLC",
+        "actor_tier": "activist_13d",
+        "company": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
+        "delta_pct": 24.9,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/910073/000095014226003319/0000950142-26-003319-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003319",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **24.90%**（`105,920,846` 股）",
+        "ticker": "FLG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "754d793452933b1a8cb460ae": [
     {
       "daily": "us:daily:2026-12-05",
@@ -12602,6 +12927,44 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **12.00%**（`5,000,000` 股） ｜ 声明意图: The information set forth in Item 5 of this Schedule 13D is incorporated herein by reference into this Item 4. On December 3, 2026, the Issu...",
         "ticker": "AIOS",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "843ef5053f32986ec652db51": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:6bd5f441f3727d161c5725f0",
+      "fast_at": "2026-12-17T22:32:33+00:00",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "256a1c2681c608faffdc52a1",
+      "signal": {
+        "action_label": "集群卖出",
+        "actor": "4 位高管非计划协同套现",
+        "actor_tier": "cluster_sell",
+        "company": "COSTCO WHOLESALE CORP /NEW",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-14",
+        "score": 95,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000195/0000909832-26-000195-index.htm",
+        "signal_type": "RISK",
+        "source": "CLUSTER_SELL",
+        "source_id": "sell:0000909832:0000909832-26-000195:1:0001771770-0001852700-0001916969-0002076006",
+        "source_label": "SEC Form 4 集群",
+        "summary": "14 天内非 10b5-1 同步抛售，合计套现 **$8,157,374** ｜ 明细：Riel Pierre(Executive Vice President, 2026-12-14, 减-27%, $3,974,629)；MILLERCHIP GARY(Executive Vice President, 2026-12-14, 减-10%, $2,056,092)；Barbre Tiffany Marie(高管, 2026-12-14, 减-18%, $1,243,245)；POLIT JAVIER(Executive Vice President, 2026-12-15, 减-7%, $883,407)",
+        "ticker": "COST",
+        "value_usd": 8157374.038360001
       },
       "supersedes": 0
     }
@@ -14415,6 +14778,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **1.20 个百分点** → 持股 **12.90%**（`1,009,167` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated in its entirety as follows:\n\n\tThe Reporting Persons purchased the Shares based on ...",
         "ticker": "SAMG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "965e19f07c70a2f6e297442c": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d43e061e6cde3ed2a05864e0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Gebbia Gloria E, John M. Gebbia",
+        "actor_tier": "activist_13d",
+        "company": "SIEBERT FINANCIAL CORP.",
+        "delta_pct": 40.0,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026130469/0001213900-26-130469-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-130469",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **40.00%**（`17,069,963` 股）",
+        "ticker": "SIEB",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -17107,6 +17506,42 @@
       "supersedes": 0
     }
   ],
+  "b1f4d0c3eec20d06f5189a11": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "eed34f092d41e3c510de8d36",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "WILDER C JOHN, Susan Anne Wilder",
+        "actor_tier": "activist_13d",
+        "company": "AleAnna, Inc.",
+        "delta_pct": 92.73,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390026130516/0001213900-26-130516-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-130516",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **92.73%**（`62,268,545` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby supplemented by adding the following:\n\nOn December 16, 2026, Nautilus transferred an aggregate of (i) 3...",
+        "ticker": "ANNA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b2a22d00815a5e6095517543": [
     {
       "daily": "us:daily:2026-12-16",
@@ -17428,6 +17863,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **8.40%**（`8,600,000` 股） ｜ 声明意图: Rehan Jaffer is a member of the Board of Directors of the Issuer.\n\nThe Reporting Persons have acquired their Shares of the Issuer for invest...",
         "ticker": "FUN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b6c6db5898dd4041eccc3c39": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1c35f819f741f43425323ce2",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "TRANSCONTINENTAL REALTY INVESTORS INC",
+        "actor_tier": "activist_13d",
+        "company": "INCOME OPPORTUNITY REALTY INVESTORS INC /TX/",
+        "delta_pct": 91.8,
+        "event_date": "2026-11-20",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/949961/000127334826000015/0001273348-26-000015-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001273348-26-000015",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **91.80%**（`3,741,466` 股） ｜ 声明意图: The purpose of the transaction was for TCI to acquire over 90% of the common stock outstanding of IOR so that, in the future, TCI will be in...",
+        "ticker": "IOR",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -20776,6 +21247,42 @@
       "supersedes": 0
     }
   ],
+  "d6aeac5fccfe6fbe44e87b15": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "62882d5f783e140a5a09ac60",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Apollo Direct Lending Fund II (Levered AIV), L.P., Apollo Direct Lending Advisors II, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Origination II (Levered) Capital Trust",
+        "delta_pct": 100.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2052152/000119312526501518/0001193125-26-501518-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-501518",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **100.00%**（`36,233,791` 股）",
+        "ticker": "Apollo Origi",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d773b558c1b779a04fd4086f": [
     {
       "daily": "us:daily:2026-12-02",
@@ -21096,6 +21603,42 @@
         "summary": "持股数减少 **-743 股**（约 $206,992，当前权重 4.08%）",
         "ticker": "GOOG",
         "value_usd": 206992.37
+      },
+      "supersedes": 0
+    }
+  ],
+  "da3c44c18bf9698ed5b0af14": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c6ee300848c775c2d6a5356b",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Owl Creek Asset Management, L.P., Jeffrey A. Altman",
+        "actor_tier": "activist_13d",
+        "company": "PYXUS INTERNATIONAL, INC., a Virginia corporation (the \"Issuer\").",
+        "delta_pct": 13.8,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/939930/000090266426004883/0000902664-26-004883-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000902664-26-004883",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **13.80%**（`12,757,271` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nConsummation of the Transactions\n\nOn December 15, 2026 (the \"Clos...",
+        "ticker": "PYYX",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -22551,6 +23094,42 @@
         "source_label": "SEC Form 8-K 重大事项",
         "summary": "发布 **SEC Form 8-K** 重大事项：Item 2.02（业绩与财务状况披露）",
         "ticker": "AVGO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ee1905be930e6ff748f90716": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-17T22:32:33+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5fe5a1960110deefb0327648",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "INTERMARKET CORP/NY, David B. Forer",
+        "actor_tier": "activist_13d",
+        "company": "PYXUS INTERNATIONAL, INC.",
+        "delta_pct": 12.0,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/939930/000089914026001436/0000899140-26-001436-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000899140-26-001436",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **12.00%**（`11,036,486` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented as follows:\n\nThe Exchange Transactions and the Equity Offering were consummate...",
+        "ticker": "PYYX",
         "value_usd": 0.0
       },
       "supersedes": 0
