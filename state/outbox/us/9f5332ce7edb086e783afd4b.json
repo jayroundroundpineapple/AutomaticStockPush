@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:cc86143d3ec471e7a958ebf4",
+  "created_at": "2026-12-18T22:23:55+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "dd1eeb5e0df0f25ec3c839b2/1135f767eafd7361880557b9"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`SPRB`（Spruce Biosciences, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 申报日 2026-12-18｜EDGAR 受理 2026-12-18 17:21:59 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.10%**（`148,002` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139205/0001104659-26-139205-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`SPRB`（Spruce Biosciences, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 申报日 2026-12-18｜EDGAR 受理 2026-12-18 17:21:59 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.10%**（`148,002` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139205/0001104659-26-139205-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Spruce Biosciences, Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`SPRB`（Spruce Biosciences, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-11｜SEC 申报日 2026-12-18｜EDGAR 受理 2026-12-18 17:21:59 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **5.10%**（`148,002` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139205/0001104659-26-139205-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Spruce Biosciences, Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] SPRB（Spruce Biosciences, Inc.）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-11｜SEC 申报日 2026-12-18｜EDGAR 受理 2026-12-18 17:21:59 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 5.10%（148,002 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926139205/0001104659-26-139205-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Spruce Biosciences, Inc. 首次披露"
+    }
+  ]
+}
