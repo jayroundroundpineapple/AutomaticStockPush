@@ -49,11 +49,17 @@
       "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划卖出 · 3 项"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "4e766c17d1b94723b607551f5efe98b7",
+          "started_at": "2026-12-18T01:43:37+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [非计划卖出 · SEC Form 4 公告] COST（开市客 · 会员制零售）\n  - 👤 主体：Riel Pierre (Executive Vice President)\n  - 📅 时间：非计划卖出日 2026-12-14（具体时刻未披露）｜SEC 申报日 2026-12-16｜EDGAR 受理 2026-12-16 18:11:06 EST\n  - 📦 变动详情：非10b5-1临时卖出 3,833 股 @ $1,036.95（套现 $3,974,629，占其个人持股 -26.9%，剩余 10,413 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000090983226000189/0000909832-26-000189-index.htm\n\n- 🔴 [非计划卖出 · SEC Form 4 公告] COST（开市客 · 会员制零售）\n  - 👤 主体：MILLERCHIP GARY (Executive Vice President)\n  - 📅 时间：非计划卖出日 2026-12-14（具体时刻未披露）｜SEC 申报日 2026-12-16｜EDGAR 受理 2026-12-16 18:14:21 EST\n  - 📦 变动详情：非10b5-1临时卖出 1,982 股 @ $1,037.54（套现 $2,056,092，占其个人持股 -9.8%，剩余 18,310 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000090983226000191/0000909832-26-000191-index.htm\n\n- 🔴 [非计划卖出 · SEC Form 4 公告] COST（开市客 · 会员制零售）\n  - 👤 主体：Barbre Tiffany Marie (高管)\n  - 📅 时间：非计划卖出日 2026-12-14（具体时刻未披露）｜SEC 申报日 2026-12-16｜EDGAR 受理 2026-12-16 18:16:58 EST\n  - 📦 变动详情：非10b5-1临时卖出 1,202 股 @ $1,034.58（套现 $1,243,245，占其个人持股 -17.9%，剩余 5,517 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000090983226000193/0000909832-26-000193-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划卖出 · 3 项"
     }
   ]
