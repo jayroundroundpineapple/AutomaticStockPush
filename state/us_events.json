@@ -4493,6 +4493,42 @@
       "supersedes": 0
     }
   ],
+  "2b33e8e7c358b46a678b8dca": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T01:43:26+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b9235c8e9aa59de22b548800",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Funicular Funds, LP, Cable Car Capital, LP",
+        "actor_tier": "holder_13g",
+        "company": "ABEONA THERAPEUTICS INC.",
+        "delta_pct": 11.2,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/318306/000207367926000184/0002073679-26-000184-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002073679-26-000184",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **11.20%**（`7,657,716` 股）",
+        "ticker": "ABEO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2b8d322148dc087d4efcdb0c": [
     {
       "daily": "us:daily:2026-12-05",
@@ -14783,6 +14819,42 @@
       "supersedes": 0
     }
   ],
+  "961c74042230ff8d979fcaf0": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T01:43:26+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "29e8f2eeffb9a3f49b7d4c58",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "James A. Cacioppo, OEP Opportunities, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Jushi Holdings Inc.",
+        "delta_pct": 19.9,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1909747/000162828026080163/0001628280-26-080163-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001628280-26-080163",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **19.90%**（`48,370,581` 股） ｜ 声明意图: The Reporting Persons acquired the Common Stock, Options and Warrants for investment purposes, and such purchases were made in the Reporting...",
+        "ticker": "JUSH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "965e19f07c70a2f6e297442c": [
     {
       "daily": "",
@@ -19028,6 +19100,42 @@
       "supersedes": 0
     }
   ],
+  "c34b5f0006189665169be266": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T01:43:26+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "561ff16b0609e9138042043e",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Field Jacob Robert",
+        "actor_tier": "activist_13d",
+        "company": "Zone Frontier Inc.",
+        "delta_pct": 0.4599999999999991,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026130620/0001213900-26-130620-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-130620",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **9.94%**（`845,000` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented by the addition of the following:\n\nOn December 16, 2026, the Reporting Person sent to the Board of...",
+        "ticker": "ZONE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c3dfd6c06eb7e49c1620679a": [
     {
       "daily": "us:daily:2026-12-08",
@@ -22190,6 +22298,42 @@
       "supersedes": 0
     }
   ],
+  "e323dbd69d5a0686b235a892": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T01:43:26+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "de990607fd70ed2f9ca3f532",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Eugene Nonko, O.N.E. Holdings, LLC",
+        "actor_tier": "activist_13d",
+        "company": "MediaAlpha, Inc.",
+        "delta_pct": 8.2,
+        "event_date": "2026-12-11",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838326000297/0001818383-26-000297-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001818383-26-000297",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.20%**（`4,495,421` 股）",
+        "ticker": "MAX",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e3d84a6ed8af92735be66e0e": [
     {
       "daily": "us:daily:2026-12-17",
@@ -24760,6 +24904,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.10%**（`1,190,285` 股）",
         "ticker": "GHM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fc5c57125003921b1007b705": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T01:43:26+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9e341aa92690c0d68f559742",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "AMERICAN REALTY INVESTORS INC, TRANSCONTINENTAL REALTY ACQUISITION CORP",
+        "actor_tier": "activist_13d",
+        "company": "TRANSCONTINENTAL REALTY INVESTORS INC",
+        "delta_pct": 87.6,
+        "event_date": "2026-12-03",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/733590/000127334826000016/0001273348-26-000016-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001273348-26-000016",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **87.60%**（`7,684,599` 股） ｜ 声明意图: The Reporting Persons have no present plans or proposals for any of (b) through (j) above, but any of the Reporting Persons may, if the appr...",
+        "ticker": "TCI",
         "value_usd": 0.0
       },
       "supersedes": 0
