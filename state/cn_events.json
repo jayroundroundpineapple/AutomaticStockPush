@@ -40825,6 +40825,45 @@
       "supersedes": 0
     }
   ],
+  "7550fe07359c72241c407b6f": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:56:57+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a3a5796fbd49b48946ed867b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "东湖高新",
+        "actor_tier": "cn_notice",
+        "company": "东湖高新",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "东湖高新:关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 18:22:20 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600133/AN202612181832879889.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832879889",
+        "source_label": "上市公司公告",
+        "summary": "东湖高新:关于以集中竞价交易方式回购股份的预案",
+        "ticker": "600133",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7581dbe30fa873eea767bec2": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -41776,6 +41815,45 @@
         "source_label": "上市公司公告",
         "summary": "超达装备:关于2024年限制性股票激励计划部分第一类限制性股票回购注销完成暨不调整可转债转股价格的公告",
         "ticker": "123187",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "78d21a1b5484886ed86c47f5": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:56:57+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "670faf3846278e3d795cc720",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "红太阳",
+        "actor_tier": "cn_notice",
+        "company": "红太阳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "红太阳:北京因诺律师事务所关于南京红太阳股份有限公司2025年限制性股票激励计划回购注销部分限制性股票的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-18 18:26:09 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000525/AN202612181832880185.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832880185",
+        "source_label": "上市公司公告",
+        "summary": "红太阳:北京因诺律师事务所关于南京红太阳股份有限公司2025年限制性股票激励计划回购注销部分限制性股票的法律意见书",
+        "ticker": "000525",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -48043,6 +48121,45 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
         "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8c3ffb67b2ab885bfe7c93be": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:56:57+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5d0dbaa27b4da4492399e8b3",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "红太阳",
+        "actor_tier": "cn_notice",
+        "company": "红太阳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "红太阳:关于回购注销公司2025年限制性股票激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-18 18:25:09 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000525/AN202612181832880065.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832880065",
+        "source_label": "上市公司公告",
+        "summary": "红太阳:关于回购注销公司2025年限制性股票激励计划部分限制性股票的公告",
+        "ticker": "000525",
         "value_usd": 0.0
       },
       "supersedes": 0
