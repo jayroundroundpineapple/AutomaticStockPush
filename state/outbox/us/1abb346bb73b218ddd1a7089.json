@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-18T03:15:50+00:00",
           "id": "d7ed616582d24a1993fda5659111c0b3",
+          "reference": "ec38a598d422489584ea15ca38ad1353",
           "started_at": "2026-12-18T03:15:48+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`ONON`（On Holding AG）**\n  - 👤 **主体**：Viking Global Investors\n  - 📅 **时间**：权益披露触发日 2026-12-10｜SEC 申报日 2026-12-17｜EDGAR 受理 2026-12-17 21:06:14 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.00%**（`18,123,014` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1103804/000090514826005390/0000905148-26-005390-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜On Holding AG 首次披露"
     },
     {
