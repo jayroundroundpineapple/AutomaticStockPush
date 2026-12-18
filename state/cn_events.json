@@ -6200,6 +6200,85 @@
       "supersedes": 0
     }
   ],
+  "13fa3d5ed8ca909efbd54622": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "cn:intraday:30549007b78d4bb50279a116",
+      "fast_at": "2026-12-18T13:42:55+00:00",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f3e3aa151a751f7a44a74e44",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "绿地控股",
+        "actor_tier": "cn_notice",
+        "company": "绿地控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "绿地控股:绿地控股关于公司股票存在可能因股价低于1元被终止上市的首次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 19:21:48 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600606/AN202612181832882357.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832882357",
+        "source_label": "上市公司公告",
+        "summary": "绿地控股:绿地控股关于公司股票存在可能因股价低于1元被终止上市的首次风险提示公告",
+        "ticker": "600606",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "14238ee5ba949aa00fa34821": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8300df2cd3428cb026048652",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "奥特佳",
+        "actor_tier": "cn_notice",
+        "company": "奥特佳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "奥特佳:关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 20:24:07 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002239/AN202612181832883529.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883529",
+        "source_label": "上市公司公告",
+        "summary": "奥特佳:关于回购注销部分限制性股票的公告",
+        "ticker": "002239",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1427214674439afb74eb2fc2": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -23730,6 +23809,46 @@
       "supersedes": 0
     }
   ],
+  "439dfc433145fb1dfbd6c3a0": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "cn:intraday:bb9f9b89b761736f1015fa80",
+      "fast_at": "2026-12-18T13:42:52+00:00",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "212ebe940ccdcc4cb02cbb09",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "*ST仕净",
+        "actor_tier": "cn_notice",
+        "company": "*ST仕净",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST仕净:关于公司及相关当事人收到《行政处罚决定书》暨退市风险提示的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 20:28:10 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301030/AN202612181832883643.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883643",
+        "source_label": "上市公司公告",
+        "summary": "*ST仕净:关于公司及相关当事人收到《行政处罚决定书》暨退市风险提示的公告",
+        "ticker": "301030",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "44996a14135ccf0b2719e535": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -24566,6 +24685,60 @@
         "summary": "机构席位净买入 3.00 亿元。买入 19.57 亿元，卖出 16.57 亿元。上榜日涨跌 +20.00%。 席位结构：营业部主导（买前三：自然人净买18.05 亿元；机构净买16.61 亿元；其他自然人净买11.99 亿元）。上榜原因：有价格涨跌幅限制的连续10个交易日内收盘价格涨幅偏离值累计达到100%的证券。",
         "ticker": "688489",
         "value_usd": 299833500.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "470190762eedfe4840950416": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "17eadc936e40dd7cd777db9d",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "上海领亿新材料有限公司\r",
+        "actor_tier": "cn_stake",
+        "company": "*ST威领",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST威领:简式权益变动报告书(上海领亿)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "上海领亿新材料有限公司\r",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "司法拍卖",
+            "ratio_delta": null,
+            "ratio_from": 2.63,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-18 19:58:12 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002667/AN202612181832883025.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612181832883025",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜司法拍卖｜疑似产业资本",
+        "ticker": "002667",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -44041,6 +44214,45 @@
       "supersedes": 0
     }
   ],
+  "800677b9614fc516a41ef6f6": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c3f6802502ca3b5e6ee89fc8",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "奥特佳",
+        "actor_tier": "cn_notice",
+        "company": "奥特佳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "奥特佳:国浩律师(南京)事务所关于奥特佳新能源科技集团股份有限公司2024年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项之法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-18 20:24:10 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002239/AN202612181832883548.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883548",
+        "source_label": "上市公司公告",
+        "summary": "奥特佳:国浩律师(南京)事务所关于奥特佳新能源科技集团股份有限公司2024年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项之法律意见书",
+        "ticker": "002239",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "80220495e03562d4aafccf12": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -57401,6 +57613,45 @@
       "supersedes": 0
     }
   ],
+  "adff43c3938eec64adcfcb5c": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "b3f6639443422312ddf93b77",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:H股公告(翌日披露报表)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 19:36:18 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612181832882588.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832882588",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ae3dfc2288cb883296d641bc": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -62304,6 +62555,45 @@
         "source_label": "上市公司公告",
         "summary": "风范股份:关于以集中竞价交易方式回购股份(第三期)的回购报告书",
         "ticker": "601700",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c1ef6da71295655a1d52d334": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "182a4bd07467b5c8f6d1f9ca",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%整数倍的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-18 20:24:10 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612181832883550.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883550",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%整数倍的公告",
+        "ticker": "002501",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -70220,6 +70510,45 @@
       "supersedes": 0
     }
   ],
+  "da5eed56852f29897e3201a1": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "059599cea671d877a020560d",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "*ST威领",
+        "actor_tier": "cn_notice",
+        "company": "*ST威领",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST威领:关于股东所持部分股份被司法拍卖导致持股比例降至5%以下暨权益变动触及1%整数倍的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 19:58:12 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002667/AN202612181832883026.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883026",
+        "source_label": "上市公司公告",
+        "summary": "*ST威领:关于股东所持部分股份被司法拍卖导致持股比例降至5%以下暨权益变动触及1%整数倍的公告",
+        "ticker": "002667",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "da9432a2c4cad5b7f259a385": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -71605,6 +71934,46 @@
         "source_label": "上市公司公告",
         "summary": "华峰测控:华峰测控关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688200",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ded1e31d02eff03f5bda87b7": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "cn:intraday:b245f77254ea1ef3582f7b97",
+      "fast_at": "2026-12-18T13:42:54+00:00",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "86b7b0ede63334ed6b285e84",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第三次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 20:07:39 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612181832883250.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832883250",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第三次风险提示公告",
+        "ticker": "600567",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -80059,6 +80428,60 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 0.00% → 5.00%（+5.00pct）｜疑似自然人",
         "ticker": "600381",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fa6396f57c2f9b1014cc5348": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T13:42:51+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "103c4fdf2097902999642002",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "东冠集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "潮宏基",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "潮宏基:广东潮宏基实业股份有限公司简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "东冠集团有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": -0.67,
+            "ratio_from": 5.66622,
+            "ratio_to": 4.99999
+          }
+        },
+        "filing_at": "2026-12-18 19:53:11 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002345/AN202612181832882955.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612181832882955",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 5.67% → 5.00%（-0.67pct）｜疑似产业资本",
+        "ticker": "002345",
         "value_usd": 0.0
       },
       "supersedes": 0
