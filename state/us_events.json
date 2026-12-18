@@ -907,6 +907,42 @@
       "supersedes": 0
     }
   ],
+  "082ae6e01215bc70bb81e12d": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0eda52850bc79f80f2a3b6e6",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Miriam Adelson, Irwin Chafetz",
+        "actor_tier": "activist_13d",
+        "company": "LAS VEGAS SANDS CORP.",
+        "delta_pct": 56.2,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1300514/000119312526501798/0001193125-26-501798-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-501798",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **56.20%**（`337,972,022` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended by adding the text below to the end of Item 4 of the Schedule 13D.\n\nThe Issuer has historically...",
+        "ticker": "LVS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "082b4f64d1fc41fe9bf9272e": [
     {
       "daily": "us:daily:2026-12-05",
@@ -2641,6 +2677,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **16.90%**（`2,887,858` 股）",
         "ticker": "CTEV",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "18dbfedce3ab4afc3efeae90": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "fcffde3491e4766e26f248c1",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Hyperscale Data, Inc., Alpha Structured Finance LP",
+        "actor_tier": "activist_13d",
+        "company": "Powell Max Limited",
+        "delta_pct": -13.209999999999999,
+        "event_date": "2026-12-14",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2012096/000119380526001643/0001193805-26-001643-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001193805-26-001643",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **13.21 个百分点** → 降至 **4.99%**（`40,984` 股）",
+        "ticker": "PMAX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -7134,6 +7206,42 @@
       "supersedes": 0
     }
   ],
+  "4678ad33ed72b7cf651e9bc1": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3190e11ae7f58377f0facad0",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Icahn Enterprises L.P., Carl C. Icahn",
+        "actor_tier": "activist_13d",
+        "company": "Centuri Holdings, Inc.",
+        "delta_pct": -1.75,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1981599/000153949726003365/0001539497-26-003365-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001539497-26-003365",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **1.75 个百分点** → 降至 **4.53%**（`4,572,918` 股）",
+        "ticker": "CTRI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4753e1b45752517ef027e6f0": [
     {
       "daily": "us:daily:2026-12-08",
@@ -7635,6 +7743,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **9.80%**（`6,498,143` 股） ｜ 声明意图: Item 4 is hereby amended by adding the following:\n\nOn November 30, 2026, GASF entered into a Share Purchase Agreement with ACE Smart Investm...",
         "ticker": "Fang Holding",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4dac4a1475499e26a7691d51": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "04b9c3fd5eb94e6b449629ae",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Nair Balan",
+        "actor_tier": "activist_13d",
+        "company": "Liberty Latin America Ltd.",
+        "delta_pct": 3.2,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1712184/000139890526000023/0001398905-26-000023-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001398905-26-000023",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **3.20%**（`1,223,704` 股）",
+        "ticker": "LILA",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -9046,6 +9190,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$734,008**",
         "ticker": "BWXT",
         "value_usd": 734007.51
+      },
+      "supersedes": 0
+    }
+  ],
+  "5a35a63a73080f8558c2fc88": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0ee982fad33a936e4585d620",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "BNY MELLON STRATEGIC MUNICIPALS, INC.",
+        "delta_pct": 12.12,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/818972/000106299326006606/0001062993-26-006606-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006606",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **12.12%**（`7,550,695` 股）",
+        "ticker": "LEO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -10748,6 +10928,42 @@
         "summary": "持股数减少 **-480 股**（约 $136,310，当前权重 1.30%）",
         "ticker": "GOOG",
         "value_usd": 136310.40000000002
+      },
+      "supersedes": 0
+    }
+  ],
+  "6e0bb41d47ef5531319f5ec0": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "83a5c8b9ab7f5261e88d3f49",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Icahn Enterprises L.P., Carl C. Icahn",
+        "actor_tier": "activist_13d",
+        "company": "MONRO, INC.",
+        "delta_pct": -7.27,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/876427/000153949726003364/0001539497-26-003364-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001539497-26-003364",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **7.27 个百分点** → 降至 **0.00%**（`0` 股）",
+        "ticker": "MNRO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -19276,6 +19492,43 @@
         "summary": "买入 **332,513 股** @ $150.37（金额 **$49,999,980**，持仓变动 **+0.0%**，交易后持 `332,513` 股，非计划主动买入）",
         "ticker": "KYMR",
         "value_usd": 49999979.81
+      },
+      "supersedes": 0
+    }
+  ],
+  "c57cb55e038cd221764271fc": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "us:intraday:d28f96c412f5f747835b53fd",
+      "fast_at": "2026-12-18T03:15:46+00:00",
+      "first_seen": "2026-12-18T03:15:46+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "64e10e4454729622343b4512",
+      "signal": {
+        "action_label": "首次披露",
+        "actor": "Viking Global Investors",
+        "actor_tier": "growth_alpha",
+        "company": "On Holding AG",
+        "delta_pct": 6.0,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "2026-12-18T02:06:14.000Z",
+        "filing_date": "2026-12-17",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 93,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1103804/000090514826005390/0000905148-26-005390-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0000905148-26-005390",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G`] 持股 **6.00%**（`18,123,014` 股）",
+        "ticker": "ONON",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
