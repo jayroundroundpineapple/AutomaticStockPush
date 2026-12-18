@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-18T18:31:28+00:00",
           "id": "705469f5f5744074be3a1230ab287dfe",
+          "reference": "2479fd203b074026ad51ff2e46c6b1a2",
           "started_at": "2026-12-18T18:31:25+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[盘中急跌 -7.45% · 盘中价格异动]** **`SNDK`（闪迪 · NAND存储芯片）**\n  - 👤 **主体**：盘中行情雷达（腾讯美股行情）\n  - 📅 **时间**：数据截至 2026-12-19\n  - 📦 **变动详情**：最新价 **$89.36**（昨收 $96.55，涨跌幅 **`-7.45%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-19 02:31 CST） · [查看原文](https://finance.yahoo.com/quote/SNDK)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜闪迪 盘中急跌 -7.45%"
     },
     {
