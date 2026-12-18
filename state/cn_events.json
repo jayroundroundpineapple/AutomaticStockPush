@@ -70851,6 +70851,60 @@
       "supersedes": 0
     }
   ],
+  "dda4e111e4245c4586cbf3b4": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T07:42:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1ded01a67c28b018e52eb291",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "华夏基金管理有限公司（代表华夏上证科创板半导体材料设备主题交易型开放式指数证券投资基金）",
+        "actor_tier": "cn_stake",
+        "company": "沪硅产业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "沪硅产业:沪硅产业简式权益变动报告书-科创半导体ETF华夏",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "华夏基金管理有限公司（代表华夏上证科创板半导体材料设备主题交易型开放式指数证券投资基金）",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "集中竞价",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-18 15:34:51 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688126/AN202612181832869922.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612181832869922",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜集中竞价｜疑似私募/资管",
+        "ticker": "688126",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ddc3d136f67a8d76e062156f": [
     {
       "daily": "",
