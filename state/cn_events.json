@@ -12322,6 +12322,45 @@
       "supersedes": 0
     }
   ],
+  "25dc72025ab78af45b7aa1cd": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:08:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "79395b2fd597a5a6ef7e0c98",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "莱尔科技",
+        "actor_tier": "cn_notice",
+        "company": "莱尔科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "莱尔科技:关于调整以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 16:59:29 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688683/AN202612181832875526.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832875526",
+        "source_label": "上市公司公告",
+        "summary": "莱尔科技:关于调整以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688683",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "25e637406cb890c65067b278": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -18083,6 +18122,45 @@
       "supersedes": 0
     }
   ],
+  "332e7cf4d52500f577236fc0": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:08:04+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "243aba1626326ba0b3f40b55",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "交控科技",
+        "actor_tier": "cn_notice",
+        "company": "交控科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "交控科技:交控科技股份有限公司关于以集中竞价交易方式回购公司股份比例达到总股本1%暨股份回购进展的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-18 17:02:25 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688015/AN202612181832875762.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832875762",
+        "source_label": "上市公司公告",
+        "summary": "交控科技:交控科技股份有限公司关于以集中竞价交易方式回购公司股份比例达到总股本1%暨股份回购进展的公告",
+        "ticker": "688015",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "334de328b84743cd054517a7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -20304,6 +20382,45 @@
         "source_label": "上市公司公告",
         "summary": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第八次风险提示公告",
         "ticker": "000656",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3945ad48edcb0c6393708b03": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:08:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2edc20b86cd996b87d7852c5",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "正泰电源",
+        "actor_tier": "cn_notice",
+        "company": "正泰电源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "正泰电源:关于2023年限制性股票激励计划部分限制性股票回购注销完成的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-18 17:32:08 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002150/AN202612181832877100.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832877100",
+        "source_label": "上市公司公告",
+        "summary": "正泰电源:关于2023年限制性股票激励计划部分限制性股票回购注销完成的公告",
+        "ticker": "002150",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -79867,6 +79984,45 @@
         "summary": "二级市场增持 2,321,784 股，未给出成交均价，金额待核实，变动占总股本 1.15%，变动后持股 7.29%",
         "ticker": "688037",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fa7a4748313c9f91994b334d": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T10:08:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ec4b0ebaa4f06670b3475018",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "国统股份",
+        "actor_tier": "cn_notice",
+        "company": "国统股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "国统股份:新疆国统管道股份有限公司关于项目预中标的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 17:42:10 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002205/AN202612181832877850.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832877850",
+        "source_label": "上市公司公告",
+        "summary": "国统股份:新疆国统管道股份有限公司关于项目预中标的提示性公告",
+        "ticker": "002205",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
