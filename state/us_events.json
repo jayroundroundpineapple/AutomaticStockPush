@@ -1487,6 +1487,42 @@
       "supersedes": 0
     }
   ],
+  "0c733b99b2e3ee6ca93d1ce1": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2976852cec0b35b092ddd908",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Diveroli Investment Group LLC, Kingbird Ventures LLC",
+        "actor_tier": "holder_13g",
+        "company": "Vision Marine Technologies Inc.",
+        "delta_pct": 11.3,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1813783/000149315226057294/0001493152-26-057294-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001493152-26-057294",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **11.30%**（`131,197` 股）",
+        "ticker": "VMAR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0dba04b9203178b14823ce3a": [
     {
       "daily": "us:daily:2026-12-02",
@@ -2131,6 +2167,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **20.05%**（`5,320,862` 股） ｜ 声明意图: The information furnished in Item 3 is hereby incorporated into this Item 4 by reference.\n\nThe Reporting Persons acquired the Class A Ordina...",
         "ticker": "LOBO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1557d1d92f573967c478dd00": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "32dda279a4b365607624373d",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "William Weeks Vanderfelt",
+        "actor_tier": "holder_13g",
+        "company": "Apyx Medical Corporation",
+        "delta_pct": 9.0,
+        "event_date": "2024-12-31",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/719135/000119312526502014/0001193125-26-502014-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-502014",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.00%**（`3,130,064` 股）",
+        "ticker": "APYX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14306,6 +14378,44 @@
       "supersedes": 0
     }
   ],
+  "8dfd41eebaab82cc9293c494": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:8e42b26b0ce1bab024536968",
+      "fast_at": "2026-12-18T18:31:22+00:00",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "92c9a43f78d519900d308205",
+      "signal": {
+        "action_label": "盘中急跌 -5.91%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "美光科技",
+        "delta_pct": -5.91,
+        "event_date": "2026-12-19",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:MU:2026-12-19:DOWN",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$809.00**（昨收 $859.81，涨跌幅 **`-5.91%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-19 02:31 CST）",
+        "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8e0da422a784d7b80859ef7d": [
     {
       "daily": "us:daily:2026-12-17",
@@ -16300,6 +16410,42 @@
       "supersedes": 0
     }
   ],
+  "9ef91e46f5b1076f007ad07a": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ff76865f5e1f81fb90ae5a54",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Loo See Yuen, Bradbury Private Investment XVIII",
+        "actor_tier": "activist_13d",
+        "company": "Bradbury Capital Inc.",
+        "delta_pct": 54.5,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1986694/000149315226057314/0001493152-26-057314-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057314",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **54.50%**（`15,330,124` 股） ｜ 声明意图: Item 4 is hereby amended and restated as follows:\nFrom November 23, 2026 to December 16, 2026, Bradbury Private Equity Fund E purchased an a...",
+        "ticker": "BBCI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9f6a4e72f6f89f24b03eb4e0": [
     {
       "daily": "us:daily:2026-12-08",
@@ -16511,6 +16657,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **7.65%**（`12,321,307` 股） ｜ 声明意图: The last three paragraphs of Item 4 of the Schedule 13D are hereby amended and restated in their entirety as follows:\n\n\"On December 1, 2026,...",
         "ticker": "CNDT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a2e71b4a1599017b3141e6d9": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3c201858d51b50cc85621f19",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "William Weeks Vanderfelt",
+        "actor_tier": "holder_13g",
+        "company": "Apyx Medical Corporation",
+        "delta_pct": -8.4,
+        "event_date": "2026-12-04",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/719135/000119312526502018/0001193125-26-502018-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001193125-26-502018",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例下降 **8.40 个百分点** → 降至 **0.00%**（`0` 股）",
+        "ticker": "APYX",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -19240,6 +19422,42 @@
       "supersedes": 0
     }
   ],
+  "bf1fdf2c54b204832686358a": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f691b72bdf71ee766154bd29",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Baggett Benjamin Matthew Wall",
+        "actor_tier": "holder_13g",
+        "company": "Cadrenal Therapeutics, Inc.",
+        "delta_pct": 9.1,
+        "event_date": "2026-11-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1937993/000216377126000004/0002163771-26-000004-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002163771-26-000004",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.10%**（`375,000` 股）",
+        "ticker": "CVKD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bff9985dfb22d702730069e9": [
     {
       "daily": "us:daily:2026-12-10",
@@ -19273,6 +19491,44 @@
         "summary": "同区间持股减少，按快照价格估算约 **$7,278,893**",
         "ticker": "SHOP",
         "value_usd": 7278893.280000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "c023d3404eec801a04069709": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:547fb55ff295f854dc42430a",
+      "fast_at": "2026-12-18T18:31:22+00:00",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "4401ff84033a0145e91a6244",
+      "signal": {
+        "action_label": "盘中急跌 -7.45%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "闪迪",
+        "delta_pct": -7.45,
+        "event_date": "2026-12-19",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://finance.yahoo.com/quote/SNDK",
+        "signal_type": "RISK",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:SNDK:2026-12-19:DOWN",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$89.36**（昨收 $96.55，涨跌幅 **`-7.45%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-19 02:31 CST）",
+        "ticker": "SNDK",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -20073,6 +20329,42 @@
         "summary": "快照新出现 **+24,631 股**（约 $7,087,324，当前权重 1.00%）",
         "ticker": "GOOG",
         "value_usd": 7087323.94
+      },
+      "supersedes": 0
+    }
+  ],
+  "c9330dff0efca9a81cbfaab1": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-18T18:31:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8e160663e9ac55b01dfb376b",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "William Weeks Vanderfelt",
+        "actor_tier": "holder_13g",
+        "company": "Apyx Medical Corporation",
+        "delta_pct": -0.5999999999999996,
+        "event_date": "2025-09-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/719135/000119312526502016/0001193125-26-502016-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-502016",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例下降 **0.60 个百分点** → 降至 **8.40%**（`3,158,414` 股）",
+        "ticker": "APYX",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
