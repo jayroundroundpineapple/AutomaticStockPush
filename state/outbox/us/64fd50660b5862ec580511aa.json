@@ -13,11 +13,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "bac86b99c0d14d88b00b3a9ab77aec3b",
+          "started_at": "2026-12-18T06:40:22+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 **[持股披露低于5% · SEC 13G 大股东]** **`Slate Medici`（Slate Medicines, Inc. (f/k/a）**\n  - 👤 **主体**：TANG CAPITAL MANAGEMENT, LLC, KEVIN TANG\n  - 📅 **时间**：权益披露触发日 2026-12-14｜SEC 披露日 2026-12-16｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G/A`] 持股 **0.50%**（`243,196` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/2117806/000121465926015522/0001214659-26-015522-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Slate Medicines, Inc. (f/k/a Fulcrum Therapeutics, Inc.) 持股披露低于5%"
     },
     {
