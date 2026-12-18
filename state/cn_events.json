@@ -5251,6 +5251,45 @@
       "supersedes": 0
     }
   ],
+  "1154fb7bd2fbc7b493833548": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T08:59:41+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ba5a53be05ba7fc971f10d8b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "爱科赛博",
+        "actor_tier": "cn_notice",
+        "company": "爱科赛博",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "爱科赛博:西安爱科赛博电气股份有限公司关于2026年第二期以集中竞价交易方式回购公司股份比例达到总股本3%暨回购实施结果的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-18 16:26:57 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688719/AN202612181832872852.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832872852",
+        "source_label": "上市公司公告",
+        "summary": "爱科赛博:西安爱科赛博电气股份有限公司关于2026年第二期以集中竞价交易方式回购公司股份比例达到总股本3%暨回购实施结果的公告",
+        "ticker": "688719",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "11557bc278bf25c0b5c75eb1": [
     {
       "daily": "",
@@ -33513,6 +33552,45 @@
       "supersedes": 0
     }
   ],
+  "628d82e8c3519a53ba800800": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T08:59:41+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6fc2db801d03f262083e893e",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "新致软件",
+        "actor_tier": "cn_notice",
+        "company": "新致软件",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新致软件:关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 16:09:01 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688590/AN202612181832872118.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832872118",
+        "source_label": "上市公司公告",
+        "summary": "新致软件:关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688590",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "62cbf76317d59265ad71b29a": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -43057,6 +43135,45 @@
         "source_label": "上市公司公告",
         "summary": "绿能慧充:绿能慧充关于回购注销剩余全部限制性股票通知债权人的公告",
         "ticker": "600212",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7e8cc289bdf29dfb6f0eeb83": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T08:59:41+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "84b701ea69559f05fd38b996",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "洁特转债",
+        "actor_tier": "cn_notice",
+        "company": "洁特转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "洁特生物:关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 16:38:09 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/118010/AN202612181832874198.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832874198",
+        "source_label": "上市公司公告",
+        "summary": "洁特生物:关于以集中竞价交易方式回购股份的预案",
+        "ticker": "118010",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -56697,6 +56814,45 @@
         "summary": "机构席位净卖出 1.06 亿元。买入 0 元，卖出 1.06 亿元。上榜日涨跌 +10.03%。 席位结构：北向席位主导（买前三：深股通专用净买8,831 万元；民生证券股份有限公司宁波净买1.22 亿元；广发证券股份有限公司深圳净买9,622 万元）。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002226",
         "value_usd": 106169623.38
+      },
+      "supersedes": 0
+    }
+  ],
+  "ac7fbcd3c0c5e443b946ab74": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T08:59:41+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bc39421c1ee3c31323876b75",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "洁特生物",
+        "actor_tier": "cn_notice",
+        "company": "洁特生物",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "洁特生物:关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 16:38:09 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688026/AN202612181832874198.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832874198",
+        "source_label": "上市公司公告",
+        "summary": "洁特生物:关于以集中竞价交易方式回购股份的预案",
+        "ticker": "688026",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -71261,6 +71417,45 @@
         "summary": "竞价交易增持 40,000 股，均价 ¥17.55，成交额 70 万元，占总股本 0.01%，变动后持 216,800 股，同窗期内已有 4 位董监高买入",
         "ticker": "300685",
         "value_usd": 702000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "df445584d71a082be7a06672": [
+    {
+      "daily": "",
+      "day": "2026-12-18",
+      "fast": "",
+      "first_seen": "2026-12-18T08:59:41+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3eee0cd9ea816d1fdcaba807",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "海兴电力",
+        "actor_tier": "cn_notice",
+        "company": "海兴电力",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海兴电力:杭州海兴电力科技股份有限公司关于经营合同中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-18 15:47:52 北京时间",
+        "filing_date": "2026-12-19",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603556/AN202612181832871086.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612181832871086",
+        "source_label": "上市公司公告",
+        "summary": "海兴电力:杭州海兴电力科技股份有限公司关于经营合同中标的公告",
+        "ticker": "603556",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
