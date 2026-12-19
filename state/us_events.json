@@ -2680,6 +2680,43 @@
       "supersedes": 0
     }
   ],
+  "17b2800d18924c0470f9b7c5": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1de5207d114c3fada069c2e9",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 2.910814166505236,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:5",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **1,961,061 股** @ $81.63（金额 **$160,086,116**，持仓变动 **+2.9%**，交易后持 `69,332,624` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 160086115.97640002
+      },
+      "supersedes": 0
+    }
+  ],
   "186cd254ca29da210809c205": [
     {
       "daily": "us:daily:2026-12-17",
@@ -3079,6 +3116,43 @@
       "supersedes": 0
     }
   ],
+  "1b933e334f0e561fdab4c150": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d825604f6ecb7039a39047df",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 0.3957386640955634,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:6",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **274,376 股** @ $81.97（金额 **$22,490,354**，持仓变动 **+0.4%**，交易后持 `69,607,000` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 22490353.7816
+      },
+      "supersedes": 0
+    }
+  ],
   "1c259184e699a47cd2df0acd": [
     {
       "daily": "us:daily:2026-12-08",
@@ -3401,6 +3475,43 @@
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.00%**（`10,882,694` 股）",
         "ticker": "TXG",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1fd6abd095883f3d236a7b21": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e19150f005fdbff0b6bd53d7",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 0.43347268380789333,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:2",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **288,396 股** @ $79.40（金额 **$22,897,720**，持仓变动 **+0.4%**，交易后持 `66,819,924` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 22897719.5328
       },
       "supersedes": 0
     }
@@ -7779,6 +7890,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **41.10%**（`7,903,857` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to add the following: The Transaction was undertaken for family estate plannin...",
         "ticker": "RBCAA",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4a2434d13962029cb32f114c": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c3723161c06ae74768a814de",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 0.5645890887274879,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:3",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **377,258 股** @ $79.99（金额 **$30,177,660**，持仓变动 **+0.6%**，交易后持 `67,197,182` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 30177659.661799997
       },
       "supersedes": 0
     }
@@ -14666,6 +14814,43 @@
       "supersedes": 0
     }
   ],
+  "8ce2bde733cc1a9a0ed79ee7": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "246b1b8f84becdb0f5082c37",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 1.125210624551555,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **740,290 股** @ $79.40（金额 **$58,775,547**，持仓变动 **+1.1%**，交易后持 `66,531,528` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 58775546.637
+      },
+      "supersedes": 0
+    }
+  ],
   "8d4775d10b1eb0a3a3d6b430": [
     {
       "daily": "us:daily:2026-12-17",
@@ -19524,6 +19709,43 @@
         "summary": "同区间持股增加，按快照价格估算约 **$289,072,206**",
         "ticker": "ANT",
         "value_usd": 289072206.48
+      },
+      "supersedes": 0
+    }
+  ],
+  "bb9b2dd6c795983fc4363178": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "us:intraday:c48dcabc656e63dcf125abd4",
+      "fast_at": "2026-12-19T03:09:24+00:00",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "52de172044fbbeabd85f0ebd",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Berkshire Hathaway (Warren Buffett)",
+        "actor_tier": "value_alpha",
+        "company": "DELTA AIR LINES, INC.",
+        "delta_pct": 0.25950641799234975,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "2026-12-19T01:54:04.000Z",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-503585:4",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **174,381 股** @ $80.22（金额 **$13,989,158**，持仓变动 **+0.3%**，交易后持 `67,371,563` 股，非计划主动买入）",
+        "ticker": "DAL",
+        "value_usd": 13989157.7058
       },
       "supersedes": 0
     }
@@ -25846,6 +26068,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **41.00%**（`35,161,189` 股） ｜ 声明意图: Item 4 of the Amended Schedule 13D is amended as follows:\n\n1. To add the following paragraph:\n\nPrivate Acquisition of Shares\n\nOn December 15...",
         "ticker": "PACK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f465727b8dfab4bd8fb56261": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-19T03:09:24+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c64bd196f29a414d847a9732",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "FARNAM STREET PARTNERS LP /MN, Farnam Street Capital, Inc.",
+        "actor_tier": "activist_13d",
+        "company": "PRO DEX INC",
+        "delta_pct": 8.1,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/788920/000105846526000001/0001058465-26-000001-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001058465-26-000001",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.10%**（`258,846` 股） ｜ 声明意图: All of the shares of the Company owned by the Farnam Fund were, at the time of their purchase, acquired for investment purposes in the ordin...",
+        "ticker": "PDEX",
         "value_usd": 0.0
       },
       "supersedes": 0
