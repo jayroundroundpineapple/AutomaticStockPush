@@ -49,15 +49,16 @@
     {
       "attempts": [
         {
+          "code": "interrupted-before-receipt",
           "id": "440452866b8846898903091cf09ad2cd",
           "started_at": "2026-12-19T01:28:27+00:00",
-          "status": "sending"
+          "status": "unknown"
         }
       ],
       "body": "- 🟢 [首次披露 · SEC 13G 大股东] AZUL（AZUL SA）\n  - 👤 主体：Viking Global Investors\n  - 📅 时间：权益披露触发日 2026-12-09｜SEC 申报日 2026-12-16｜EDGAR 受理 2026-12-16 16:24:25 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 5.60%（22,370,048 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1103804/000090514826005360/0000905148-26-005360-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "unknown",
       "title": "美股｜AZUL SA 首次披露"
     }
   ]
