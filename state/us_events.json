@@ -15359,6 +15359,42 @@
       "supersedes": 0
     }
   ],
+  "93f921ca9ae053e96c04b2f4": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-19T01:28:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "509a53a1dc4315bbbca607a4",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Rothberg Jonathan M., 4C Holdings I, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Butterfly Network, Inc.",
+        "delta_pct": 100.0,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/0001104659-26-139241-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-139241",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **100.00%**（`18,037,232` 股）",
+        "ticker": "BFLY",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "940b7f0e09d7b29b1d937e27": [
     {
       "daily": "us:daily:2026-12-17",
@@ -15970,6 +16006,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$482,744**",
         "ticker": "WGS",
         "value_usd": 482743.9
+      },
+      "supersedes": 0
+    }
+  ],
+  "97a7ae8db1a57973f5bc826e": [
+    {
+      "daily": "",
+      "day": "2026-12-19",
+      "fast": "",
+      "first_seen": "2026-12-19T01:28:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "daaa6998c5550af2a185c0c6",
+      "signal": {
+        "action_label": "买入",
+        "actor": "RENBAUM BARRY J. (10%大股东)",
+        "actor_tier": "insider",
+        "company": "Farmers & Merchants Bancshares, Inc.",
+        "delta_pct": 2.0862710959929167,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-18",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1631680/000163168026000003/0001631680-26-000003-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001631680-26-000003:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **6,998 股** @ $18.67（金额 **$130,653**，持仓变动 **+2.1%**，交易后持 `342,429` 股，非计划主动买入）",
+        "ticker": "FMFG",
+        "value_usd": 130652.66000000002
       },
       "supersedes": 0
     }

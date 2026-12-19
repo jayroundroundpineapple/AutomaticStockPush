@@ -317,6 +317,31 @@
       "transaction_date": "2026-12-09",
       "value_usd": 40682.079999999994
     },
+    "0001193125-26-503574:1": {
+      "accession": "0001193125-26-503574",
+      "acquired_disposed": "D",
+      "filing_date": "2026-12-18",
+      "footnotes": [
+        "The reported securities are directly held by funds and accounts managed by Oaktree Capital Management, L.P. (\"OCM\") pursuant to an investment management agreement that gives OCM voting and dispositive power over all of the securities held by such fund or account. The general partner of OCM is Oaktree Capital Management GP, LLC, which is indirectly controlled by Brookfield Corporation Ltd. Each of the Reporting Persons disclaims beneficial ownership except to the extent of its pecuniary interest therein."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001254699",
+      "issuer_name": "QVC Group, Inc.",
+      "line_number": 1,
+      "owner_cik": "0000949509",
+      "owner_name": "OAKTREE CAPITAL MANAGEMENT LP",
+      "owner_role": "10%大股东",
+      "pct_of_position": 1.606705691323002,
+      "price": 8.25,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/949509/000119312526503574/0001193125-26-503574-index.htm",
+      "shares": 115069.0,
+      "shares_after": 7046728.0,
+      "ticker": "QVCG",
+      "transaction_code": "S",
+      "transaction_date": "2026-12-17",
+      "value_usd": 949319.25
+    },
     "0001213900-26-127748:6": {
       "accession": "0001213900-26-127748",
       "acquired_disposed": "D",
@@ -1631,6 +1656,32 @@
       "transaction_code": "P",
       "transaction_date": "2026-12-11",
       "value_usd": 94800.0
+    },
+    "0001631680-26-000003:1": {
+      "accession": "0001631680-26-000003",
+      "acquired_disposed": "A",
+      "filing_date": "2026-12-18",
+      "footnotes": [
+        "Date reflects that recorded on books of issuer evidencing the purchase of additional shares of stock pursuant to reporting persons' participation in the company's stock reinvestment program. Historically, execution of the trade is consummated within ten days thereafter.",
+        "See footnote to Item 2."
+      ],
+      "is_10b5_1": false,
+      "is_derivative": false,
+      "issuer_cik": "0001698022",
+      "issuer_name": "Farmers & Merchants Bancshares, Inc.",
+      "line_number": 1,
+      "owner_cik": "0001631680",
+      "owner_name": "RENBAUM BARRY J.",
+      "owner_role": "10%大股东",
+      "pct_of_position": 2.0862710959929167,
+      "price": 18.67,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1631680/000163168026000003/0001631680-26-000003-index.htm",
+      "shares": 6998.0,
+      "shares_after": 342429.0,
+      "ticker": "FMFG",
+      "transaction_code": "P",
+      "transaction_date": "2026-12-16",
+      "value_usd": 130652.66000000002
     },
     "0001733547-26-000006:1": {
       "accession": "0001733547-26-000006",
