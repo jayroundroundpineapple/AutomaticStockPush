@@ -13085,6 +13085,45 @@
       "supersedes": 0
     }
   ],
+  "265e224a6e3833fe023ff65b": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a3665ac0de32da47815e3ef4",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐转债",
+        "actor_tier": "cn_notice",
+        "company": "仙乐转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2025年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123113/AN202612201832923220.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923220",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2025年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "123113",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "267a1590195546d36ff2fa0a": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -19529,6 +19568,45 @@
       "supersedes": 0
     }
   ],
+  "34ff62a61418df84a41e0ee1": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "efd8c1d97483118879cb865c",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐转债",
+        "actor_tier": "cn_notice",
+        "company": "仙乐转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:06 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123113/AN202612201832923200.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923200",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "123113",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "351f255ac4820791c50351fc": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -19608,6 +19686,45 @@
         "summary": "竞价交易减持 1,235,800 股，均价 ¥4.05，成交额 500 万元，占总股本 0.07%，变动后持 194,624,700 股",
         "ticker": "002681",
         "value_usd": 5004990.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3534fd28bf57edca7e99afb5": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c9cae5da2eed397602593d4b",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐健康",
+        "actor_tier": "cn_notice",
+        "company": "仙乐健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2023年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300791/AN202612201832923219.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923219",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2023年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "300791",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -22412,6 +22529,45 @@
         "summary": "二级市场增持 3,745,800 股，按披露均价估算 9,551 万元，变动占总股本 1.02%，变动后持股 11.49%",
         "ticker": "002655",
         "value_usd": 95512655.88
+      },
+      "supersedes": 0
+    }
+  ],
+  "3e25be16802666e50f9e683d": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a095e85c5d7c2e271d02f7ab",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐转债",
+        "actor_tier": "cn_notice",
+        "company": "仙乐转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2023年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123113/AN202612201832923219.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923219",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2023年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "123113",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -31371,6 +31527,46 @@
       "supersedes": 0
     }
   ],
+  "56a5d0ef3bca59f4d16a1584": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "cn:intraday:63daa7d8ded28a449b0f358c",
+      "fast_at": "2026-12-21T07:33:15+00:00",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c1dd1fd378de8ea85457d950",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "广田集团",
+        "actor_tier": "cn_notice",
+        "company": "广田集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广田集团:关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-20 15:32:06 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002482/AN202612201832923207.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923207",
+        "source_label": "上市公司公告",
+        "summary": "广田集团:关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
+        "ticker": "002482",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "56b414faeeeeefa1ff955a25": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -31444,6 +31640,46 @@
         "source_label": "上市公司公告",
         "summary": "北方铜业:关于签署日常经营重大合同的公告",
         "ticker": "000737",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "56e8e8679ce4317f27e09245": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "cn:intraday:5e0ea470fd63abb9e303e952",
+      "fast_at": "2026-12-21T07:33:13+00:00",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3d651e4960b494520236ba09",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第七次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612201832923221.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923221",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第七次风险提示公告",
+        "ticker": "000826",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -33764,6 +34000,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST建艺:关于项目中标的公告",
         "ticker": "002789",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5e078dbcb958269fe8eb7eac": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "23f889304a1cd1d9eec71350",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐健康",
+        "actor_tier": "cn_notice",
+        "company": "仙乐健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2025年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300791/AN202612201832923220.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923220",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2025年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "300791",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -45836,6 +46111,45 @@
       "supersedes": 0
     }
   ],
+  "8154b29495c11b607f753e1c": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dc1d78a5ae5e1400999071da",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐转债",
+        "actor_tier": "cn_notice",
+        "company": "仙乐转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:董事会薪酬与考核委员会关于2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销2023年、2025年、2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的核查意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123113/AN202612201832923211.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923211",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:董事会薪酬与考核委员会关于2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销2023年、2025年、2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的核查意见",
+        "ticker": "123113",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8185bef4ffa4bf0f2dca01ab": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -51387,6 +51701,45 @@
         "summary": "成交金额 3,995 万元，成交价 ¥65.60，折溢价 -8.33%。解读：卖方接受大幅折价变现，短期需警惕接盘方在二级市场形成抛压。",
         "ticker": "002594",
         "value_usd": 39950400.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "91ef4837645d5374b6dc68ea": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "0e780ce4fe9f0461040e3e64",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "海鸥股份",
+        "actor_tier": "cn_notice",
+        "company": "海鸥股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海鸥股份:江苏海鸥冷却塔股份有限公司关于以集中竞价交易方式回购股份的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-21 15:32:29 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603269/AN202612211832942938.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832942938",
+        "source_label": "上市公司公告",
+        "summary": "海鸥股份:江苏海鸥冷却塔股份有限公司关于以集中竞价交易方式回购股份的进展公告",
+        "ticker": "603269",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -65845,6 +66198,45 @@
         "summary": "二级市场买卖减持 300,000 股，均价 ¥22.61，成交额 678 万元，占总股本 0.28%，变动后持 1,752,162 股",
         "ticker": "688338",
         "value_usd": 6783000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c54f44ae9c572249be11d4a0": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ffe2b11d93ee423e188db6fa",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐健康",
+        "actor_tier": "cn_notice",
+        "company": "仙乐健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:董事会薪酬与考核委员会关于2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销2023年、2025年、2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的核查意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:12 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300791/AN202612201832923211.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923211",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:董事会薪酬与考核委员会关于2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就及回购注销2023年、2025年、2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的核查意见",
+        "ticker": "300791",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -80473,6 +80865,45 @@
       "supersedes": 0
     }
   ],
+  "f2401535278bcbbcd68a2488": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e9c6985aace6689dab919913",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐健康",
+        "actor_tier": "cn_notice",
+        "company": "仙乐健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于回购注销2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:06 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300791/AN202612201832923200.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923200",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于回购注销2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
+        "ticker": "300791",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f286a9c1a30d1f8ea54f8d85": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -81616,6 +82047,45 @@
         "summary": "机构席位净买入 1.02 亿元。买入 2.78 亿元，卖出 1.76 亿元。上榜日涨跌 +10.00%。 席位结构：机构+北向共振买（买前三：深股通专用净买6,960 万元；机构专用净买1.26 亿元；机构专用净卖128 万元）。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "003021",
         "value_usd": 101932972.48
+      },
+      "supersedes": 0
+    }
+  ],
+  "f59b375bcfd6e4a5acc15013": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cccc3a1d2d8b36b61e3f0fa5",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "仙乐健康",
+        "actor_tier": "cn_notice",
+        "company": "仙乐健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "仙乐健康:关于仙乐健康回购注销2023年、2025年、2026年限制股票激励计划部分已授予但尚未解除限售的限制性股票及2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-20 15:32:06 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300791/AN202612201832923202.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923202",
+        "source_label": "上市公司公告",
+        "summary": "仙乐健康:关于仙乐健康回购注销2023年、2025年、2026年限制股票激励计划部分已授予但尚未解除限售的限制性股票及2025年限制性股票激励计划预留授予部分第一个解除限售期解除限售条件成就相关事项的法律意见书",
+        "ticker": "300791",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -84458,6 +84928,46 @@
         "summary": "拉萨散户席位活跃。买方前五合计 2.14 亿元，卖方前五合计 2.90 亿元（买前三：沪股通专用净买1.05 亿元；国泰海通证券股份有限公司净买3,754 万元；平安证券股份有限公司浙江净买3,166 万元）。上榜日涨跌 +9.99%。上榜原因：非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券。",
         "ticker": "601579",
         "value_usd": 38371536.21000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "feb783e40298b8697da7e239": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "cn:intraday:1bc70688d07a1b211b04e0cc",
+      "fast_at": "2026-12-21T07:33:16+00:00",
+      "first_seen": "2026-12-21T07:33:12+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "55da4869811888add689a645",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第十次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-20 15:32:06 北京时间",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612201832923201.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612201832923201",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第十次风险提示公告",
+        "ticker": "000656",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
