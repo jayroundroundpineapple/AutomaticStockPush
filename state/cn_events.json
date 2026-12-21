@@ -399,6 +399,84 @@
       "supersedes": 0
     }
   ],
+  "00d6727ec171fc3ba4a16182": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4650cfb33cb228a0d196469e",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "卓易信息",
+        "actor_tier": "cn_notice",
+        "company": "卓易信息",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "卓易信息:江苏卓易信息科技股份有限公司关于2026年第二期以集中竞价交易方式回购股份方案公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:37:36 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688258/AN202612211832947932.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832947932",
+        "source_label": "上市公司公告",
+        "summary": "卓易信息:江苏卓易信息科技股份有限公司关于2026年第二期以集中竞价交易方式回购股份方案公告",
+        "ticker": "688258",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0100575d6eaee1b1f80c4d09": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "dd340a0bd82f2521ea09051c",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第四次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:49:15 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612211832950898.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832950898",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第四次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0130aa4633feda2c52e45cb7": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -2141,6 +2219,45 @@
         "summary": "竞价交易增持 110,000 股，均价 ¥7.90，成交额 87 万元，占总股本 0.10%，变动后持 35,082,300 股",
         "ticker": "920152",
         "value_usd": 869000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "074f6babf3b66b0104b805e5": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1bc2aabbe20bf9d75c3ced77",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "凯迪股份",
+        "actor_tier": "cn_notice",
+        "company": "凯迪股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凯迪股份:常州市凯迪电器股份有限公司关于回购注销部分限制性股票通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:41:00 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605288/AN202612211832950615.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832950615",
+        "source_label": "上市公司公告",
+        "summary": "凯迪股份:常州市凯迪电器股份有限公司关于回购注销部分限制性股票通知债权人的公告",
+        "ticker": "605288",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -6561,6 +6678,45 @@
       "supersedes": 0
     }
   ],
+  "14af5601d02292694a8430ba": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b974a5e4b2e992603700bc20",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "欧普照明",
+        "actor_tier": "cn_notice",
+        "company": "欧普照明",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "欧普照明:欧普照明股份有限公司股权激励限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:04:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603515/AN202612211832949021.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832949021",
+        "source_label": "上市公司公告",
+        "summary": "欧普照明:欧普照明股份有限公司股权激励限制性股票回购注销实施公告",
+        "ticker": "603515",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "14ee6c5ac2659eed190263b8": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -6856,6 +7012,45 @@
         "source_label": "上市公司公告",
         "summary": "达威股份:关于回购注销部分限制性股票的公告",
         "ticker": "300535",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1583a29a12073426096f7a8b": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "eefcb441cf9ae0c66d1b56f9",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "泰达股份",
+        "actor_tier": "cn_notice",
+        "company": "泰达股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "泰达股份:关于联合体中标印度尼西亚日惹大区垃圾焚烧发电项目的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:23:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000652/AN202612211832949782.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832949782",
+        "source_label": "上市公司公告",
+        "summary": "泰达股份:关于联合体中标印度尼西亚日惹大区垃圾焚烧发电项目的公告",
+        "ticker": "000652",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -7326,6 +7521,45 @@
         "source_label": "上市公司公告",
         "summary": "宸展光电:关于回购注销2024年限制性股票激励计划部分限制性股票的公告",
         "ticker": "003019",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "16cfd04a58187f57c9fb03e8": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4dfb1782449b4f41ab5c8949",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华通线缆",
+        "actor_tier": "cn_notice",
+        "company": "华通线缆",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华通线缆:华通线缆关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 16:24:25 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605196/AN202612211832946587.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946587",
+        "source_label": "上市公司公告",
+        "summary": "华通线缆:华通线缆关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "605196",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -12241,6 +12475,45 @@
         "source_label": "上市公司公告",
         "summary": "永吉股份:贵州永吉印务股份有限公司关于部分限制性股票回购注销实施公告",
         "ticker": "603058",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2534e97586e0c9d6c7287eec": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3d8be9e33115d110e0a2ca20",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "安泰科技",
+        "actor_tier": "cn_notice",
+        "company": "安泰科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "安泰科技:安泰科技股份有限公司关于部分限制性股票回购注销完成的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:13:05 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000969/AN202612211832949393.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832949393",
+        "source_label": "上市公司公告",
+        "summary": "安泰科技:安泰科技股份有限公司关于部分限制性股票回购注销完成的公告",
+        "ticker": "000969",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -17490,6 +17763,45 @@
         "source_label": "上市公司公告",
         "summary": "中国瑞林:关于以集中竞价交易方式回购股份的预案",
         "ticker": "603257",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2fd777660453fbf8f63ef86e": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c685f8d1c6a9814dd9f93236",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华通线缆",
+        "actor_tier": "cn_notice",
+        "company": "华通线缆",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华通线缆:北京市竞天公诚律师事务所关于河北华通线缆集团股份有限公司2025年限制性股票激励计划回购注销部分限制性股票事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 16:24:25 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605196/AN202612211832946586.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946586",
+        "source_label": "上市公司公告",
+        "summary": "华通线缆:北京市竞天公诚律师事务所关于河北华通线缆集团股份有限公司2025年限制性股票激励计划回购注销部分限制性股票事项的法律意见书",
+        "ticker": "605196",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -28222,6 +28534,45 @@
       "supersedes": 0
     }
   ],
+  "4dbb588aaca5317bced63f53": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d677d18cde579bd5f3e0ab57",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "高能时代",
+        "actor_tier": "cn_notice",
+        "company": "高能时代",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "高能时代:高能时代关于联合体中标印尼垃圾焚烧发电项目的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:00:46 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603588/AN202612211832948891.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832948891",
+        "source_label": "上市公司公告",
+        "summary": "高能时代:高能时代关于联合体中标印尼垃圾焚烧发电项目的公告",
+        "ticker": "603588",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4dc384aa45bf784ed05e536f": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -30974,6 +31325,45 @@
       "supersedes": 0
     }
   ],
+  "549c71101c066c1659da5dfa": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "17782677dfb8d818bc33484d",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "大禹节水",
+        "actor_tier": "cn_notice",
+        "company": "大禹节水",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "大禹节水:关于联合体收到广西桂西北治旱龙江河谷灌区工程南干线标Ⅰ标施工(含引入配套工程股权投资)+运营总承包中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:33:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300021/AN202612211832950314.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832950314",
+        "source_label": "上市公司公告",
+        "summary": "大禹节水:关于联合体收到广西桂西北治旱龙江河谷灌区工程南干线标Ⅰ标施工(含引入配套工程股权投资)+运营总承包中标通知书的公告",
+        "ticker": "300021",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "54c86b146993b5f752d30a36": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -31125,6 +31515,45 @@
         "source_label": "上市公司公告",
         "summary": "中国建筑:中国建筑关于G0424北京至武汉高速公路保定清苑至邯郸魏县(冀豫界)段项目特许经营者中标公告",
         "ticker": "601668",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "55184f55235b04842c70775f": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "98c929381f28d75f27b372ea",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "恒林股份",
+        "actor_tier": "cn_notice",
+        "company": "恒林股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "恒林股份:恒林股份关于以集中竞价交易方式回购公司股份比例达到1%暨股份回购进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-21 17:40:05 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603661/AN202612211832950566.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832950566",
+        "source_label": "上市公司公告",
+        "summary": "恒林股份:恒林股份关于以集中竞价交易方式回购公司股份比例达到1%暨股份回购进展公告",
+        "ticker": "603661",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -38032,6 +38461,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST美丽:关于第一大股东及其一致行动人增持公司股份触及1%整数倍暨增持计划进展的公告",
         "ticker": "000010",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6b02b6a1edafb7561cf6cf45": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "791ae34d8e8d65c9ed9198c1",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "冰轮环境",
+        "actor_tier": "cn_notice",
+        "company": "冰轮环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冰轮环境:北京市中伦律师事务所关于冰轮环境股份有限公司股票激励计划回购注销事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 16:23:05 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000811/AN202612211832946524.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946524",
+        "source_label": "上市公司公告",
+        "summary": "冰轮环境:北京市中伦律师事务所关于冰轮环境股份有限公司股票激励计划回购注销事项的法律意见书",
+        "ticker": "000811",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -51534,6 +52002,45 @@
       "supersedes": 0
     }
   ],
+  "90c80489eec73c0959ea563f": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "b0e7cd97338ebfb789ad404d",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "ST华闻",
+        "actor_tier": "cn_notice",
+        "company": "ST华闻",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST华闻:关于控股股东一致行动人增持公司股份权益变动触及1%整数倍暨增持计划进展情况的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-21 16:51:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000793/AN202612211832948500.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832948500",
+        "source_label": "上市公司公告",
+        "summary": "ST华闻:关于控股股东一致行动人增持公司股份权益变动触及1%整数倍暨增持计划进展情况的公告",
+        "ticker": "000793",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "90d6e9dd8f74408eb71533fd": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -61522,6 +62029,45 @@
       "supersedes": 0
     }
   ],
+  "b4183988d7233669d755795e": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4e83166e401cba1e8fdf70ee",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "厦钨新能",
+        "actor_tier": "cn_notice",
+        "company": "厦钨新能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "厦钨新能:厦门厦钨新能源材料股份有限公司关于以集中竞价交易方式回购公司股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:33:54 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688778/AN202612211832947624.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832947624",
+        "source_label": "上市公司公告",
+        "summary": "厦钨新能:厦门厦钨新能源材料股份有限公司关于以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "688778",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b41d51c89ff996ef0ce9c59a": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -63922,6 +64468,45 @@
       "supersedes": 0
     }
   ],
+  "bb77680b2bc5153c2180b695": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bf749e7c6791fa32f7def39f",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "欧普照明",
+        "actor_tier": "cn_notice",
+        "company": "欧普照明",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "欧普照明:上海市通力律师事务所关于欧普照明股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 17:04:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603515/AN202612211832949020.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832949020",
+        "source_label": "上市公司公告",
+        "summary": "欧普照明:上海市通力律师事务所关于欧普照明股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施的法律意见书",
+        "ticker": "603515",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bbd7e06821e89c93e5271a8f": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -65044,6 +65629,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%整数倍的公告",
         "ticker": "002501",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c2277e67202ac6d67ebb30b9": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "28626a60e676388d15d6008b",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "科林电气",
+        "actor_tier": "cn_notice",
+        "company": "科林电气",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "科林电气:关于公司及子公司项目中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:39:58 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603050/AN202612211832948001.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832948001",
+        "source_label": "上市公司公告",
+        "summary": "科林电气:关于公司及子公司项目中标的公告",
+        "ticker": "603050",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -72871,6 +73495,45 @@
       "supersedes": 0
     }
   ],
+  "d987412891b8ced161c080e6": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "694903c694db7172d89d7169",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "冰轮环境",
+        "actor_tier": "cn_notice",
+        "company": "冰轮环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冰轮环境:关于回购注销部分股权激励限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:23:05 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000811/AN202612211832946522.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946522",
+        "source_label": "上市公司公告",
+        "summary": "冰轮环境:关于回购注销部分股权激励限制性股票的公告",
+        "ticker": "000811",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d9c1b9515fab0f8d881c674d": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -76178,6 +76841,45 @@
         "source_label": "上市公司公告",
         "summary": "创远信科:简式权益变动报告书(冯跃军、吉红霞、创远电子、上海优奇朵)",
         "ticker": "920961",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e3c81241c7ec808e12b7f688": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "17a5a8a393d6520e3dd99676",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "腾达建设",
+        "actor_tier": "cn_notice",
+        "company": "腾达建设",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "腾达建设:腾达建设关于工程中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:37:38 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600512/AN202612211832947928.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832947928",
+        "source_label": "上市公司公告",
+        "summary": "腾达建设:腾达建设关于工程中标的公告",
+        "ticker": "600512",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -80407,6 +81109,45 @@
       "supersedes": 0
     }
   ],
+  "f0bc3528384c20dfd382cf1d": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "5fe2f1cff2691bbc51623835",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:H股公告(翌日披露报表)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:50:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612211832948262.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832948262",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f0d75f612fb17bf5d27f123a": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -82603,6 +83344,45 @@
         "source_label": "上市公司公告",
         "summary": "凯撒旅业:长城证券股份有限公司关于凯撒旅业集团股份有限公司详式权益变动报告书之财务顾问核查意见",
         "ticker": "000796",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f83dc1c46cf734c42d71cae5": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T09:55:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3f20c3078ab332645c455f83",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "冰轮环境",
+        "actor_tier": "cn_notice",
+        "company": "冰轮环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冰轮环境:中国银河证券股份有限公司关于冰轮环境技术股份有限公司2023年限制性股票激励计划回购注销部分限制性股票之独立财务顾问报告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 16:22:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000811/AN202612211832946474.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946474",
+        "source_label": "上市公司公告",
+        "summary": "冰轮环境:中国银河证券股份有限公司关于冰轮环境技术股份有限公司2023年限制性股票激励计划回购注销部分限制性股票之独立财务顾问报告",
+        "ticker": "000811",
         "value_usd": 0.0
       },
       "supersedes": 0
