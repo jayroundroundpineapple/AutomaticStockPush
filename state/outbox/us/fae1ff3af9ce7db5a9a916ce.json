@@ -146,11 +146,17 @@
       "title": "美股早报｜自选 33 项更新 · 2026-12-17"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "10509971cc5f42eaac9ef0666885f337",
+          "started_at": "2026-12-21T07:03:34+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：12月14日至17日披露主线为高管非计划减持与主动ETF减仓共振，TSLA、COST高管集中套现，ARK系多标的持股减少，VIX 12月16日收23.77仍处波动警戒。\n\n**关键共振与信号交叉**\n- TSLA、COST高管12月14日非计划卖出，申报集中于12月16日；ARKK于12月15日至16日同步减持TSLA、NVDA、AMZN、SPCX、AMD、GOOG、META。\n- ARKF于12月14日至15日增持NVDA、AMZN、AMD、GOOG、META，与ARKK减持方向相反，多空信号并存、需跟踪后续披露。\n- 13G/13D侧OrbiMed于12月8日触发TRLN 9.30%举牌、12月15日受理；RA Capital、Millennium、Viking于12月8日至9日触发5%以上首次披露。\n\n**核心标的一句话归纳**\n- **`COST`**：3位高管12月14日非计划协同卖出合计$727万，12月16日18:11至18:17 EST受理；Riel Pierre套现$397万、MILLERCHIP GARY $206万、Barbre Tiffany Marie $124万。\n- **`NVDA`**：ARKK于12月14日至15日减持约$547万、12月15日至16日减持约$4321万；ARKQ 12月15日至16日减少约$17.6万；ARKF 12月14日至15日增持约$22.4万，多空信号并存。\n- **`AMZN`**：ARKK于12月14日至15日减持约$26.1万、12月15日至16日减持约$927万；ARKQ 12月15日至16日减少约$19.6万；ARKF 12月14日至15日增持约$75.4万，多空信号并存。\n- **`SPCX`**：ARKK于12月14日至15日减持约$107万、12月15日至16日减持约$578万；ARKQ 12月15日至16日减少约$57.3万；两ETF 12月15日至16日合计减少约$635万。\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-17/daily-fae1ff3af9ce7db5a9a916ce.md)",
       "channel": "wecom",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股早报｜自选 33 项更新 · 2026-12-17"
     }
   ]
