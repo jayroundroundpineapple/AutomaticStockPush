@@ -174,7 +174,11 @@ class DeliveryQueue:
                         continue
                     if status == "sending":
                         status = part["status"] = "unknown"
-                        part["attempts"][-1].update(status=status, code="interrupted-before-receipt")
+                        if part["attempts"]:
+                            part["attempts"][-1].update(status=status, code="interrupted-before-receipt")
+                        else:
+                            part["attempts"].append({"id": uuid.uuid4().hex, "status": status,
+                                                     "code": "interrupted-before-receipt", "finished_at": now_utc()})
                         save_json(path, record)
                     if name == "pushplus" and status == "accepted" and os.getenv("PUSHPLUS_ACCESS_KEY"):
                         attempt = part["attempts"][-1]
@@ -191,7 +195,7 @@ class DeliveryQueue:
                     if status in ACCEPTED:
                         result[status] += 1
                         continue
-                    if status in {"unknown", "failed"} and not retry_failed:
+                    if status in {"unknown", "failed", "expired"} and not retry_failed:
                         result[status] += 1
                         continue
                     if part.get("next_attempt", "") > now_utc() and not retry_failed:
@@ -209,7 +213,11 @@ class DeliveryQueue:
                     save_json(path, record)
                     if checkpoint:
                         checkpoint(self.market)
-                    receipt = send_fragment(targets[name], part["title"], part["body"], self.market)
+                    try:
+                        receipt = send_fragment(targets[name], part["title"], part["body"], self.market)
+                    except Exception as exc:  # noqa: BLE001 - never let one channel abort the queue
+                        from src.notifier import Receipt
+                        receipt = Receipt("unknown", type(exc).__name__)
                     status = receipt.status
                     if status == "retry" and len(part["attempts"]) >= 5:
                         status = "failed"
@@ -225,7 +233,7 @@ class DeliveryQueue:
                         checkpoint(self.market)
                     result[status] += 1
         print(f"[delivery:{self.market}] {dict(result)}")
-        return int(any(n for status, n in result.items() if status not in ACCEPTED))
+        return int(any(n for status, n in result.items() if status not in ACCEPTED and status != "expired"))
 
     def resolve(self, batch, channel, part_number, outcome):
         if outcome not in {"confirmed", "failed"}:

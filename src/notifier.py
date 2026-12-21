@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -231,9 +232,11 @@ def send_fragment(target: Target, title: str, body: str, market: str) -> Receipt
         if exc.code == 429:
             return Receipt("retry", str(exc.code))
         return Receipt("unknown" if exc.code >= 500 or exc.code == 408 else "failed", str(exc.code))
-    except (OSError, TimeoutError) as exc:
+    except (OSError, TimeoutError, http.client.HTTPException) as exc:
         # The server may have received the POST before the connection broke.
         return Receipt("unknown", type(exc).__name__)
+    except ValueError as exc:
+        return Receipt("failed", type(exc).__name__)
     if channel == "webhook" and not raw.strip():
         return Receipt("accepted", "HTTP 2xx")
     try:
