@@ -8,6 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from src.analyzer import SmartSignal
+from src.cn_analyzer import DELISTING_RISK_KWS
 from src.delivery import (DeliveryQueue, archive_report, fingerprint, notification_body, now_utc,
                           read_json, save_json)
 from src.watchlist_config import config_version, fast_alert_enabled
@@ -73,6 +74,14 @@ def _card(market, sig):
         return "\n".join(_format_cn_card(sig))
     from src.llm_summarizer import _format_signal_card
     return "\n".join(_format_signal_card(sig))
+
+
+def is_cn_delisting_notice(signal_data: dict) -> bool:
+    """A-share delisting risk notices (终止上市/退市风险) are no longer pushed to subscribers."""
+    if signal_data.get("source") != "CN_NOTICE":
+        return False
+    label = str(signal_data.get("action_label") or "")
+    return label.startswith("风险公告（") and any(k in label for k in DELISTING_RISK_KWS)
 
 
 def _quiet_hours(cfg):
@@ -167,6 +176,8 @@ def process_bundle(market, mode, cfg, bundle, state_dir, reports_dir, local_conf
     if not preview:
         save_json(path, ledger)  # Only then may the scanner advance its source cursors.
     rows = [(f"{key}/{history[-1]['revision']}", history[-1]) for key, history in ledger.items()]
+    if market == "cn":
+        rows = [(key, rec) for key, rec in rows if not is_cn_delisting_notice(rec["signal"])]
     rows.sort(key=lambda row: (row[1]["signal"]["score"], row[1]["signal"]["value_usd"]), reverse=True)
 
     def publish(batch, title, body, selected, engine):

@@ -19,7 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable
 
 from src.analyzer import SmartSignal
-from src.cn_analyzer import HIGH_RISK_NOTICE_KWS, CnMarketClient, _fmt_cny
+from src.cn_analyzer import DELISTING_RISK_KWS, HIGH_RISK_NOTICE_KWS, CnMarketClient, _fmt_cny
 from src.v1_format import UNIFIED_DISCLAIMER
 
 CST = timezone(timedelta(hours=8))
@@ -186,6 +186,8 @@ def pick_risky_notices(
         if not _in_window(row.get("notice_date"), start, end):
             continue
         title = str(row.get("title") or "")
+        if any(kw in title for kw in DELISTING_RISK_KWS):
+            continue
         if not any(kw in title for kw in HIGH_RISK_NOTICE_KWS):
             continue
         code = str(row.get("code") or "").strip()

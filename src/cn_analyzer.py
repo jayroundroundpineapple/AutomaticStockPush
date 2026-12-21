@@ -28,6 +28,10 @@ HIGH_RISK_NOTICE_KWS: tuple[str, ...] = (
     "终止上市",
 )
 
+# 退市类风险提示公告（终止上市/退市风险/退市整理/面值退市）只保留在台账与统计中，
+# 不进入快讯、早晚报和周报推送。
+DELISTING_RISK_KWS: tuple[str, ...] = ("终止上市", "退市风险", "退市整理", "面值退市")
+
 HIGH_OPP_NOTICE_KWS: tuple[str, ...] = (
     "举牌",
     "权益变动报告书",
