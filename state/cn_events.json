@@ -68712,6 +68712,45 @@
       "supersedes": 0
     }
   ],
+  "c8b53ccadfe46317366d4ec0": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T16:43:54+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b66354f4081303513d5dc40e",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "ST易购",
+        "actor_tier": "cn_notice",
+        "company": "ST易购",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST易购:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 21:04:08 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002024/AN202612211832957542.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832957542",
+        "source_label": "上市公司公告",
+        "summary": "ST易购:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+        "ticker": "002024",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c8be9d6bea323dc1192d8741": [
     {
       "daily": "cn:daily:2026-12-15",
