@@ -1,0 +1,4 @@
+- 🔴 **[财报不可依赖/重述风险 · SEC Form 8-K 重大事项]** **`OPTT`（Ocean Power Technologies, In）**
+  - 👤 **主体**：公司公告 (OPTT)
+  - 📅 **时间**：SEC 动态更新 2026-12-21 16:19:40 EST
+  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 4.02（财报不可依赖/重述风险） · [查看原文](https://www.sec.gov/Archives/edgar/data/1378140/000149315226057671/0001493152-26-057671-index.htm)

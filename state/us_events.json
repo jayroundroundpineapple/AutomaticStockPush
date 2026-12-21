@@ -10248,6 +10248,42 @@
       "supersedes": 0
     }
   ],
+  "5ec89bb4a42b85f4d7056bb7": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5d152036de200aafe53a2c83",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "The Mexico Fund, Inc.",
+        "delta_pct": 1.3099999999999987,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/65433/000106299326006626/0001062993-26-006626-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006626",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **1.31 个百分点** → 持股 **21.33%**（`3,075,839` 股）",
+        "ticker": "MXF",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5ee7dd69d12718d2393982af": [
     {
       "daily": "us:daily:2026-12-03",
@@ -13472,6 +13508,42 @@
       "supersedes": 0
     }
   ],
+  "7c445e8bc7a1fe1333ccfa9a": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "876c66904da47991e12bcdc8",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Avondale Capital, LLC, Streeterville Capital LLC",
+        "actor_tier": "holder_13g",
+        "company": "CXApp Inc.",
+        "delta_pct": 9.9,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1820875/000206299626000004/0002062996-26-000004-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002062996-26-000004",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.90%**（`256,517` 股）",
+        "ticker": "CXAI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7cc4c59901a6cf47a6e3ba2c": [
     {
       "daily": "us:daily:2026-12-17",
@@ -14527,6 +14599,43 @@
       "supersedes": 0
     }
   ],
+  "856cad280c1d64dbd49649da": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "us:intraday:a64c151ee8ea51fd859fd108",
+      "fast_at": "2026-12-21T21:55:25+00:00",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5786d8ff6ce281e0190bd05e",
+      "signal": {
+        "action_label": "首次举牌",
+        "actor": "RA Capital Management",
+        "actor_tier": "biotech_specialist",
+        "company": "Slate Medicines, Inc.",
+        "delta_pct": 32.6,
+        "event_date": "2026-12-14",
+        "evidence": {},
+        "filing_at": "2026-12-21T21:51:52.000Z",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 98,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1346824/000134682426000315/0001346824-26-000315-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001346824-26-000315",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D`] 持股 **32.60%**（`17,940,322` 股） ｜ 声明意图: The Reporting Persons acquired the common stock reported herein for investment purposes and not with an intent, purpose or effect of changin...",
+        "ticker": "SLTE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "85adc627e317d81c43e64792": [
     {
       "daily": "us:daily:2026-12-09",
@@ -15431,6 +15540,44 @@
         "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **2.19 个百分点** → 降至 **21.69%**（`4,476,337` 股） ｜ 声明意图: This Amendment No. 13 to Schedule 13D (this \"Amendment\") relates to the common stock (the \"Common Stock\") of RH (the \"Issuer\") and amends th...",
         "ticker": "RH",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8e6f9ea51644752d681ba287": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "us:intraday:43262ee27a02f8764534a41d",
+      "fast_at": "2026-12-21T21:55:25+00:00",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "ff2d8582e8d723cdcb29d22f",
+      "signal": {
+        "action_label": "非计划拟减持",
+        "actor": "TAN HOCK E (高管)",
+        "actor_tier": "affiliate_144_discretionary",
+        "company": "Broadcom Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "2026-12-21T20:42:21.000Z",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 72,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1730168/000195917326008952/0001959173-26-008952-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM144",
+        "source_id": "0001959173-26-008952",
+        "source_label": "SEC Form 144 拟减持",
+        "summary": "非10b5-1临时拟卖出 **18,836 股**（申报市值 **$7,383,712**）",
+        "ticker": "AVGO",
+        "value_usd": 7383712.0
       },
       "supersedes": 0
     }
@@ -19249,6 +19396,42 @@
       "supersedes": 0
     }
   ],
+  "b0a7bf8550ae9f9401263e0b": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e08ae090043a7e45788520e5",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "Centurium Holdings Ltd., Hui Li",
+        "actor_tier": "activist_13d",
+        "company": "Luckin Coffee Inc.",
+        "delta_pct": -1.0999999999999979,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1767582/000110465926139322/0001104659-26-139322-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001104659-26-139322",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **1.10 个百分点** → 降至 **19.60%**（`507,581,613` 股）",
+        "ticker": "LKNCY",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b0bf652cee731934c7af54e7": [
     {
       "daily": "us:daily:2026-12-04",
@@ -19715,6 +19898,44 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **8.94%**（`7,872,199` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to include the following at the end thereof:\n\nOn August 3, 2026, OCM and its a...",
         "ticker": "OCSL",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b5d05b5397c67106772480af": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "us:intraday:43262ee27a02f8764534a41d",
+      "fast_at": "2026-12-21T21:55:25+00:00",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "54b166694a0f532df1974426",
+      "signal": {
+        "action_label": "非计划拟减持",
+        "actor": "Kawwas Charlie B (高管)",
+        "actor_tier": "affiliate_144_discretionary",
+        "company": "Broadcom Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "2026-12-21T21:11:29.000Z",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 72,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/0001921094-26-001355-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM144",
+        "source_id": "0001921094-26-001355",
+        "source_label": "SEC Form 144 拟减持",
+        "summary": "非10b5-1临时拟卖出 **9,190 股**（申报市值 **$3,635,667**）",
+        "ticker": "AVGO",
+        "value_usd": 3635667.0
       },
       "supersedes": 0
     }
@@ -20768,6 +20989,43 @@
       "supersedes": 0
     }
   ],
+  "be7071e7620713e7b3ca90c9": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "us:intraday:55c6894b7d997a6eee25cad0",
+      "fast_at": "2026-12-21T21:55:25+00:00",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "9c5fd3840eae72403b6a13d5",
+      "signal": {
+        "action_label": "财报不可依赖/重述风险",
+        "actor": "公司公告 (OPTT)",
+        "actor_tier": "issuer_8k",
+        "company": "Ocean Power Technologies, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "2026-12-21T16:19:40-05:00",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "feed_update",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1378140/000149315226057671/0001493152-26-057671-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM8K",
+        "source_id": "0001493152-26-057671",
+        "source_label": "SEC Form 8-K 重大事项",
+        "summary": "发布 **SEC Form 8-K** 重大事项：Item 4.02（财报不可依赖/重述风险）",
+        "ticker": "OPTT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bf1fdf2c54b204832686358a": [
     {
       "daily": "us:daily:2026-12-19",
@@ -21493,6 +21751,42 @@
         "summary": "[`SCHEDULE 13G`] 持股 **6.00%**（`18,123,014` 股）",
         "ticker": "ONON",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c67af5c35381fb5cdf4e9e22": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "344001a14c6cdff732f0d92e",
+      "signal": {
+        "action_label": "计划拟减持",
+        "actor": "Gwynne Shotwell (高管 / 董事)",
+        "actor_tier": "affiliate_144_10b5_1",
+        "company": "Space Exploration Technologies Corp.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "2026-12-21T21:18:32.000Z",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 38,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1181412/000195004726012541/0001950047-26-012541-index.htm",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "FORM144",
+        "source_id": "0001950047-26-012541",
+        "source_label": "SEC Form 144 拟减持",
+        "summary": "预设10b5-1计划（签于 2026-06-23）拟卖出 **123,970 股**（申报市值 **$19,091,380**）",
+        "ticker": "SPCX",
+        "value_usd": 19091380.0
       },
       "supersedes": 0
     }
@@ -23351,6 +23645,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$839,199**",
         "ticker": "NTLA",
         "value_usd": 839199.2
+      },
+      "supersedes": 0
+    }
+  ],
+  "d4060b79a681df350c4d41c7": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f790b9574968b984aae0f158",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Joint Stock Company Kaspi.kz",
+        "actor_tier": "activist_13d",
+        "company": "D-MARKET Electronic Services & Trading",
+        "delta_pct": 93.51,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1850235/000119312526504248/0001193125-26-504248-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-504248",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **93.51%**（`400,841,947` 股） ｜ 声明意图: The disclosure in Item 4 of the Schedule 13D, as amended, is hereby supplemented by adding the following:\n\nOn December 18, 2026, the Issuer ...",
+        "ticker": "HEPS",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -25789,6 +26119,42 @@
       "supersedes": 0
     }
   ],
+  "ed2d9bdc312464ba7ddae040": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7fc2fece303ef22d3b921a47",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Garden Investment Management, L.P., GI SPV I L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Midera Food Processing, Inc.",
+        "delta_pct": 8.0,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2088281/000121390026131129/0001213900-26-131129-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-131129",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **8.00%**（`3,625,349` 股）",
+        "ticker": "MFP",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ed39138108054e89cbb83955": [
     {
       "daily": "us:daily:2026-12-02",
@@ -27200,6 +27566,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$11,074,513**",
         "ticker": "META",
         "value_usd": 11074513.200000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "f634435563b92ea38c4b8fa3": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-21T21:55:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2199977fec7eee20d24e9325",
+      "signal": {
+        "action_label": "微调",
+        "actor": "SilverCape Investments Limited, Peter Kennedy",
+        "actor_tier": "activist_13d",
+        "company": "PETMED EXPRESS INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1040130/000121390026131123/0001213900-26-131123-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-131123",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **11.60%**（`2,579,696` 股） ｜ 声明意图: Item 4 of the Prior Statement is hereby amended and supplemented to add the following:\n\nOn December 21, 2026, SilverCape sent a letter (the ...",
+        "ticker": "PETS",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
