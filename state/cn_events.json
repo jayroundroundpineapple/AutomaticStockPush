@@ -2223,6 +2223,45 @@
       "supersedes": 0
     }
   ],
+  "071c6a3ad2e799423ad2c0e2": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9efb2ef34763c4fefc7bbcd4",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "*ST威领",
+        "actor_tier": "cn_notice",
+        "company": "*ST威领",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST威领:关于控股股东增持股份权益变动触及1%及5%整数倍的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:41:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002667/AN202612211832955449.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832955449",
+        "source_label": "上市公司公告",
+        "summary": "*ST威领:关于控股股东增持股份权益变动触及1%及5%整数倍的公告",
+        "ticker": "002667",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "074f6babf3b66b0104b805e5": [
     {
       "daily": "",
@@ -8340,6 +8379,45 @@
         "source_label": "上市公司公告",
         "summary": "福昕软件:福建福昕软件开发股份有限公司关于第四期以集中竞价交易方式回购公司股份方案的公告",
         "ticker": "688095",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1907410423358d32db451f18": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "219c37e56e6709446bd0fc3f",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST威领",
+        "actor_tier": "cn_notice",
+        "company": "*ST威领",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST威领:华福证券股份有限公司关于威领股份详式权益变动报告书之财务顾问核查意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:41:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002667/AN202612211832955471.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832955471",
+        "source_label": "上市公司公告",
+        "summary": "*ST威领:华福证券股份有限公司关于威领股份详式权益变动报告书之财务顾问核查意见",
+        "ticker": "002667",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -46092,6 +46170,60 @@
       "supersedes": 0
     }
   ],
+  "7f1edb9de3e7113f78850340": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "f6aa4514267fc3f3565f5b12",
+      "signal": {
+        "action_label": "权益变动（同一控制下内部转让）",
+        "actor": "西藏山南锑金资源有限公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST威领",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST威领:详式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 20.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "西藏山南锑金资源有限公司",
+            "holder_kind": "产业资本",
+            "intent": "财务投资",
+            "is_internal": true,
+            "is_passive": false,
+            "method": "集中竞价",
+            "ratio_delta": 3.0,
+            "ratio_from": 17.0,
+            "ratio_to": 20.0
+          }
+        },
+        "filing_at": "2026-12-21 19:41:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002667/AN202612211832955446.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612211832955446",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 17.00% → 20.00%（+3.00pct）｜集中竞价｜疑似产业资本｜资金来源 自有资金｜目的 财务投资｜同一控制下内部转让，非市场化增持",
+        "ticker": "002667",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7f3c4b1a6eb861b0cc844b77": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -65321,6 +65453,45 @@
       "supersedes": 0
     }
   ],
+  "bcb849e81d3ed9027c48a5d1": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "57d6693e3905b1d416aaea4d",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "大华股份",
+        "actor_tier": "cn_notice",
+        "company": "大华股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "大华股份:关于相关项目中标暨关联交易的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:37:08 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002236/AN202612211832955338.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832955338",
+        "source_label": "上市公司公告",
+        "summary": "大华股份:关于相关项目中标暨关联交易的公告",
+        "ticker": "002236",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bd1b3b6a86de3e6dd2d1770c": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -73220,6 +73391,45 @@
         "source_label": "上市公司公告",
         "summary": "比亚迪:H股公告(股份发行人及根据《上市规则》第十九B章上市的香港预托证券发行人的证券变动月报表)",
         "ticker": "002594",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d66755bf59e3e671d8ea8a95": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "6e66384821a1ea4e7daae3b6",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第十一次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:19:05 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612211832954923.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832954923",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于公司股票存在可能因股价低于面值被终止上市的第十一次风险提示公告",
+        "ticker": "000656",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -81428,6 +81638,45 @@
         "source_label": "上市公司公告",
         "summary": "银龙股份:天津银龙集团股份有限公司董事会薪酬与考核委员会关于调整限制性股票激励计划回购价格并回购注销部分限制性股票相关事项的核查意见",
         "ticker": "603969",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ef7e4b32bb1fd9dcc5622985": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T12:37:39+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c95f468aea2b16ff14218370",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:41:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612211832955454.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832955454",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "002146",
         "value_usd": 0.0
       },
       "supersedes": 0
