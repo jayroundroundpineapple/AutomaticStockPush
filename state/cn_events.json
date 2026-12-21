@@ -36972,6 +36972,45 @@
       "supersedes": 0
     }
   ],
+  "68a25f3aca5f6c8d35a89eb1": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T08:20:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ce116398f6945317467a72dd",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "亚通精工",
+        "actor_tier": "cn_notice",
+        "company": "亚通精工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "亚通精工:上海市锦天城律师事务所关于烟台亚通精工机械股份有限公司2025年限制性股票激励计划部分限制性股票回购注销实施情况的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 16:17:57 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603190/AN202612211832946323.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946323",
+        "source_label": "上市公司公告",
+        "summary": "亚通精工:上海市锦天城律师事务所关于烟台亚通精工机械股份有限公司2025年限制性股票激励计划部分限制性股票回购注销实施情况的法律意见书",
+        "ticker": "603190",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "68af8a566fb576d836099599": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -82487,6 +82526,45 @@
         "summary": "机构+北向共振买。买方前五合计 2.38 亿元，卖方前五合计 1.34 亿元（买前三：深股通专用净买6,367 万元；机构专用净买3,925 万元；机构专用净买3,603 万元）。上榜日涨跌 +19.99%。上榜原因：日涨幅达到15%的前5只证券。",
         "ticker": "300984",
         "value_usd": 63666400.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f7f00d0ab14a5a6813034caf": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T08:20:49+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "63e5f5520eabc9a8d579c482",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "亚通精工",
+        "actor_tier": "cn_notice",
+        "company": "亚通精工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "亚通精工:关于部分限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 16:17:58 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603190/AN202612211832946326.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832946326",
+        "source_label": "上市公司公告",
+        "summary": "亚通精工:关于部分限制性股票回购注销实施公告",
+        "ticker": "603190",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
