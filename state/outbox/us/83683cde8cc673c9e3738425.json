@@ -48,11 +48,17 @@
       "title": "美股｜Broadcom Inc. 非计划拟减持 · 2 项"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "83a22f5942d846d79fe6c5b4d47f9c75",
+          "started_at": "2026-12-21T21:55:56+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] AVGO（博通 · AI网络与定制芯片）\n  - 👤 主体：TAN HOCK E (高管)\n  - 📅 时间：拟售日 2026-12-21｜实际成交待确认｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 15:42:21 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 18,836 股（申报市值 $7,383,712） · 查看原文 https://www.sec.gov/Archives/edgar/data/1730168/000195917326008952/0001959173-26-008952-index.htm\n\n- 🔴 [非计划拟减持 · SEC Form 144 拟减持] AVGO（博通 · AI网络与定制芯片）\n  - 👤 主体：Kawwas Charlie B (高管)\n  - 📅 时间：拟售日 2026-12-21｜实际成交待确认｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 16:11:29 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 9,190 股（申报市值 $3,635,667） · 查看原文 https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/0001921094-26-001355-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Broadcom Inc. 非计划拟减持 · 2 项"
     }
   ]
