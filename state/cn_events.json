@@ -3675,6 +3675,45 @@
       "supersedes": 0
     }
   ],
+  "0aa12f17f7ccd82568379ce4": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7c5e5f5fdb5b864727b76696",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "新疆交建",
+        "actor_tier": "cn_notice",
+        "company": "新疆交建",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新疆交建:关于公司收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:39:04 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002941/AN202612211832953144.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953144",
+        "source_label": "上市公司公告",
+        "summary": "新疆交建:关于公司收到中标通知书的公告",
+        "ticker": "002941",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0ad6d99905beec321afe63aa": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -4879,6 +4918,45 @@
         "source_label": "上市公司公告",
         "summary": "万马股份:关于2023年限制性股票激励计划部分限制性股票回购注销完成的公告",
         "ticker": "002276",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0e6b6e1b4cda06a5bba5d9d8": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bc316f2f02ec0d51130cd3f3",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "精测电子",
+        "actor_tier": "cn_notice",
+        "company": "精测电子",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "精测电子:武汉精测电子集团股份有限公司关于签订日常经营性重大合同的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 19:13:07 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300567/AN202612211832954764.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832954764",
+        "source_label": "上市公司公告",
+        "summary": "精测电子:武汉精测电子集团股份有限公司关于签订日常经营性重大合同的公告",
+        "ticker": "300567",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -11484,6 +11562,45 @@
       "supersedes": 0
     }
   ],
+  "2246465949a8fa6a9c225a3e": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d8bfcb80990c3d285b8bc200",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "银龙股份",
+        "actor_tier": "cn_notice",
+        "company": "银龙股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "银龙股份:天津银龙集团股份有限公司关于拟回购注销2025年、2026年限制性股票激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 18:08:43 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603969/AN202612211832951840.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951840",
+        "source_label": "上市公司公告",
+        "summary": "银龙股份:天津银龙集团股份有限公司关于拟回购注销2025年、2026年限制性股票激励计划部分限制性股票的公告",
+        "ticker": "603969",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2251b4728f8421c92f237aed": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -12227,6 +12344,45 @@
         "summary": "机构+北向共振买。买方前五合计 2.33 亿元，卖方前五合计 9,140 万元（买前三：深股通专用净买5,093 万元；中信证券股份有限公司东阳净买4,561 万元；开源证券股份有限公司西安净买4,183 万元）。上榜日涨跌 +10.03%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002104",
         "value_usd": 50925654.7
+      },
+      "supersedes": 0
+    }
+  ],
+  "2454ff4367430cd9680375d6": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a114e43be8cff2c1d1857570",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "银龙股份",
+        "actor_tier": "cn_notice",
+        "company": "银龙股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "银龙股份:天津银龙集团股份有限公司关于回购注销部分限制性股票减资暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:08:43 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603969/AN202612211832951838.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951838",
+        "source_label": "上市公司公告",
+        "summary": "银龙股份:天津银龙集团股份有限公司关于回购注销部分限制性股票减资暨通知债权人的公告",
+        "ticker": "603969",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -31996,6 +32152,45 @@
       "supersedes": 0
     }
   ],
+  "56a82f930a203f771c2d637c": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d3cf9d943b8973f0014acecb",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华脉科技",
+        "actor_tier": "cn_notice",
+        "company": "华脉科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华脉科技:关于回购注销2026年限制性股票激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 17:54:29 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603042/AN202612211832951078.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951078",
+        "source_label": "上市公司公告",
+        "summary": "华脉科技:关于回购注销2026年限制性股票激励计划部分限制性股票的公告",
+        "ticker": "603042",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "56b414faeeeeefa1ff955a25": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -34069,6 +34264,45 @@
         "source_label": "上市公司公告",
         "summary": "长城汽车:长城汽车股份有限公司关于回购注销公司2023年限制性股票激励计划首次授予及预留授予部分限制性股票的公告",
         "ticker": "113049",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5cbba7bf6065acedc46db556": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dec72575d92801c6f64014a5",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "安琪酵母",
+        "actor_tier": "cn_notice",
+        "company": "安琪酵母",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "安琪酵母:安琪酵母股份有限公司关于限制性股票回购注销的实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:12:14 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600298/AN202612211832951967.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951967",
+        "source_label": "上市公司公告",
+        "summary": "安琪酵母:安琪酵母股份有限公司关于限制性股票回购注销的实施公告",
+        "ticker": "600298",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -37869,6 +38103,45 @@
         "source_label": "上市公司公告",
         "summary": "冀中能源:关于公司及关联方收到中国证券监督管理委员会《立案告知书》的公告",
         "ticker": "000937",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6a179bea2227a9cec8758590": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "295f98b4f41efeeaa99078f7",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "金风科技",
+        "actor_tier": "cn_notice",
+        "company": "金风科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金风科技:关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:40:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002202/AN202612211832953140.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953140",
+        "source_label": "上市公司公告",
+        "summary": "金风科技:关于回购注销部分限制性股票的公告",
+        "ticker": "002202",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -46015,6 +46288,45 @@
       "supersedes": 0
     }
   ],
+  "7fe028e13eea073629eade29": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "617544d3a3cc909241a51bee",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:40:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612211832953165.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953165",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "002501",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7fe243b961ec53cacbe7889f": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -49792,6 +50104,45 @@
       "supersedes": 0
     }
   ],
+  "8a81d2b0ee2716dd634fe626": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "67b4bd78763b1e3eb2afa56c",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "安琪酵母",
+        "actor_tier": "cn_notice",
+        "company": "安琪酵母",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "安琪酵母:上海市锦天城律师事务所关于安琪酵母股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施事项之法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 18:12:14 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600298/AN202612211832951966.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951966",
+        "source_label": "上市公司公告",
+        "summary": "安琪酵母:上海市锦天城律师事务所关于安琪酵母股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施事项之法律意见书",
+        "ticker": "600298",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8a9c04f13fcd3102edd2c616": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -50453,6 +50804,45 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
         "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8c227bc0dd2a0946fa6991ec": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f785cb3aaee0a9be34aa90bd",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第八次风险提示暨可能因市值终止上市的第一次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:45:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612211832953400.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953400",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第八次风险提示暨可能因市值终止上市的第一次风险提示公告",
+        "ticker": "000826",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -54622,6 +55012,60 @@
       "supersedes": 0
     }
   ],
+  "99b6c824d68a029ccfa24aa5": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "82939577cf221dbca7a950d3",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "华夏基金管理有限公司（代表华夏上证科创板50成份交易型开放式指数证券投资基金）",
+        "actor_tier": "cn_stake",
+        "company": "佰维存储",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "佰维存储:简式权益变动报告书-科创50ETF华夏",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "华夏基金管理有限公司（代表华夏上证科创板50成份交易型开放式指数证券投资基金）",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "集中竞价",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-21 19:03:55 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688525/AN202612211832954174.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612211832954174",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜集中竞价｜疑似私募/资管",
+        "ticker": "688525",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "99eea8afb1cd154996b1c769": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -56324,6 +56768,45 @@
         "source_label": "上市公司公告",
         "summary": "冠石科技:关于回购注销部分限制性股票完成的公告",
         "ticker": "605588",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a087b4ecfa7a5728b5b89fd6": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f04ba7844a0c3bf7afc49163",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华脉科技",
+        "actor_tier": "cn_notice",
+        "company": "华脉科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华脉科技:关于回购注销2026年股权激励部分限制性股票减少注册资本暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 17:54:24 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603042/AN202612211832951075.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951075",
+        "source_label": "上市公司公告",
+        "summary": "华脉科技:关于回购注销2026年股权激励部分限制性股票减少注册资本暨通知债权人的公告",
+        "ticker": "603042",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -63886,6 +64369,45 @@
       "supersedes": 0
     }
   ],
+  "ba5a9668fdc20cd5f90666d7": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "97822e0ebe4865c99e9757ba",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "国电南自",
+        "actor_tier": "cn_notice",
+        "company": "国电南自",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "国电南自:国电南京自动化股份有限公司简式权益变动报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:13:57 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600268/AN202612211832951997.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951997",
+        "source_label": "上市公司公告",
+        "summary": "国电南自:国电南京自动化股份有限公司简式权益变动报告书",
+        "ticker": "600268",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ba5b461880dd96acf5579570": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -65105,6 +65627,45 @@
         "summary": "北向席位主导。买方前五合计 7.97 亿元，卖方前五合计 3.30 亿元（买前三：深股通专用净买2.29 亿元；华鑫证券有限责任公司上海净买1.83 亿元；东莞证券股份有限公司南京净买1.41 亿元）。上榜日涨跌 +9.99%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "000158",
         "value_usd": 229089861.68
+      },
+      "supersedes": 0
+    }
+  ],
+  "be890f8d77e236e6abc94603": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b6a1b6543664cb25a3ba50f4",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华脉科技",
+        "actor_tier": "cn_notice",
+        "company": "华脉科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华脉科技:关于南京华脉科技股份有限公司2026年限制性股票激励计划回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 17:54:29 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603042/AN202612211832951079.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951079",
+        "source_label": "上市公司公告",
+        "summary": "华脉科技:关于南京华脉科技股份有限公司2026年限制性股票激励计划回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "603042",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -72178,6 +72739,45 @@
       "supersedes": 0
     }
   ],
+  "d53b981ba16fdfd2368f3668": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3f0893d050216466aca1cc03",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "金风科技",
+        "actor_tier": "cn_notice",
+        "company": "金风科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金风科技:北京市竞天公诚律师事务所关于金风科技股份有限公司回购注销部分限制性股票及2024年限制性股票激励计划首次授予部分第二个解除限售期解除限售条件成就的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 18:40:03 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002202/AN202612211832953138.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953138",
+        "source_label": "上市公司公告",
+        "summary": "金风科技:北京市竞天公诚律师事务所关于金风科技股份有限公司回购注销部分限制性股票及2024年限制性股票激励计划首次授予部分第二个解除限售期解除限售条件成就的法律意见书",
+        "ticker": "002202",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d56e04aa3473f823fe553421": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -75633,6 +76233,45 @@
         "source_label": "上市公司公告",
         "summary": "聚胶股份:关于以集中竞价交易方式回购股份方案的公告",
         "ticker": "301283",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e070d614a0350ad79d8ce48c": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4df984b32babdeac75fae4b4",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST雅博",
+        "actor_tier": "cn_notice",
+        "company": "*ST雅博",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST雅博:中泰证券股份有限公司关于山东雅博科技股份有限公司详式权益变动报告书之财务顾问核查意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:45:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002323/AN202612211832953405.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953405",
+        "source_label": "上市公司公告",
+        "summary": "*ST雅博:中泰证券股份有限公司关于山东雅博科技股份有限公司详式权益变动报告书之财务顾问核查意见",
+        "ticker": "002323",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -79736,6 +80375,45 @@
       "supersedes": 0
     }
   ],
+  "ecaec53082df4b6a24fc7a97": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "5488bb2c9f4871d539b66b48",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "广田集团",
+        "actor_tier": "cn_notice",
+        "company": "广田集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广田集团:关于公司股票存在可能因股价低于面值被终止上市的第六次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-21 18:57:04 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002482/AN202612211832953873.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832953873",
+        "source_label": "上市公司公告",
+        "summary": "广田集团:关于公司股票存在可能因股价低于面值被终止上市的第六次风险提示公告",
+        "ticker": "002482",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ecb5453464f07738eed38e5e": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -80716,6 +81394,45 @@
       "supersedes": 0
     }
   ],
+  "ef70887d84ac2df37ba177f8": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f4fbb5f8805174a06e1719ca",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "银龙股份",
+        "actor_tier": "cn_notice",
+        "company": "银龙股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "银龙股份:天津银龙集团股份有限公司董事会薪酬与考核委员会关于调整限制性股票激励计划回购价格并回购注销部分限制性股票相关事项的核查意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-21 18:08:43 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603969/AN202612211832951837.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612211832951837",
+        "source_label": "上市公司公告",
+        "summary": "银龙股份:天津银龙集团股份有限公司董事会薪酬与考核委员会关于调整限制性股票激励计划回购价格并回购注销部分限制性股票相关事项的核查意见",
+        "ticker": "603969",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "efe1e3227168148a5ea9ba37": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -80872,6 +81589,60 @@
         "source_label": "上市公司公告",
         "summary": "圣泉集团:圣泉集团关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "605589",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "effbae54ffef3fbbcce11a4c": [
+    {
+      "daily": "",
+      "day": "2026-12-21",
+      "fast": "",
+      "first_seen": "2026-12-21T11:18:09+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "ba47171df0fcf3f2e5424227",
+      "signal": {
+        "action_label": "权益变动（同一控制下内部转让）",
+        "actor": "枣庄市财金控股集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST雅博",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST雅博:详式权益变动报告书(财金集团)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 20.0,
+            "direction": "增持",
+            "forward_plan": "不排除继续增持",
+            "fund_source": "自有资金",
+            "holder": "枣庄市财金控股集团有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": true,
+            "is_passive": false,
+            "method": "集中竞价",
+            "ratio_delta": 2.89,
+            "ratio_from": 17.1145,
+            "ratio_to": 20.0
+          }
+        },
+        "filing_at": "2026-12-21 18:45:06 北京时间",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002323/AN202612211832953409.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612211832953409",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 17.11% → 20.00%（+2.89pct）｜集中竞价｜疑似产业资本｜资金来源 自有资金｜未来12个月 不排除继续增持｜同一控制下内部转让，非市场化增持",
+        "ticker": "002323",
         "value_usd": 0.0
       },
       "supersedes": 0
