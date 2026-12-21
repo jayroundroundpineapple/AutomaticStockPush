@@ -123,7 +123,8 @@ class DeliveryTests(unittest.TestCase):
         with patch("src.delivery.send_fragment", side_effect=fake):
             self.assertEqual(q.drain(), 1)
             count = len(attempts)
-            self.assertEqual(q.drain(), 1)
+            # 历史失败分片不再阻塞后续分片，也不会让之后每轮运行永久标红
+            self.assertEqual(q.drain(), 0)
             self.assertEqual(len(attempts), count)
         with patch("src.delivery.send_fragment", return_value=Receipt("accepted", "0")) as post:
             self.assertEqual(q.drain(batch="current", channel="wecom", retry_failed=True), 0)

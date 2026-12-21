@@ -80,6 +80,18 @@ def webhook_type(url: str) -> str:
     return "webhook"
 
 
+def normalize_bark_url(value: str) -> str:
+    """Accept a full Bark endpoint or a bare device key pasted into the secret."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    if re.match(r"https?://", value, re.I):
+        return value
+    if re.fullmatch(r"[A-Za-z0-9_-]{4,64}", value):
+        return f"https://api.day.app/{value}"
+    return ""
+
+
 def configured_targets(kind: str, local: str | None) -> dict[str, Target]:
     targets = {}
     token = resolve_pushplus_token(local)
@@ -91,7 +103,7 @@ def configured_targets(kind: str, local: str | None) -> dict[str, Target]:
             channel = webhook_type(url)
             targets.setdefault(channel, Target(channel, url))
     if kind == "intraday":
-        bark = _resolve_setting("BARK_URL", "bark_url", local)
+        bark = normalize_bark_url(_resolve_setting("BARK_URL", "bark_url", local))
         if bark:
             targets["bark"] = Target("bark", bark)
         bot = _resolve_setting("TELEGRAM_BOT_TOKEN", "telegram_bot_token", local)

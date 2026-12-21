@@ -159,6 +159,7 @@ class DeliveryQueue:
     def drain(self, checkpoint=None, batch=None, channel=None, retry_failed=False):
         """Checkpoint sending *before* the POST. A crash leaves an ambiguous part for review."""
         result = Counter()
+        problems = 0
         with exclusive(self.dir):
             files = [self.path(batch)] if batch else sorted(self.dir.glob("*.json"))
             if batch and not files[0].exists():
@@ -180,6 +181,7 @@ class DeliveryQueue:
                             part["attempts"].append({"id": uuid.uuid4().hex, "status": status,
                                                      "code": "interrupted-before-receipt", "finished_at": now_utc()})
                         save_json(path, record)
+                        problems += 1
                     if name == "pushplus" and status == "accepted" and os.getenv("PUSHPLUS_ACCESS_KEY"):
                         attempt = part["attempts"][-1]
                         checked = part.get("receipt_checked", "")
@@ -232,8 +234,11 @@ class DeliveryQueue:
                     if checkpoint:
                         checkpoint(self.market)
                     result[status] += 1
+                    if status not in ACCEPTED:
+                        problems += 1
         print(f"[delivery:{self.market}] {dict(result)}")
-        return int(any(n for status, n in result.items() if status not in ACCEPTED and status != "expired"))
+        # 只把本轮真正需要人工处理的失败标红；历史 failed/unknown 和未配置渠道不再让每轮运行永久失败。
+        return int(problems > 0)
 
     def resolve(self, batch, channel, part_number, outcome):
         if outcome not in {"confirmed", "failed"}:
