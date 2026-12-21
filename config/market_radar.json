@@ -1,0 +1,53 @@
+{
+  "enabled": true,
+  "note": "美股重点资产阈值监控：NVDA / 科技股 / QQQ / VOO + ANT（Anthropic，通过 ARK ETF 持仓变动监控）",
+  "universe": {
+    "NVDA": {"name": "英伟达", "group": "core"},
+    "AAPL": {"name": "苹果", "group": "tech"},
+    "MSFT": {"name": "微软", "group": "tech"},
+    "GOOGL": {"name": "谷歌", "group": "tech"},
+    "AMZN": {"name": "亚马逊", "group": "tech"},
+    "META": {"name": "Meta", "group": "tech"},
+    "AVGO": {"name": "博通", "group": "tech"},
+    "TSLA": {"name": "特斯拉", "group": "tech"},
+    "AMD": {"name": "超威半导体", "group": "tech"},
+    "TSM": {"name": "台积电", "group": "tech"},
+    "MU": {"name": "美光科技", "group": "tech"},
+    "QQQ": {"name": "纳指100 ETF", "group": "etf"},
+    "VOO": {"name": "标普500 ETF", "group": "etf"},
+    "SMH": {"name": "半导体 ETF", "group": "etf"}
+  },
+  "groups": {
+    "core": {
+      "intraday_pct": 3.0,
+      "five_day_pct": 8.0,
+      "drawdown_levels": [10.0, 15.0, 20.0, 30.0],
+      "reset_pct": 2.0,
+      "score": 90
+    },
+    "tech": {
+      "intraday_pct": 4.0,
+      "five_day_pct": 10.0,
+      "drawdown_levels": [15.0, 20.0, 30.0],
+      "reset_pct": 2.0,
+      "score": 86
+    },
+    "etf": {
+      "intraday_pct": 2.0,
+      "five_day_pct": 5.0,
+      "drawdown_levels": [5.0, 8.0, 12.0, 15.0],
+      "reset_pct": 1.0,
+      "score": 86
+    }
+  },
+  "ant": {
+    "enabled": true,
+    "ticker": "ANT",
+    "name": "Anthropic · AI大模型",
+    "min_flow_usd": 250000,
+    "resonance_min_funds": 2,
+    "resonance_min_flow_usd": 300000,
+    "score": 88,
+    "url": "https://arkfunds.io/"
+  }
+}

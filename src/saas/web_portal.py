@@ -153,6 +153,7 @@ class PortalApp:
         sec_user_agent: str | None = None,
         sender_fn: Any = send_fragment,
         reports_dir: Path | None = None,
+        market_radar_path: Path | None = None,
     ) -> None:
         self.store = store
         self.admin_token = (admin_token or os.getenv("SAAS_ADMIN_TOKEN", "")).strip() or secrets.token_urlsafe(24)
@@ -164,6 +165,7 @@ class PortalApp:
         )
         self.sender_fn = sender_fn
         self.reports_dir = reports_dir or (ROOT_DIR / "reports")
+        self.market_radar_path = Path(market_radar_path) if market_radar_path else (ROOT_DIR / "state" / "market_radar.json")
         self.limiter = SlidingRateLimiter()
         self._dir_lock = threading.Lock()
         self._dir_cache: dict[str, tuple[float, dict[str, Any]]] = {}
@@ -187,6 +189,21 @@ class PortalApp:
         if not user:
             raise PortalError(404, "未找到该订阅码，请核对是否输入有误")
         return user
+
+    def _market_radar_payload(self) -> dict[str, Any]:
+        """Read the latest market-radar snapshot committed by the US scanner."""
+        data: dict[str, Any] = {}
+        try:
+            loaded = json.loads(Path(self.market_radar_path).read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data = loaded
+        except (OSError, ValueError):
+            data = {}
+        return {
+            "available": bool(data),
+            "message": "" if data else "暂无市场监控快照：等待下一轮美股盘中/早报扫描写入 state/market_radar.json",
+            "snapshot": data,
+        }
 
     def _send_welcome_digest(self, user: Subscriber) -> dict[str, Any]:
         """Auto-send latest archived daily digest(s) on first channel bind so new subscribers hear immediately."""
@@ -279,6 +296,9 @@ class PortalApp:
 
             if path == "/api/admin/overview":
                 return 200, self.store.admin_overview(limit_codes=80, limit_users=120)
+
+            if path == "/api/admin/market-radar":
+                return 200, self._market_radar_payload()
 
             if path == "/api/admin/gen-codes":
                 plan = str(payload.get("plan") or "").strip()

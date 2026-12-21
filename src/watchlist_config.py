@@ -48,6 +48,13 @@ def fast_alert_enabled(cfg, ticker):
     watch = cfg.get("watchlist", {})
     entries = watch.get("admin_entries", [])
     symbol = normalize(ticker)
+    # Threshold radar symbols (NVDA / tech / QQQ / VOO / SMH) and ANT always route to fast alerts.
+    radar = cfg.get("market_radar") or {}
+    if radar.get("enabled", True):
+        universe = {normalize(k) for k in (radar.get("universe") or {})}
+        ant = radar.get("ant") or {}
+        if symbol in universe or (ant.get("enabled", True) and symbol == normalize(ant.get("ticker") or "ANT")):
+            return True
     for row in entries:
         if normalize(row["symbol"]) == symbol:
             if "core_tickers" in watch:

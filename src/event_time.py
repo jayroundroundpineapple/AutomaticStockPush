@@ -41,7 +41,7 @@ def describe_time(sig: "SmartSignal") -> str:
         return f"拟售日 {sig.event_date or '未披露'}｜实际成交待确认｜{filing}"
     if sig.source in {"CLUSTER_BUY", "CLUSTER_SELL"}:
         return f"涉及交易日 {sig.period_start or day} 至 {day}（具体时刻未披露）｜最近{filing}"
-    if sig.source in {"ETF_DIFF", "ETF_CONSENSUS"}:
+    if sig.source in {"ETF_DIFF", "ETF_CONSENSUS", "ANT_RADAR"}:
         return f"持仓快照 {sig.period_start or '上期日期未知'} 至 {day}｜逐笔买卖时间未知"
     if sig.source == "FORM13F":
         return f"报告期末 {day}｜逐笔买卖时间未知｜{filing}"

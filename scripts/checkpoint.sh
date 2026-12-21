@@ -8,7 +8,8 @@ shopt -s nullglob
 case "$market" in
   cn) files=(state/cn_*.json state/watchlist-scan-cn.json reports/cn_latest.md) ;;
   us) files=(state/us_*.json state/sec_*.json state/seen_accessions.json state/vix_state.json
-             state/etf_holdings_prev.json state/watchlist-scan-us.json reports/latest.md) ;;
+             state/etf_holdings_prev.json state/watchlist-scan-us.json state/market_radar.json
+             state/market_radar_state.json reports/latest.md) ;;
   dca) files=(state/dca_*.json reports/dca_latest.md) ;;
   *) exit 2 ;;
 esac
@@ -29,7 +30,7 @@ for attempt in 1 2 3 4; do
   base=$(git merge-base HEAD FETCH_HEAD)
   domain=("state/outbox/$market" "reports/$market" "state/${market}_*.json" "state/watchlist-scan-$market.json")
   case "$market" in
-    us) domain+=(state/seen_accessions.json 'state/sec_*.json' state/vix_state.json state/etf_holdings_prev.json reports/latest.md) ;;
+    us) domain+=(state/seen_accessions.json 'state/sec_*.json' state/vix_state.json state/etf_holdings_prev.json state/market_radar.json state/market_radar_state.json reports/latest.md) ;;
     cn) domain+=(reports/cn_latest.md) ;;
     dca) domain+=(reports/dca_latest.md) ;;
   esac

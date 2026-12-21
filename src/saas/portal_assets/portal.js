@@ -8,6 +8,7 @@
     activeTab: "overview",
     codeFilter: "all",
     overview: null,
+    radar: null,
     drawerUser: null,
     drawerWatchlists: [],
   };
@@ -103,6 +104,10 @@
     $("panelOverview").hidden = tab !== "overview";
     $("panelCodes").hidden = tab !== "codes";
     $("panelUsers").hidden = tab !== "users";
+    $("panelRadar").hidden = tab !== "radar";
+    if (tab === "radar") {
+      loadRadar(true).catch((err) => toast(err.message, "err"));
+    }
   }
 
   function showApp(unlocked) {
@@ -124,6 +129,122 @@
     state.overview = data;
     renderAll();
     if (!silent) toast("数据已刷新", "info");
+  }
+
+  async function loadRadar(silent = false) {
+    const data = await api("/api/admin/market-radar", {});
+    state.radar = data;
+    renderRadar();
+    if (!silent) toast("市场监控快照已刷新", "info");
+  }
+
+  function fmtPct(val) {
+    if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "—";
+    const n = Number(val);
+    return `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
+  }
+
+  function pctClass(val) {
+    if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "";
+    const n = Number(val);
+    if (n > 0) return "radar-chg-up";
+    if (n < 0) return "radar-chg-down";
+    return "";
+  }
+
+  function fmtNum(val, digits = 2) {
+    if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "—";
+    return Number(val).toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function renderRadar() {
+    const res = state.radar || {};
+    const snap = res.snapshot || {};
+    const symbols = snap.symbols || {};
+    const universe = snap.universe || {};
+    const entries = Object.entries(symbols);
+    const metaParts = [];
+    if (snap.updated_at) metaParts.push(`快照时间 ${snap.updated_at}`);
+    if (snap.session) metaParts.push(`美股时段 ${snap.session === "open" ? "交易中" : "休市"}`);
+    metaParts.push(`覆盖 ${entries.length} 只标的`);
+    $("radarMeta").textContent = metaParts.join(" · ");
+
+    const alerts = snap.alerts_today || [];
+    $("radarAlerts").innerHTML = alerts.length
+      ? alerts.slice().reverse().map((a) => `
+          <div class="hb-item radar-alert-item">
+            <span><strong>${esc(a.ticker)}</strong> · ${esc(a.action || "")} <span class="muted">${esc(a.time || "")}</span></span>
+            <span class="muted">${esc(String(a.summary || "").replace(/\*\*/g, ""))}</span>
+          </div>`).join("")
+      : `<span class="radar-empty">${esc(res.message || "今日暂无触发阈值的告警")}</span>`;
+
+    const groupLabel = { core: "核心", tech: "科技股", etf: "ETF" };
+    $("radarGrid").innerHTML = entries.length
+      ? entries.map(([sym, m]) => {
+          const u = universe[sym] || {};
+          const name = u.name || sym;
+          const grp = groupLabel[u.group] || u.group || "";
+          return `
+            <div class="radar-card">
+              <div class="radar-card-head">
+                <span class="radar-symbol">${esc(sym)}</span>
+                <span class="radar-name">${esc(name)}${grp ? " · " + esc(grp) : ""}</span>
+              </div>
+              <div class="radar-price">$${fmtNum(m.price)}<span class="radar-chg ${pctClass(m.change_pct)}">${fmtPct(m.change_pct)}</span></div>
+              <div class="radar-metrics">
+                <span>5日 <strong>${fmtPct(m.change_5d_pct)}</strong></span>
+                <span>20日 <strong>${fmtPct(m.change_20d_pct)}</strong></span>
+                <span>52周回撤 <strong>${fmtPct(m.drawdown_pct)}</strong></span>
+                <span>RSI(14) <strong>${fmtNum(m.rsi14, 1)}</strong></span>
+                <span>MA20 <strong>${fmtNum(m.ma20)}</strong></span>
+                <span>MA200 <strong>${fmtNum(m.ma200)}</strong></span>
+              </div>
+              <div class="radar-foot muted">${esc(m.as_of || "")}</div>
+            </div>`;
+        }).join("")
+      : `<span class="radar-empty">${esc(res.message || "暂无行情快照")}</span>`;
+
+    const ant = snap.ant || {};
+    const holdings = ant.holdings || [];
+    const changes = ant.changes || [];
+    const antParts = [];
+    if (holdings.length) {
+      antParts.push(
+        `<div class="radar-ant-summary">ARK 合计持有 <strong>${fmtNum(ant.total_shares, 0)}</strong> 股 · 快照市值约 <strong>$${fmtNum(ant.total_market_value, 0)}</strong> · 截至 ${esc(ant.latest_date || "—")}</div>`
+      );
+      antParts.push(`
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ETF</th><th>持股数</th><th>快照市值</th><th>权重</th><th>快照日期</th></tr></thead>
+            <tbody>
+              ${holdings.map((h) => `
+                <tr>
+                  <td><strong>${esc(h.etf)}</strong></td>
+                  <td>${fmtNum(h.shares, 0)}</td>
+                  <td>$${fmtNum(h.market_value, 0)}</td>
+                  <td>${fmtNum(h.weight, 2)}%</td>
+                  <td>${esc(h.date || "—")}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`);
+    }
+    if (changes.length) {
+      antParts.push(`
+        <div class="sub-section">
+          <h3>本期 ARK 持仓变动</h3>
+          <div class="hb-list">
+            ${changes.map((c) => `
+              <div class="hb-item">
+                <span><strong>${c.direction === "BUY" ? "增持" : "减持"}</strong> ${fmtNum(c.delta_shares, 0)} 股（约 $${fmtNum(c.est_flow_usd, 0)}） · ${esc((c.funds || []).join("、"))}</span>
+                <span class="muted">${esc(c.from || "—")} → ${esc(c.to || "—")} · ${c.qualified ? '<span class="badge badge-danger">已触发阈值</span>' : '<span class="badge badge-muted">未达阈值</span>'}</span>
+              </div>`).join("")}
+          </div>
+        </div>`);
+    }
+    $("radarAnt").innerHTML = antParts.length
+      ? antParts.join("")
+      : `<span class="radar-empty">${esc(res.message || "暂无 ANT（Anthropic）持仓快照，需美股早报完成一次 ARK 持仓扫描")}</span>`;
   }
 
   function renderAll() {
@@ -419,6 +540,17 @@
     await withBtn($("btnRefreshAll"), "刷新中...", async () => {
       try {
         await loadOverview(false);
+        if (state.activeTab === "radar") await loadRadar(true);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+  });
+
+  $("btnRefreshRadar").addEventListener("click", async () => {
+    await withBtn($("btnRefreshRadar"), "刷新中...", async () => {
+      try {
+        await loadRadar(false);
       } catch (err) {
         toast(err.message, "err");
       }

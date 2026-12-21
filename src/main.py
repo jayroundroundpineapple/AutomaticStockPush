@@ -24,6 +24,7 @@ from src.report_pipeline import market_day, process_bundle  # noqa: E402
 from src.watchlist_config import record_scan  # noqa: E402
 from src.providers.calendar import collect_calendar_signals  # noqa: E402
 from src.providers.options_sentiment import collect_options_sentiment  # noqa: E402
+from src.providers.market_radar import collect_market_radar_signals  # noqa: E402
 from src.providers.price_anomaly import collect_price_anomaly_signals  # noqa: E402
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
@@ -31,6 +32,7 @@ from src.sec_client import SecClient  # noqa: E402
 
 
 CONFIG_PATH = os.path.join(ROOT_DIR, "config", "watchlist.json")
+RADAR_CONFIG_PATH = os.path.join(ROOT_DIR, "config", "market_radar.json")
 MACRO_EVENTS_PATH = os.path.join(ROOT_DIR, "config", "macro_events.json")
 LOCAL_CONFIG_PATH = os.path.join(ROOT_DIR, "config.local.json")
 STATE_DIR = os.path.join(ROOT_DIR, "state")
@@ -41,6 +43,8 @@ HIST_13DG_PATH = os.path.join(STATE_DIR, "sec_13dg_history.json")
 CACHE_13F_PATH = os.path.join(STATE_DIR, "sec_13f_cache.json")
 VIX_STATE_PATH = os.path.join(STATE_DIR, "vix_state.json")
 ETF_PREV_PATH = os.path.join(STATE_DIR, "etf_holdings_prev.json")
+RADAR_STATE_PATH = os.path.join(STATE_DIR, "market_radar_state.json")
+RADAR_SNAPSHOT_PATH = os.path.join(STATE_DIR, "market_radar.json")
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="SEC Smart Money & Active ETF Monitor")
@@ -74,6 +78,10 @@ def scan(args) -> int:
     hist_13dg: dict[str, dict[str, Any]] = read_json(HIST_13DG_PATH, {})
     cache_13f: dict[str, Any] = read_json(CACHE_13F_PATH, {})
     vix_state: dict[str, Any] = read_json(VIX_STATE_PATH, {})
+    radar_cfg: dict[str, Any] = read_json(RADAR_CONFIG_PATH, {})
+    radar_state: dict[str, Any] = read_json(RADAR_STATE_PATH, {})
+    if radar_cfg:
+        cfg["market_radar"] = radar_cfg
     etf_prev_blob: dict[str, Any] = read_json(ETF_PREV_PATH, {})
     etf_prev_snap = etf_prev_blob.get("holdings", {})
     etf_prev_date = str(etf_prev_blob.get("date") or "")
@@ -136,6 +144,25 @@ def scan(args) -> int:
         price_signals = collect_price_anomaly_signals("us", core_tickers, cfg=cfg)
         merge_provider_signals(bundle, price_signals)
 
+    # Threshold radar: NVDA / tech basket / QQQ / VOO / SMH + ANT (Anthropic via ARK holdings).
+    # Daily digest reports the latest completed US session; intraday only fires during live trading.
+    radar_signals, radar_snapshot, radar_state = collect_market_radar_signals(
+        radar_cfg,
+        prev_state=radar_state,
+        etf_snapshot=curr_etf_snap if args.mode == "daily" else None,
+        etf_deltas=etf_deltas if args.mode == "daily" else None,
+        allow_closed=args.mode == "daily",
+    )
+    if radar_signals:
+        if any(sig.source == "ANT_RADAR" for sig in radar_signals):
+            # The dedicated ANT threshold alert replaces the generic ARK consensus card.
+            for attr in ("watchlist_signals", "non_watchlist_consensus", "opportunity_signals", "risk_signals"):
+                setattr(bundle, attr, [s for s in getattr(bundle, attr)
+                                       if not (s.ticker == "ANT" and s.source in {"ETF_DIFF", "ETF_CONSENSUS"})])
+        merge_provider_signals(bundle, radar_signals)
+    if radar_snapshot.get("coverage_notes"):
+        bundle.coverage_notes.extend(str(n) for n in radar_snapshot["coverage_notes"])
+
     if args.mode == "daily":
         cal_signals, upcoming_events = collect_calendar_signals(
             cfg=cfg,
@@ -173,6 +200,8 @@ def scan(args) -> int:
     save_json(SEEN_PATH, merged_seen[-10000:])
     save_json(HIST_13DG_PATH, updated_13dg)
     save_json(VIX_STATE_PATH, updated_vix_state)
+    save_json(RADAR_STATE_PATH, radar_state)
+    save_json(RADAR_SNAPSHOT_PATH, radar_snapshot)
     save_json(cluster_path, clusters)
     if args.mode == "daily":
         save_json(CACHE_13F_PATH, cache_13f)

@@ -22,6 +22,7 @@
         <button class="nav-pill active" data-tab="overview" type="button">总览与发卡</button>
         <button class="nav-pill" data-tab="codes" type="button">卡密管理 <span id="badgeUnusedCodes" class="pill-count">0</span></button>
         <button class="nav-pill" data-tab="users" type="button">用户管理 <span id="badgeActiveUsers" class="pill-count">0</span></button>
+        <button class="nav-pill" data-tab="radar" type="button">市场监控</button>
       </nav>
 
       <div id="topbarActions" class="topbar-actions" hidden>
@@ -183,6 +184,41 @@
               <tbody id="usersTableBody"></tbody>
             </table>
           </div>
+        </article>
+      </div>
+
+      <!-- TAB 4: Market Threshold Radar -->
+      <div id="panelRadar" class="tab-panel" hidden>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>市场阈值监控</h2>
+              <p class="muted" id="radarMeta">NVDA · 科技股 · QQQ · VOO · SMH · ANT（快照由美股盘中/早报扫描写入）</p>
+            </div>
+            <button id="btnRefreshRadar" type="button" class="btn btn-ghost btn-sm">刷新快照</button>
+          </div>
+          <div class="sub-section">
+            <h3>今日阈值告警</h3>
+            <div id="radarAlerts" class="hb-list"></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>关注标的快照</h2>
+              <p class="muted">日内涨跌 · 5日涨跌 · 52周高点回撤 · RSI(14) · 均线位置</p>
+            </div>
+          </div>
+          <div id="radarGrid" class="radar-grid"></div>
+        </article>
+        <article class="card" id="radarAntCard">
+          <div class="card-head">
+            <div>
+              <h2>ANT · Anthropic 监控</h2>
+              <p class="muted">非上市资产，通过 ARK ETF 每日持仓变动跟踪，触发阈值时推送提醒</p>
+            </div>
+          </div>
+          <div id="radarAnt"></div>
         </article>
       </div>
     </section>
