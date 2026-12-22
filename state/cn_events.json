@@ -1,4 +1,43 @@
 {
+  "00108b97cf9e7f93a308a58b": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6cbd06528acab4dc24bdda38",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "国电南瑞",
+        "actor_tier": "cn_notice",
+        "company": "国电南瑞",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "国电南瑞:国电南瑞关于部分股权激励限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:27:27 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600406/AN202612221832991135.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832991135",
+        "source_label": "上市公司公告",
+        "summary": "国电南瑞:国电南瑞关于部分股权激励限制性股票回购注销实施公告",
+        "ticker": "600406",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0050e9a0559b19f3468d7de2": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -11828,6 +11867,45 @@
         "source_label": "上市公司公告",
         "summary": "新亚强:关于收到中国证券监督管理委员会立案告知书的公告",
         "ticker": "603155",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2149978ad41c0127fdad829f": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e4005af8237a396943eb9a29",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第二次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:18:12 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612221832990802.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832990802",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第二次风险提示公告",
+        "ticker": "600537",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -23763,6 +23841,45 @@
       "supersedes": 0
     }
   ],
+  "3dc0b0a32735f30c053c9a4c": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8e34a3df37c8a7f72254b011",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "天海电子",
+        "actor_tier": "cn_notice",
+        "company": "天海电子",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "天海电子:关于以集中竞价交易方式回购公司股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:35:11 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001365/AN202612221832991571.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832991571",
+        "source_label": "上市公司公告",
+        "summary": "天海电子:关于以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "001365",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3dd74708d83acbdb086cefdb": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -25920,6 +26037,45 @@
       "supersedes": 0
     }
   ],
+  "43a98598ac4057c34b49bcb9": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4be3ddcc6df96601095a798d",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "深高速",
+        "actor_tier": "cn_notice",
+        "company": "深高速",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "深高速:简式权益变动报告书-招商公路",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:11:24 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600548/AN202612221832990551.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832990551",
+        "source_label": "上市公司公告",
+        "summary": "深高速:简式权益变动报告书-招商公路",
+        "ticker": "600548",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "44996a14135ccf0b2719e535": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -27983,6 +28139,45 @@
         "summary": "营业部主导。买方前五合计 3.35 亿元，卖方前五合计 4.49 亿元（买前三：国泰海通证券股份有限公司净买7,689 万元；深股通专用净卖9,689 万元；开源证券股份有限公司西安净买7,055 万元）。上榜日涨跌 +10.01%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002407",
         "value_usd": 96891203.96
+      },
+      "supersedes": 0
+    }
+  ],
+  "4a0d6166cac8faffe0b65e18": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "88e0f9b721e88f3f24870ead",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "四方股份",
+        "actor_tier": "cn_notice",
+        "company": "四方股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "四方股份:四方股份关于部分限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:33:06 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601126/AN202612221832991510.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832991510",
+        "source_label": "上市公司公告",
+        "summary": "四方股份:四方股份关于部分限制性股票回购注销实施公告",
+        "ticker": "601126",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -54152,6 +54347,45 @@
       "supersedes": 0
     }
   ],
+  "90ab063218d27ad0b503ec75": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "064cc30f41ef7be45cc627b9",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "南亚新材",
+        "actor_tier": "cn_notice",
+        "company": "南亚新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南亚新材:关于回购注销公司2025年员工持股计划未解锁股份并减少公司注册资本暨通知债权人的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 17:31:43 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688519/AN202612221832991426.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832991426",
+        "source_label": "上市公司公告",
+        "summary": "南亚新材:关于回购注销公司2025年员工持股计划未解锁股份并减少公司注册资本暨通知债权人的公告",
+        "ticker": "688519",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "90ade2dac8e2eb176a6fbf84": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -54557,6 +54791,45 @@
         "summary": "二级市场减持 1,944,169 股，按披露均价估算 1.73 亿元，变动占总股本 0.91%",
         "ticker": "688131",
         "value_usd": 172603712.65379998
+      },
+      "supersedes": 0
+    }
+  ],
+  "92071ea5c0855b3c11af5b6a": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dd8e3e48ac59bb232b5414ca",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "国电南瑞",
+        "actor_tier": "cn_notice",
+        "company": "国电南瑞",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "国电南瑞:上海东方华银律师事务所关于国电南瑞科技股份有限公司2021年限制性股票激励计划回购注销部分限制性股票实施情况之法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 17:27:27 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600406/AN202612221832991134.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832991134",
+        "source_label": "上市公司公告",
+        "summary": "国电南瑞:上海东方华银律师事务所关于国电南瑞科技股份有限公司2021年限制性股票激励计划回购注销部分限制性股票实施情况之法律意见书",
+        "ticker": "600406",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -57781,6 +58054,45 @@
         "source_label": "上市公司公告",
         "summary": "振华重工:振华重工重大合同公告",
         "ticker": "600320",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9bb4e4f65d31ed9b35890808": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "26a1f819b9b9feb53e932058",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "中超控股",
+        "actor_tier": "cn_notice",
+        "company": "中超控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中超控股:关于中标的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:21:06 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002471/AN202612221832990931.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832990931",
+        "source_label": "上市公司公告",
+        "summary": "中超控股:关于中标的提示性公告",
+        "ticker": "002471",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -63034,6 +63346,45 @@
         "source_label": "上市公司公告",
         "summary": "西藏旅游:西藏旅游关于2023年员工持股计划未解锁股份回购注销实施公告",
         "ticker": "600749",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ad279282144698d390c763cb": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T09:42:40+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e6d7903f29e95b49e80ba538",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示暨可能因市值终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:11:08 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612221832990593.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832990593",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示暨可能因市值终止上市的风险提示公告",
+        "ticker": "000826",
         "value_usd": 0.0
       },
       "supersedes": 0
