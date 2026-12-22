@@ -2969,6 +2969,45 @@
       "supersedes": 0
     }
   ],
+  "08cbdb18d688936e298a3497": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "047a49dd1e3ec87e0be5812e",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:46:28 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612221832994123.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994123",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+        "ticker": "002501",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "08d92fa246fa10a8b68b50d1": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -3797,6 +3836,45 @@
         "source_label": "上市公司公告",
         "summary": "京源环保:关于签订日常经营重大合同的公告",
         "ticker": "118016",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0a98f13553f2ef6193ced963": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f08458c981223be41aaaa67a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "方正科技",
+        "actor_tier": "cn_notice",
+        "company": "方正科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "方正科技:北京市中伦(深圳)律师事务所关于方正科技集团股份有限公司2025年回购注销部分限制性股票实施情况的法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:48:33 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600601/AN202612221832994190.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994190",
+        "source_label": "上市公司公告",
+        "summary": "方正科技:北京市中伦(深圳)律师事务所关于方正科技集团股份有限公司2025年回购注销部分限制性股票实施情况的法律意见书",
+        "ticker": "600601",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -6497,6 +6575,45 @@
         "summary": "机构席位净卖出 1.63 亿元。买入 0 元，卖出 1.63 亿元。上榜日涨跌 +20.00%。上榜原因：有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券。",
         "ticker": "688629",
         "value_usd": 163084747.3
+      },
+      "supersedes": 0
+    }
+  ],
+  "130b26738a7d1e66154977ac": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ab9f3a4850e87c6b26bff4e8",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "龙建转债",
+        "actor_tier": "cn_notice",
+        "company": "龙建转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "龙建股份:龙建股份工程项目中标公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:13:23 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/110100/AN202612221832992917.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992917",
+        "source_label": "上市公司公告",
+        "summary": "龙建股份:龙建股份工程项目中标公告",
+        "ticker": "110100",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -19960,6 +20077,45 @@
       "supersedes": 0
     }
   ],
+  "334763d94c6898acbdd22c1d": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "312b6acd1ab17c46c328a406",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "佛燃能源",
+        "actor_tier": "cn_notice",
+        "company": "佛燃能源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "佛燃能源:关于部分限制性股票回购注销完成的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 17:51:05 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002911/AN202612221832992126.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992126",
+        "source_label": "上市公司公告",
+        "summary": "佛燃能源:关于部分限制性股票回购注销完成的公告",
+        "ticker": "002911",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "334de328b84743cd054517a7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -29729,6 +29885,61 @@
       "supersedes": 0
     }
   ],
+  "4d2a5402fd065fe34ee1a9d0": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "cn:intraday:0beec496f3f2f356d4cd4eab",
+      "fast_at": "2026-12-22T10:53:40+00:00",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6ef2c11fc4f1512fe9b291bc",
+      "signal": {
+        "action_label": "举牌（持股至 5.06%）",
+        "actor": "建信金融资产投资有限公司",
+        "actor_tier": "cn_stake",
+        "company": "厦门港务",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "厦门港务:简式权益变动报告书(建信金融资产投资有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "建信金融资产投资有限公司",
+            "holder_kind": "国资",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 5.06,
+            "ratio_from": 0.0,
+            "ratio_to": 5.06
+          }
+        },
+        "filing_at": "2026-12-22 18:44:08 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000905/AN202612221832993949.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612221832993949",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 5.06%（+5.06pct）｜疑似国资｜资金来源 自有资金",
+        "ticker": "000905",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4d4c93c3cc4cd81f38ebdec4": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -31766,6 +31977,45 @@
         "value_usd": 0.0
       },
       "supersedes": 1
+    }
+  ],
+  "52215e612387f38ab58de138": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "91500c68902ee597bc82d8fa",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "亨通光电",
+        "actor_tier": "cn_notice",
+        "company": "亨通光电",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "亨通光电:安徽承义律师事务所关于江苏亨通光电股份有限公司2024年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 18:44:51 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600487/AN202612221832993993.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832993993",
+        "source_label": "上市公司公告",
+        "summary": "亨通光电:安徽承义律师事务所关于江苏亨通光电股份有限公司2024年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+        "ticker": "600487",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
     }
   ],
   "52272e7a07569b414c3f86c3": [
@@ -38092,6 +38342,45 @@
       "supersedes": 0
     }
   ],
+  "65e5ad08f3749c7c411424ec": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "7ff806273aeb6714deb28022",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:H股公告(翌日披露报表)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:43:30 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612221832993907.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832993907",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "66096f9cc7b293414bce1d30": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -39741,6 +40030,45 @@
         "source_label": "上市公司公告",
         "summary": "新澳股份:国浩律师(杭州)事务所关于浙江新澳纺织股份有限公司2023年限制性股票激励计划调整回购价格及回购注销部分限制性股票之法律意见书",
         "ticker": "603889",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6a85249e15fbe53acd4e9837": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "39acea219d8cb91c29a0160a",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "龙建股份",
+        "actor_tier": "cn_notice",
+        "company": "龙建股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "龙建股份:龙建股份工程项目中标公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:13:23 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600853/AN202612221832992917.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992917",
+        "source_label": "上市公司公告",
+        "summary": "龙建股份:龙建股份工程项目中标公告",
+        "ticker": "600853",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -42173,6 +42501,45 @@
         "source_label": "上市公司公告",
         "summary": "海鸥股份:江苏海鸥冷却塔股份有限公司关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "603269",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "702c62104f98939647db0449": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bfebf8343c657642aa023fd7",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "广东建工",
+        "actor_tier": "cn_notice",
+        "company": "广东建工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广东建工:关于鹤山市鸿盛石场有限公司2027-2029年度建筑用花岗岩矿爆破开采总承包项目中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:42:32 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002060/AN202612221832993892.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832993892",
+        "source_label": "上市公司公告",
+        "summary": "广东建工:关于鹤山市鸿盛石场有限公司2027-2029年度建筑用花岗岩矿爆破开采总承包项目中标的公告",
+        "ticker": "002060",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -45456,6 +45823,45 @@
       "supersedes": 0
     }
   ],
+  "77e34da7b993941fa5f3530f": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "780edc5ca4704e3b2cb68afa",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "小方制药",
+        "actor_tier": "cn_notice",
+        "company": "小方制药",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "小方制药:2025年及2026年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 17:55:04 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603207/AN202612221832992312.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992312",
+        "source_label": "上市公司公告",
+        "summary": "小方制药:2025年及2026年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "603207",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "77f21088a8b957b578cc6a9d": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -46113,6 +46519,45 @@
         "source_label": "上市公司公告",
         "summary": "祥生医疗:上海市通力律师事务所关于无锡祥生医疗科技股份有限公司2024年限制性股票激励计划部分已授予尚未归属限制性股票作废、2025年限制性股票激励计划调整回购价格及回购注销部分限制性股票事项之法律意见书",
         "ticker": "688358",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "79b06ea595bf33f306400058": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "087c0f3178c7aa7c8b442678",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "恒申新材",
+        "actor_tier": "cn_notice",
+        "company": "恒申新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "恒申新材:独立董事候选人声明与承诺(屈中标)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:46:10 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000782/AN202612221832994091.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994091",
+        "source_label": "上市公司公告",
+        "summary": "恒申新材:独立董事候选人声明与承诺(屈中标)",
+        "ticker": "000782",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -51292,6 +51737,45 @@
         "summary": "二级市场增持 11,058,454 股，未给出成交均价，金额待核实，变动占总股本 1.69%，变动后持股 4.17%",
         "ticker": "688373",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "88ed8542b502e0054bcec4ea": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "935dad761610a7a58b1f5000",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:14:07 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612221832992936.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992936",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+        "ticker": "002146",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -83007,6 +83491,45 @@
       "supersedes": 0
     }
   ],
+  "e95e14bf325db9c07335b066": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3ae4fedc0121f38ba8df82a9",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "恒申新材",
+        "actor_tier": "cn_notice",
+        "company": "恒申新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "恒申新材:独立董事提名人声明与承诺(屈中标)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:46:28 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000782/AN202612221832994114.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994114",
+        "source_label": "上市公司公告",
+        "summary": "恒申新材:独立董事提名人声明与承诺(屈中标)",
+        "ticker": "000782",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e96a50a4f9ef64b8005cf730": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -84884,6 +85407,45 @@
       "supersedes": 0
     }
   ],
+  "edde6acc1ad3b1abd2e484d4": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f8751745bac5ae1ec96b31b9",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "方正科技",
+        "actor_tier": "cn_notice",
+        "company": "方正科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "方正科技:方正科技关于股权激励限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 18:48:33 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600601/AN202612221832994191.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994191",
+        "source_label": "上市公司公告",
+        "summary": "方正科技:方正科技关于股权激励限制性股票回购注销实施公告",
+        "ticker": "600601",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ede320a0775922c193a8a791": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -86516,6 +87078,45 @@
         "source_label": "上市公司公告",
         "summary": "仙乐健康:关于回购注销2026年限制性股票激励计划部分已授予但尚未解除限售的限制性股票的公告",
         "ticker": "300791",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f269d40e95c2aac42735650b": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8fdeff4feb26535e4ec24939",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "小方制药",
+        "actor_tier": "cn_notice",
+        "company": "小方制药",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "小方制药:君合律师事务所上海分所关于上海小方制药股份有限公司2025年及2026年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 17:55:04 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603207/AN202612221832992311.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832992311",
+        "source_label": "上市公司公告",
+        "summary": "小方制药:君合律师事务所上海分所关于上海小方制药股份有限公司2025年及2026年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+        "ticker": "603207",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -89550,6 +90151,45 @@
       "supersedes": 0
     }
   ],
+  "faf90f28f8e32ae079096a77": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ea736dabd9ec3bfe92377eaf",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "亨通光电",
+        "actor_tier": "cn_notice",
+        "company": "亨通光电",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "亨通光电:亨通光电关于2024年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-22 18:44:49 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600487/AN202612221832993992.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832993992",
+        "source_label": "上市公司公告",
+        "summary": "亨通光电:亨通光电关于2024年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "600487",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "fafc1f018a96c8e7bc0c0996": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -90145,6 +90785,61 @@
         "summary": "北向席位主导。买方前五合计 2.41 亿元，卖方前五合计 2.45 亿元（买前三：深股通专用净买3,089 万元；国泰海通证券股份有限公司净买7,672 万元；国信证券股份有限公司浙江净买324 万元）。上榜日涨跌 -9.95%。上榜原因：日跌幅偏离值达到7%的前5只证券。",
         "ticker": "002197",
         "value_usd": 30886141.99
+      },
+      "supersedes": 0
+    }
+  ],
+  "fc9a35ed2847b469b831fef8": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "cn:intraday:0beec496f3f2f356d4cd4eab",
+      "fast_at": "2026-12-22T10:53:40+00:00",
+      "first_seen": "2026-12-22T10:53:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "52c95e5bdde7297cdd8b68bd",
+      "signal": {
+        "action_label": "举牌（持股至 6.14%）",
+        "actor": "工融金投（北京）新兴产业股权投资基金合伙企业（有限合伙）",
+        "actor_tier": "cn_stake",
+        "company": "厦门港务",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "厦门港务:简式权益变动报告书(工融金投股权投资基金)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "工融金投（北京）新兴产业股权投资基金合伙企业（有限合伙）",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 6.14,
+            "ratio_from": 0.0,
+            "ratio_to": 6.14
+          }
+        },
+        "filing_at": "2026-12-22 18:44:08 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000905/AN202612221832993975.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612221832993975",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 6.14%（+6.14pct）｜疑似私募/资管｜资金来源 自有资金",
+        "ticker": "000905",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
