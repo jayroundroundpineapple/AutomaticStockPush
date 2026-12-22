@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-22T20:08:34+00:00",
           "id": "c409fad4a0a74bd3a40719dcdfb42d93",
+          "reference": "",
           "started_at": "2026-12-22T20:08:32+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [盘中急跌 -4.37% · 盘中价格异动] NVDA（英伟达 · AI算力芯片）\n  - 👤 主体：盘中行情雷达（腾讯美股行情）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $135.26（昨收 $141.44，涨跌幅 -4.37%，触发 ±4.0% 异动阈值；行情时间 2026-12-23 04:06 CST） · 查看原文 https://finance.yahoo.com/quote/NVDA",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜英伟达 盘中急跌 -4.37%"
     }
   ]
