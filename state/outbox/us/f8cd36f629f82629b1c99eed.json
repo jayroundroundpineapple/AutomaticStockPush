@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-22T02:58:37+00:00",
           "id": "293836612e1a4434ada79522a80875f1",
+          "reference": "",
           "started_at": "2026-12-22T02:58:34+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`URBN`（Urban Outfitters, Inc.）**\n  - 👤 **主体**：2 家大股东同步（David A. Hayne(14.13%)，Richard A. Hayne(11.80%)）\n  - 📅 **时间**：SEC 披露日 2026-12-21｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：David A. Hayne(14.13%) ； Richard A. Hayne(11.80%) · [查看原文](https://www.sec.gov/Archives/edgar/data/912615/000119312526505960/0001193125-26-505960-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Urban Outfitters, Inc. 多方同步举牌"
     },
     {
