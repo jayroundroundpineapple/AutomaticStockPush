@@ -1189,6 +1189,45 @@
       "supersedes": 0
     }
   ],
+  "02dd59f135d1dc91aa09d68c": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T14:52:13+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f404131b90814d778e0c649d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于公司股票将被终止上市暨停牌的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 21:13:06 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612221832997402.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832997402",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于公司股票将被终止上市暨停牌的风险提示公告",
+        "ticker": "000656",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "031f347aa8c06c5281664136": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -43880,6 +43919,45 @@
       "supersedes": 0
     }
   ],
+  "734a0b1ecc6e7168a241c7e1": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T14:52:13+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "fda58c7a48da80fc1bd05478",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第五次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 22:49:06 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612221833001138.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221833001138",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第五次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "735ecd6227c55cc71b2e997f": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -70682,6 +70760,45 @@
         "summary": "机构专席主导。买方前五合计 2.14 亿元，卖方前五合计 2.95 亿元（买前三：中泰证券股份有限公司武汉净卖1,724 万元；国信证券股份有限公司浙江净买1,891 万元；深股通专用净买9 万元）。上榜日涨跌 -10.02%。上榜原因：连续三个交易日内，跌幅偏离值累计达到20%的证券。",
         "ticker": "000525",
         "value_usd": 31486810.16
+      },
+      "supersedes": 0
+    }
+  ],
+  "c472137c6994fcb00a4bcf76": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T14:52:13+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "63f32c0d7aa0ac30545301ad",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "金科股份",
+        "actor_tier": "cn_notice",
+        "company": "金科股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金科股份:关于收到终止上市事先告知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 21:13:06 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000656/AN202612221832997400.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832997400",
+        "source_label": "上市公司公告",
+        "summary": "金科股份:关于收到终止上市事先告知书的公告",
+        "ticker": "000656",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
