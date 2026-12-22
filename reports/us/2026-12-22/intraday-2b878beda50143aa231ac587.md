@@ -1,0 +1,4 @@
+- 🟢 **[首次披露 · SEC 13G 大股东]** **`COLD`（Americold Realty Trust, Inc.）**
+  - 👤 **主体**：Millennium Management
+  - 📅 **时间**：权益披露触发日 2026-12-16｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 17:40:05 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **2.50%**（`7,095,275` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139735/0001104659-26-139735-index.htm)

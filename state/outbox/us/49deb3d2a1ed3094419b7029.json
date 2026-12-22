@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:fbd753b6447d520d030d5438",
+  "created_at": "2026-12-22T02:57:41+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "a834b9d7598370a8384aeab9/47f0decebc523f3cb4a27ede"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`CDNA`（CareDx, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 18:36:28 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **1.10%**（`575,293` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139752/0001104659-26-139752-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`CDNA`（CareDx, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 18:36:28 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **1.10%**（`575,293` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139752/0001104659-26-139752-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜CareDx, Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`CDNA`（CareDx, Inc.）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 18:36:28 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **1.10%**（`575,293` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926139752/0001104659-26-139752-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜CareDx, Inc. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] CDNA（CareDx, Inc.）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-21｜EDGAR 受理 2026-12-21 18:36:28 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 1.10%（575,293 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926139752/0001104659-26-139752-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜CareDx, Inc. 首次披露"
+    }
+  ]
+}
