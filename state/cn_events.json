@@ -42584,6 +42584,45 @@
       "supersedes": 0
     }
   ],
+  "7045985a53b5cc74de3fbcbc": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T12:25:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a5ad40ca719e2445d7a09057",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST发展",
+        "actor_tier": "cn_notice",
+        "company": "*ST发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST发展:关于股票交易异常波动暨可能因市值终止上市的第一次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 19:47:08 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000838/AN202612221832995772.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832995772",
+        "source_label": "上市公司公告",
+        "summary": "*ST发展:关于股票交易异常波动暨可能因市值终止上市的第一次风险提示公告",
+        "ticker": "000838",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7059559f4e5117c80d246f19": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -69406,6 +69445,45 @@
       "supersedes": 0
     }
   ],
+  "bfcb26b197db51a9fea88070": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T12:25:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "03d790b7c526eef73eae13d6",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "金冠电气",
+        "actor_tier": "cn_notice",
+        "company": "金冠电气",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金冠电气:产品中标的自愿性披露公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 19:10:56 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688517/AN202612221832994947.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832994947",
+        "source_label": "上市公司公告",
+        "summary": "金冠电气:产品中标的自愿性披露公告",
+        "ticker": "688517",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c008616f7a9fffac6b53c1f5": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -82250,6 +82328,45 @@
         "source_label": "上市公司公告",
         "summary": "世华科技:关于2026年度以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688093",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e5464843fc28eb018fa4c9e2": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T12:25:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cfdee6a96052c85b9c0eb97d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST国中",
+        "actor_tier": "cn_notice",
+        "company": "*ST国中",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST国中:关于公司股票可能因股价低于1元而终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 19:39:40 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600187/AN202612221832995540.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832995540",
+        "source_label": "上市公司公告",
+        "summary": "*ST国中:关于公司股票可能因股价低于1元而终止上市的风险提示公告",
+        "ticker": "600187",
         "value_usd": 0.0
       },
       "supersedes": 0
