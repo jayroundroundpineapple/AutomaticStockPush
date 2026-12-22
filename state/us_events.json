@@ -9129,6 +9129,42 @@
       "supersedes": 0
     }
   ],
+  "4fceea7c756eeca637e32a92": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T04:54:47+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bdd09d4c63688ee00ed77193",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Saadi Ryan H.",
+        "actor_tier": "activist_13d",
+        "company": "Tevogen Inc.",
+        "delta_pct": 81.9,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1860871/000112329226001716/0001123292-26-001716-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001123292-26-001716",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **81.90%**（`61,299,567` 股）",
+        "ticker": "TVGN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4fec1ef6ce16a62657748755": [
     {
       "daily": "us:daily:2026-12-16",
