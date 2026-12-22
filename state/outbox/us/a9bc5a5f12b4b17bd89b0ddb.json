@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-22T20:08:10+00:00",
           "id": "f4e9ed7a769945d7aee348859140f7c6",
+          "reference": "",
           "started_at": "2026-12-22T20:08:08+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [5日上涨 +10.94% · 阈值监控 · 5日涨跌] AVGO（博通 · AI网络与定制芯片）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $388.22，近 5 个交易日累计 +10.94%，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · 查看原文 https://finance.yahoo.com/quote/AVGO",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜博通 5日上涨 +10.94%"
     }
   ]
