@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:89faec1830dc6e34d9b6075b",
+  "created_at": "2026-12-22T20:06:56+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "b57245b165e6438ce28046f2/cec79734c3bedb43550ada0c"
+    ],
+    "report": "- 🔴 **[5日上涨 +10.16% · 阈值监控 · 5日涨跌]** **`GOOGL`（谷歌 · 搜索与云计算）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/GOOGL)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[5日上涨 +10.16% · 阈值监控 · 5日涨跌]** **`GOOGL`（谷歌 · 搜索与云计算）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/GOOGL)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜谷歌 5日上涨 +10.16%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[5日上涨 +10.16% · 阈值监控 · 5日涨跌]** **`GOOGL`（谷歌 · 搜索与云计算）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/GOOGL)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜谷歌 5日上涨 +10.16%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [5日上涨 +10.16% · 阈值监控 · 5日涨跌] GOOGL（谷歌 · 搜索与云计算）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $289.24，近 5 个交易日累计 +10.16%，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · 查看原文 https://finance.yahoo.com/quote/GOOGL",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜谷歌 5日上涨 +10.16%"
+    }
+  ]
+}

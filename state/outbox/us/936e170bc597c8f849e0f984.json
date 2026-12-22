@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:57366f7714b85db68b74eae8",
+  "created_at": "2026-12-22T20:06:56+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "1b1191949dce20d224c04d3b/c6d6236fa05be8d29396aea8"
+    ],
+    "report": "- 🟢 **[5日上涨 +11.31% · 阈值监控 · 5日涨跌]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$732.13**，近 5 个交易日累计 **`+11.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/META)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[5日上涨 +11.31% · 阈值监控 · 5日涨跌]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$732.13**，近 5 个交易日累计 **`+11.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/META)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta 5日上涨 +11.31%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[5日上涨 +11.31% · 阈值监控 · 5日涨跌]** **`META`（Meta · 社交平台与AI）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$732.13**，近 5 个交易日累计 **`+11.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/META)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta 5日上涨 +11.31%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [5日上涨 +11.31% · 阈值监控 · 5日涨跌] META（Meta · 社交平台与AI）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $732.13，近 5 个交易日累计 +11.31%，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · 查看原文 https://finance.yahoo.com/quote/META",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Meta 5日上涨 +11.31%"
+    }
+  ]
+}

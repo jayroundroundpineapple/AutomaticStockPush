@@ -191,6 +191,150 @@
       "ticker": "ANT",
       "time": "2026-12-22 15:35 CST",
       "url": "https://arkfunds.io/"
+    },
+    {
+      "action": "盘中下跌 -4.37%",
+      "company": "英伟达",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "intraday",
+      "score": 90,
+      "summary": "最新价 **$135.26**（昨收 $141.44，日内涨跌幅 **`-4.37%`**，触发 ±3.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+      "ticker": "NVDA",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "5日上涨 +13.45%",
+      "company": "英伟达",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 90,
+      "summary": "最新价 **$135.26**，近 5 个交易日累计 **`+13.45%`**，触发 ±8.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "NVDA",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "5日上涨 +10.16%",
+      "company": "谷歌",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "GOOGL",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/GOOGL"
+    },
+    {
+      "action": "5日上涨 +11.31%",
+      "company": "Meta",
+      "day": "2026-12-23",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$732.13**，近 5 个交易日累计 **`+11.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "META",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/META"
+    },
+    {
+      "action": "5日上涨 +10.94%",
+      "company": "博通",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$388.22**，近 5 个交易日累计 **`+10.94%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "AVGO",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "盘中下跌 -6.70%",
+      "company": "超威半导体",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$471.13**（昨收 $504.94，日内涨跌幅 **`-6.70%`**，触发 ±4.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+      "ticker": "AMD",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "action": "5日上涨 +13.31%",
+      "company": "超威半导体",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$471.13**，近 5 个交易日累计 **`+13.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "AMD",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "action": "5日上涨 +6.51%",
+      "company": "纳指100 ETF",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$667.32**，近 5 个交易日累计 **`+6.51%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "QQQ",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "action": "回撤 -12.52%（L3）",
+      "company": "纳指100 ETF",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "drawdown",
+      "score": 86,
+      "summary": "较 52 周高点 **$762.86** 回撤 **`-12.52%`**，触发第 3 档回撤阈值（≥12.0%）；现价 $667.32（日涨跌 -1.57%）；行情时间 2026-12-23 04:06 CST",
+      "ticker": "QQQ",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "action": "5日上涨 +5.64%",
+      "company": "标普500 ETF",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "VOO",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/VOO"
+    },
+    {
+      "action": "盘中下跌 -4.82%",
+      "company": "半导体 ETF",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$443.46**（昨收 $465.93，日内涨跌幅 **`-4.82%`**，触发 ±2.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+      "ticker": "SMH",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/SMH"
+    },
+    {
+      "action": "5日上涨 +8.27%",
+      "company": "半导体 ETF",
+      "day": "2026-12-23",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$443.46**，近 5 个交易日累计 **`+8.27%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+      "ticker": "SMH",
+      "time": "2026-12-23 04:06 CST",
+      "url": "https://finance.yahoo.com/quote/SMH"
     }
   ],
   "drawdown": {
@@ -225,9 +369,9 @@
       "updated_at": "2026-12-16 05:00 CST"
     },
     "QQQ": {
-      "level": 2,
-      "threshold": 8.0,
-      "updated_at": "2026-12-19 05:00 CST"
+      "level": 3,
+      "threshold": 12.0,
+      "updated_at": "2026-12-23 04:06 CST"
     },
     "SMH": {
       "level": 4,
@@ -251,18 +395,22 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2026-12-22 15:35 CST",
+  "last_run": "2026-12-23 04:06 CST",
   "notified": {
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "keys": [
+      "NVDA:intraday:DOWN",
       "NVDA:5d:UP",
-      "AVGO:intraday:UP",
+      "GOOGL:5d:UP",
+      "META:5d:UP",
       "AVGO:5d:UP",
+      "AMD:intraday:DOWN",
       "AMD:5d:UP",
-      "TSM:5d:UP",
       "QQQ:5d:UP",
-      "SMH:5d:UP",
-      "ANT:ark:BUY:2026-12-18:2026-12-21"
+      "QQQ:drawdown:L3",
+      "VOO:5d:UP",
+      "SMH:intraday:DOWN",
+      "SMH:5d:UP"
     ]
   }
 }

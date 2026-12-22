@@ -108,6 +108,67 @@
       "supersedes": 0
     }
   ],
+  "011d13e2f4ffe293322b736a": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:869966e132f5ce00eaccea2b",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "e123c362504ae486c016dff1",
+      "signal": {
+        "action_label": "盘中下跌 -6.70%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "超威半导体",
+        "delta_pct": -6.7,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 3.9,
+            "change_5d_pct": 13.31,
+            "change_pct": -6.7,
+            "currency": "USD",
+            "drawdown_pct": -28.46,
+            "high_52w": 658.52,
+            "ma20": 446.14,
+            "ma200": 455.25,
+            "ma50": 489.51,
+            "prev_close": 504.94,
+            "price": 471.13,
+            "quote_day": "2026-12-22",
+            "rsi14": 50.6,
+            "symbol": "AMD",
+            "url": "https://finance.yahoo.com/quote/AMD",
+            "volume_ratio": 0.61
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AMD",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AMD:2026-12-23:intraday:DOWN",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$471.13**（昨收 $504.94，日内涨跌幅 **`-6.70%`**，触发 ±4.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+        "ticker": "AMD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "011efc4d54613c9504868091": [
     {
       "daily": "us:daily:2026-12-10",
@@ -3324,6 +3385,67 @@
       "supersedes": 0
     }
   ],
+  "1b1191949dce20d224c04d3b": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:57366f7714b85db68b74eae8",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "c6d6236fa05be8d29396aea8",
+      "signal": {
+        "action_label": "5日上涨 +11.31%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "Meta",
+        "delta_pct": 11.31,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 22.51,
+            "change_5d_pct": 11.31,
+            "change_pct": 1.33,
+            "currency": "USD",
+            "drawdown_pct": -6.12,
+            "high_52w": 779.82,
+            "ma20": 658.72,
+            "ma200": 628.88,
+            "ma50": 649.56,
+            "prev_close": 722.49,
+            "price": 732.13,
+            "quote_day": "2026-12-22",
+            "rsi14": 68.1,
+            "symbol": "META",
+            "url": "https://finance.yahoo.com/quote/META",
+            "volume_ratio": 0.89
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/META",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:META:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$732.13**，近 5 个交易日累计 **`+11.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "META",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1b2e4c90b7fe42787e82c48f": [
     {
       "daily": "us:daily:2026-12-04",
@@ -3971,6 +4093,67 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **14.13%**（`12,021,777` 股） ｜ 声明意图: Mr. Hayne is filing this Amendment No 1. to report his beneficial ownership, as trustee of the GRAT, of the 7,500,000 Common Shares contribu...",
         "ticker": "URBN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "20ac83fb08473797307ca4c4": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:b6117943b8a92ae41fcb9f26",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "2485ab1b7854d445e81d152b",
+      "signal": {
+        "action_label": "盘中下跌 -4.37%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "英伟达",
+        "delta_pct": -4.37,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": -18.05,
+            "change_5d_pct": 13.45,
+            "change_pct": -4.37,
+            "currency": "USD",
+            "drawdown_pct": -44.42,
+            "high_52w": 243.37,
+            "ma20": 138.7,
+            "ma200": 198.51,
+            "ma50": 170.56,
+            "prev_close": 141.44,
+            "price": 135.26,
+            "quote_day": "2026-12-22",
+            "rsi14": 42.7,
+            "symbol": "NVDA",
+            "url": "https://finance.yahoo.com/quote/NVDA",
+            "volume_ratio": 0.72
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:NVDA:2026-12-23:intraday:DOWN",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$135.26**（昨收 $141.44，日内涨跌幅 **`-4.37%`**，触发 ±3.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+        "ticker": "NVDA",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -8996,6 +9179,42 @@
       "supersedes": 0
     }
   ],
+  "4d330ffef011aa1ef0fb39de": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3c5e51b2d19dc08d4f328963",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Kwai Hoi MA, Bloomington DH Holdings Limited",
+        "actor_tier": "activist_13d",
+        "company": "Real Messenger Corp",
+        "delta_pct": 51.95,
+        "event_date": "2026-11-09",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1983324/000149315226057819/0001493152-26-057819-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-057819",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **51.95%**（`9,531,815` 股） ｜ 声明意图: Item 4 of the Schedule 13D is supplemented and superseded, as the case may be, as follows: On November 9, 2026, the Issuer granted 1,864,260...",
+        "ticker": "RMSG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4d5d39a5047107022c7e0771": [
     {
       "daily": "us:daily:2026-12-04",
@@ -9863,6 +10082,67 @@
       "supersedes": 0
     }
   ],
+  "548d1e0c7b5720b59644e234": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:33686cef1061a2a8859840ee",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "63fad6c7fda032f912574799",
+      "signal": {
+        "action_label": "5日上涨 +6.51%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "纳指100 ETF",
+        "delta_pct": 6.51,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 2.5,
+            "change_5d_pct": 6.51,
+            "change_pct": -1.57,
+            "currency": "USD",
+            "drawdown_pct": -12.52,
+            "high_52w": 762.86,
+            "ma20": 652.63,
+            "ma200": 687.83,
+            "ma50": 675.09,
+            "prev_close": 677.99,
+            "price": 667.32,
+            "quote_day": "2026-12-22",
+            "rsi14": 52.4,
+            "symbol": "QQQ",
+            "url": "https://finance.yahoo.com/quote/QQQ",
+            "volume_ratio": 0.78
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/QQQ",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:QQQ:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$667.32**，近 5 个交易日累计 **`+6.51%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "QQQ",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "54a3341d62c37e912c4cd93c": [
     {
       "daily": "us:daily:2026-12-18",
@@ -10004,6 +10284,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **4.78%**（`1,988,805` 股）",
         "ticker": "MASS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "55a51d6670a15a486122fcc5": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f0b221a8c6e665ca691d2f79",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "M. and S. Silk Revocable Trust u/d/t June 2, 1997, Mark J. Silk",
+        "actor_tier": "activist_13d",
+        "company": "SIFCO Industries, Inc.",
+        "delta_pct": 12.9,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/90168/000145162226000010/0001451622-26-000010-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001451622-26-000010",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **12.90%**（`805,969` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and restated in its entirety as follows:\n\nThe Reporting Persons acquired the Common Shares repo...",
+        "ticker": "SIF",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -10907,6 +11223,67 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **3.40%**（`1,484,003` 股）",
         "ticker": "POST",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5d63e17e4c600d5325529a4f": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:b6117943b8a92ae41fcb9f26",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "50aab19c2cbe3213dad4494d",
+      "signal": {
+        "action_label": "5日上涨 +13.45%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "英伟达",
+        "delta_pct": 13.45,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": -18.05,
+            "change_5d_pct": 13.45,
+            "change_pct": -4.37,
+            "currency": "USD",
+            "drawdown_pct": -44.42,
+            "high_52w": 243.37,
+            "ma20": 138.7,
+            "ma200": 198.51,
+            "ma50": 170.56,
+            "prev_close": 141.44,
+            "price": 135.26,
+            "quote_day": "2026-12-22",
+            "rsi14": 42.7,
+            "symbol": "NVDA",
+            "url": "https://finance.yahoo.com/quote/NVDA",
+            "volume_ratio": 0.72
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:NVDA:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$135.26**，近 5 个交易日累计 **`+13.45%`**，触发 ±8.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "NVDA",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -12490,6 +12867,42 @@
       "supersedes": 0
     }
   ],
+  "6a66da173fc5deaa0a59b947": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4b9b86cf9e28263ab748319e",
+      "signal": {
+        "action_label": "微调",
+        "actor": "STEEL PARTNERS HOLDINGS L.P., Steel Partners Holdings GP Inc.",
+        "actor_tier": "activist_13d",
+        "company": "KLX Energy Services Holdings, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1738827/000119380526001665/0001193805-26-001665-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193805-26-001665",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **9.90%**（`10,466,022` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 21, 2026, Steel Holdings delivered a letter (the \"Offer Letter\") to the Issuer's...",
+        "ticker": "KLXE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6a6c3998edc63050232850cb": [
     {
       "daily": "us:daily:2026-12-08",
@@ -12703,6 +13116,67 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **4.72%**（`9,188,370` 股）",
         "ticker": "ELS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6c4632073b99a35997cb9f26": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:33686cef1061a2a8859840ee",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "53eddf1b142a7d62d3354a56",
+      "signal": {
+        "action_label": "回撤 -12.52%（L3）",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "纳指100 ETF",
+        "delta_pct": -1.57,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "drawdown",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 2.5,
+            "change_5d_pct": 6.51,
+            "change_pct": -1.57,
+            "currency": "USD",
+            "drawdown_pct": -12.52,
+            "high_52w": 762.86,
+            "ma20": 652.63,
+            "ma200": 687.83,
+            "ma50": 675.09,
+            "prev_close": 677.99,
+            "price": 667.32,
+            "quote_day": "2026-12-22",
+            "rsi14": 52.4,
+            "symbol": "QQQ",
+            "url": "https://finance.yahoo.com/quote/QQQ",
+            "volume_ratio": 0.78
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/QQQ",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:QQQ:2026-12-23:drawdown:L3",
+        "source_label": "阈值监控 · 高点回撤",
+        "summary": "较 52 周高点 **$762.86** 回撤 **`-12.52%`**，触发第 3 档回撤阈值（≥12.0%）；现价 $667.32（日涨跌 -1.57%）；行情时间 2026-12-23 04:06 CST",
+        "ticker": "QQQ",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14192,6 +14666,42 @@
         "summary": "预设10b5-1计划（签于 2026-07-17）拟卖出 **57,088 股**（申报市值 **$43,201,344**）",
         "ticker": "MU",
         "value_usd": 43201344.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "79d33f3b7bb39428449d4027": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "80b71b5f65f77c82ad766fc8",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Sibanye Stillwater Limited",
+        "actor_tier": "activist_13d",
+        "company": "DRDGOLD LTD",
+        "delta_pct": 50.0,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1023512/000110465926140033/0001104659-26-140033-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-140033",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **50.00%**（`434,558,944` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented by adding the following at the end thereof:\n\nOn December 18, 2026, Sibanye Gol...",
+        "ticker": "DRD",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -18582,6 +19092,43 @@
       "supersedes": 0
     }
   ],
+  "99dc2859b457b2086769c074": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "53d5d5992b8a01f12bb41fe5",
+      "signal": {
+        "action_label": "非计划拟减持",
+        "actor": "Rubanenko Yoram (高管)",
+        "actor_tier": "affiliate_144_discretionary",
+        "company": "COSTCO WHOLESALE CORP /NEW",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-22",
+        "evidence": {},
+        "filing_at": "2026-12-22T17:56:40.000Z",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 72,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM144",
+        "source_id": "0001959173-26-008966",
+        "source_label": "SEC Form 144 拟减持",
+        "summary": "非10b5-1临时拟卖出 **2,474 股**（申报市值 **$2,579,924**）",
+        "ticker": "COST",
+        "value_usd": 2579924.36
+      },
+      "supersedes": 0
+    }
+  ],
   "99e5208482b87aecc45099f3": [
     {
       "daily": "us:daily:2026-12-17",
@@ -20541,6 +21088,67 @@
       "supersedes": 0
     }
   ],
+  "accdb4c370663cf89245db22": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:869966e132f5ce00eaccea2b",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "acc103e4819dae66bfc8becb",
+      "signal": {
+        "action_label": "5日上涨 +13.31%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "超威半导体",
+        "delta_pct": 13.31,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 3.9,
+            "change_5d_pct": 13.31,
+            "change_pct": -6.7,
+            "currency": "USD",
+            "drawdown_pct": -28.46,
+            "high_52w": 658.52,
+            "ma20": 446.14,
+            "ma200": 455.25,
+            "ma50": 489.51,
+            "prev_close": 504.94,
+            "price": 471.13,
+            "quote_day": "2026-12-22",
+            "rsi14": 50.6,
+            "symbol": "AMD",
+            "url": "https://finance.yahoo.com/quote/AMD",
+            "volume_ratio": 0.61
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AMD",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AMD:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$471.13**，近 5 个交易日累计 **`+13.31%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "AMD",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "acdbcfa8b359cf62bb114953": [
     {
       "daily": "us:daily:2026-12-16",
@@ -21547,6 +22155,67 @@
       "supersedes": 0
     }
   ],
+  "b57245b165e6438ce28046f2": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:89faec1830dc6e34d9b6075b",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "cec79734c3bedb43550ada0c",
+      "signal": {
+        "action_label": "5日上涨 +10.16%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "谷歌",
+        "delta_pct": 10.16,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 2.53,
+            "change_5d_pct": 10.16,
+            "change_pct": -0.32,
+            "currency": "USD",
+            "drawdown_pct": -29.21,
+            "high_52w": 408.61,
+            "ma20": 281.18,
+            "ma200": 334.06,
+            "ma50": 294.99,
+            "prev_close": 290.16,
+            "price": 289.24,
+            "quote_day": "2026-12-22",
+            "rsi14": 53.5,
+            "symbol": "GOOGL",
+            "url": "https://finance.yahoo.com/quote/GOOGL",
+            "volume_ratio": 0.98
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/GOOGL",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:GOOGL:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "GOOGL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b5d05b5397c67106772480af": [
     {
       "daily": "us:daily:2026-12-22",
@@ -22056,6 +22725,66 @@
       "supersedes": 0
     }
   ],
+  "b90865a66396986701a6852c": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "e22330c245ab8d31d52db263",
+      "signal": {
+        "action_label": "盘中下跌 -4.82%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "半导体 ETF",
+        "delta_pct": -4.82,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": -3.63,
+            "change_5d_pct": 8.27,
+            "change_pct": -4.82,
+            "currency": "USD",
+            "drawdown_pct": -33.99,
+            "high_52w": 671.83,
+            "ma20": 439.93,
+            "ma200": 528.81,
+            "ma50": 482.04,
+            "prev_close": 465.93,
+            "price": 443.46,
+            "quote_day": "2026-12-22",
+            "rsi14": 47.5,
+            "symbol": "SMH",
+            "url": "https://finance.yahoo.com/quote/SMH",
+            "volume_ratio": 0.72
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/SMH",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:SMH:2026-12-23:intraday:DOWN",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$443.46**（昨收 $465.93，日内涨跌幅 **`-4.82%`**，触发 ±2.0% 阈值；行情时间 2026-12-23 04:06 CST）",
+        "ticker": "SMH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b97cb8a13007e110d3c728f9": [
     {
       "daily": "us:daily:2026-12-17",
@@ -22124,6 +22853,66 @@
         "summary": "持股数减少 **-322 股**（约 $133,884，当前权重 2.70%）",
         "ticker": "AMD",
         "value_usd": 133884.38
+      },
+      "supersedes": 0
+    }
+  ],
+  "ba17a3511a7e2a05879f3dab": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "de21ddc4284ed594ac2bda1c",
+      "signal": {
+        "action_label": "5日上涨 +5.64%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "标普500 ETF",
+        "delta_pct": 5.64,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 0.73,
+            "change_5d_pct": 5.64,
+            "change_pct": -0.56,
+            "currency": "USD",
+            "drawdown_pct": -6.92,
+            "high_52w": 718.47,
+            "ma20": 662.32,
+            "ma200": 677.12,
+            "ma50": 680.34,
+            "prev_close": 672.5,
+            "price": 668.74,
+            "quote_day": "2026-12-22",
+            "rsi14": 51.2,
+            "symbol": "VOO",
+            "url": "https://finance.yahoo.com/quote/VOO",
+            "volume_ratio": 1.06
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/VOO",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:VOO:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "VOO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -23223,6 +24012,67 @@
       "supersedes": 0
     }
   ],
+  "c300bc85f9d45c79d70ba302": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:cb93e81c86a85ba52a5b074c",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "13e6cac5fbff61890dbf931a",
+      "signal": {
+        "action_label": "5日上涨 +10.94%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "博通",
+        "delta_pct": 10.94,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": 23.81,
+            "change_5d_pct": 10.94,
+            "change_pct": -2.89,
+            "currency": "USD",
+            "drawdown_pct": -21.57,
+            "high_52w": 495.0,
+            "ma20": 341.05,
+            "ma200": 368.8,
+            "ma50": 336.21,
+            "prev_close": 399.79,
+            "price": 388.22,
+            "quote_day": "2026-12-22",
+            "rsi14": 64.1,
+            "symbol": "AVGO",
+            "url": "https://finance.yahoo.com/quote/AVGO",
+            "volume_ratio": 0.76
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AVGO",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AVGO:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$388.22**，近 5 个交易日累计 **`+10.94%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "AVGO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c349bf029259ce1850896714": [
     {
       "daily": "us:daily:2026-12-17",
@@ -24169,6 +25019,42 @@
       "supersedes": 0
     }
   ],
+  "cc1a5f47501643a4514a67f3": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "43e3051caa9989e93d9d5b03",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Edenbrook Capital, LLC, Jonathan Brolin",
+        "actor_tier": "activist_13d",
+        "company": "Cognyte Software Ltd.",
+        "delta_pct": 10.64,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1824814/000091957426008544/0000919574-26-008544-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000919574-26-008544",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **10.64%**（`7,874,088` 股）",
+        "ticker": "CGNT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cc56e3110de6b2371b6c98f7": [
     {
       "daily": "us:daily:2026-12-04",
@@ -25024,6 +25910,66 @@
         "summary": "同区间持股减少，按快照价格估算约 **$8,115,587**",
         "ticker": "META",
         "value_usd": 8115586.83
+      },
+      "supersedes": 0
+    }
+  ],
+  "d0f4ffe25c800fbdf7ef9b81": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "5caf1ef59193713e8288afad",
+      "signal": {
+        "action_label": "5日上涨 +8.27%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "半导体 ETF",
+        "delta_pct": 8.27,
+        "event_date": "2026-12-23",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.6,
+            "as_of": "2026-12-23 04:06 CST",
+            "as_of_cst_day": "2026-12-23",
+            "change_20d_pct": -3.63,
+            "change_5d_pct": 8.27,
+            "change_pct": -4.82,
+            "currency": "USD",
+            "drawdown_pct": -33.99,
+            "high_52w": 671.83,
+            "ma20": 439.93,
+            "ma200": 528.81,
+            "ma50": 482.04,
+            "prev_close": 465.93,
+            "price": 443.46,
+            "quote_day": "2026-12-22",
+            "rsi14": 47.5,
+            "symbol": "SMH",
+            "url": "https://finance.yahoo.com/quote/SMH",
+            "volume_ratio": 0.72
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/SMH",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:SMH:2026-12-23:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$443.46**，近 5 个交易日累计 **`+8.27%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
+        "ticker": "SMH",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -26045,6 +26991,44 @@
       "supersedes": 0
     }
   ],
+  "d72a4c9127d900e984f2787a": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:d9a94a0851aa4d687d530244",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "db7cd70b65b3ca0938588cbc",
+      "signal": {
+        "action_label": "盘中急跌 -4.37%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "英伟达",
+        "delta_pct": -4.37,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "RISK",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:NVDA:2026-12-23:DOWN",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$135.26**（昨收 $141.44，涨跌幅 **`-4.37%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-23 04:06 CST）",
+        "ticker": "NVDA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d773b558c1b779a04fd4086f": [
     {
       "daily": "us:daily:2026-12-02",
@@ -26731,6 +27715,44 @@
         "summary": "非10b5-1临时卖出 **55,000 股** @ $356.26（套现 **$19,594,300**，占其个人持股 **-5.2%**，剩余 `1,010,919` 股）",
         "ticker": "AAPL",
         "value_usd": 19594300.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "df38d590f62b41301111cfe8": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:91bcf6bdcfa65e5c8875e2d0",
+      "fast_at": "2026-12-22T20:06:56+00:00",
+      "first_seen": "2026-12-22T20:06:56+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "e451d762743bd11f8ef983c2",
+      "signal": {
+        "action_label": "盘中急跌 -6.85%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "闪迪",
+        "delta_pct": -6.85,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/SNDK",
+        "signal_type": "RISK",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:SNDK:2026-12-23:DOWN",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$85.56**（昨收 $91.85，涨跌幅 **`-6.85%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-23 04:06 CST）",
+        "ticker": "SNDK",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
