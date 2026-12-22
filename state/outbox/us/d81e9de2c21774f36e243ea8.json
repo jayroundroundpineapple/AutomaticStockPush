@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-22T20:08:18+00:00",
           "id": "720ec2db5b8e44389fe6cad11addc154",
+          "reference": "",
           "started_at": "2026-12-22T20:08:16+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[5日上涨 +10.16% · 阈值监控 · 5日涨跌]** **`GOOGL`（谷歌 · 搜索与云计算）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$289.24**，近 5 个交易日累计 **`+10.16%`**，触发 ±10.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/GOOGL)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜谷歌 5日上涨 +10.16%"
     },
     {
