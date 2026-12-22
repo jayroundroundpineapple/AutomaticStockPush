@@ -42492,6 +42492,45 @@
       "supersedes": 0
     }
   ],
+  "717083d0ef229828962645df": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:43:13+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "693e764a910e214327bc5858",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "和达科技",
+        "actor_tier": "cn_notice",
+        "company": "和达科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "和达科技:和达科技关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 15:41:32 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688296/AN202612221832984961.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832984961",
+        "source_label": "上市公司公告",
+        "summary": "和达科技:和达科技关于以集中竞价交易方式回购股份的预案",
+        "ticker": "688296",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "71827c3091652a01fa60258e": [
     {
       "daily": "cn:daily:2026-12-18",
