@@ -68741,6 +68741,45 @@
       "supersedes": 0
     }
   ],
+  "c171fe9e333e9bc013fd36b9": [
+    {
+      "daily": "",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T08:25:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "69d20c514597d4fe34566077",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "大连电瓷",
+        "actor_tier": "cn_notice",
+        "company": "大连电瓷",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "大连电瓷:关于国家电网预中标的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-22 15:46:14 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002606/AN202612221832985076.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612221832985076",
+        "source_label": "上市公司公告",
+        "summary": "大连电瓷:关于国家电网预中标的提示性公告",
+        "ticker": "002606",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c1ef6da71295655a1d52d334": [
     {
       "daily": "cn:daily:2026-12-18",
