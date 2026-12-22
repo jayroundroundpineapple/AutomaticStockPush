@@ -1,15 +1,163 @@
 {
-  "alerts_today": [],
+  "alerts_today": [
+    {
+      "action": "5日上涨 +14.42%",
+      "company": "英伟达",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 90,
+      "summary": "最新价 **$141.44**，近 5 个交易日累计 **`+14.42%`**，触发 ±8.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "NVDA",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "收盘上涨 +17.46%",
+      "company": "博通",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$399.79**（昨收 $340.36，收盘涨跌幅 **`+17.46%`**，触发 ±4.0% 阈值；行情时间 2026-12-22 05:00 CST）",
+      "ticker": "AVGO",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "5日上涨 +14.84%",
+      "company": "博通",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$399.79**，近 5 个交易日累计 **`+14.84%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "AVGO",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "5日上涨 +23.61%",
+      "company": "超威半导体",
+      "day": "2026-12-22",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$504.94**，近 5 个交易日累计 **`+23.61%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "AMD",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "action": "5日上涨 +10.78%",
+      "company": "台积电",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$358.04**，近 5 个交易日累计 **`+10.78%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:04 CST",
+      "ticker": "TSM",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "action": "5日上涨 +7.31%",
+      "company": "纳指100 ETF",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$677.99**，近 5 个交易日累计 **`+7.31%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "QQQ",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "action": "5日上涨 +12.30%",
+      "company": "半导体 ETF",
+      "day": "2026-12-22",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$465.93**，近 5 个交易日累计 **`+12.30%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "SMH",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/SMH"
+    },
+    {
+      "action": "ARK 增持 ANT",
+      "company": "Anthropic · AI大模型",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "ant_ark",
+      "score": 88,
+      "summary": "ARK 持仓快照 2026-12-18 至 2026-12-21：合计**增持 +2,788 股**（按快照价格估算约 **$432,335**，2 只 ARK ETF 同向共振，触发 ANT 监控阈值）",
+      "ticker": "ANT",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://arkfunds.io/"
+    }
+  ],
   "ant": {
-    "changes": [],
+    "changes": [
+      {
+        "delta_shares": 2788.0,
+        "direction": "BUY",
+        "est_flow_usd": 432335.16,
+        "from": "2026-12-18",
+        "funds": [
+          "ARKG",
+          "ARKK"
+        ],
+        "qualified": true,
+        "resonance": true,
+        "single_flow_usd": 330299.1,
+        "to": "2026-12-21"
+      }
+    ],
     "enabled": true,
-    "holdings": [],
-    "latest_date": "",
+    "holdings": [
+      {
+        "date": "2026-12-21",
+        "etf": "ARKF",
+        "market_value": 15166001.07,
+        "shares": 97801.0,
+        "weight": 2.35
+      },
+      {
+        "date": "2026-12-21",
+        "etf": "ARKG",
+        "market_value": 39204487.26,
+        "shares": 252818.0,
+        "weight": 2.18
+      },
+      {
+        "date": "2026-12-21",
+        "etf": "ARKK",
+        "market_value": 251666824.68,
+        "shares": 1622924.0,
+        "weight": 4.3
+      },
+      {
+        "date": "2026-12-21",
+        "etf": "ARKQ",
+        "market_value": 43118454.06,
+        "shares": 278058.0,
+        "weight": 2.66
+      },
+      {
+        "date": "2026-12-21",
+        "etf": "ARKX",
+        "market_value": 12978738.72,
+        "shares": 83696.0,
+        "weight": 2.01
+      }
+    ],
+    "latest_date": "2026-12-21",
     "name": "Anthropic · AI大模型",
     "source_note": "ANT 为非上市资产，通过 ARK ETF 每日持仓快照监控其增减持",
     "ticker": "ANT",
-    "total_market_value": 0.0,
-    "total_shares": 0.0
+    "total_market_value": 362134505.79,
+    "total_shares": 2335297.0
   },
   "baseline_initialized": false,
   "coverage_notes": [],
@@ -56,7 +204,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": -0.16,
@@ -77,7 +225,7 @@
       "volume_ratio": 3.31
     },
     "AMD": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 18.98,
@@ -98,7 +246,7 @@
       "volume_ratio": 1.02
     },
     "AMZN": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 9.24,
@@ -119,19 +267,19 @@
       "volume_ratio": 2.06
     },
     "AVGO": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 31.33,
       "change_5d_pct": 14.84,
-      "change_pct": 2.42,
+      "change_pct": 17.46,
       "currency": "USD",
       "drawdown_pct": -19.23,
       "high_52w": 495.0,
       "ma20": 337.32,
       "ma200": 368.59,
       "ma50": 335.54,
-      "prev_close": 390.33,
+      "prev_close": 340.36,
       "price": 399.79,
       "quote_day": "2026-12-21",
       "rsi14": 69.4,
@@ -140,7 +288,7 @@
       "volume_ratio": 2.93
     },
     "GOOGL": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 9.37,
@@ -161,7 +309,7 @@
       "volume_ratio": 1.57
     },
     "META": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 28.82,
@@ -182,7 +330,7 @@
       "volume_ratio": 1.26
     },
     "MSFT": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": -5.32,
@@ -203,7 +351,7 @@
       "volume_ratio": 2.21
     },
     "MU": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 34.56,
@@ -224,7 +372,7 @@
       "volume_ratio": 1.7
     },
     "NVDA": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 12.67,
@@ -245,7 +393,7 @@
       "volume_ratio": 1.15
     },
     "QQQ": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 11.43,
@@ -266,7 +414,7 @@
       "volume_ratio": 1.15
     },
     "SMH": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 16.47,
@@ -287,7 +435,7 @@
       "volume_ratio": 0.87
     },
     "TSLA": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 13.22,
@@ -308,7 +456,7 @@
       "volume_ratio": 1.59
     },
     "TSM": {
-      "age_minutes": 470.4,
+      "age_minutes": 631.6,
       "as_of": "2026-12-22 05:04 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 12.34,
@@ -329,7 +477,7 @@
       "volume_ratio": 0.78
     },
     "VOO": {
-      "age_minutes": 474.4,
+      "age_minutes": 635.6,
       "as_of": "2026-12-22 05:00 CST",
       "as_of_cst_day": "2026-12-22",
       "change_20d_pct": 5.82,
@@ -408,5 +556,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-22 12:54 CST"
+  "updated_at": "2026-12-22 15:35 CST"
 }

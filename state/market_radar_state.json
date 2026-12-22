@@ -95,6 +95,102 @@
       "ticker": "SMH",
       "time": "2026-12-21 14:55 CST",
       "url": "https://finance.yahoo.com/quote/SMH"
+    },
+    {
+      "action": "5日上涨 +14.42%",
+      "company": "英伟达",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 90,
+      "summary": "最新价 **$141.44**，近 5 个交易日累计 **`+14.42%`**，触发 ±8.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "NVDA",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "收盘上涨 +17.46%",
+      "company": "博通",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$399.79**（昨收 $340.36，收盘涨跌幅 **`+17.46%`**，触发 ±4.0% 阈值；行情时间 2026-12-22 05:00 CST）",
+      "ticker": "AVGO",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "5日上涨 +14.84%",
+      "company": "博通",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$399.79**，近 5 个交易日累计 **`+14.84%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "AVGO",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "5日上涨 +23.61%",
+      "company": "超威半导体",
+      "day": "2026-12-22",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$504.94**，近 5 个交易日累计 **`+23.61%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "AMD",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/AMD"
+    },
+    {
+      "action": "5日上涨 +10.78%",
+      "company": "台积电",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$358.04**，近 5 个交易日累计 **`+10.78%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:04 CST",
+      "ticker": "TSM",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "action": "5日上涨 +7.31%",
+      "company": "纳指100 ETF",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$677.99**，近 5 个交易日累计 **`+7.31%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "QQQ",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
+    },
+    {
+      "action": "5日上涨 +12.30%",
+      "company": "半导体 ETF",
+      "day": "2026-12-22",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$465.93**，近 5 个交易日累计 **`+12.30%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+      "ticker": "SMH",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://finance.yahoo.com/quote/SMH"
+    },
+    {
+      "action": "ARK 增持 ANT",
+      "company": "Anthropic · AI大模型",
+      "day": "2026-12-22",
+      "direction": "UP",
+      "kind": "ant_ark",
+      "score": 88,
+      "summary": "ARK 持仓快照 2026-12-18 至 2026-12-21：合计**增持 +2,788 股**（按快照价格估算约 **$432,335**，2 只 ARK ETF 同向共振，触发 ANT 监控阈值）",
+      "ticker": "ANT",
+      "time": "2026-12-22 15:35 CST",
+      "url": "https://arkfunds.io/"
     }
   ],
   "drawdown": {
@@ -114,9 +210,9 @@
       "updated_at": "2026-12-16 05:00 CST"
     },
     "MSFT": {
-      "level": 2,
-      "threshold": 20.0,
-      "updated_at": "2026-12-16 05:00 CST"
+      "level": 1,
+      "threshold": 15.0,
+      "updated_at": "2026-12-22 05:00 CST"
     },
     "MU": {
       "level": 3,
@@ -155,18 +251,18 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2026-12-22 12:54 CST",
+  "last_run": "2026-12-22 15:35 CST",
   "notified": {
-    "day": "2026-12-21",
+    "day": "2026-12-22",
     "keys": [
       "NVDA:5d:UP",
+      "AVGO:intraday:UP",
       "AVGO:5d:UP",
-      "TSLA:intraday:UP",
-      "TSLA:5d:UP",
       "AMD:5d:UP",
-      "MU:intraday:DOWN",
+      "TSM:5d:UP",
       "QQQ:5d:UP",
-      "SMH:5d:UP"
+      "SMH:5d:UP",
+      "ANT:ark:BUY:2026-12-18:2026-12-21"
     ]
   }
 }

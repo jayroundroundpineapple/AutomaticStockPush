@@ -617,7 +617,7 @@
   ],
   "0521c5fe80ac2db53047860c": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -904,6 +904,66 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **5.40%**（`6,044,942` 股）",
         "ticker": "EH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "07daa1cd518c9ac22a393558": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "1f777fbe60b9f9431f42aad2",
+      "signal": {
+        "action_label": "5日上涨 +14.42%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "英伟达",
+        "delta_pct": 14.42,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 12.67,
+            "change_5d_pct": 14.42,
+            "change_pct": 0.16,
+            "currency": "USD",
+            "drawdown_pct": -41.88,
+            "high_52w": 243.37,
+            "ma20": 140.19,
+            "ma200": 198.75,
+            "ma50": 172.38,
+            "prev_close": 141.22,
+            "price": 141.44,
+            "quote_day": "2026-12-21",
+            "rsi14": 46.2,
+            "symbol": "NVDA",
+            "url": "https://finance.yahoo.com/quote/NVDA",
+            "volume_ratio": 1.15
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:NVDA:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$141.44**，近 5 个交易日累计 **`+14.42%`**，触发 ±8.0% 阈值；行情时间 2026-12-22 05:00 CST",
+        "ticker": "NVDA",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -1994,6 +2054,43 @@
       "supersedes": 0
     }
   ],
+  "1097e232925c2810584f97a9": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "46a09550fdf2cce8cb32e63a",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "CERUS CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$64,841**",
+        "ticker": "CERS",
+        "value_usd": 64841.1
+      },
+      "supersedes": 0
+    }
+  ],
   "10c7f6e2e944d4f632f795bb": [
     {
       "daily": "us:daily:2026-12-16",
@@ -2068,7 +2165,7 @@
   ],
   "1262442df7785067c6abd1d1": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -2140,7 +2237,7 @@
   ],
   "138ad23a09ca758b0e96e13b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:4911ba86133aec287f58d675",
       "fast_at": "2026-12-22T02:57:41+00:00",
@@ -3845,7 +3942,7 @@
   ],
   "20649fb78c8df0e9c6dc9f69": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -4316,7 +4413,7 @@
   ],
   "23494349169c5221a10ed033": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -4462,7 +4559,7 @@
   ],
   "23cdd118edc18f03a68677d9": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -5799,7 +5896,7 @@
   ],
   "312f9c8024c40e2f1445328b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -6486,7 +6583,7 @@
   ],
   "36f492be5f1eb060b7c5dd86": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:e2e41505132f283ff5e46771",
       "fast_at": "2026-12-22T02:57:41+00:00",
@@ -6849,7 +6946,7 @@
   ],
   "39ce4c11ad17da07f47aadf7": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:9558fe696ddbc33350eb6d78",
       "fast_at": "2026-12-22T02:57:41+00:00",
@@ -7355,7 +7452,7 @@
   ],
   "3e1d401e0f4fe751cf97894c": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -7537,7 +7634,7 @@
   ],
   "3f16be3d95812cdf5bee9688": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -8117,7 +8214,7 @@
   ],
   "450c6b19ba8f94b5a35f2dd1": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -8146,6 +8243,66 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **37.70%**（`12,938,170` 股）",
         "ticker": "NNI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "450cb4bd52a925623ac9c07e": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "64a1a368aa80977acc602768",
+      "signal": {
+        "action_label": "5日上涨 +23.61%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "超威半导体",
+        "delta_pct": 23.61,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 18.98,
+            "change_5d_pct": 23.61,
+            "change_pct": -1.54,
+            "currency": "USD",
+            "drawdown_pct": -23.32,
+            "high_52w": 658.52,
+            "ma20": 445.25,
+            "ma200": 453.91,
+            "ma50": 491.97,
+            "prev_close": 512.84,
+            "price": 504.94,
+            "quote_day": "2026-12-21",
+            "rsi14": 56.2,
+            "symbol": "AMD",
+            "url": "https://finance.yahoo.com/quote/AMD",
+            "volume_ratio": 1.02
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AMD",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AMD:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$504.94**，近 5 个交易日累计 **`+23.61%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+        "ticker": "AMD",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -8659,6 +8816,42 @@
       "supersedes": 0
     }
   ],
+  "4ab99ad6e49f2e57b745c5b4": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "6f3f9d57b7ddb14b0ba781b8",
+      "signal": {
+        "action_label": "持股数增加",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "TESLA INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "OPPORTUNITY",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-21:TSLA",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数增加 **+2,280 股**（约 $896,792，当前权重 11.68%）",
+        "ticker": "TSLA",
+        "value_usd": 896792.3999999999
+      },
+      "supersedes": 0
+    }
+  ],
   "4b6839783d53b3e1ef9d7921": [
     {
       "daily": "us:daily:2026-12-03",
@@ -8697,7 +8890,7 @@
   ],
   "4c4e1d3df145513f9761b336": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -9131,7 +9324,7 @@
   ],
   "4fceea7c756eeca637e32a92": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T04:54:47+00:00",
@@ -10250,7 +10443,7 @@
   ],
   "59491b748ce95c1e0ffe7462": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -10793,7 +10986,7 @@
   ],
   "5ec89bb4a42b85f4d7056bb7": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -11118,7 +11311,7 @@
   ],
   "6141a676b7d5ba9a7bae6146": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -11227,7 +11420,7 @@
   ],
   "620810e3a0aa0787354b7254": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -12088,6 +12281,66 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **12.10%**（`2,472,337` 股）",
         "ticker": "IBTA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "696add8210f742c599512009": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "d504a79a117d3a234a03ddba",
+      "signal": {
+        "action_label": "收盘上涨 +17.46%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "博通",
+        "delta_pct": 17.46,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 31.33,
+            "change_5d_pct": 14.84,
+            "change_pct": 17.46,
+            "currency": "USD",
+            "drawdown_pct": -19.23,
+            "high_52w": 495.0,
+            "ma20": 337.32,
+            "ma200": 368.59,
+            "ma50": 335.54,
+            "prev_close": 340.36,
+            "price": 399.79,
+            "quote_day": "2026-12-21",
+            "rsi14": 69.4,
+            "symbol": "AVGO",
+            "url": "https://finance.yahoo.com/quote/AVGO",
+            "volume_ratio": 2.93
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AVGO",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AVGO:2026-12-22:intraday:UP",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$399.79**（昨收 $340.36，收盘涨跌幅 **`+17.46%`**，触发 ±4.0% 阈值；行情时间 2026-12-22 05:00 CST）",
+        "ticker": "AVGO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13039,7 +13292,7 @@
   ],
   "71aef5f0406f9013601e9ca3": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -13178,6 +13431,42 @@
         "summary": "持股数减少 **-38,148 股**（约 $5,295,324，当前权重 2.23%）",
         "ticker": "NVDA",
         "value_usd": 5295323.88
+      },
+      "supersedes": 0
+    }
+  ],
+  "7274aba3b9e3098064b68338": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "96f8e687c00cc5f03ce795ba",
+      "signal": {
+        "action_label": "持股数增加",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "AMAZON.COM INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "OPPORTUNITY",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-21:AMZN",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数增加 **+642 股**（约 $169,732，当前权重 2.21%）",
+        "ticker": "AMZN",
+        "value_usd": 169731.96
       },
       "supersedes": 0
     }
@@ -14159,9 +14448,46 @@
       "supersedes": 0
     }
   ],
+  "7c2b5d97492c801c42e3cdca": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "1e5e91dce3c3d2b202896ee0",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "INTELLIA THERAPEUTICS INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$223,313**",
+        "ticker": "NTLA",
+        "value_usd": 223313.39999999997
+      },
+      "supersedes": 0
+    }
+  ],
   "7c445e8bc7a1fe1333ccfa9a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -14190,6 +14516,66 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.90%**（`256,517` 股）",
         "ticker": "CXAI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7c762c4279696d7063e9b75c": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "50b0c0bee243f4e19daaf64e",
+      "signal": {
+        "action_label": "5日上涨 +14.84%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "博通",
+        "delta_pct": 14.84,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 31.33,
+            "change_5d_pct": 14.84,
+            "change_pct": 17.46,
+            "currency": "USD",
+            "drawdown_pct": -19.23,
+            "high_52w": 495.0,
+            "ma20": 337.32,
+            "ma200": 368.59,
+            "ma50": 335.54,
+            "prev_close": 340.36,
+            "price": 399.79,
+            "quote_day": "2026-12-21",
+            "rsi14": 69.4,
+            "symbol": "AVGO",
+            "url": "https://finance.yahoo.com/quote/AVGO",
+            "volume_ratio": 2.93
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/AVGO",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:AVGO:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$399.79**，近 5 个交易日累计 **`+14.84%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:00 CST",
+        "ticker": "AVGO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14416,7 +14802,7 @@
   ],
   "7e052bddccd46c0ebb40ff97": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -14452,7 +14838,7 @@
   ],
   "7e32d8a76d2176f7b2180afb": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -14741,7 +15127,7 @@
   ],
   "801f8faf8b400329469ef73d": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -14770,6 +15156,66 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.90%**（`841,000` 股）",
         "ticker": "ZONE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "80b0e9f15034519251b2e5b0": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "406108510b327aed2855210b",
+      "signal": {
+        "action_label": "5日上涨 +10.78%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "台积电",
+        "delta_pct": 10.78,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 631.6,
+            "as_of": "2026-12-22 05:04 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 12.34,
+            "change_5d_pct": 10.78,
+            "change_pct": 0.84,
+            "currency": "USD",
+            "drawdown_pct": -26.55,
+            "high_52w": 487.47,
+            "ma20": 348.83,
+            "ma200": 401.95,
+            "ma50": 381.49,
+            "prev_close": 355.06,
+            "price": 358.04,
+            "quote_day": "2026-12-21",
+            "rsi14": 50.3,
+            "symbol": "TSM",
+            "url": "https://finance.yahoo.com/quote/TSM",
+            "volume_ratio": 0.78
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/TSM",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:TSM:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$358.04**，近 5 个交易日累计 **`+10.78%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:04 CST",
+        "ticker": "TSM",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -14917,6 +15363,43 @@
         "summary": "买入 **2,074 股** @ $17.89（金额 **$37,114**，持仓变动 **+1.5%**，交易后持 `138,020` 股，非计划主动买入）",
         "ticker": "VTVT",
         "value_usd": 37114.229999999996
+      },
+      "supersedes": 0
+    }
+  ],
+  "820ddb4f415471f02f78ea55": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "9c04bfec2854033c5c87b920",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "CRISPR THERAPEUTICS AG",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$416,944**",
+        "ticker": "CRSP",
+        "value_usd": 416944.0
       },
       "supersedes": 0
     }
@@ -15069,7 +15552,7 @@
   ],
   "834647b136646a1f956ca2e6": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -15396,7 +15879,7 @@
   ],
   "856cad280c1d64dbd49649da": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:a64c151ee8ea51fd859fd108",
       "fast_at": "2026-12-21T21:55:25+00:00",
@@ -15865,6 +16348,43 @@
       "supersedes": 0
     }
   ],
+  "88d50c828d9fe7f3d0711e53": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "42c868d5b269bf5b74c3c001",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "VERACYTE INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$223,363**",
+        "ticker": "VCYT",
+        "value_usd": 223362.91999999998
+      },
+      "supersedes": 0
+    }
+  ],
   "8906f8cbb3875e3ee04abe3a": [
     {
       "daily": "us:daily:2026-12-17",
@@ -16119,6 +16639,58 @@
       "supersedes": 0
     }
   ],
+  "8ad06b8fc1029ae5c1f35c60": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "024ff4fb83dac97eda997b7a",
+      "signal": {
+        "action_label": "ARK 增持 ANT",
+        "actor": "2 只 ARK ETF（ARKG、ARKK）",
+        "actor_tier": "active_etf",
+        "company": "Anthropic · AI大模型",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {
+          "ant": {
+            "delta_shares": 2788.0,
+            "direction": "BUY",
+            "est_flow_usd": 432335.16,
+            "from": "2026-12-18",
+            "funds": [
+              "ARKG",
+              "ARKK"
+            ],
+            "qualified": true,
+            "resonance": true,
+            "single_flow_usd": 330299.1,
+            "to": "2026-12-21"
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-21",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 88,
+        "sec_url": "https://arkfunds.io/",
+        "signal_type": "OPPORTUNITY",
+        "source": "ANT_RADAR",
+        "source_id": "radar:us:ANT:ark:BUY:2026-12-18:2026-12-21",
+        "source_label": "ANT 持仓监控（ARK ETF）",
+        "summary": "ARK 持仓快照 2026-12-18 至 2026-12-21：合计**增持 +2,788 股**（按快照价格估算约 **$432,335**，2 只 ARK ETF 同向共振，触发 ANT 监控阈值）",
+        "ticker": "ANT",
+        "value_usd": 432335.16
+      },
+      "supersedes": 0
+    }
+  ],
   "8b45e81b5e879668e2557df0": [
     {
       "daily": "us:daily:2026-12-16",
@@ -16341,7 +16913,7 @@
   ],
   "8e6f9ea51644752d681ba287": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:43262ee27a02f8764534a41d",
       "fast_at": "2026-12-21T21:55:25+00:00",
@@ -16667,6 +17239,43 @@
         "summary": "[`SCHEDULE 13G/A`] 持股 **0.50%**（`243,196` 股）",
         "ticker": "Slate Medici",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "910bd09860bda0a664c26442": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "584fd99bf1ae5a9f7b6ccd3b",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "TEMPUS AI INC-CL A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$829,989**",
+        "ticker": "TEM",
+        "value_usd": 829989.1799999999
       },
       "supersedes": 0
     }
@@ -17648,6 +18257,42 @@
       "supersedes": 0
     }
   ],
+  "97874b1ba4500eaeb26b9ed0": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "3436418af8c0952f142a1f11",
+      "signal": {
+        "action_label": "明日重磅宏观",
+        "actor": "宏观日历雷达",
+        "actor_tier": "macro_calendar",
+        "company": "美国宏观经济日历",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 76,
+        "sec_url": "",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "MACRO_CAL",
+        "source_id": "",
+        "source_label": "宏观经济日历",
+        "summary": "**明日重磅宏观**：美国11月核心 PCE 物价指数（`2026-12-23` 21:30 CST，美联储最青睐的通胀指标）",
+        "ticker": "MACRO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "97a7ae8db1a57973f5bc826e": [
     {
       "daily": "us:daily:2026-12-19",
@@ -18083,6 +18728,42 @@
       "supersedes": 0
     }
   ],
+  "9ac783489f1692411e6646c6": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "e9af3c3a9a3b49e5b485aeb9",
+      "signal": {
+        "action_label": "持股数增加",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "ADVANCED MICRO DEVICES",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "OPPORTUNITY",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-21:AMD",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数增加 **+404 股**（约 $207,187，当前权重 2.71%）",
+        "ticker": "AMD",
+        "value_usd": 207187.36000000002
+      },
+      "supersedes": 0
+    }
+  ],
   "9aed43d854455eec7b57fa6f": [
     {
       "daily": "us:daily:2026-12-10",
@@ -18265,7 +18946,7 @@
   ],
   "9cb7fe7e9ddc9e2c159aafc9": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -19279,7 +19960,7 @@
   ],
   "a615ff4124c0ac5c471e529a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -19461,7 +20142,7 @@
   ],
   "a834b9d7598370a8384aeab9": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:fbd753b6447d520d030d5438",
       "fast_at": "2026-12-22T02:57:41+00:00",
@@ -20302,7 +20983,7 @@
   ],
   "b0a7bf8550ae9f9401263e0b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -20734,6 +21415,66 @@
       "supersedes": 0
     }
   ],
+  "b413b7aab953299391c6700e": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "6040cf3a50069175cb292dd5",
+      "signal": {
+        "action_label": "5日上涨 +7.31%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "纳指100 ETF",
+        "delta_pct": 7.31,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 11.43,
+            "change_5d_pct": 7.31,
+            "change_pct": 0.19,
+            "currency": "USD",
+            "drawdown_pct": -11.13,
+            "high_52w": 762.86,
+            "ma20": 651.82,
+            "ma200": 687.53,
+            "ma50": 676.67,
+            "prev_close": 676.72,
+            "price": 677.99,
+            "quote_day": "2026-12-21",
+            "rsi14": 56.2,
+            "symbol": "QQQ",
+            "url": "https://finance.yahoo.com/quote/QQQ",
+            "volume_ratio": 1.15
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/QQQ",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:QQQ:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$677.99**，近 5 个交易日累计 **`+7.31%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+        "ticker": "QQQ",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b465c9dd71d17e56d179d2d9": [
     {
       "daily": "us:daily:2026-12-16",
@@ -20808,7 +21549,7 @@
   ],
   "b5d05b5397c67106772480af": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:43262ee27a02f8764534a41d",
       "fast_at": "2026-12-21T21:55:25+00:00",
@@ -20984,6 +21725,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **91.80%**（`3,741,466` 股） ｜ 声明意图: The purpose of the transaction was for TCI to acquire over 90% of the common stock outstanding of IOR so that, in the future, TCI will be in...",
         "ticker": "IOR",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b6cad1044c8aa61ed06926bf": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "59f05b5a831f5a7c57dbbd8b",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "BEAM THERAPEUTICS INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$319,522**",
+        "ticker": "BEAM",
+        "value_usd": 319522.3
       },
       "supersedes": 0
     }
@@ -21165,6 +21943,43 @@
         "summary": "同区间持股减少，按快照价格估算约 **$4,881,904**",
         "ticker": "CRSP",
         "value_usd": 4881903.79
+      },
+      "supersedes": 0
+    }
+  ],
+  "b82804dee21e70717eb108d0": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "63f1517d3128e5e3d68e21e9",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "PACIFIC BIOSCIENCES OF CALIF",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$59,462**",
+        "ticker": "PACB",
+        "value_usd": 59461.920000000006
       },
       "supersedes": 0
     }
@@ -21460,7 +22275,7 @@
   ],
   "bb9024b76546411d3d37cde8": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:6062acbc8e22f32c4c00ba94",
       "fast_at": "2026-12-22T02:57:41+00:00",
@@ -21932,7 +22747,7 @@
   ],
   "be7071e7620713e7b3ca90c9": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "us:intraday:55c6894b7d997a6eee25cad0",
       "fast_at": "2026-12-21T21:55:25+00:00",
@@ -21999,6 +22814,43 @@
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.10%**（`375,000` 股）",
         "ticker": "CVKD",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "bfe0832cee4771390b348f30": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "1fa60a6073a04dc2f1842b7f",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "NATERA INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$278,641**",
+        "ticker": "NTRA",
+        "value_usd": 278641.2
       },
       "supersedes": 0
     }
@@ -22111,6 +22963,43 @@
         "summary": "发布 **SEC Form 8-K** 重大事项：Item 5.02（核心高管/董事变动）",
         "ticker": "AMD",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c0b216e1321cc203d2ebd23b": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "c368d4d588f5b3b53c9088ab",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "10X GENOMICS INC-CLASS A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$609,729**",
+        "ticker": "TXG",
+        "value_usd": 609728.84
       },
       "supersedes": 0
     }
@@ -22402,6 +23291,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **9.94%**（`845,000` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented by the addition of the following:\n\nOn December 16, 2026, the Reporting Person sent to the Board of...",
         "ticker": "ZONE",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c37b5dd16e29df2ca07c0a47": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "c8b3c22b2ded1102cfdc1e1a",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "GENEDX HOLDINGS CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$155,641**",
+        "ticker": "WGS",
+        "value_usd": 155640.84
       },
       "supersedes": 0
     }
@@ -22698,7 +23624,7 @@
   ],
   "c67af5c35381fb5cdf4e9e22": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -23896,6 +24822,66 @@
       "supersedes": 0
     }
   ],
+  "d0188692dd3e1e7e28664abc": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "73e0dbff008effa77a9841d1",
+      "signal": {
+        "action_label": "5日上涨 +12.30%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "半导体 ETF",
+        "delta_pct": 12.3,
+        "event_date": "2026-12-22",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 635.6,
+            "as_of": "2026-12-22 05:00 CST",
+            "as_of_cst_day": "2026-12-22",
+            "change_20d_pct": 16.47,
+            "change_5d_pct": 12.3,
+            "change_pct": -0.73,
+            "currency": "USD",
+            "drawdown_pct": -30.65,
+            "high_52w": 671.83,
+            "ma20": 440.76,
+            "ma200": 528.57,
+            "ma50": 484.99,
+            "prev_close": 469.37,
+            "price": 465.93,
+            "quote_day": "2026-12-21",
+            "rsi14": 52.7,
+            "symbol": "SMH",
+            "url": "https://finance.yahoo.com/quote/SMH",
+            "volume_ratio": 0.87
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/SMH",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:SMH:2026-12-22:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$465.93**，近 5 个交易日累计 **`+12.30%`**，触发 ±5.0% 阈值；行情时间 2026-12-22 05:00 CST",
+        "ticker": "SMH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d02dffbc2fb919de5bb503c7": [
     {
       "daily": "us:daily:2026-12-03",
@@ -24118,7 +25104,7 @@
   ],
   "d1808557aa47ae833413294c": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -24628,7 +25614,7 @@
   ],
   "d4060b79a681df350c4d41c7": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -26187,7 +27173,7 @@
   ],
   "e3ae4845cfb597d3a3e1ca6d": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -26697,7 +27683,7 @@
   ],
   "e81fb79fd8a83986e77d944c": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -26839,9 +27825,46 @@
       "supersedes": 0
     }
   ],
+  "e8e6623110a5603a2839fbc3": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "e3416d3e5fddcb5e579d5fb2",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "ABSCI CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$336,144**",
+        "ticker": "ABSI",
+        "value_usd": 336144.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e8f22c4cb6f49a63f74dd177": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -26877,7 +27900,7 @@
   ],
   "e91304ff0e2f43e9380a94b3": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -26943,6 +27966,43 @@
         "summary": "[`SCHEDULE 13G/A`] 持股 **8.25%**（`10,334,948` 股）",
         "ticker": "AESI",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e97197758da1e06483af7713": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "ebe98436afe62e2ec591f647",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "RECURSION PHARMACEUTICALS-A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$188,910**",
+        "ticker": "RXRX",
+        "value_usd": 188909.5
       },
       "supersedes": 0
     }
@@ -27168,6 +28228,42 @@
       "supersedes": 0
     }
   ],
+  "ec3a7559dbdccf02494b520f": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "1e75028cdc518e30f13b2452",
+      "signal": {
+        "action_label": "持股数增加",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "SPACE EXPLORATION TECHN-CL A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "OPPORTUNITY",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-21:SPCX",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数增加 **+4,840 股**（约 $745,360，当前权重 9.71%）",
+        "ticker": "SPCX",
+        "value_usd": 745360.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ec69e0054365ecb97c508e72": [
     {
       "daily": "us:daily:2026-12-08",
@@ -27242,7 +28338,7 @@
   ],
   "ed2d9bdc312464ba7ddae040": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -28474,6 +29570,42 @@
       "supersedes": 0
     }
   ],
+  "f418784d38f757a8e921f023": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "9b717f1d772792633d9712bc",
+      "signal": {
+        "action_label": "持股数增加",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "META PLATFORMS INC-CLASS A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-18",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "OPPORTUNITY",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-21:META",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数增加 **+218 股**（约 $155,316，当前权重 2.02%）",
+        "ticker": "META",
+        "value_usd": 155316.28
+      },
+      "supersedes": 0
+    }
+  ],
   "f41aedc010276313f9499742": [
     {
       "daily": "us:daily:2026-12-09",
@@ -28621,7 +29753,7 @@
   ],
   "f4444d065013695dceb76e37": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
@@ -28729,7 +29861,7 @@
   ],
   "f634435563b92ea38c4b8fa3": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-21T21:55:25+00:00",
@@ -29157,6 +30289,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **4.90%**（`4,235,961` 股）",
         "ticker": "STEP",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f93160e95237f866fd00c9d0": [
+    {
+      "daily": "us:daily:2026-12-22",
+      "day": "2026-12-22",
+      "fast": "",
+      "first_seen": "2026-12-22T07:36:05+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "af313c434e3bbef5cf9e0a48",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "TWIST BIOSCIENCE CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-18",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$694,143**",
+        "ticker": "TWST",
+        "value_usd": 694143.12
       },
       "supersedes": 0
     }
@@ -29668,7 +30837,7 @@
   ],
   "fd59f49c4d773c71ac531f3b": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-22",
       "day": "2026-12-22",
       "fast": "",
       "first_seen": "2026-12-22T02:57:41+00:00",
