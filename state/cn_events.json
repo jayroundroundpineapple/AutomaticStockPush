@@ -4433,6 +4433,45 @@
       "supersedes": 0
     }
   ],
+  "0b64df168e52b4fe9c98e0ea": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9d28a0eddf4602c4b1d3ec01",
+      "signal": {
+        "action_label": "事项进展（申请撤销）",
+        "actor": "*ST中基",
+        "actor_tier": "cn_notice",
+        "company": "*ST中基",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST中基:关于申请撤销退市风险警示的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-23 18:19:12 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000972/AN202612231833049022.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049022",
+        "source_label": "上市公司公告",
+        "summary": "*ST中基:关于申请撤销退市风险警示的公告",
+        "ticker": "000972",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0b86765ac89022327cbb5377": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -8248,6 +8287,45 @@
       "supersedes": 0
     }
   ],
+  "1655de326a47fec95fe60471": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a3f951853ab50a6287b14c1f",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "龙芯中科",
+        "actor_tier": "cn_notice",
+        "company": "龙芯中科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "龙芯中科:龙芯中科关于以集中竞价交易方式回购股份的方案暨回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 17:27:18 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688047/AN202612231833046776.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833046776",
+        "source_label": "上市公司公告",
+        "summary": "龙芯中科:龙芯中科关于以集中竞价交易方式回购股份的方案暨回购报告书",
+        "ticker": "688047",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "16cfd04a58187f57c9fb03e8": [
     {
       "daily": "cn:daily:2026-12-22",
@@ -10719,6 +10797,45 @@
         "source_label": "上市公司公告",
         "summary": "中炬高新:中炬高新关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "600872",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1d6c5b18ff2b804e8d90e5e7": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f647090ca451ff3bb286e24a",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "重庆钢铁",
+        "actor_tier": "cn_notice",
+        "company": "重庆钢铁",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "重庆钢铁:关于公司A股股票存在可能因股价低于1元被终止上市的首次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:31:57 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601005/AN202612231833049355.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049355",
+        "source_label": "上市公司公告",
+        "summary": "重庆钢铁:关于公司A股股票存在可能因股价低于1元被终止上市的首次风险提示公告",
+        "ticker": "601005",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -33935,6 +34052,45 @@
       "supersedes": 0
     }
   ],
+  "5476fa99a24a51669ccc1c02": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "cbbd09a5364e62f1a734a08a",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:H股公告(翌日披露报表)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:43:54 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612231833049757.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049757",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:H股公告(翌日披露报表)",
+        "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "548de0d3103cf2251993cf55": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -34084,6 +34240,45 @@
         "source_label": "上市公司公告",
         "summary": "侨银股份:关于收到约4273万元广东省珠海市2026-2029年斗门区中转站管护和垃圾压缩转运服务项目中标通知书的公告",
         "ticker": "002973",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "54d894a2f82e8b1c6a6b0b7c": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "eef12b81a6a86b21c4d142bf",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049691.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049691",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
+        "ticker": "603213",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -34879,6 +35074,45 @@
         "source_label": "上市公司公告",
         "summary": "北方铜业:关于签署日常经营重大合同的公告",
         "ticker": "000737",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "56beffc03b6f79ea9198a532": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b470adf47bd40eeb6f3d9867",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于主动终止上市的方案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049689.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049689",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于主动终止上市的方案",
+        "ticker": "603213",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -36108,6 +36342,45 @@
         "summary": "机构席位净卖出 1.50 亿元。买入 1.18 亿元，卖出 2.68 亿元。上榜日涨跌 -9.99%。 席位结构：机构专席主导（买前三：深股通专用净卖1.31 亿元；机构专用净卖272 万元；机构专用净卖340 万元）。上榜原因：日跌幅偏离值达到7%的前5只证券。",
         "ticker": "000811",
         "value_usd": 150313562.33
+      },
+      "supersedes": 0
+    }
+  ],
+  "5a0cbca39e38a96169739b7d": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "295e9807270556eb51ae426b",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:中国银河证券股份有限公司关于浙江镇洋发展股份有限公司主动终止上市之财务顾问意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:48 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049692.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049692",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:中国银河证券股份有限公司关于浙江镇洋发展股份有限公司主动终止上市之财务顾问意见",
+        "ticker": "603213",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -38294,6 +38567,45 @@
       "supersedes": 0
     }
   ],
+  "607c42edeae1bfd76621a6c4": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "1ffd9660a985a6048cf77363",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于股票在上海证券交易所终止上市后去向安排的说明",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049688.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049688",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于股票在上海证券交易所终止上市后去向安排的说明",
+        "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6088cf48089baf62fc697c04": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -39904,6 +40216,45 @@
       "supersedes": 0
     }
   ],
+  "64972f4c4becb8d3f75813be": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "eaf8acd6676b72c9eac70c0a",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST发展",
+        "actor_tier": "cn_notice",
+        "company": "*ST发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:45:10 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000838/AN202612231833049828.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049828",
+        "source_label": "上市公司公告",
+        "summary": "*ST发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "000838",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "64a91de742f39671ad0f9d30": [
     {
       "daily": "cn:daily:2026-12-23",
@@ -40138,6 +40489,45 @@
       "supersedes": 0
     }
   ],
+  "6508ada1173303b1bbf176b5": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "60b130993f559731b4f1b21a",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:国浩律师(杭州)事务所关于浙江镇洋发展股份有限公司终止上市之法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049690.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049690",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:国浩律师(杭州)事务所关于浙江镇洋发展股份有限公司终止上市之法律意见书",
+        "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6544c58010dd9c40f6d16aa4": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -40289,6 +40679,45 @@
         "source_label": "上市公司公告",
         "summary": "五洲特纸:五洲特种纸业集团股份有限公司关于高级管理人员收到中国证券监督管理委员会立案告知书的公告",
         "ticker": "605007",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "654fc0e2f7b837200219cc4f": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "87bc7bb9153242bee830a8e2",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "顾家家居",
+        "actor_tier": "cn_notice",
+        "company": "顾家家居",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "顾家家居:国浩律师(杭州)事务所关于顾家家居股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施之法律意见书1215",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-23 18:53:26 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603816/AN202612231833050086.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833050086",
+        "source_label": "上市公司公告",
+        "summary": "顾家家居:国浩律师(杭州)事务所关于顾家家居股份有限公司2024年限制性股票激励计划部分限制性股票回购注销实施之法律意见书1215",
+        "ticker": "603816",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -53946,6 +54375,45 @@
       "supersedes": 0
     }
   ],
+  "87eaa2138472ef34d4b55b94": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "14eeafd008018b32f462b63e",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "众兴菌业",
+        "actor_tier": "cn_notice",
+        "company": "众兴菌业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "众兴菌业:关于收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 17:24:07 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002772/AN202612231833046531.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833046531",
+        "source_label": "上市公司公告",
+        "summary": "众兴菌业:关于收到中标通知书的公告",
+        "ticker": "002772",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "88bee12a296d6a6f205a063b": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -54332,6 +54800,45 @@
         "summary": "北向席位主导。买方前五合计 4.68 亿元，卖方前五合计 4.79 亿元（买前三：沪股通专用净买1.81 亿元；中国国际金融股份有限公司净买9,641 万元；机构专用净买7,285 万元）。上榜日涨跌 -18.96%。上榜原因：有价格涨跌幅限制的日收盘价格跌幅达到15%的前五只证券。",
         "ticker": "688502",
         "value_usd": 41154662.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "89ce7344106f56a523cec335": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2a91083ed53bb8773984e02a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "柏诚股份",
+        "actor_tier": "cn_notice",
+        "company": "柏诚股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "柏诚股份:关于部分限制性股票回购注销实施的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:04:34 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601133/AN202612231833048461.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833048461",
+        "source_label": "上市公司公告",
+        "summary": "柏诚股份:关于部分限制性股票回购注销实施的公告",
+        "ticker": "601133",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -55196,6 +55703,45 @@
         "summary": "北向席位主导。买方前五合计 3.46 亿元，卖方前五合计 2.17 亿元（买前三：深股通专用净买7,975 万元；国泰海通证券股份有限公司净买4,373 万元；东北证券股份有限公司佛山净买3,947 万元）。上榜日涨跌 +4.26%。上榜原因：日换手率达到30%的前5只证券。",
         "ticker": "300324",
         "value_usd": 79752364.8
+      },
+      "supersedes": 0
+    }
+  ],
+  "8b46718f56629c7919888513": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ed1f4b726b921215c94e8a77",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "柏诚股份",
+        "actor_tier": "cn_notice",
+        "company": "柏诚股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "柏诚股份:国浩律师(南京)事务所关于柏诚系统科技股份有限公司2024年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-23 18:04:30 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601133/AN202612231833048462.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833048462",
+        "source_label": "上市公司公告",
+        "summary": "柏诚股份:国浩律师(南京)事务所关于柏诚系统科技股份有限公司2024年限制性股票激励计划回购注销部分限制性股票实施情况的法律意见书",
+        "ticker": "601133",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -59396,6 +59942,45 @@
       "supersedes": 0
     }
   ],
+  "9662175c0c02f23e7c440340": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bb0fa3e0e2b49dec29f8aefd",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "华纳药厂",
+        "actor_tier": "cn_notice",
+        "company": "华纳药厂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华纳药厂:简式权益变动报告书(刘秀兰、黄本东)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 17:21:12 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688799/AN202612231833046456.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833046456",
+        "source_label": "上市公司公告",
+        "summary": "华纳药厂:简式权益变动报告书(刘秀兰、黄本东)",
+        "ticker": "688799",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "96e46715dfb36c19b405b7d7": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -59470,6 +60055,45 @@
         "source_label": "上市公司公告",
         "summary": "天岳先进:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688234",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9723e56b2e8767abd6cb6914": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7c59fe4e1f6350ec250523a7",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:中泰证券股份有限公司关于浙江镇洋发展股份有限公司主动终止上市之财务顾问意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612231833049687.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049687",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:中泰证券股份有限公司关于浙江镇洋发展股份有限公司主动终止上市之财务顾问意见",
+        "ticker": "603213",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -68314,6 +68938,45 @@
       "supersedes": 0
     }
   ],
+  "b3bb5f4d7d9c24d33088986a": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c423a6ce61690a2877cb7fe9",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第六次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:01:29 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612231833048310.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833048310",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第六次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b3c0ffb3b6aacad23fef20da": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -69190,6 +69853,45 @@
       "supersedes": 0
     }
   ],
+  "b5b5818fcf1623c427f9c213": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a12647582461cf46467da5c7",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "顾家家居",
+        "actor_tier": "cn_notice",
+        "company": "顾家家居",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "顾家家居:关于股权激励限制性股票回购注销实施的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:53:22 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603816/AN202612231833050084.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833050084",
+        "source_label": "上市公司公告",
+        "summary": "顾家家居:关于股权激励限制性股票回购注销实施的公告",
+        "ticker": "603816",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b5fecde691630dd3066ddefe": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -69625,6 +70327,60 @@
         "source_label": "上市公司公告",
         "summary": "中国瑞林:关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "603257",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b6cb8f8fa86f48617fc7d315": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4463b5b63f03969e19e41ac3",
+      "signal": {
+        "action_label": "权益变动（同一控制下内部转让）",
+        "actor": "中国五矿股份有限公司",
+        "actor_tier": "cn_stake",
+        "company": "中钨高新",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中钨高新:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "中国五矿股份有限公司",
+            "holder_kind": "产业资本",
+            "intent": "内部调整",
+            "is_internal": true,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": -1.06,
+            "ratio_from": 30.6,
+            "ratio_to": 29.54
+          }
+        },
+        "filing_at": "2026-12-23 18:55:08 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000657/AN202612231833050157.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612231833050157",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 30.60% → 29.54%（-1.06pct）｜疑似产业资本｜目的 内部调整｜同一控制下内部转让，非市场化增持",
+        "ticker": "000657",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -72963,6 +73719,45 @@
         "source_label": "上市公司公告",
         "summary": "昆药集团:昆药集团详式权益变动报告书",
         "ticker": "600422",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c3aad35422acd519d0c8ed79": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "ea2f891db3a9ec58bb6fb668",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋转债",
+        "actor_tier": "cn_notice",
+        "company": "镇洋转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:40:41 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/113681/AN202612231833049691.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833049691",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
+        "ticker": "113681",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -79013,6 +79808,45 @@
         "summary": "机构+北向共振买。买方前五合计 2.64 亿元，卖方前五合计 1.08 亿元（买前三：深股通专用净买4,894 万元；开源证券股份有限公司西安净买6,983 万元；机构专用净买3,095 万元）。上榜日涨跌 +20.00%。上榜原因：日涨幅达到15%的前5只证券。",
         "ticker": "300229",
         "value_usd": 48936087.77
+      },
+      "supersedes": 0
+    }
+  ],
+  "d2242695de116720c2220c02": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e1e0232216a92160f56af37b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "唯捷创芯",
+        "actor_tier": "cn_notice",
+        "company": "唯捷创芯",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "唯捷创芯:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:53:40 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688153/AN202612231833050090.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833050090",
+        "source_label": "上市公司公告",
+        "summary": "唯捷创芯:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "688153",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -85523,6 +86357,60 @@
       "supersedes": 0
     }
   ],
+  "e565b92487e0aec9fb7da333": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "7652d4dbb202d052b6e7c6a8",
+      "signal": {
+        "action_label": "权益变动",
+        "actor": "青岛环海湾文化旅游发展集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "凯撒旅业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凯撒旅业:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "青岛环海湾文化旅游发展集团有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-23 18:35:09 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 58,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000796/AN202612231833049554.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612231833049554",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜资金来源 自有资金",
+        "ticker": "000796",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e5d0f74e2070ff63723cb28f": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -86713,6 +87601,45 @@
         "summary": "成交金额 6,618 万元，成交价 ¥199.58，折溢价 +0.00%。解读：机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
         "ticker": "300750",
         "value_usd": 66180700.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e8bd682b2eaec30952ce3c52": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "031cf19dfb4a09e4cb85050f",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第四次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 18:02:06 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612231833048396.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833048396",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第四次风险提示公告",
+        "ticker": "002146",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -92085,6 +93012,45 @@
         "source_label": "上市公司公告",
         "summary": "华立股份:关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "603038",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f6b77d46ed836cba3d91c407": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:00:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "813cb1402dec1704d69d37e6",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "咸亨国际",
+        "actor_tier": "cn_notice",
+        "company": "咸亨国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "咸亨国际:关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-23 18:00:49 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605056/AN202612231833048278.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833048278",
+        "source_label": "上市公司公告",
+        "summary": "咸亨国际:关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "605056",
         "value_usd": 0.0
       },
       "supersedes": 0
