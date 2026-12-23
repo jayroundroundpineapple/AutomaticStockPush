@@ -21158,6 +21158,45 @@
       "supersedes": 0
     }
   ],
+  "3467b6a89e6ffd6f21b240cb": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T14:43:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c675e86c2f3806ae619a5559",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST航图",
+        "actor_tier": "cn_notice",
+        "company": "*ST航图",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST航图:关于公司股票及可转换公司债券可能被终止上市的首次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 20:22:43 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688066/AN202612231833052200.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833052200",
+        "source_label": "上市公司公告",
+        "summary": "*ST航图:关于公司股票及可转换公司债券可能被终止上市的首次风险提示公告",
+        "ticker": "688066",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "34693cd0e4bab734f059837f": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -78997,6 +79036,45 @@
       "supersedes": 0
     }
   ],
+  "d03c61732257e792c2e182a9": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T14:43:17+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "67efc61b3b3b682d6e73d73b",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%整数倍的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-23 20:27:09 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612231833052260.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833052260",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%整数倍的公告",
+        "ticker": "002501",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d04084d00bb30cbcc6a5d5ba": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -85760,6 +85838,45 @@
         "source_label": "上市公司公告",
         "summary": "尚太科技:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
         "ticker": "001301",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e32af7f5b42c37fbf6939421": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T14:43:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "352afb84a79647b83fb65489",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第四次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 20:26:09 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612231833052245.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833052245",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第四次风险提示公告",
+        "ticker": "002501",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -94144,6 +94261,45 @@
         "source_label": "上市公司公告",
         "summary": "纽威股份:关于回购注销部分限制性股票及调整2024年限制性股票激励计划回购价格的公告",
         "ticker": "603699",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f99f007dcdfe441a4ef6dfe6": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T14:43:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "87607235566b456a86def996",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "宏图转债",
+        "actor_tier": "cn_notice",
+        "company": "宏图转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST航图:关于公司股票及可转换公司债券可能被终止上市的首次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 20:22:43 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/118027/AN202612231833052200.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833052200",
+        "source_label": "上市公司公告",
+        "summary": "*ST航图:关于公司股票及可转换公司债券可能被终止上市的首次风险提示公告",
+        "ticker": "118027",
         "value_usd": 0.0
       },
       "supersedes": 0
