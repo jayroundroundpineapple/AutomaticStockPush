@@ -13,11 +13,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "f6f0eb841a6f4025afbe39c38a864924",
+          "started_at": "2026-12-23T19:45:47+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`RCT`（RedCloud Holdings plc）**\n  - 👤 **主体**：2 家大股东同步（Senn Nikolaus Beat(6.30%)，Byland Christina Elisabeth(69.60%)）\n  - 📅 **时间**：SEC 披露日 2026-12-23｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Senn Nikolaus Beat(6.30%) ； Byland Christina Elisabeth(69.60%) · [查看原文](https://www.sec.gov/Archives/edgar/data/2027360/000149315226058092/0001493152-26-058092-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜RedCloud Holdings plc 多方同步举牌"
     },
     {
