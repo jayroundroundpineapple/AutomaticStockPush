@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-23T11:23:03+00:00",
           "id": "13db0dd8d17b46509db84cf3178129d8",
+          "reference": "fd6621f967254f5789c347e78cf11ede",
           "started_at": "2026-12-23T11:23:01+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`AMZE`（AMAZE HOLDINGS, INC.）**\n  - 👤 **主体**：公司公告 (AMZE)\n  - 📅 **时间**：SEC 动态更新 2026-12-22 17:56:41 EST\n  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/1880343/000149315226057943/0001493152-26-057943-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜AMAZE HOLDINGS, INC. 破产或托管程序"
     },
     {
