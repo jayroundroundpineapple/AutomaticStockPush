@@ -1,0 +1,4 @@
+- 🔴 **[破产或托管程序 · SEC Form 8-K 重大事项]** **`AMZE`（AMAZE HOLDINGS, INC.）**
+  - 👤 **主体**：公司公告 (AMZE)
+  - 📅 **时间**：SEC 动态更新 2026-12-22 17:56:41 EST
+  - 📦 **变动详情**：发布 **SEC Form 8-K** 重大事项：Item 1.03（破产或托管程序） · [查看原文](https://www.sec.gov/Archives/edgar/data/1880343/000149315226057943/0001493152-26-057943-index.htm)
