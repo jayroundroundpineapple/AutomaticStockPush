@@ -1425,6 +1425,45 @@
       "supersedes": 0
     }
   ],
+  "041d0bb49335c9aecb2e15d7": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:59:43+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7ba0803e7b3bfb53011c3520",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第十次风险提示暨可能因市值终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 19:03:07 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612231833050415.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833050415",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的第十次风险提示暨可能因市值终止上市的风险提示公告",
+        "ticker": "000826",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0435ca633b2afd342c8c1f23": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -41241,6 +41280,45 @@
       "supersedes": 0
     }
   ],
+  "670f298795a7af64faa0aac0": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:59:43+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b01b6973b8b1078a3ed34bb0",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "东阳光",
+        "actor_tier": "cn_notice",
+        "company": "东阳光",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "东阳光:东阳光关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 19:46:17 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600673/AN202612231833051447.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833051447",
+        "source_label": "上市公司公告",
+        "summary": "东阳光:东阳光关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "600673",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6718bad4d83e1d7edca34088": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -76460,6 +76538,60 @@
         "source_label": "上市公司公告",
         "summary": "威博液压:上海市锦天城律师事务所关于江苏威博液压股份有限公司2024年股权激励计划之回购注销部分限制性股票相关事项的法律意见书",
         "ticker": "920245",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ca79b3b29053e195cce32f9e": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T11:59:43+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "b9532e12e867272112655570",
+      "signal": {
+        "action_label": "权益变动（同一控制下内部转让）",
+        "actor": "中国五矿股份有限公司",
+        "actor_tier": "cn_stake",
+        "company": "株冶集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "株冶集团:株冶集团简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "中国五矿股份有限公司",
+            "holder_kind": "产业资本",
+            "intent": "内部调整",
+            "is_internal": true,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-23 19:08:55 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600961/AN202612231833050658.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612231833050658",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜目的 内部调整｜同一控制下内部转让，非市场化增持",
+        "ticker": "600961",
         "value_usd": 0.0
       },
       "supersedes": 0
