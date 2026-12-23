@@ -47,11 +47,17 @@
       "title": "美股｜Magnite, Inc. 首次披露"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "4761697734ba450497cf8c4715b89417",
+          "started_at": "2026-12-23T00:25:01+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [首次披露 · SEC 13G 大股东] MGNI（Magnite, Inc.）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 17:09:13 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 0.80%（1,204,328 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926140169/0001104659-26-140169-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Magnite, Inc. 首次披露"
     }
   ]
