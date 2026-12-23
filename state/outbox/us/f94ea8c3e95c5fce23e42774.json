@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-23T19:46:09+00:00",
           "id": "c30704035d6d49f3a63223b12749b214",
+          "reference": "",
           "started_at": "2026-12-23T19:46:07+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🟢 [5日上涨 +12.73% · 阈值监控 · 5日涨跌] NVDA（英伟达 · AI算力芯片）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-24\n  - 📦 变动详情：最新价 $138.97，近 5 个交易日累计 +12.73%，触发 ±8.0% 阈值；行情时间 2026-12-24 03:44 CST · 查看原文 https://finance.yahoo.com/quote/NVDA",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜英伟达 5日上涨 +12.73%"
     }
   ]
