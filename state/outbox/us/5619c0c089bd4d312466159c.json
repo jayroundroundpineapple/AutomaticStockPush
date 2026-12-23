@@ -13,11 +13,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "d9c195b350b548df92aad8b20867c4ba",
+          "started_at": "2026-12-23T23:53:02+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔥 **[顶级基金共振举牌 · SEC 13D/13G 多方同步]** **`PRLD`（Prelude Therapeutics Inc）**\n  - 👤 **主体**：2 家大股东同步（ORBIMED ADVISORS LLC(17.30%)，Baker Bros. Advisors LP(14.10%)）\n  - 📅 **时间**：SEC 披露日 2026-12-23｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：ORBIMED ADVISORS LLC(17.30%) ； Baker Bros. Advisors LP(14.10%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1055951/000094787126001129/0000947871-26-001129-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Prelude Therapeutics Inc 顶级基金共振举牌"
     },
     {
