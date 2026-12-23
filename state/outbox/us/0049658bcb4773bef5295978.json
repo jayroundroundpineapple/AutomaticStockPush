@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-23T00:24:53+00:00",
           "id": "be20ffe995354f64b6d76732f18ee657",
+          "reference": "",
           "started_at": "2026-12-23T00:24:51+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] COST（开市客 · 会员制零售）\n  - 👤 主体：Rubanenko Yoram (高管)\n  - 📅 时间：拟售日 2026-12-22｜实际成交待确认｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 12:56:40 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 2,474 股（申报市值 $2,579,924） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划拟减持"
     }
   ]
