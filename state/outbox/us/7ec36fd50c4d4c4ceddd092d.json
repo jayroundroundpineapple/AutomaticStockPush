@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-23T00:25:29+00:00",
           "id": "7cc6c2a5fd1a41c2857fae2b3b368777",
+          "reference": "d027610d8a144a8fa62b1c8a772e762e",
           "started_at": "2026-12-23T00:25:26+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HERZ`（Herzfeld Credit Income Fund,）**\n  - 👤 **主体**：2 家大股东同步（Erik M. Herzfeld, et al.(28.31%)，Thomas J. Herzfeld, et al.(34.73%)）\n  - 📅 **时间**：SEC 披露日 2026-12-22｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Erik M. Herzfeld, et al.(28.31%) ； Thomas J. Herzfeld, et al.(34.73%) · [查看原文](https://www.sec.gov/Archives/edgar/data/880406/000139834426022158/0001398344-26-022158-index.htm)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Herzfeld Credit Income Fund, Inc. 多方同步举牌"
     },
     {
