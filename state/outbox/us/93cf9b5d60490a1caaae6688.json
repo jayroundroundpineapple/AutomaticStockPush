@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:80d9f77ce731338060762531",
+  "created_at": "2026-12-23T00:24:42+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "ba17a3511a7e2a05879f3dab/de21ddc4284ed594ac2bda1c"
+    ],
+    "report": "- 🔴 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`VOO`（标普500 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/VOO)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`VOO`（标普500 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/VOO)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜标普500 ETF 5日上涨 +5.64%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`VOO`（标普500 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-23\n  - 📦 **变动详情**：最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST · [查看原文](https://finance.yahoo.com/quote/VOO)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜标普500 ETF 5日上涨 +5.64%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [5日上涨 +5.64% · 阈值监控 · 5日涨跌] VOO（标普500 ETF）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $668.74，近 5 个交易日累计 +5.64%，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST · 查看原文 https://finance.yahoo.com/quote/VOO",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜标普500 ETF 5日上涨 +5.64%"
+    }
+  ]
+}

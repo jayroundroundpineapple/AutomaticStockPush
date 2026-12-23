@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:a007c5a60a26f507766cc54e",
+  "created_at": "2026-12-23T00:24:42+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "9b0b749bcfc189c89f96f579/b64dc71bed28d39bd2601309"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`XNDU`（Xanadu Quantum Technologies ）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 17:54:34 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **2.30%**（`4,424,565` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926140198/0001104659-26-140198-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`XNDU`（Xanadu Quantum Technologies ）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 17:54:34 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **2.30%**（`4,424,565` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926140198/0001104659-26-140198-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Xanadu Quantum Technologies Limited 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`XNDU`（Xanadu Quantum Technologies ）**\n  - 👤 **主体**：Millennium Management\n  - 📅 **时间**：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 17:54:34 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **2.30%**（`4,424,565` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1273087/000110465926140198/0001104659-26-140198-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Xanadu Quantum Technologies Limited 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] XNDU（Xanadu Quantum Technologies ）\n  - 👤 主体：Millennium Management\n  - 📅 时间：权益披露触发日 2026-12-17｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 17:54:34 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 2.30%（4,424,565 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1273087/000110465926140198/0001104659-26-140198-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Xanadu Quantum Technologies Limited 首次披露"
+    }
+  ]
+}

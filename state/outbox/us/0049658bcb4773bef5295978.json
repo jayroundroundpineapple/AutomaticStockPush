@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:5431612f96d8817f0be0ea49",
+  "created_at": "2026-12-23T00:24:42+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "99dc2859b457b2086769c074/53d5d5992b8a01f12bb41fe5"
+    ],
+    "report": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`COST`（开市客 · 会员制零售）**\n  - 👤 **主体**：Rubanenko Yoram (高管)\n  - 📅 **时间**：拟售日 2026-12-22｜实际成交待确认｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 12:56:40 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,474 股**（申报市值 **$2,579,924**） · [查看原文](https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`COST`（开市客 · 会员制零售）**\n  - 👤 **主体**：Rubanenko Yoram (高管)\n  - 📅 **时间**：拟售日 2026-12-22｜实际成交待确认｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 12:56:40 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,474 股**（申报市值 **$2,579,924**） · [查看原文](https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`COST`（开市客 · 会员制零售）**\n  - 👤 **主体**：Rubanenko Yoram (高管)\n  - 📅 **时间**：拟售日 2026-12-22｜实际成交待确认｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 12:56:40 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **2,474 股**（申报市值 **$2,579,924**） · [查看原文](https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划拟减持"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [非计划拟减持 · SEC Form 144 拟减持] COST（开市客 · 会员制零售）\n  - 👤 主体：Rubanenko Yoram (高管)\n  - 📅 时间：拟售日 2026-12-22｜实际成交待确认｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 12:56:40 EST\n  - 📦 变动详情：非10b5-1临时拟卖出 2,474 股（申报市值 $2,579,924） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000195917326008966/0001959173-26-008966-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划拟减持"
+    }
+  ]
+}

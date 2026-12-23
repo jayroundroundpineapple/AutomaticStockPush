@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`HERZ`（Herzfeld Credit Income Fund,）**
+  - 👤 **主体**：2 家大股东同步（Erik M. Herzfeld, et al.(28.31%)，Thomas J. Herzfeld, et al.(34.73%)）
+  - 📅 **时间**：SEC 披露日 2026-12-22｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Erik M. Herzfeld, et al.(28.31%) ； Thomas J. Herzfeld, et al.(34.73%) · [查看原文](https://www.sec.gov/Archives/edgar/data/880406/000139834426022158/0001398344-26-022158-index.htm)
