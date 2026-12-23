@@ -1,6 +1,2010 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "holdings": {
+    "ARKF": {
+      "ABNB": {
+        "company": "AIRBNB INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 21112001.44,
+        "share_price": 185.18,
+        "shares": 114008.0,
+        "ticker": "ABNB",
+        "weight": 3.25
+      },
+      "ADYEN": {
+        "company": "ADYEN NV",
+        "date": "2026-12-22",
+        "market_value": 11544949.08,
+        "share_price": 898.16,
+        "shares": 12854.0,
+        "ticker": "ADYEN",
+        "weight": 1.78
+      },
+      "AMD": {
+        "company": "ADVANCED MICRO DEVICES",
+        "date": "2026-12-22",
+        "market_value": 11492434.4,
+        "share_price": 504.94,
+        "shares": 22760.0,
+        "ticker": "AMD",
+        "weight": 1.77
+      },
+      "AMZN": {
+        "company": "AMAZON.COM INC",
+        "date": "2026-12-22",
+        "market_value": 31837538.46,
+        "share_price": 269.62,
+        "shares": 118083.0,
+        "ticker": "AMZN",
+        "weight": 4.9
+      },
+      "ANT": {
+        "company": "ANTHROPIC PBC-CL A",
+        "date": "2026-12-22",
+        "market_value": 14387571.0,
+        "share_price": 148.5,
+        "shares": 96886.0,
+        "ticker": "ANT",
+        "weight": 2.21
+      },
+      "BLSH": {
+        "company": "BULLISH",
+        "date": "2026-12-22",
+        "market_value": 12314427.95,
+        "share_price": 24.53,
+        "shares": 502015.0,
+        "ticker": "BLSH",
+        "weight": 1.89
+      },
+      "BMNR": {
+        "company": "BITMINE IMMERSION TECHNOLOGI",
+        "date": "2026-12-22",
+        "market_value": 8396529.78,
+        "share_price": 12.73,
+        "shares": 659586.0,
+        "ticker": "BMNR",
+        "weight": 1.29
+      },
+      "BREADUMMY": {
+        "company": "BRERA HOLDINGS PLC WTS",
+        "date": "2026-12-22",
+        "market_value": 53587.6,
+        "share_price": 0.68,
+        "shares": 78805.0,
+        "ticker": "BREADUMMY",
+        "weight": 0.01
+      },
+      "CNTN": {
+        "company": "CANTON STRATEGIC HOLDINGS IN",
+        "date": "2026-12-22",
+        "market_value": 406334.08,
+        "share_price": 1.16,
+        "shares": 350288.0,
+        "ticker": "CNTN",
+        "weight": 0.06
+      },
+      "COIN": {
+        "company": "COINBASE GLOBAL INC -CLASS A",
+        "date": "2026-12-22",
+        "market_value": 25114119.29,
+        "share_price": 96.83,
+        "shares": 259363.0,
+        "ticker": "COIN",
+        "weight": 3.86
+      },
+      "CRCL": {
+        "company": "CIRCLE INTERNET GROUP INC",
+        "date": "2026-12-22",
+        "market_value": 27487074.88,
+        "share_price": 46.18,
+        "shares": 595216.0,
+        "ticker": "CRCL",
+        "weight": 4.23
+      },
+      "CRWD": {
+        "company": "CROWDSTRIKE HOLDINGS INC - A",
+        "date": "2026-12-22",
+        "market_value": 9767392.32,
+        "share_price": 256.12,
+        "shares": 38136.0,
+        "ticker": "CRWD",
+        "weight": 1.5
+      },
+      "DASH": {
+        "company": "DOORDASH INC - A",
+        "date": "2026-12-22",
+        "market_value": 11226535.32,
+        "share_price": 175.56,
+        "shares": 63947.0,
+        "ticker": "DASH",
+        "weight": 1.73
+      },
+      "ETHQ/U": {
+        "company": "3IQ ETHER STAKING ETF",
+        "date": "2026-12-22",
+        "market_value": 4280.85,
+        "share_price": 5.67,
+        "shares": 755.0,
+        "ticker": "ETHQ/U",
+        "weight": 0.0
+      },
+      "ETOR": {
+        "company": "ETORO GROUP LTD-A",
+        "date": "2026-12-22",
+        "market_value": 4461708.23,
+        "share_price": 17.57,
+        "shares": 253939.0,
+        "ticker": "ETOR",
+        "weight": 0.69
+      },
+      "FUTU": {
+        "company": "FUTU HOLDINGS LTD-ADR",
+        "date": "2026-12-22",
+        "market_value": 8779334.1,
+        "share_price": 91.02,
+        "shares": 96455.0,
+        "ticker": "FUTU",
+        "weight": 1.35
+      },
+      "GENI": {
+        "company": "GENIUS SPORTS LTD",
+        "date": "2026-12-22",
+        "market_value": 8009454.8,
+        "share_price": 6.8,
+        "shares": 1177861.0,
+        "ticker": "GENI",
+        "weight": 1.23
+      },
+      "GOOG": {
+        "company": "ALPHABET INC-CL C",
+        "date": "2026-12-22",
+        "market_value": 7126167.36,
+        "share_price": 285.87,
+        "shares": 24928.0,
+        "ticker": "GOOG",
+        "weight": 1.1
+      },
+      "HOOD": {
+        "company": "ROBINHOOD MARKETS INC - A",
+        "date": "2026-12-22",
+        "market_value": 31304480.75,
+        "share_price": 75.05,
+        "shares": 417115.0,
+        "ticker": "HOOD",
+        "weight": 4.82
+      },
+      "KALSHI": {
+        "company": "KALSHI INC.",
+        "date": "2026-12-22",
+        "market_value": 11998909.34,
+        "share_price": 1066.38,
+        "shares": 11252.0,
+        "ticker": "KALSHI",
+        "weight": 1.85
+      },
+      "KLAR": {
+        "company": "KLARNA GROUP PLC",
+        "date": "2026-12-22",
+        "market_value": 11081171.64,
+        "share_price": 15.24,
+        "shares": 727111.0,
+        "ticker": "KLAR",
+        "weight": 1.7
+      },
+      "MELI": {
+        "company": "MERCADOLIBRE INC",
+        "date": "2026-12-22",
+        "market_value": 19721471.25,
+        "share_price": 1488.75,
+        "shares": 13247.0,
+        "ticker": "MELI",
+        "weight": 3.03
+      },
+      "META": {
+        "company": "META PLATFORMS INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 38669109.78,
+        "share_price": 722.49,
+        "shares": 53522.0,
+        "ticker": "META",
+        "weight": 5.95
+      },
+      "MM005473T": {
+        "company": "ARK BITCOIN ETF HOLDCO (ARKF)",
+        "date": "2026-12-22",
+        "market_value": 16835190.78,
+        "share_price": 14.79,
+        "shares": 1138282.0,
+        "ticker": "MM005473T",
+        "weight": 2.59
+      },
+      "NET": {
+        "company": "CLOUDFLARE INC - CLASS A",
+        "date": "2026-12-22",
+        "market_value": 7807566.0,
+        "share_price": 398.0,
+        "shares": 19617.0,
+        "ticker": "NET",
+        "weight": 1.2
+      },
+      "NU UN": {
+        "company": "NU HOLDINGS LTD/CAYMAN ISL-A",
+        "date": "2026-12-22",
+        "market_value": 13415700.87,
+        "share_price": 12.87,
+        "shares": 1042401.0,
+        "ticker": "NU UN",
+        "weight": 2.06
+      },
+      "NVDA": {
+        "company": "NVIDIA CORP",
+        "date": "2026-12-22",
+        "market_value": 10150158.72,
+        "share_price": 141.44,
+        "shares": 71763.0,
+        "ticker": "NVDA",
+        "weight": 1.56
+      },
+      "OPENAI": {
+        "company": "OPENAI GROUP PBC SERIES C",
+        "date": "2026-12-22",
+        "market_value": 31737065.04,
+        "share_price": 992.06,
+        "shares": 31991.0,
+        "ticker": "OPENAI",
+        "weight": 4.88
+      },
+      "PAYP": {
+        "company": "PAYPAY CORP",
+        "date": "2026-12-22",
+        "market_value": 3168175.95,
+        "share_price": 14.97,
+        "shares": 211635.0,
+        "ticker": "PAYP",
+        "weight": 0.49
+      },
+      "PLTR": {
+        "company": "PALANTIR TECHNOLOGIES INC-A",
+        "date": "2026-12-22",
+        "market_value": 21272324.8,
+        "share_price": 207.04,
+        "shares": 102745.0,
+        "ticker": "PLTR",
+        "weight": 3.27
+      },
+      "RBLX": {
+        "company": "ROBLOX CORP -CLASS A",
+        "date": "2026-12-22",
+        "market_value": 21641667.84,
+        "share_price": 78.08,
+        "shares": 277173.0,
+        "ticker": "RBLX",
+        "weight": 3.33
+      },
+      "SE": {
+        "company": "SEA LTD-ADR",
+        "date": "2026-12-22",
+        "market_value": 10365776.4,
+        "share_price": 75.74,
+        "shares": 136860.0,
+        "ticker": "SE",
+        "weight": 1.59
+      },
+      "SECZ": {
+        "company": "SECURITIZE CORP",
+        "date": "2026-12-22",
+        "market_value": 5869940.24,
+        "share_price": 5.54,
+        "shares": 1059556.0,
+        "ticker": "SECZ",
+        "weight": 0.9
+      },
+      "SHOP": {
+        "company": "SHOPIFY INC - CLASS A",
+        "date": "2026-12-22",
+        "market_value": 68050135.65,
+        "share_price": 173.65,
+        "shares": 391881.0,
+        "ticker": "SHOP",
+        "weight": 10.47
+      },
+      "SOFI": {
+        "company": "SOFI TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 13865410.2,
+        "share_price": 13.06,
+        "shares": 1061670.0,
+        "ticker": "SOFI",
+        "weight": 2.13
+      },
+      "SOLQ/U": {
+        "company": "3IQ SOLANA STAKING ETF",
+        "date": "2026-12-22",
+        "market_value": 20968.3,
+        "share_price": 4.67,
+        "shares": 4490.0,
+        "ticker": "SOLQ/U",
+        "weight": 0.0
+      },
+      "SPOT": {
+        "company": "SPOTIFY TECHNOLOGY SA",
+        "date": "2026-12-22",
+        "market_value": 13245848.36,
+        "share_price": 611.14,
+        "shares": 21674.0,
+        "ticker": "SPOT",
+        "weight": 2.04
+      },
+      "TOST": {
+        "company": "TOAST INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 28800316.2,
+        "share_price": 33.45,
+        "shares": 860996.0,
+        "ticker": "TOST",
+        "weight": 4.43
+      },
+      "XYZ": {
+        "company": "BLOCK INC",
+        "date": "2026-12-22",
+        "market_value": 56112375.52,
+        "share_price": 73.52,
+        "shares": 763226.0,
+        "ticker": "XYZ",
+        "weight": 8.63
+      }
+    },
+    "ARKG": {
+      "ABSI": {
+        "company": "ABSCI CORP",
+        "date": "2026-12-22",
+        "market_value": 101791838.07,
+        "share_price": 8.97,
+        "shares": 11348031.0,
+        "ticker": "ABSI",
+        "weight": 5.46
+      },
+      "ADPT": {
+        "company": "ADAPTIVE BIOTECHNOLOGIES",
+        "date": "2026-12-22",
+        "market_value": 48886367.68,
+        "share_price": 32.87,
+        "shares": 1487264.0,
+        "ticker": "ADPT",
+        "weight": 2.62
+      },
+      "ALMR": {
+        "company": "ALAMAR BIOSCIENCES INC",
+        "date": "2026-12-22",
+        "market_value": 36631946.23,
+        "share_price": 34.87,
+        "shares": 1050529.0,
+        "ticker": "ALMR",
+        "weight": 1.96
+      },
+      "ANT": {
+        "company": "ANTHROPIC PBC-CL A",
+        "date": "2026-12-22",
+        "market_value": 38178607.5,
+        "share_price": 148.5,
+        "shares": 257095.0,
+        "ticker": "ANT",
+        "weight": 2.05
+      },
+      "ARCT UQ": {
+        "company": "ARCTURUS THERAPEUTICS HOLDIN",
+        "date": "2026-12-22",
+        "market_value": 29670944.24,
+        "share_price": 8.26,
+        "shares": 3592124.0,
+        "ticker": "ARCT UQ",
+        "weight": 1.59
+      },
+      "BEAM": {
+        "company": "BEAM THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 70304980.6,
+        "share_price": 26.89,
+        "shares": 2614540.0,
+        "ticker": "BEAM",
+        "weight": 3.77
+      },
+      "BFLY": {
+        "company": "BUTTERFLY NETWORK INC",
+        "date": "2026-12-22",
+        "market_value": 29688100.89,
+        "share_price": 6.43,
+        "shares": 4617123.0,
+        "ticker": "BFLY",
+        "weight": 1.59
+      },
+      "CDNA": {
+        "company": "CAREDX INC",
+        "date": "2026-12-22",
+        "market_value": 56714373.5,
+        "share_price": 92.89,
+        "shares": 610587.0,
+        "ticker": "CDNA",
+        "weight": 3.04
+      },
+      "CERS": {
+        "company": "CERUS CORP",
+        "date": "2026-12-22",
+        "market_value": 19456711.96,
+        "share_price": 2.59,
+        "shares": 7512244.0,
+        "ticker": "CERS",
+        "weight": 1.04
+      },
+      "CMPS": {
+        "company": "COMPASS PATHWAYS PLC",
+        "date": "2026-12-22",
+        "market_value": 57190598.84,
+        "share_price": 11.14,
+        "shares": 5133806.0,
+        "ticker": "CMPS",
+        "weight": 3.07
+      },
+      "CRSP": {
+        "company": "CRISPR THERAPEUTICS AG",
+        "date": "2026-12-22",
+        "market_value": 88084722.68,
+        "share_price": 40.99,
+        "shares": 2148932.0,
+        "ticker": "CRSP",
+        "weight": 4.72
+      },
+      "FRNM": {
+        "company": "FREENOME INC",
+        "date": "2026-12-22",
+        "market_value": 16972077.16,
+        "share_price": 10.54,
+        "shares": 1610254.0,
+        "ticker": "FRNM",
+        "weight": 0.91
+      },
+      "GENB": {
+        "company": "GENERATE BIOMEDICINES INC",
+        "date": "2026-12-22",
+        "market_value": 18829248.52,
+        "share_price": 12.73,
+        "shares": 1479124.0,
+        "ticker": "GENB",
+        "weight": 1.01
+      },
+      "GH": {
+        "company": "GUARDANT HEALTH INC",
+        "date": "2026-12-22",
+        "market_value": 93562630.32,
+        "share_price": 177.04,
+        "shares": 528483.0,
+        "ticker": "GH",
+        "weight": 5.02
+      },
+      "IAM": {
+        "company": "IAMBIC THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 35822508.8,
+        "share_price": 23.56,
+        "shares": 1520480.0,
+        "ticker": "IAM",
+        "weight": 1.92
+      },
+      "ILMN": {
+        "company": "ILLUMINA INC",
+        "date": "2026-12-22",
+        "market_value": 79833082.34,
+        "share_price": 237.82,
+        "shares": 335687.0,
+        "ticker": "ILMN",
+        "weight": 4.28
+      },
+      "IONS": {
+        "company": "IONIS PHARMACEUTICALS INC",
+        "date": "2026-12-22",
+        "market_value": 22155336.0,
+        "share_price": 27.0,
+        "shares": 820568.0,
+        "ticker": "IONS",
+        "weight": 1.19
+      },
+      "KYMR": {
+        "company": "KYMERA THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 17148956.13,
+        "share_price": 154.89,
+        "shares": 110717.0,
+        "ticker": "KYMR",
+        "weight": 0.92
+      },
+      "LLY": {
+        "company": "ELI LILLY & CO",
+        "date": "2026-12-22",
+        "market_value": 71562375.74,
+        "share_price": 1314.47,
+        "shares": 54442.0,
+        "ticker": "LLY",
+        "weight": 3.84
+      },
+      "MASS": {
+        "company": "908 DEVICES INC",
+        "date": "2026-12-22",
+        "market_value": 20633755.74,
+        "share_price": 11.19,
+        "shares": 1843946.0,
+        "ticker": "MASS",
+        "weight": 1.11
+      },
+      "NRIX": {
+        "company": "NURIX THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 38616688.36,
+        "share_price": 15.91,
+        "shares": 2427196.0,
+        "ticker": "NRIX",
+        "weight": 2.07
+      },
+      "NTLA": {
+        "company": "INTELLIA THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 26941087.62,
+        "share_price": 9.69,
+        "shares": 2780298.0,
+        "ticker": "NTLA",
+        "weight": 1.44
+      },
+      "NTRA": {
+        "company": "NATERA INC",
+        "date": "2026-12-22",
+        "market_value": 80156870.46,
+        "share_price": 325.06,
+        "shares": 246591.0,
+        "ticker": "NTRA",
+        "weight": 4.3
+      },
+      "PACB": {
+        "company": "PACIFIC BIOSCIENCES OF CALIF",
+        "date": "2026-12-22",
+        "market_value": 17464460.86,
+        "share_price": 1.54,
+        "shares": 11340559.0,
+        "ticker": "PACB",
+        "weight": 0.94
+      },
+      "PRME": {
+        "company": "PRIME MEDICINE INC",
+        "date": "2026-12-22",
+        "market_value": 38634331.01,
+        "share_price": 4.4,
+        "shares": 8790519.0,
+        "ticker": "PRME",
+        "weight": 2.07
+      },
+      "QSI": {
+        "company": "QUANTUM-SI INC",
+        "date": "2026-12-22",
+        "market_value": 7459021.14,
+        "share_price": 1.14,
+        "shares": 6543001.0,
+        "ticker": "QSI",
+        "weight": 0.4
+      },
+      "RXRX": {
+        "company": "RECURSION PHARMACEUTICALS-A",
+        "date": "2026-12-22",
+        "market_value": 42825980.41,
+        "share_price": 3.17,
+        "shares": 13509773.0,
+        "ticker": "RXRX",
+        "weight": 2.3
+      },
+      "SCTX": {
+        "company": "SCRIBE THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 18549215.1,
+        "share_price": 13.26,
+        "shares": 1398885.0,
+        "ticker": "SCTX",
+        "weight": 0.99
+      },
+      "SDGR": {
+        "company": "SCHRODINGER INC",
+        "date": "2026-12-22",
+        "market_value": 48689424.48,
+        "share_price": 26.72,
+        "shares": 1822209.0,
+        "ticker": "SDGR",
+        "weight": 2.61
+      },
+      "TEM": {
+        "company": "TEMPUS AI INC-CL A",
+        "date": "2026-12-22",
+        "market_value": 168624673.98,
+        "share_price": 71.22,
+        "shares": 2367659.0,
+        "ticker": "TEM",
+        "weight": 9.04
+      },
+      "TWST": {
+        "company": "TWIST BIOSCIENCE CORP",
+        "date": "2026-12-22",
+        "market_value": 171880703.55,
+        "share_price": 139.03,
+        "shares": 1236285.0,
+        "ticker": "TWST",
+        "weight": 9.21
+      },
+      "TXG": {
+        "company": "10X GENOMICS INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 157710678.4,
+        "share_price": 73.09,
+        "shares": 2157760.0,
+        "ticker": "TXG",
+        "weight": 8.45
+      },
+      "VCYT": {
+        "company": "VERACYTE INC",
+        "date": "2026-12-22",
+        "market_value": 58634804.75,
+        "share_price": 36.37,
+        "shares": 1612175.0,
+        "ticker": "VCYT",
+        "weight": 3.14
+      },
+      "WGS": {
+        "company": "GENEDX HOLDINGS CORP",
+        "date": "2026-12-22",
+        "market_value": 31501219.26,
+        "share_price": 58.87,
+        "shares": 535098.0,
+        "ticker": "WGS",
+        "weight": 1.69
+      }
+    },
+    "ARKK": {
+      "ABSI": {
+        "company": "ABSCI CORP",
+        "date": "2026-12-22",
+        "market_value": 57496829.91,
+        "share_price": 8.97,
+        "shares": 6409903.0,
+        "ticker": "ABSI",
+        "weight": 0.99
+      },
+      "ACHR": {
+        "company": "ARCHER AVIATION INC-A",
+        "date": "2026-12-22",
+        "market_value": 57475717.52,
+        "share_price": 2.99,
+        "shares": 19222648.0,
+        "ticker": "ACHR",
+        "weight": 0.99
+      },
+      "AMD": {
+        "company": "ADVANCED MICRO DEVICES",
+        "date": "2026-12-22",
+        "market_value": 153838554.98,
+        "share_price": 504.94,
+        "shares": 304667.0,
+        "ticker": "AMD",
+        "weight": 2.64
+      },
+      "AMZN": {
+        "company": "AMAZON.COM INC",
+        "date": "2026-12-22",
+        "market_value": 127785590.14,
+        "share_price": 269.62,
+        "shares": 473947.0,
+        "ticker": "AMZN",
+        "weight": 2.2
+      },
+      "ANT": {
+        "company": "ANTHROPIC PBC-CL A",
+        "date": "2026-12-22",
+        "market_value": 237524859.0,
+        "share_price": 148.5,
+        "shares": 1599494.0,
+        "ticker": "ANT",
+        "weight": 4.08
+      },
+      "ARKY": {
+        "company": "ARK ACTIVE AUTOCALL INC ETF",
+        "date": "2026-12-22",
+        "market_value": 48777973.92,
+        "share_price": 18.72,
+        "shares": 2605661.0,
+        "ticker": "ARKY",
+        "weight": 0.84
+      },
+      "BEAM": {
+        "company": "BEAM THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 100545689.72,
+        "share_price": 26.89,
+        "shares": 3739148.0,
+        "ticker": "BEAM",
+        "weight": 1.73
+      },
+      "BLSH": {
+        "company": "BULLISH",
+        "date": "2026-12-22",
+        "market_value": 83069937.39,
+        "share_price": 24.53,
+        "shares": 3386463.0,
+        "ticker": "BLSH",
+        "weight": 1.43
+      },
+      "BMNR": {
+        "company": "BITMINE IMMERSION TECHNOLOGI",
+        "date": "2026-12-22",
+        "market_value": 63741095.88,
+        "share_price": 12.73,
+        "shares": 5007156.0,
+        "ticker": "BMNR",
+        "weight": 1.1
+      },
+      "BREADUMMY": {
+        "company": "BRERA HOLDINGS PLC WTS",
+        "date": "2026-12-22",
+        "market_value": 293505.48,
+        "share_price": 0.68,
+        "shares": 431626.0,
+        "ticker": "BREADUMMY",
+        "weight": 0.01
+      },
+      "BWXT": {
+        "company": "BWX TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 67001735.76,
+        "share_price": 138.12,
+        "shares": 485098.0,
+        "ticker": "BWXT",
+        "weight": 1.15
+      },
+      "CBRS": {
+        "company": "CEREBRAS SYSTEMS INC - A",
+        "date": "2026-12-22",
+        "market_value": 185304928.06,
+        "share_price": 141.38,
+        "shares": 1310687.0,
+        "ticker": "CBRS",
+        "weight": 3.18
+      },
+      "CERS": {
+        "company": "CERUS CORP",
+        "date": "2026-12-22",
+        "market_value": 11651327.38,
+        "share_price": 2.59,
+        "shares": 4498582.0,
+        "ticker": "CERS",
+        "weight": 0.2
+      },
+      "COIN": {
+        "company": "COINBASE GLOBAL INC -CLASS A",
+        "date": "2026-12-22",
+        "market_value": 179056777.21,
+        "share_price": 96.83,
+        "shares": 1849187.0,
+        "ticker": "COIN",
+        "weight": 3.08
+      },
+      "CRCL": {
+        "company": "CIRCLE INTERNET GROUP INC",
+        "date": "2026-12-22",
+        "market_value": 200326300.1,
+        "share_price": 46.18,
+        "shares": 4337945.0,
+        "ticker": "CRCL",
+        "weight": 3.44
+      },
+      "CRSP": {
+        "company": "CRISPR THERAPEUTICS AG",
+        "date": "2026-12-22",
+        "market_value": 142097614.59,
+        "share_price": 40.99,
+        "shares": 3466641.0,
+        "ticker": "CRSP",
+        "weight": 2.44
+      },
+      "CRWV": {
+        "company": "COREWEAVE INC-CL A",
+        "date": "2026-12-22",
+        "market_value": 154848823.48,
+        "share_price": 54.86,
+        "shares": 2822618.0,
+        "ticker": "CRWV",
+        "weight": 2.66
+      },
+      "GOOG": {
+        "company": "ALPHABET INC-CL C",
+        "date": "2026-12-22",
+        "market_value": 68998726.68,
+        "share_price": 285.87,
+        "shares": 241364.0,
+        "ticker": "GOOG",
+        "weight": 1.19
+      },
+      "HOOD": {
+        "company": "ROBINHOOD MARKETS INC - A",
+        "date": "2026-12-22",
+        "market_value": 150891627.4,
+        "share_price": 75.05,
+        "shares": 2010548.0,
+        "ticker": "HOOD",
+        "weight": 2.59
+      },
+      "KALSHI": {
+        "company": "KALSHI INC.",
+        "date": "2026-12-22",
+        "market_value": 95999805.72,
+        "share_price": 1066.38,
+        "shares": 90024.0,
+        "ticker": "KALSHI",
+        "weight": 1.65
+      },
+      "KTOS": {
+        "company": "KRATOS DEFENSE & SECURITY",
+        "date": "2026-12-22",
+        "market_value": 67293178.72,
+        "share_price": 34.78,
+        "shares": 1934824.0,
+        "ticker": "KTOS",
+        "weight": 1.16
+      },
+      "META": {
+        "company": "META PLATFORMS INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 116011664.28,
+        "share_price": 722.49,
+        "shares": 160572.0,
+        "ticker": "META",
+        "weight": 1.99
+      },
+      "NET": {
+        "company": "CLOUDFLARE INC - CLASS A",
+        "date": "2026-12-22",
+        "market_value": 67990340.0,
+        "share_price": 398.0,
+        "shares": 170830.0,
+        "ticker": "NET",
+        "weight": 1.17
+      },
+      "NTLA": {
+        "company": "INTELLIA THERAPEUTICS INC",
+        "date": "2026-12-22",
+        "market_value": 115668250.92,
+        "share_price": 9.69,
+        "shares": 11936868.0,
+        "ticker": "NTLA",
+        "weight": 1.99
+      },
+      "NTRA": {
+        "company": "NATERA INC",
+        "date": "2026-12-22",
+        "market_value": 63651948.96,
+        "share_price": 325.06,
+        "shares": 195816.0,
+        "ticker": "NTRA",
+        "weight": 1.09
+      },
+      "NVDA": {
+        "company": "NVIDIA CORP",
+        "date": "2026-12-22",
+        "market_value": 64094101.76,
+        "share_price": 141.44,
+        "shares": 453154.0,
+        "ticker": "NVDA",
+        "weight": 1.1
+      },
+      "OPENAI": {
+        "company": "OPENAI GROUP PBC SERIES C",
+        "date": "2026-12-22",
+        "market_value": 252456045.85,
+        "share_price": 992.06,
+        "shares": 254476.0,
+        "ticker": "OPENAI",
+        "weight": 4.34
+      },
+      "PACB": {
+        "company": "PACIFIC BIOSCIENCES OF CALIF",
+        "date": "2026-12-22",
+        "market_value": 11355923.04,
+        "share_price": 1.54,
+        "shares": 7373976.0,
+        "ticker": "PACB",
+        "weight": 0.2
+      },
+      "PLTR": {
+        "company": "PALANTIR TECHNOLOGIES INC-A",
+        "date": "2026-12-22",
+        "market_value": 164930755.52,
+        "share_price": 207.04,
+        "shares": 796613.0,
+        "ticker": "PLTR",
+        "weight": 2.83
+      },
+      "RKLB": {
+        "company": "ROCKET LAB CORP",
+        "date": "2026-12-22",
+        "market_value": 100640803.2,
+        "share_price": 61.12,
+        "shares": 1646610.0,
+        "ticker": "RKLB",
+        "weight": 1.73
+      },
+      "RXRX": {
+        "company": "RECURSION PHARMACEUTICALS-A",
+        "date": "2026-12-22",
+        "market_value": 55982139.77,
+        "share_price": 3.17,
+        "shares": 17659981.0,
+        "ticker": "RXRX",
+        "weight": 0.96
+      },
+      "SHOP": {
+        "company": "SHOPIFY INC - CLASS A",
+        "date": "2026-12-22",
+        "market_value": 176067902.6,
+        "share_price": 173.65,
+        "shares": 1013924.0,
+        "ticker": "SHOP",
+        "weight": 3.03
+      },
+      "SOFI": {
+        "company": "SOFI TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 32577138.26,
+        "share_price": 13.06,
+        "shares": 2494421.0,
+        "ticker": "SOFI",
+        "weight": 0.56
+      },
+      "SPCX": {
+        "company": "SPACE EXPLORATION TECHN-CL A",
+        "date": "2026-12-22",
+        "market_value": 551434743.66,
+        "share_price": 151.77,
+        "shares": 3633358.0,
+        "ticker": "SPCX",
+        "weight": 9.48
+      },
+      "TEM": {
+        "company": "TEMPUS AI INC-CL A",
+        "date": "2026-12-22",
+        "market_value": 331181973.72,
+        "share_price": 71.22,
+        "shares": 4650126.0,
+        "ticker": "TEM",
+        "weight": 5.69
+      },
+      "TSLA": {
+        "company": "TESLA INC",
+        "date": "2026-12-22",
+        "market_value": 670422195.8,
+        "share_price": 391.54,
+        "shares": 1712270.0,
+        "ticker": "TSLA",
+        "weight": 11.52
+      },
+      "TSM": {
+        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
+        "date": "2026-12-22",
+        "market_value": 65229159.36,
+        "share_price": 358.04,
+        "shares": 182184.0,
+        "ticker": "TSM",
+        "weight": 1.12
+      },
+      "TWST": {
+        "company": "TWIST BIOSCIENCE CORP",
+        "date": "2026-12-22",
+        "market_value": 225426161.63,
+        "share_price": 139.03,
+        "shares": 1621421.0,
+        "ticker": "TWST",
+        "weight": 3.87
+      },
+      "TXG": {
+        "company": "10X GENOMICS INC-CLASS A",
+        "date": "2026-12-22",
+        "market_value": 165902313.24,
+        "share_price": 73.09,
+        "shares": 2269836.0,
+        "ticker": "TXG",
+        "weight": 2.85
+      },
+      "VCYT": {
+        "company": "VERACYTE INC",
+        "date": "2026-12-22",
+        "market_value": 66314184.77,
+        "share_price": 36.37,
+        "shares": 1823321.0,
+        "ticker": "VCYT",
+        "weight": 1.14
+      },
+      "WGS": {
+        "company": "GENEDX HOLDINGS CORP",
+        "date": "2026-12-22",
+        "market_value": 61617227.42,
+        "share_price": 58.87,
+        "shares": 1046666.0,
+        "ticker": "WGS",
+        "weight": 1.06
+      },
+      "XE": {
+        "company": "X-ENERGY INC",
+        "date": "2026-12-22",
+        "market_value": 59274617.52,
+        "share_price": 10.39,
+        "shares": 5704968.0,
+        "ticker": "XE",
+        "weight": 1.02
+      },
+      "XYZ": {
+        "company": "BLOCK INC",
+        "date": "2026-12-22",
+        "market_value": 143009192.48,
+        "share_price": 73.52,
+        "shares": 1945174.0,
+        "ticker": "XYZ",
+        "weight": 2.46
+      }
+    },
+    "ARKQ": {
+      "ACHR": {
+        "company": "ARCHER AVIATION INC-A",
+        "date": "2026-12-22",
+        "market_value": 37522024.28,
+        "share_price": 2.99,
+        "shares": 12549172.0,
+        "ticker": "ACHR",
+        "weight": 2.29
+      },
+      "AMD": {
+        "company": "ADVANCED MICRO DEVICES",
+        "date": "2026-12-22",
+        "market_value": 49202363.48,
+        "share_price": 504.94,
+        "shares": 97442.0,
+        "ticker": "AMD",
+        "weight": 3.01
+      },
+      "AMZN": {
+        "company": "AMAZON.COM INC",
+        "date": "2026-12-22",
+        "market_value": 63711206.0,
+        "share_price": 269.62,
+        "shares": 236300.0,
+        "ticker": "AMZN",
+        "weight": 3.89
+      },
+      "ANT": {
+        "company": "ANTHROPIC PBC-CL A",
+        "date": "2026-12-22",
+        "market_value": 41291613.0,
+        "share_price": 148.5,
+        "shares": 278058.0,
+        "ticker": "ANT",
+        "weight": 2.52
+      },
+      "AUR": {
+        "company": "AURORA INNOVATION INC",
+        "date": "2026-12-22",
+        "market_value": 19613086.02,
+        "share_price": 3.63,
+        "shares": 5403054.0,
+        "ticker": "AUR",
+        "weight": 1.2
+      },
+      "AVAV": {
+        "company": "AEROVIRONMENT INC",
+        "date": "2026-12-22",
+        "market_value": 66021967.94,
+        "share_price": 143.27,
+        "shares": 460822.0,
+        "ticker": "AVAV",
+        "weight": 4.03
+      },
+      "AVGO": {
+        "company": "BROADCOM INC",
+        "date": "2026-12-22",
+        "market_value": 33711891.96,
+        "share_price": 399.79,
+        "shares": 84324.0,
+        "ticker": "AVGO",
+        "weight": 2.06
+      },
+      "BIDU": {
+        "company": "BAIDU INC - SPON ADR",
+        "date": "2026-12-22",
+        "market_value": 11966861.85,
+        "share_price": 63.15,
+        "shares": 189499.0,
+        "ticker": "BIDU",
+        "weight": 0.73
+      },
+      "BWXT": {
+        "company": "BWX TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 26938648.56,
+        "share_price": 138.12,
+        "shares": 195038.0,
+        "ticker": "BWXT",
+        "weight": 1.65
+      },
+      "CAT": {
+        "company": "CATERPILLAR INC",
+        "date": "2026-12-22",
+        "market_value": 23025605.44,
+        "share_price": 581.44,
+        "shares": 39601.0,
+        "ticker": "CAT",
+        "weight": 1.41
+      },
+      "CCJ": {
+        "company": "CAMECO CORP",
+        "date": "2026-12-22",
+        "market_value": 22244698.44,
+        "share_price": 67.38,
+        "shares": 330138.0,
+        "ticker": "CCJ",
+        "weight": 1.36
+      },
+      "DASH": {
+        "company": "DOORDASH INC - A",
+        "date": "2026-12-22",
+        "market_value": 25176708.48,
+        "share_price": 175.56,
+        "shares": 143408.0,
+        "ticker": "DASH",
+        "weight": 1.54
+      },
+      "DE": {
+        "company": "DEERE & CO",
+        "date": "2026-12-22",
+        "market_value": 41200917.28,
+        "share_price": 627.04,
+        "shares": 65707.0,
+        "ticker": "DE",
+        "weight": 2.52
+      },
+      "ESLT": {
+        "company": "ELBIT SYSTEMS LTD",
+        "date": "2026-12-22",
+        "market_value": 18541125.24,
+        "share_price": 856.68,
+        "shares": 21643.0,
+        "ticker": "ESLT",
+        "weight": 1.13
+      },
+      "GOOG": {
+        "company": "ALPHABET INC-CL C",
+        "date": "2026-12-22",
+        "market_value": 64205544.39,
+        "share_price": 285.87,
+        "shares": 224597.0,
+        "ticker": "GOOG",
+        "weight": 3.92
+      },
+      "ISRG": {
+        "company": "INTUITIVE SURGICAL INC",
+        "date": "2026-12-22",
+        "market_value": 29991973.5,
+        "share_price": 429.9,
+        "shares": 69765.0,
+        "ticker": "ISRG",
+        "weight": 1.83
+      },
+      "JOBY": {
+        "company": "JOBY AVIATION INC",
+        "date": "2026-12-22",
+        "market_value": 20625352.74,
+        "share_price": 3.82,
+        "shares": 5399307.0,
+        "ticker": "JOBY",
+        "weight": 1.26
+      },
+      "KDK": {
+        "company": "KODIAK AI INC",
+        "date": "2026-12-22",
+        "market_value": 12188278.46,
+        "share_price": 1.46,
+        "shares": 8319644.0,
+        "ticker": "KDK",
+        "weight": 0.74
+      },
+      "KMTUY": {
+        "company": "KOMATSU LTD -SPONS ADR",
+        "date": "2026-12-22",
+        "market_value": 28435114.62,
+        "share_price": 37.62,
+        "shares": 755851.0,
+        "ticker": "KMTUY",
+        "weight": 1.74
+      },
+      "KTOS": {
+        "company": "KRATOS DEFENSE & SECURITY",
+        "date": "2026-12-22",
+        "market_value": 84486776.06,
+        "share_price": 34.78,
+        "shares": 2429177.0,
+        "ticker": "KTOS",
+        "weight": 5.16
+      },
+      "LHX": {
+        "company": "L3HARRIS TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 56834637.03,
+        "share_price": 272.31,
+        "shares": 208713.0,
+        "ticker": "LHX",
+        "weight": 3.47
+      },
+      "LUNR": {
+        "company": "INTUITIVE MACHINES INC",
+        "date": "2026-12-22",
+        "market_value": 34864278.4,
+        "share_price": 11.2,
+        "shares": 3112882.0,
+        "ticker": "LUNR",
+        "weight": 2.13
+      },
+      "NVDA": {
+        "company": "NVIDIA CORP",
+        "date": "2026-12-22",
+        "market_value": 63149565.44,
+        "share_price": 141.44,
+        "shares": 446476.0,
+        "ticker": "NVDA",
+        "weight": 3.86
+      },
+      "OKLO": {
+        "company": "OKLO INC",
+        "date": "2026-12-22",
+        "market_value": 13444516.08,
+        "share_price": 21.88,
+        "shares": 614466.0,
+        "ticker": "OKLO",
+        "weight": 0.82
+      },
+      "PLTR": {
+        "company": "PALANTIR TECHNOLOGIES INC-A",
+        "date": "2026-12-22",
+        "market_value": 62383015.36,
+        "share_price": 207.04,
+        "shares": 301309.0,
+        "ticker": "PLTR",
+        "weight": 3.81
+      },
+      "PONY": {
+        "company": "PONY AI INC",
+        "date": "2026-12-22",
+        "market_value": 9321616.3,
+        "share_price": 3.1,
+        "shares": 3006973.0,
+        "ticker": "PONY",
+        "weight": 0.57
+      },
+      "RKLB": {
+        "company": "ROCKET LAB CORP",
+        "date": "2026-12-22",
+        "market_value": 77768110.08,
+        "share_price": 61.12,
+        "shares": 1272384.0,
+        "ticker": "RKLB",
+        "weight": 4.75
+      },
+      "SNPS": {
+        "company": "SYNOPSYS INC",
+        "date": "2026-12-22",
+        "market_value": 14220103.87,
+        "share_price": 472.57,
+        "shares": 30091.0,
+        "ticker": "SNPS",
+        "weight": 0.87
+      },
+      "SPCX": {
+        "company": "SPACE EXPLORATION TECHN-CL A",
+        "date": "2026-12-22",
+        "market_value": 175946353.92,
+        "share_price": 151.77,
+        "shares": 1159296.0,
+        "ticker": "SPCX",
+        "weight": 10.75
+      },
+      "SYM UQ": {
+        "company": "SYMBOTIC INC",
+        "date": "2026-12-22",
+        "market_value": 31359063.82,
+        "share_price": 34.42,
+        "shares": 911071.0,
+        "ticker": "SYM UQ",
+        "weight": 1.92
+      },
+      "TER": {
+        "company": "TERADYNE INC",
+        "date": "2026-12-22",
+        "market_value": 54995158.24,
+        "share_price": 244.31,
+        "shares": 225104.0,
+        "ticker": "TER",
+        "weight": 3.36
+      },
+      "TRMB": {
+        "company": "TRIMBLE INC",
+        "date": "2026-12-22",
+        "market_value": 36308738.7,
+        "share_price": 56.29,
+        "shares": 645030.0,
+        "ticker": "TRMB",
+        "weight": 2.22
+      },
+      "TSLA": {
+        "company": "TESLA INC",
+        "date": "2026-12-22",
+        "market_value": 213051400.98,
+        "share_price": 391.54,
+        "shares": 544137.0,
+        "ticker": "TSLA",
+        "weight": 13.01
+      },
+      "TSM": {
+        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
+        "date": "2026-12-22",
+        "market_value": 42327130.76,
+        "share_price": 358.04,
+        "shares": 118219.0,
+        "ticker": "TSM",
+        "weight": 2.59
+      },
+      "WRD": {
+        "company": "WERIDE INC-ADR",
+        "date": "2026-12-22",
+        "market_value": 12079408.95,
+        "share_price": 3.15,
+        "shares": 3834733.0,
+        "ticker": "WRD",
+        "weight": 0.74
+      },
+      "XE": {
+        "company": "X-ENERGY INC",
+        "date": "2026-12-22",
+        "market_value": 17477694.35,
+        "share_price": 10.39,
+        "shares": 1682165.0,
+        "ticker": "XE",
+        "weight": 1.07
+      }
+    },
+    "ARKW": {
+      "ABNB": {
+        "company": "AIRBNB INC-CLASS A",
+        "date": "2026-10-06",
+        "market_value": 17710208.01,
+        "share_price": 164.07,
+        "shares": 107943.0,
+        "ticker": "ABNB",
+        "weight": 0.78
+      },
+      "AMD": {
+        "company": "ADVANCED MICRO DEVICES",
+        "date": "2026-10-06",
+        "market_value": 70164682.0,
+        "share_price": 631.75,
+        "shares": 111064.0,
+        "ticker": "AMD",
+        "weight": 3.1
+      },
+      "AMZN": {
+        "company": "AMAZON.COM INC",
+        "date": "2026-10-06",
+        "market_value": 84290649.0,
+        "share_price": 251.4,
+        "shares": 335285.0,
+        "ticker": "AMZN",
+        "weight": 3.73
+      },
+      "AVGO": {
+        "company": "BROADCOM INC",
+        "date": "2026-10-06",
+        "market_value": 58559502.89,
+        "share_price": 362.51,
+        "shares": 161539.0,
+        "ticker": "AVGO",
+        "weight": 2.59
+      },
+      "BLSH": {
+        "company": "BULLISH",
+        "date": "2026-10-06",
+        "market_value": 34642352.85,
+        "share_price": 34.35,
+        "shares": 1008511.0,
+        "ticker": "BLSH",
+        "weight": 1.53
+      },
+      "BMNR": {
+        "company": "BITMINE IMMERSION TECHNOLOGI",
+        "date": "2026-10-06",
+        "market_value": 47113242.27,
+        "share_price": 26.79,
+        "shares": 1758613.0,
+        "ticker": "BMNR",
+        "weight": 2.08
+      },
+      "CBRS": {
+        "company": "CEREBRAS SYSTEMS INC - A",
+        "date": "2026-10-06",
+        "market_value": 58214189.05,
+        "share_price": 181.55,
+        "shares": 320651.0,
+        "ticker": "CBRS",
+        "weight": 2.58
+      },
+      "COIN": {
+        "company": "COINBASE GLOBAL INC -CLASS A",
+        "date": "2026-10-06",
+        "market_value": 84733820.7,
+        "share_price": 188.22,
+        "shares": 450185.0,
+        "ticker": "COIN",
+        "weight": 3.75
+      },
+      "CRCL": {
+        "company": "CIRCLE INTERNET GROUP INC",
+        "date": "2026-10-06",
+        "market_value": 92414519.4,
+        "share_price": 83.3,
+        "shares": 1109418.0,
+        "ticker": "CRCL",
+        "weight": 4.09
+      },
+      "CRWD": {
+        "company": "CROWDSTRIKE HOLDINGS INC - A",
+        "date": "2026-10-06",
+        "market_value": 51080907.12,
+        "share_price": 272.67,
+        "shares": 187336.0,
+        "ticker": "CRWD",
+        "weight": 2.26
+      },
+      "CRWV": {
+        "company": "COREWEAVE INC-CL A",
+        "date": "2026-10-06",
+        "market_value": 86800117.5,
+        "share_price": 87.39,
+        "shares": 993250.0,
+        "ticker": "CRWV",
+        "weight": 3.84
+      },
+      "DASH": {
+        "company": "DOORDASH INC - A",
+        "date": "2026-10-06",
+        "market_value": 20910217.26,
+        "share_price": 191.77,
+        "shares": 109038.0,
+        "ticker": "DASH",
+        "weight": 0.92
+      },
+      "DDOG": {
+        "company": "DATADOG INC - CLASS A",
+        "date": "2026-10-06",
+        "market_value": 55107200.06,
+        "share_price": 276.42,
+        "shares": 199364.0,
+        "ticker": "DDOG",
+        "weight": 2.44
+      },
+      "DKNG UW": {
+        "company": "DRAFTKINGS INC-CL A",
+        "date": "2026-10-06",
+        "market_value": 14233735.6,
+        "share_price": 19.6,
+        "shares": 726211.0,
+        "ticker": "DKNG UW",
+        "weight": 0.63
+      },
+      "ETHQ/U": {
+        "company": "3IQ ETHER STAKING ETF",
+        "date": "2026-10-06",
+        "market_value": 9575141.03,
+        "share_price": 10.57,
+        "shares": 905879.0,
+        "ticker": "ETHQ/U",
+        "weight": 0.42
+      },
+      "FIG": {
+        "company": "FIGMA INC-CL A",
+        "date": "2026-10-06",
+        "market_value": 20401883.37,
+        "share_price": 22.01,
+        "shares": 926937.0,
+        "ticker": "FIG",
+        "weight": 0.9
+      },
+      "GENI": {
+        "company": "GENIUS SPORTS LTD",
+        "date": "2026-10-06",
+        "market_value": 16831013.48,
+        "share_price": 5.99,
+        "shares": 2809852.0,
+        "ticker": "GENI",
+        "weight": 0.74
+      },
+      "GOOG": {
+        "company": "ALPHABET INC-CL C",
+        "date": "2026-10-06",
+        "market_value": 73152583.14,
+        "share_price": 343.83,
+        "shares": 212758.0,
+        "ticker": "GOOG",
+        "weight": 3.24
+      },
+      "GTLB": {
+        "company": "GITLAB INC-CL A",
+        "date": "2026-10-06",
+        "market_value": 37623479.5,
+        "share_price": 51.5,
+        "shares": 730553.0,
+        "ticker": "GTLB",
+        "weight": 1.66
+      },
+      "HOOD": {
+        "company": "ROBINHOOD MARKETS INC - A",
+        "date": "2026-10-06",
+        "market_value": 99087304.39,
+        "share_price": 114.11,
+        "shares": 868349.0,
+        "ticker": "HOOD",
+        "weight": 4.38
+      },
+      "MELI": {
+        "company": "MERCADOLIBRE INC",
+        "date": "2026-10-06",
+        "market_value": 23951632.53,
+        "share_price": 1860.61,
+        "shares": 12873.0,
+        "ticker": "MELI",
+        "weight": 1.06
+      },
+      "META": {
+        "company": "META PLATFORMS INC-CLASS A",
+        "date": "2026-10-06",
+        "market_value": 95289636.0,
+        "share_price": 741.9,
+        "shares": 128440.0,
+        "ticker": "META",
+        "weight": 4.22
+      },
+      "NET": {
+        "company": "CLOUDFLARE INC - CLASS A",
+        "date": "2026-10-06",
+        "market_value": 52704469.41,
+        "share_price": 359.49,
+        "shares": 146609.0,
+        "ticker": "NET",
+        "weight": 2.33
+      },
+      "NFLX": {
+        "company": "NETFLIX INC",
+        "date": "2026-10-06",
+        "market_value": 20884837.5,
+        "share_price": 67.5,
+        "shares": 309405.0,
+        "ticker": "NFLX",
+        "weight": 0.92
+      },
+      "NVDA": {
+        "company": "NVIDIA CORP",
+        "date": "2026-10-06",
+        "market_value": 99357793.3,
+        "share_price": 238.9,
+        "shares": 415897.0,
+        "ticker": "NVDA",
+        "weight": 4.39
+      },
+      "P": {
+        "company": "EVERPURE INC-A",
+        "date": "2026-10-06",
+        "market_value": 42128495.64,
+        "share_price": 143.88,
+        "shares": 292803.0,
+        "ticker": "P",
+        "weight": 1.86
+      },
+      "PLTR": {
+        "company": "PALANTIR TECHNOLOGIES INC-A",
+        "date": "2026-10-06",
+        "market_value": 60350037.2,
+        "share_price": 189.4,
+        "shares": 318638.0,
+        "ticker": "PLTR",
+        "weight": 2.67
+      },
+      "RBLX": {
+        "company": "ROBLOX CORP -CLASS A",
+        "date": "2026-10-06",
+        "market_value": 42897105.0,
+        "share_price": 44.58,
+        "shares": 962250.0,
+        "ticker": "RBLX",
+        "weight": 1.9
+      },
+      "RBRK": {
+        "company": "RUBRIK INC-A",
+        "date": "2026-10-06",
+        "market_value": 47230082.48,
+        "share_price": 122.68,
+        "shares": 384986.0,
+        "ticker": "RBRK",
+        "weight": 2.09
+      },
+      "SHOP": {
+        "company": "SHOPIFY INC - CLASS A",
+        "date": "2026-10-06",
+        "market_value": 96210099.0,
+        "share_price": 160.11,
+        "shares": 600900.0,
+        "ticker": "SHOP",
+        "weight": 4.26
+      },
+      "SNOW": {
+        "company": "SNOWFLAKE INC",
+        "date": "2026-10-06",
+        "market_value": 21573662.59,
+        "share_price": 338.99,
+        "shares": 63641.0,
+        "ticker": "SNOW",
+        "weight": 0.95
+      },
+      "SOLQ/U": {
+        "company": "3IQ SOLANA STAKING ETF",
+        "date": "2026-10-06",
+        "market_value": 5668922.4,
+        "share_price": 9.84,
+        "shares": 576110.0,
+        "ticker": "SOLQ/U",
+        "weight": 0.25
+      },
+      "SPCX": {
+        "company": "SPACE EXPLORATION TECHN-CL A",
+        "date": "2026-10-06",
+        "market_value": 111683103.66,
+        "share_price": 171.09,
+        "shares": 652774.0,
+        "ticker": "SPCX",
+        "weight": 4.94
+      },
+      "SPOT": {
+        "company": "SPOTIFY TECHNOLOGY SA",
+        "date": "2026-10-06",
+        "market_value": 23179154.25,
+        "share_price": 483.05,
+        "shares": 47985.0,
+        "ticker": "SPOT",
+        "weight": 1.03
+      },
+      "TOST": {
+        "company": "TOAST INC-CLASS A",
+        "date": "2026-10-06",
+        "market_value": 24940049.12,
+        "share_price": 30.04,
+        "shares": 830228.0,
+        "ticker": "TOST",
+        "weight": 1.1
+      },
+      "TSLA": {
+        "company": "TESLA INC",
+        "date": "2026-10-06",
+        "market_value": 169814578.67,
+        "share_price": 378.73,
+        "shares": 448379.0,
+        "ticker": "TSLA",
+        "weight": 7.51
+      },
+      "TSM": {
+        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
+        "date": "2026-10-06",
+        "market_value": 52673836.6,
+        "share_price": 485.8,
+        "shares": 108427.0,
+        "ticker": "TSM",
+        "weight": 2.33
+      },
+      "XYZ": {
+        "company": "BLOCK INC",
+        "date": "2026-10-06",
+        "market_value": 75651947.91,
+        "share_price": 76.23,
+        "shares": 992417.0,
+        "ticker": "XYZ",
+        "weight": 3.35
+      }
+    },
+    "ARKX": {
+      "2618": {
+        "company": "JD LOGISTICS INC",
+        "date": "2026-12-22",
+        "market_value": 6382981.72,
+        "share_price": 1.19,
+        "shares": 5362458.0,
+        "ticker": "2618",
+        "weight": 0.97
+      },
+      "6301": {
+        "company": "KOMATSU LTD",
+        "date": "2026-12-22",
+        "market_value": 18396201.81,
+        "share_price": 37.54,
+        "shares": 490025.0,
+        "ticker": "6301",
+        "weight": 2.81
+      },
+      "ACHR": {
+        "company": "ARCHER AVIATION INC-A",
+        "date": "2026-12-22",
+        "market_value": 17365561.2,
+        "share_price": 2.99,
+        "shares": 5807880.0,
+        "ticker": "ACHR",
+        "weight": 2.65
+      },
+      "AIR": {
+        "company": "AIRBUS SE",
+        "date": "2026-12-22",
+        "market_value": 6216834.88,
+        "share_price": 221.71,
+        "shares": 28041.0,
+        "ticker": "AIR",
+        "weight": 0.95
+      },
+      "AMD": {
+        "company": "ADVANCED MICRO DEVICES",
+        "date": "2026-12-22",
+        "market_value": 19412418.3,
+        "share_price": 504.94,
+        "shares": 38445.0,
+        "ticker": "AMD",
+        "weight": 2.96
+      },
+      "AMZN": {
+        "company": "AMAZON.COM INC",
+        "date": "2026-12-22",
+        "market_value": 33757772.1,
+        "share_price": 269.62,
+        "shares": 125205.0,
+        "ticker": "AMZN",
+        "weight": 5.15
+      },
+      "ANT": {
+        "company": "ANTHROPIC PBC-CL A",
+        "date": "2026-12-22",
+        "market_value": 12428856.0,
+        "share_price": 148.5,
+        "shares": 83696.0,
+        "ticker": "ANT",
+        "weight": 1.9
+      },
+      "AVAV": {
+        "company": "AEROVIRONMENT INC",
+        "date": "2026-12-22",
+        "market_value": 50309833.58,
+        "share_price": 143.27,
+        "shares": 351154.0,
+        "ticker": "AVAV",
+        "weight": 7.67
+      },
+      "BWXT": {
+        "company": "BWX TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 10276956.72,
+        "share_price": 138.12,
+        "shares": 74406.0,
+        "ticker": "BWXT",
+        "weight": 1.57
+      },
+      "DASH": {
+        "company": "DOORDASH INC - A",
+        "date": "2026-12-22",
+        "market_value": 12001808.28,
+        "share_price": 175.56,
+        "shares": 68363.0,
+        "ticker": "DASH",
+        "weight": 1.83
+      },
+      "DE": {
+        "company": "DEERE & CO",
+        "date": "2026-12-22",
+        "market_value": 36779031.2,
+        "share_price": 627.04,
+        "shares": 58655.0,
+        "ticker": "DE",
+        "weight": 5.61
+      },
+      "ESLT": {
+        "company": "ELBIT SYSTEMS LTD",
+        "date": "2026-12-22",
+        "market_value": 9608522.88,
+        "share_price": 856.68,
+        "shares": 11216.0,
+        "ticker": "ESLT",
+        "weight": 1.47
+      },
+      "GOOG": {
+        "company": "ALPHABET INC-CL C",
+        "date": "2026-12-22",
+        "market_value": 23575698.9,
+        "share_price": 285.87,
+        "shares": 82470.0,
+        "ticker": "GOOG",
+        "weight": 3.6
+      },
+      "GRMN UN": {
+        "company": "GARMIN LTD",
+        "date": "2026-12-22",
+        "market_value": 2431690.59,
+        "share_price": 278.13,
+        "shares": 8743.0,
+        "ticker": "GRMN UN",
+        "weight": 0.37
+      },
+      "HO": {
+        "company": "THALES SA",
+        "date": "2026-12-22",
+        "market_value": 13118162.17,
+        "share_price": 297.39,
+        "shares": 44111.0,
+        "ticker": "HO",
+        "weight": 2.0
+      },
+      "JOBY": {
+        "company": "JOBY AVIATION INC",
+        "date": "2026-12-22",
+        "market_value": 12106741.28,
+        "share_price": 3.82,
+        "shares": 3169304.0,
+        "ticker": "JOBY",
+        "weight": 1.85
+      },
+      "KTOS": {
+        "company": "KRATOS DEFENSE & SECURITY",
+        "date": "2026-12-22",
+        "market_value": 38927654.12,
+        "share_price": 34.78,
+        "shares": 1119254.0,
+        "ticker": "KTOS",
+        "weight": 5.94
+      },
+      "LHX": {
+        "company": "L3HARRIS TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 43698674.94,
+        "share_price": 272.31,
+        "shares": 160474.0,
+        "ticker": "LHX",
+        "weight": 6.66
+      },
+      "LMT": {
+        "company": "LOCKHEED MARTIN CORP",
+        "date": "2026-12-22",
+        "market_value": 7283570.64,
+        "share_price": 609.81,
+        "shares": 11944.0,
+        "ticker": "LMT",
+        "weight": 1.11
+      },
+      "LUNR": {
+        "company": "INTUITIVE MACHINES INC",
+        "date": "2026-12-22",
+        "market_value": 17865814.4,
+        "share_price": 11.2,
+        "shares": 1595162.0,
+        "ticker": "LUNR",
+        "weight": 2.72
+      },
+      "NVDA": {
+        "company": "NVIDIA CORP",
+        "date": "2026-12-22",
+        "market_value": 24163751.04,
+        "share_price": 141.44,
+        "shares": 170841.0,
+        "ticker": "NVDA",
+        "weight": 3.69
+      },
+      "PLTR": {
+        "company": "PALANTIR TECHNOLOGIES INC-A",
+        "date": "2026-12-22",
+        "market_value": 27835906.88,
+        "share_price": 207.04,
+        "shares": 134447.0,
+        "ticker": "PLTR",
+        "weight": 4.25
+      },
+      "RKLB": {
+        "company": "ROCKET LAB CORP",
+        "date": "2026-12-22",
+        "market_value": 43460965.12,
+        "share_price": 61.12,
+        "shares": 711076.0,
+        "ticker": "RKLB",
+        "weight": 6.63
+      },
+      "SNPS": {
+        "company": "SYNOPSYS INC",
+        "date": "2026-12-22",
+        "market_value": 7925944.04,
+        "share_price": 472.57,
+        "shares": 16772.0,
+        "ticker": "SNPS",
+        "weight": 1.21
+      },
+      "SPCX": {
+        "company": "SPACE EXPLORATION TECHN-CL A",
+        "date": "2026-12-22",
+        "market_value": 76709566.41,
+        "share_price": 151.77,
+        "shares": 505433.0,
+        "ticker": "SPCX",
+        "weight": 11.7
+      },
+      "TDY": {
+        "company": "TELEDYNE TECHNOLOGIES INC",
+        "date": "2026-12-22",
+        "market_value": 8440565.76,
+        "share_price": 675.84,
+        "shares": 12489.0,
+        "ticker": "TDY",
+        "weight": 1.29
+      },
+      "TER": {
+        "company": "TERADYNE INC",
+        "date": "2026-12-22",
+        "market_value": 13523780.05,
+        "share_price": 244.31,
+        "shares": 55355.0,
+        "ticker": "TER",
+        "weight": 2.06
+      },
+      "TRMB": {
+        "company": "TRIMBLE INC",
+        "date": "2026-12-22",
+        "market_value": 22445299.76,
+        "share_price": 56.29,
+        "shares": 398744.0,
+        "ticker": "TRMB",
+        "weight": 3.42
+      },
+      "TSLA": {
+        "company": "TESLA INC",
+        "date": "2026-12-22",
+        "market_value": 25818147.6,
+        "share_price": 391.54,
+        "shares": 65940.0,
+        "ticker": "TSLA",
+        "weight": 3.94
+      },
+      "TSM": {
+        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
+        "date": "2026-12-22",
+        "market_value": 5996811.96,
+        "share_price": 358.04,
+        "shares": 16749.0,
+        "ticker": "TSM",
+        "weight": 0.91
+      },
+      "XE": {
+        "company": "X-ENERGY INC",
+        "date": "2026-12-22",
+        "market_value": 6996667.56,
+        "share_price": 10.39,
+        "shares": 673404.0,
+        "ticker": "XE",
+        "weight": 1.07
+      }
+    }
+  },
+  "previous_date": "2026-12-21",
+  "previous_holdings": {
     "ARKF": {
       "ABNB": {
         "company": "AIRBNB INC-CLASS A",
@@ -2000,2010 +4004,6 @@
         "shares": 673404.0,
         "ticker": "XE",
         "weight": 0.99
-      }
-    }
-  },
-  "previous_date": "2026-12-18",
-  "previous_holdings": {
-    "ARKF": {
-      "ABNB": {
-        "company": "AIRBNB INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 20997258.25,
-        "share_price": 182.45,
-        "shares": 115085.0,
-        "ticker": "ABNB",
-        "weight": 3.3
-      },
-      "ADYEN": {
-        "company": "ADYEN NV",
-        "date": "2026-12-18",
-        "market_value": 11198522.61,
-        "share_price": 863.15,
-        "shares": 12974.0,
-        "ticker": "ADYEN",
-        "weight": 1.76
-      },
-      "AMD": {
-        "company": "ADVANCED MICRO DEVICES",
-        "date": "2026-12-18",
-        "market_value": 11651446.14,
-        "share_price": 507.18,
-        "shares": 22973.0,
-        "ticker": "AMD",
-        "weight": 1.83
-      },
-      "AMZN": {
-        "company": "AMAZON.COM INC",
-        "date": "2026-12-18",
-        "market_value": 30923796.57,
-        "share_price": 259.43,
-        "shares": 119199.0,
-        "ticker": "AMZN",
-        "weight": 4.87
-      },
-      "ANT": {
-        "company": "ANTHROPIC PBC-CL A",
-        "date": "2026-12-18",
-        "market_value": 13447637.5,
-        "share_price": 137.5,
-        "shares": 97801.0,
-        "ticker": "ANT",
-        "weight": 2.12
-      },
-      "BLSH": {
-        "company": "BULLISH",
-        "date": "2026-12-18",
-        "market_value": 12177538.92,
-        "share_price": 24.03,
-        "shares": 506764.0,
-        "ticker": "BLSH",
-        "weight": 1.92
-      },
-      "BMNR": {
-        "company": "BITMINE IMMERSION TECHNOLOGI",
-        "date": "2026-12-18",
-        "market_value": 8329483.26,
-        "share_price": 12.51,
-        "shares": 665826.0,
-        "ticker": "BMNR",
-        "weight": 1.31
-      },
-      "BREADUMMY": {
-        "company": "BRERA HOLDINGS PLC WTS",
-        "date": "2026-12-18",
-        "market_value": 58315.92,
-        "share_price": 0.74,
-        "shares": 78805.0,
-        "ticker": "BREADUMMY",
-        "weight": 0.01
-      },
-      "CNTN": {
-        "company": "CANTON STRATEGIC HOLDINGS IN",
-        "date": "2026-12-18",
-        "market_value": 420787.57,
-        "share_price": 1.19,
-        "shares": 353603.0,
-        "ticker": "CNTN",
-        "weight": 0.07
-      },
-      "COIN": {
-        "company": "COINBASE GLOBAL INC -CLASS A",
-        "date": "2026-12-18",
-        "market_value": 24314944.79,
-        "share_price": 92.87,
-        "shares": 261817.0,
-        "ticker": "COIN",
-        "weight": 3.83
-      },
-      "CRCL": {
-        "company": "CIRCLE INTERNET GROUP INC",
-        "date": "2026-12-18",
-        "market_value": 26953996.42,
-        "share_price": 44.86,
-        "shares": 600847.0,
-        "ticker": "CRCL",
-        "weight": 4.24
-      },
-      "CRWD": {
-        "company": "CROWDSTRIKE HOLDINGS INC - A",
-        "date": "2026-12-18",
-        "market_value": 9281385.6,
-        "share_price": 241.1,
-        "shares": 38496.0,
-        "ticker": "CRWD",
-        "weight": 1.46
-      },
-      "DASH": {
-        "company": "DOORDASH INC - A",
-        "date": "2026-12-18",
-        "market_value": 10969627.0,
-        "share_price": 169.94,
-        "shares": 64550.0,
-        "ticker": "DASH",
-        "weight": 1.73
-      },
-      "ETHQ/U": {
-        "company": "3IQ ETHER STAKING ETF",
-        "date": "2026-12-18",
-        "market_value": 4365.98,
-        "share_price": 5.78,
-        "shares": 755.0,
-        "ticker": "ETHQ/U",
-        "weight": 0.0
-      },
-      "ETOR": {
-        "company": "ETORO GROUP LTD-A",
-        "date": "2026-12-18",
-        "market_value": 4496238.68,
-        "share_price": 17.54,
-        "shares": 256342.0,
-        "ticker": "ETOR",
-        "weight": 0.71
-      },
-      "FUTU": {
-        "company": "FUTU HOLDINGS LTD-ADR",
-        "date": "2026-12-18",
-        "market_value": 8744530.27,
-        "share_price": 89.81,
-        "shares": 97367.0,
-        "ticker": "FUTU",
-        "weight": 1.38
-      },
-      "GENI": {
-        "company": "GENIUS SPORTS LTD",
-        "date": "2026-12-18",
-        "market_value": 7276716.72,
-        "share_price": 6.12,
-        "shares": 1189006.0,
-        "ticker": "GENI",
-        "weight": 1.15
-      },
-      "GOOG": {
-        "company": "ALPHABET INC-CL C",
-        "date": "2026-12-18",
-        "market_value": 6926846.98,
-        "share_price": 275.29,
-        "shares": 25162.0,
-        "ticker": "GOOG",
-        "weight": 1.09
-      },
-      "HOOD": {
-        "company": "ROBINHOOD MARKETS INC - A",
-        "date": "2026-12-18",
-        "market_value": 30497375.8,
-        "share_price": 72.43,
-        "shares": 421060.0,
-        "ticker": "HOOD",
-        "weight": 4.8
-      },
-      "KALSHI": {
-        "company": "KALSHI INC.",
-        "date": "2026-12-18",
-        "market_value": 11998909.34,
-        "share_price": 1066.38,
-        "shares": 11252.0,
-        "ticker": "KALSHI",
-        "weight": 1.89
-      },
-      "KLAR": {
-        "company": "KLARNA GROUP PLC",
-        "date": "2026-12-18",
-        "market_value": 11075909.1,
-        "share_price": 15.09,
-        "shares": 733990.0,
-        "ticker": "KLAR",
-        "weight": 1.74
-      },
-      "MELI": {
-        "company": "MERCADOLIBRE INC",
-        "date": "2026-12-18",
-        "market_value": 19323928.4,
-        "share_price": 1445.32,
-        "shares": 13370.0,
-        "ticker": "MELI",
-        "weight": 3.04
-      },
-      "META": {
-        "company": "META PLATFORMS INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 38023498.8,
-        "share_price": 703.8,
-        "shares": 54026.0,
-        "ticker": "META",
-        "weight": 5.98
-      },
-      "MM005473T": {
-        "company": "ARK BITCOIN ETF HOLDCO (ARKF)",
-        "date": "2026-12-18",
-        "market_value": 17370183.32,
-        "share_price": 15.26,
-        "shares": 1138282.0,
-        "ticker": "MM005473T",
-        "weight": 2.73
-      },
-      "NET": {
-        "company": "CLOUDFLARE INC - CLASS A",
-        "date": "2026-12-18",
-        "market_value": 7247790.0,
-        "share_price": 366.05,
-        "shares": 19800.0,
-        "ticker": "NET",
-        "weight": 1.14
-      },
-      "NU UN": {
-        "company": "NU HOLDINGS LTD/CAYMAN ISL-A",
-        "date": "2026-12-18",
-        "market_value": 13300629.6,
-        "share_price": 12.64,
-        "shares": 1052265.0,
-        "ticker": "NU UN",
-        "weight": 2.09
-      },
-      "NVDA": {
-        "company": "NVIDIA CORP",
-        "date": "2026-12-18",
-        "market_value": 9980196.57,
-        "share_price": 137.77,
-        "shares": 72441.0,
-        "ticker": "NVDA",
-        "weight": 1.57
-      },
-      "OPENAI": {
-        "company": "OPENAI GROUP PBC SERIES C",
-        "date": "2026-12-18",
-        "market_value": 31737065.04,
-        "share_price": 992.06,
-        "shares": 31991.0,
-        "ticker": "OPENAI",
-        "weight": 4.99
-      },
-      "PAYP": {
-        "company": "PAYPAY CORP",
-        "date": "2026-12-18",
-        "market_value": 3063540.24,
-        "share_price": 14.34,
-        "shares": 213636.0,
-        "ticker": "PAYP",
-        "weight": 0.48
-      },
-      "PLTR": {
-        "company": "PALANTIR TECHNOLOGIES INC-A",
-        "date": "2026-12-18",
-        "market_value": 20204071.6,
-        "share_price": 194.8,
-        "shares": 103717.0,
-        "ticker": "PLTR",
-        "weight": 3.18
-      },
-      "RBLX": {
-        "company": "ROBLOX CORP -CLASS A",
-        "date": "2026-12-18",
-        "market_value": 19999746.6,
-        "share_price": 71.48,
-        "shares": 279795.0,
-        "ticker": "RBLX",
-        "weight": 3.15
-      },
-      "SE": {
-        "company": "SEA LTD-ADR",
-        "date": "2026-12-18",
-        "market_value": 9937345.29,
-        "share_price": 71.93,
-        "shares": 138153.0,
-        "ticker": "SE",
-        "weight": 1.56
-      },
-      "SECZ": {
-        "company": "SECURITIZE CORP",
-        "date": "2026-12-18",
-        "market_value": 5369301.64,
-        "share_price": 5.02,
-        "shares": 1069582.0,
-        "ticker": "SECZ",
-        "weight": 0.84
-      },
-      "SHOP": {
-        "company": "SHOPIFY INC - CLASS A",
-        "date": "2026-12-18",
-        "market_value": 65916995.07,
-        "share_price": 166.63,
-        "shares": 395589.0,
-        "ticker": "SHOP",
-        "weight": 10.37
-      },
-      "SOFI": {
-        "company": "SOFI TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 13514351.37,
-        "share_price": 12.61,
-        "shares": 1071717.0,
-        "ticker": "SOFI",
-        "weight": 2.13
-      },
-      "SOLQ/U": {
-        "company": "3IQ SOLANA STAKING ETF",
-        "date": "2026-12-18",
-        "market_value": 21641.8,
-        "share_price": 4.82,
-        "shares": 4490.0,
-        "ticker": "SOLQ/U",
-        "weight": 0.0
-      },
-      "SPOT": {
-        "company": "SPOTIFY TECHNOLOGY SA",
-        "date": "2026-12-18",
-        "market_value": 12736277.7,
-        "share_price": 582.15,
-        "shares": 21878.0,
-        "ticker": "SPOT",
-        "weight": 2.0
-      },
-      "TOST": {
-        "company": "TOAST INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 28082042.64,
-        "share_price": 32.31,
-        "shares": 869144.0,
-        "ticker": "TOST",
-        "weight": 4.42
-      },
-      "XYZ": {
-        "company": "BLOCK INC",
-        "date": "2026-12-18",
-        "market_value": 56658672.38,
-        "share_price": 73.54,
-        "shares": 770447.0,
-        "ticker": "XYZ",
-        "weight": 8.92
-      }
-    },
-    "ARKG": {
-      "ABSI": {
-        "company": "ABSCI CORP",
-        "date": "2026-12-18",
-        "market_value": 98835119.28,
-        "share_price": 8.88,
-        "shares": 11130081.0,
-        "ticker": "ABSI",
-        "weight": 5.54
-      },
-      "ADPT": {
-        "company": "ADAPTIVE BIOTECHNOLOGIES",
-        "date": "2026-12-18",
-        "market_value": 46240916.8,
-        "share_price": 31.7,
-        "shares": 1458704.0,
-        "ticker": "ADPT",
-        "weight": 2.59
-      },
-      "ALMR": {
-        "company": "ALAMAR BIOSCIENCES INC",
-        "date": "2026-12-18",
-        "market_value": 35598730.7,
-        "share_price": 34.55,
-        "shares": 1030354.0,
-        "ticker": "ALMR",
-        "weight": 1.99
-      },
-      "ANT": {
-        "company": "ANTHROPIC PBC-CL A",
-        "date": "2026-12-18",
-        "market_value": 34672000.0,
-        "share_price": 137.5,
-        "shares": 252160.0,
-        "ticker": "ANT",
-        "weight": 1.94
-      },
-      "ARCT UQ": {
-        "company": "ARCTURUS THERAPEUTICS HOLDIN",
-        "date": "2026-12-18",
-        "market_value": 32553804.36,
-        "share_price": 9.24,
-        "shares": 3523139.0,
-        "ticker": "ARCT UQ",
-        "weight": 1.82
-      },
-      "BEAM": {
-        "company": "BEAM THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 73391267.7,
-        "share_price": 28.62,
-        "shares": 2564335.0,
-        "ticker": "BEAM",
-        "weight": 4.11
-      },
-      "BFLY": {
-        "company": "BUTTERFLY NETWORK INC",
-        "date": "2026-12-18",
-        "market_value": 28665139.14,
-        "share_price": 6.33,
-        "shares": 4528458.0,
-        "ticker": "BFLY",
-        "weight": 1.61
-      },
-      "CDNA": {
-        "company": "CAREDX INC",
-        "date": "2026-12-18",
-        "market_value": 53611021.44,
-        "share_price": 89.52,
-        "shares": 598872.0,
-        "ticker": "CDNA",
-        "weight": 3.0
-      },
-      "CERS": {
-        "company": "CERUS CORP",
-        "date": "2026-12-18",
-        "market_value": 19009372.92,
-        "share_price": 2.58,
-        "shares": 7367974.0,
-        "ticker": "CERS",
-        "weight": 1.07
-      },
-      "CMPS": {
-        "company": "COMPASS PATHWAYS PLC",
-        "date": "2026-12-18",
-        "market_value": 56444715.31,
-        "share_price": 11.21,
-        "shares": 5035211.0,
-        "ticker": "CMPS",
-        "weight": 3.16
-      },
-      "CRSP": {
-        "company": "CRISPR THERAPEUTICS AG",
-        "date": "2026-12-18",
-        "market_value": 88585244.01,
-        "share_price": 42.03,
-        "shares": 2107667.0,
-        "ticker": "CRSP",
-        "weight": 4.96
-      },
-      "FRNM": {
-        "company": "FREENOME INC",
-        "date": "2026-12-18",
-        "market_value": 17625423.24,
-        "share_price": 11.16,
-        "shares": 1579339.0,
-        "ticker": "FRNM",
-        "weight": 0.99
-      },
-      "GENB": {
-        "company": "GENERATE BIOMEDICINES INC",
-        "date": "2026-12-18",
-        "market_value": 19628363.37,
-        "share_price": 13.53,
-        "shares": 1450729.0,
-        "ticker": "GENB",
-        "weight": 1.1
-      },
-      "GH": {
-        "company": "GUARDANT HEALTH INC",
-        "date": "2026-12-18",
-        "market_value": 92270237.43,
-        "share_price": 178.01,
-        "shares": 518343.0,
-        "ticker": "GH",
-        "weight": 5.17
-      },
-      "IAM": {
-        "company": "IAMBIC THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 36476953.4,
-        "share_price": 24.46,
-        "shares": 1491290.0,
-        "ticker": "IAM",
-        "weight": 2.04
-      },
-      "ILMN": {
-        "company": "ILLUMINA INC",
-        "date": "2026-12-18",
-        "market_value": 76162572.64,
-        "share_price": 231.32,
-        "shares": 329252.0,
-        "ticker": "ILMN",
-        "weight": 4.27
-      },
-      "IONS": {
-        "company": "IONIS PHARMACEUTICALS INC",
-        "date": "2026-12-18",
-        "market_value": 22373940.4,
-        "share_price": 27.8,
-        "shares": 804818.0,
-        "ticker": "IONS",
-        "weight": 1.25
-      },
-      "KYMR": {
-        "company": "KYMERA THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 17267718.0,
-        "share_price": 159.0,
-        "shares": 108602.0,
-        "ticker": "KYMR",
-        "weight": 0.97
-      },
-      "LLY": {
-        "company": "ELI LILLY & CO",
-        "date": "2026-12-18",
-        "market_value": 70764275.0,
-        "share_price": 1325.0,
-        "shares": 53407.0,
-        "ticker": "LLY",
-        "weight": 3.97
-      },
-      "MASS": {
-        "company": "908 DEVICES INC",
-        "date": "2026-12-18",
-        "market_value": 18790637.09,
-        "share_price": 10.39,
-        "shares": 1808531.0,
-        "ticker": "MASS",
-        "weight": 1.05
-      },
-      "NRIX": {
-        "company": "NURIX THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 38684603.75,
-        "share_price": 16.25,
-        "shares": 2380591.0,
-        "ticker": "NRIX",
-        "weight": 2.17
-      },
-      "NTLA": {
-        "company": "INTELLIA THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 27323668.26,
-        "share_price": 10.02,
-        "shares": 2726913.0,
-        "ticker": "NTLA",
-        "weight": 1.53
-      },
-      "NTRA": {
-        "company": "NATERA INC",
-        "date": "2026-12-18",
-        "market_value": 78434725.14,
-        "share_price": 324.29,
-        "shares": 241866.0,
-        "ticker": "NTRA",
-        "weight": 4.4
-      },
-      "PACB": {
-        "company": "PACIFIC BIOSCIENCES OF CALIF",
-        "date": "2026-12-18",
-        "market_value": 16350455.73,
-        "share_price": 1.47,
-        "shares": 11122759.0,
-        "ticker": "PACB",
-        "weight": 0.92
-      },
-      "PRME": {
-        "company": "PRIME MEDICINE INC",
-        "date": "2026-12-18",
-        "market_value": 37331935.02,
-        "share_price": 4.33,
-        "shares": 8621694.0,
-        "ticker": "PRME",
-        "weight": 2.09
-      },
-      "QSI": {
-        "company": "QUANTUM-SI INC",
-        "date": "2026-12-18",
-        "market_value": 7315774.44,
-        "share_price": 1.14,
-        "shares": 6417346.0,
-        "ticker": "QSI",
-        "weight": 0.41
-      },
-      "RXRX": {
-        "company": "RECURSION PHARMACEUTICALS-A",
-        "date": "2026-12-18",
-        "market_value": 40148418.09,
-        "share_price": 3.03,
-        "shares": 13250303.0,
-        "ticker": "RXRX",
-        "weight": 2.25
-      },
-      "SCTX": {
-        "company": "SCRIBE THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 19098518.4,
-        "share_price": 13.92,
-        "shares": 1372020.0,
-        "ticker": "SCTX",
-        "weight": 1.07
-      },
-      "SDGR": {
-        "company": "SCHRODINGER INC",
-        "date": "2026-12-18",
-        "market_value": 46110121.2,
-        "share_price": 25.8,
-        "shares": 1787214.0,
-        "ticker": "SDGR",
-        "weight": 2.58
-      },
-      "TEM": {
-        "company": "TEMPUS AI INC-CL A",
-        "date": "2026-12-18",
-        "market_value": 152777143.26,
-        "share_price": 65.79,
-        "shares": 2322194.0,
-        "ticker": "TEM",
-        "weight": 8.56
-      },
-      "TWST": {
-        "company": "TWIST BIOSCIENCE CORP",
-        "date": "2026-12-18",
-        "market_value": 148295476.5,
-        "share_price": 122.3,
-        "shares": 1212555.0,
-        "ticker": "TWST",
-        "weight": 8.31
-      },
-      "TXG": {
-        "company": "10X GENOMICS INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 148439386.2,
-        "share_price": 70.14,
-        "shares": 2116330.0,
-        "ticker": "TXG",
-        "weight": 8.32
-      },
-      "VCYT": {
-        "company": "VERACYTE INC",
-        "date": "2026-12-18",
-        "market_value": 53207884.75,
-        "share_price": 33.65,
-        "shares": 1581215.0,
-        "ticker": "VCYT",
-        "weight": 2.98
-      },
-      "WGS": {
-        "company": "GENEDX HOLDINGS CORP",
-        "date": "2026-12-18",
-        "market_value": 27553207.5,
-        "share_price": 52.5,
-        "shares": 524823.0,
-        "ticker": "WGS",
-        "weight": 1.54
-      }
-    },
-    "ARKK": {
-      "ABSI": {
-        "company": "ABSCI CORP",
-        "date": "2026-12-18",
-        "market_value": 57678290.64,
-        "share_price": 8.88,
-        "shares": 6495303.0,
-        "ticker": "ABSI",
-        "weight": 1.01
-      },
-      "ACHR": {
-        "company": "ARCHER AVIATION INC-A",
-        "date": "2026-12-18",
-        "market_value": 48523858.88,
-        "share_price": 2.72,
-        "shares": 17839654.0,
-        "ticker": "ACHR",
-        "weight": 0.85
-      },
-      "AMD": {
-        "company": "ADVANCED MICRO DEVICES",
-        "date": "2026-12-18",
-        "market_value": 156570016.26,
-        "share_price": 507.18,
-        "shares": 308707.0,
-        "ticker": "AMD",
-        "weight": 2.75
-      },
-      "AMZN": {
-        "company": "AMAZON.COM INC",
-        "date": "2026-12-18",
-        "market_value": 126916528.59,
-        "share_price": 259.43,
-        "shares": 489213.0,
-        "ticker": "AMZN",
-        "weight": 2.23
-      },
-      "ANT": {
-        "company": "ANTHROPIC PBC-CL A",
-        "date": "2026-12-18",
-        "market_value": 222859175.0,
-        "share_price": 137.5,
-        "shares": 1620794.0,
-        "ticker": "ANT",
-        "weight": 3.91
-      },
-      "ARKY": {
-        "company": "ARK ACTIVE AUTOCALL INC ETF",
-        "date": "2026-12-18",
-        "market_value": 48133311.18,
-        "share_price": 18.17,
-        "shares": 2649054.0,
-        "ticker": "ARKY",
-        "weight": 0.84
-      },
-      "BEAM": {
-        "company": "BEAM THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 108440264.16,
-        "share_price": 28.62,
-        "shares": 3788968.0,
-        "ticker": "BEAM",
-        "weight": 1.9
-      },
-      "BLSH": {
-        "company": "BULLISH",
-        "date": "2026-12-18",
-        "market_value": 82460939.49,
-        "share_price": 24.03,
-        "shares": 3431583.0,
-        "ticker": "BLSH",
-        "weight": 1.45
-      },
-      "BMNR": {
-        "company": "BITMINE IMMERSION TECHNOLOGI",
-        "date": "2026-12-18",
-        "market_value": 63473938.56,
-        "share_price": 12.51,
-        "shares": 5073856.0,
-        "ticker": "BMNR",
-        "weight": 1.11
-      },
-      "BREADUMMY": {
-        "company": "BRERA HOLDINGS PLC WTS",
-        "date": "2026-12-18",
-        "market_value": 319403.02,
-        "share_price": 0.74,
-        "shares": 431626.0,
-        "ticker": "BREADUMMY",
-        "weight": 0.01
-      },
-      "BWXT": {
-        "company": "BWX TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 65421454.22,
-        "share_price": 133.09,
-        "shares": 491558.0,
-        "ticker": "BWXT",
-        "weight": 1.15
-      },
-      "CBRS": {
-        "company": "CEREBRAS SYSTEMS INC - A",
-        "date": "2026-12-18",
-        "market_value": 187932800.5,
-        "share_price": 141.5,
-        "shares": 1328147.0,
-        "ticker": "CBRS",
-        "weight": 3.3
-      },
-      "CERS": {
-        "company": "CERUS CORP",
-        "date": "2026-12-18",
-        "market_value": 11760986.76,
-        "share_price": 2.58,
-        "shares": 4558522.0,
-        "ticker": "CERS",
-        "weight": 0.21
-      },
-      "COIN": {
-        "company": "COINBASE GLOBAL INC -CLASS A",
-        "date": "2026-12-18",
-        "market_value": 174020456.09,
-        "share_price": 92.87,
-        "shares": 1873807.0,
-        "ticker": "COIN",
-        "weight": 3.05
-      },
-      "CRCL": {
-        "company": "CIRCLE INTERNET GROUP INC",
-        "date": "2026-12-18",
-        "market_value": 197193120.7,
-        "share_price": 44.86,
-        "shares": 4395745.0,
-        "ticker": "CRCL",
-        "weight": 3.46
-      },
-      "CRSP": {
-        "company": "CRISPR THERAPEUTICS AG",
-        "date": "2026-12-18",
-        "market_value": 147643866.63,
-        "share_price": 42.03,
-        "shares": 3512821.0,
-        "ticker": "CRSP",
-        "weight": 2.59
-      },
-      "CRWV": {
-        "company": "COREWEAVE INC-CL A",
-        "date": "2026-12-18",
-        "market_value": 147615850.98,
-        "share_price": 51.61,
-        "shares": 2860218.0,
-        "ticker": "CRWV",
-        "weight": 2.59
-      },
-      "GOOG": {
-        "company": "ALPHABET INC-CL C",
-        "date": "2026-12-18",
-        "market_value": 67326023.56,
-        "share_price": 275.29,
-        "shares": 244564.0,
-        "ticker": "GOOG",
-        "weight": 1.18
-      },
-      "HOOD": {
-        "company": "ROBINHOOD MARKETS INC - A",
-        "date": "2026-12-18",
-        "market_value": 147563667.04,
-        "share_price": 72.43,
-        "shares": 2037328.0,
-        "ticker": "HOOD",
-        "weight": 2.59
-      },
-      "KALSHI": {
-        "company": "KALSHI INC.",
-        "date": "2026-12-18",
-        "market_value": 95999805.72,
-        "share_price": 1066.38,
-        "shares": 90024.0,
-        "ticker": "KALSHI",
-        "weight": 1.69
-      },
-      "KTOS": {
-        "company": "KRATOS DEFENSE & SECURITY",
-        "date": "2026-12-18",
-        "market_value": 63896084.36,
-        "share_price": 32.59,
-        "shares": 1960604.0,
-        "ticker": "KTOS",
-        "weight": 1.12
-      },
-      "META": {
-        "company": "META PLATFORMS INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 116846283.6,
-        "share_price": 703.8,
-        "shares": 166022.0,
-        "ticker": "META",
-        "weight": 2.05
-      },
-      "NET": {
-        "company": "CLOUDFLARE INC - CLASS A",
-        "date": "2026-12-18",
-        "market_value": 63359594.5,
-        "share_price": 366.05,
-        "shares": 173090.0,
-        "ticker": "NET",
-        "weight": 1.11
-      },
-      "NTLA": {
-        "company": "INTELLIA THERAPEUTICS INC",
-        "date": "2026-12-18",
-        "market_value": 121200998.16,
-        "share_price": 10.02,
-        "shares": 12095908.0,
-        "ticker": "NTLA",
-        "weight": 2.13
-      },
-      "NTRA": {
-        "company": "NATERA INC",
-        "date": "2026-12-18",
-        "market_value": 64344324.64,
-        "share_price": 324.29,
-        "shares": 198416.0,
-        "ticker": "NTRA",
-        "weight": 1.13
-      },
-      "NVDA": {
-        "company": "NVIDIA CORP",
-        "date": "2026-12-18",
-        "market_value": 64726274.78,
-        "share_price": 137.77,
-        "shares": 469814.0,
-        "ticker": "NVDA",
-        "weight": 1.14
-      },
-      "OPENAI": {
-        "company": "OPENAI GROUP PBC SERIES C",
-        "date": "2026-12-18",
-        "market_value": 252456045.85,
-        "share_price": 992.06,
-        "shares": 254476.0,
-        "ticker": "OPENAI",
-        "weight": 4.43
-      },
-      "PACB": {
-        "company": "PACIFIC BIOSCIENCES OF CALIF",
-        "date": "2026-12-18",
-        "market_value": 10984157.52,
-        "share_price": 1.47,
-        "shares": 7472216.0,
-        "ticker": "PACB",
-        "weight": 0.19
-      },
-      "PLTR": {
-        "company": "PALANTIR TECHNOLOGIES INC-A",
-        "date": "2026-12-18",
-        "market_value": 159701325.6,
-        "share_price": 194.8,
-        "shares": 819822.0,
-        "ticker": "PLTR",
-        "weight": 2.8
-      },
-      "RKLB": {
-        "company": "ROCKET LAB CORP",
-        "date": "2026-12-18",
-        "market_value": 94690212.5,
-        "share_price": 56.75,
-        "shares": 1668550.0,
-        "ticker": "RKLB",
-        "weight": 1.66
-      },
-      "RXRX": {
-        "company": "RECURSION PHARMACEUTICALS-A",
-        "date": "2026-12-18",
-        "market_value": 54222701.43,
-        "share_price": 3.03,
-        "shares": 17895281.0,
-        "ticker": "RXRX",
-        "weight": 0.95
-      },
-      "SHOP": {
-        "company": "SHOPIFY INC - CLASS A",
-        "date": "2026-12-18",
-        "market_value": 171199661.12,
-        "share_price": 166.63,
-        "shares": 1027424.0,
-        "ticker": "SHOP",
-        "weight": 3.01
-      },
-      "SOFI": {
-        "company": "SOFI TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 31873553.01,
-        "share_price": 12.61,
-        "shares": 2527641.0,
-        "ticker": "SOFI",
-        "weight": 0.56
-      },
-      "SPCX": {
-        "company": "SPACE EXPLORATION TECHN-CL A",
-        "date": "2026-12-18",
-        "market_value": 561136736.78,
-        "share_price": 152.41,
-        "shares": 3681758.0,
-        "ticker": "SPCX",
-        "weight": 9.85
-      },
-      "TEM": {
-        "company": "TEMPUS AI INC-CL A",
-        "date": "2026-12-18",
-        "market_value": 310008137.94,
-        "share_price": 65.79,
-        "shares": 4712086.0,
-        "ticker": "TEM",
-        "weight": 5.44
-      },
-      "TSLA": {
-        "company": "TESLA INC",
-        "date": "2026-12-18",
-        "market_value": 652438372.1,
-        "share_price": 376.03,
-        "shares": 1735070.0,
-        "ticker": "TSLA",
-        "weight": 11.45
-      },
-      "TSM": {
-        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
-        "date": "2026-12-18",
-        "market_value": 65916550.28,
-        "share_price": 357.07,
-        "shares": 184604.0,
-        "ticker": "TSM",
-        "weight": 1.16
-      },
-      "TWST": {
-        "company": "TWIST BIOSCIENCE CORP",
-        "date": "2026-12-18",
-        "market_value": 200941468.3,
-        "share_price": 122.3,
-        "shares": 1643021.0,
-        "ticker": "TWST",
-        "weight": 3.53
-      },
-      "TXG": {
-        "company": "10X GENOMICS INC-CLASS A",
-        "date": "2026-12-18",
-        "market_value": 161327330.64,
-        "share_price": 70.14,
-        "shares": 2300076.0,
-        "ticker": "TXG",
-        "weight": 2.83
-      },
-      "VCYT": {
-        "company": "VERACYTE INC",
-        "date": "2026-12-18",
-        "market_value": 62171773.65,
-        "share_price": 33.65,
-        "shares": 1847601.0,
-        "ticker": "VCYT",
-        "weight": 1.09
-      },
-      "WGS": {
-        "company": "GENEDX HOLDINGS CORP",
-        "date": "2026-12-18",
-        "market_value": 55681815.0,
-        "share_price": 52.5,
-        "shares": 1060606.0,
-        "ticker": "WGS",
-        "weight": 0.98
-      },
-      "XE": {
-        "company": "X-ENERGY INC",
-        "date": "2026-12-18",
-        "market_value": 50756899.04,
-        "share_price": 8.78,
-        "shares": 5780968.0,
-        "ticker": "XE",
-        "weight": 0.89
-      },
-      "XYZ": {
-        "company": "BLOCK INC",
-        "date": "2026-12-18",
-        "market_value": 144952781.96,
-        "share_price": 73.54,
-        "shares": 1971074.0,
-        "ticker": "XYZ",
-        "weight": 2.54
-      }
-    },
-    "ARKQ": {
-      "ACHR": {
-        "company": "ARCHER AVIATION INC-A",
-        "date": "2026-12-18",
-        "market_value": 34133747.84,
-        "share_price": 2.72,
-        "shares": 12549172.0,
-        "ticker": "ACHR",
-        "weight": 2.17
-      },
-      "AMD": {
-        "company": "ADVANCED MICRO DEVICES",
-        "date": "2026-12-18",
-        "market_value": 49420633.56,
-        "share_price": 507.18,
-        "shares": 97442.0,
-        "ticker": "AMD",
-        "weight": 3.14
-      },
-      "AMZN": {
-        "company": "AMAZON.COM INC",
-        "date": "2026-12-18",
-        "market_value": 61303309.0,
-        "share_price": 259.43,
-        "shares": 236300.0,
-        "ticker": "AMZN",
-        "weight": 3.89
-      },
-      "ANT": {
-        "company": "ANTHROPIC PBC-CL A",
-        "date": "2026-12-18",
-        "market_value": 38232975.0,
-        "share_price": 137.5,
-        "shares": 278058.0,
-        "ticker": "ANT",
-        "weight": 2.43
-      },
-      "AUR": {
-        "company": "AURORA INNOVATION INC",
-        "date": "2026-12-18",
-        "market_value": 18208291.98,
-        "share_price": 3.37,
-        "shares": 5403054.0,
-        "ticker": "AUR",
-        "weight": 1.16
-      },
-      "AVAV": {
-        "company": "AEROVIRONMENT INC",
-        "date": "2026-12-18",
-        "market_value": 61713282.24,
-        "share_price": 133.92,
-        "shares": 460822.0,
-        "ticker": "AVAV",
-        "weight": 3.92
-      },
-      "AVGO": {
-        "company": "BROADCOM INC",
-        "date": "2026-12-18",
-        "market_value": 32806252.2,
-        "share_price": 389.05,
-        "shares": 84324.0,
-        "ticker": "AVGO",
-        "weight": 2.08
-      },
-      "BIDU": {
-        "company": "BAIDU INC - SPON ADR",
-        "date": "2026-12-18",
-        "market_value": 11729988.1,
-        "share_price": 61.9,
-        "shares": 189499.0,
-        "ticker": "BIDU",
-        "weight": 0.75
-      },
-      "BWXT": {
-        "company": "BWX TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 25957607.42,
-        "share_price": 133.09,
-        "shares": 195038.0,
-        "ticker": "BWXT",
-        "weight": 1.65
-      },
-      "CAT": {
-        "company": "CATERPILLAR INC",
-        "date": "2026-12-18",
-        "market_value": 22558313.64,
-        "share_price": 569.64,
-        "shares": 39601.0,
-        "ticker": "CAT",
-        "weight": 1.43
-      },
-      "CCJ": {
-        "company": "CAMECO CORP",
-        "date": "2026-12-18",
-        "market_value": 22389959.16,
-        "share_price": 67.82,
-        "shares": 330138.0,
-        "ticker": "CCJ",
-        "weight": 1.42
-      },
-      "DASH": {
-        "company": "DOORDASH INC - A",
-        "date": "2026-12-18",
-        "market_value": 24370755.52,
-        "share_price": 169.94,
-        "shares": 143408.0,
-        "ticker": "DASH",
-        "weight": 1.55
-      },
-      "DE": {
-        "company": "DEERE & CO",
-        "date": "2026-12-18",
-        "market_value": 40312558.64,
-        "share_price": 613.52,
-        "shares": 65707.0,
-        "ticker": "DE",
-        "weight": 2.56
-      },
-      "ESLT": {
-        "company": "ELBIT SYSTEMS LTD",
-        "date": "2026-12-18",
-        "market_value": 18233145.35,
-        "share_price": 842.45,
-        "shares": 21643.0,
-        "ticker": "ESLT",
-        "weight": 1.16
-      },
-      "GOOG": {
-        "company": "ALPHABET INC-CL C",
-        "date": "2026-12-18",
-        "market_value": 61829308.13,
-        "share_price": 275.29,
-        "shares": 224597.0,
-        "ticker": "GOOG",
-        "weight": 3.93
-      },
-      "ISRG": {
-        "company": "INTUITIVE SURGICAL INC",
-        "date": "2026-12-18",
-        "market_value": 28618998.3,
-        "share_price": 410.22,
-        "shares": 69765.0,
-        "ticker": "ISRG",
-        "weight": 1.82
-      },
-      "JOBY": {
-        "company": "JOBY AVIATION INC",
-        "date": "2026-12-18",
-        "market_value": 18141671.52,
-        "share_price": 3.36,
-        "shares": 5399307.0,
-        "ticker": "JOBY",
-        "weight": 1.15
-      },
-      "KDK": {
-        "company": "KODIAK AI INC",
-        "date": "2026-12-18",
-        "market_value": 12188278.46,
-        "share_price": 1.46,
-        "shares": 8319644.0,
-        "ticker": "KDK",
-        "weight": 0.77
-      },
-      "KMTUY": {
-        "company": "KOMATSU LTD -SPONS ADR",
-        "date": "2026-12-18",
-        "market_value": 28231034.85,
-        "share_price": 37.35,
-        "shares": 755851.0,
-        "ticker": "KMTUY",
-        "weight": 1.79
-      },
-      "KTOS": {
-        "company": "KRATOS DEFENSE & SECURITY",
-        "date": "2026-12-18",
-        "market_value": 79166878.43,
-        "share_price": 32.59,
-        "shares": 2429177.0,
-        "ticker": "KTOS",
-        "weight": 5.03
-      },
-      "LHX": {
-        "company": "L3HARRIS TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 53841692.61,
-        "share_price": 257.97,
-        "shares": 208713.0,
-        "ticker": "LHX",
-        "weight": 3.42
-      },
-      "LUNR": {
-        "company": "INTUITIVE MACHINES INC",
-        "date": "2026-12-18",
-        "market_value": 29167704.34,
-        "share_price": 9.37,
-        "shares": 3112882.0,
-        "ticker": "LUNR",
-        "weight": 1.85
-      },
-      "NVDA": {
-        "company": "NVIDIA CORP",
-        "date": "2026-12-18",
-        "market_value": 61510998.52,
-        "share_price": 137.77,
-        "shares": 446476.0,
-        "ticker": "NVDA",
-        "weight": 3.91
-      },
-      "OKLO": {
-        "company": "OKLO INC",
-        "date": "2026-12-18",
-        "market_value": 12424502.52,
-        "share_price": 20.22,
-        "shares": 614466.0,
-        "ticker": "OKLO",
-        "weight": 0.79
-      },
-      "PLTR": {
-        "company": "PALANTIR TECHNOLOGIES INC-A",
-        "date": "2026-12-18",
-        "market_value": 58694993.2,
-        "share_price": 194.8,
-        "shares": 301309.0,
-        "ticker": "PLTR",
-        "weight": 3.73
-      },
-      "PONY": {
-        "company": "PONY AI INC",
-        "date": "2026-12-18",
-        "market_value": 8539803.32,
-        "share_price": 2.84,
-        "shares": 3006973.0,
-        "ticker": "PONY",
-        "weight": 0.54
-      },
-      "RKLB": {
-        "company": "ROCKET LAB CORP",
-        "date": "2026-12-18",
-        "market_value": 72207792.0,
-        "share_price": 56.75,
-        "shares": 1272384.0,
-        "ticker": "RKLB",
-        "weight": 4.59
-      },
-      "SNPS": {
-        "company": "SYNOPSYS INC",
-        "date": "2026-12-18",
-        "market_value": 14272763.12,
-        "share_price": 474.32,
-        "shares": 30091.0,
-        "ticker": "SNPS",
-        "weight": 0.91
-      },
-      "SPCX": {
-        "company": "SPACE EXPLORATION TECHN-CL A",
-        "date": "2026-12-18",
-        "market_value": 176688303.36,
-        "share_price": 152.41,
-        "shares": 1159296.0,
-        "ticker": "SPCX",
-        "weight": 11.22
-      },
-      "SYM UQ": {
-        "company": "SYMBOTIC INC",
-        "date": "2026-12-18",
-        "market_value": 29810243.12,
-        "share_price": 32.72,
-        "shares": 911071.0,
-        "ticker": "SYM UQ",
-        "weight": 1.89
-      },
-      "TER": {
-        "company": "TERADYNE INC",
-        "date": "2026-12-18",
-        "market_value": 57446540.8,
-        "share_price": 255.2,
-        "shares": 225104.0,
-        "ticker": "TER",
-        "weight": 3.65
-      },
-      "TRMB": {
-        "company": "TRIMBLE INC",
-        "date": "2026-12-18",
-        "market_value": 36370016.55,
-        "share_price": 56.38,
-        "shares": 645030.0,
-        "ticker": "TRMB",
-        "weight": 2.31
-      },
-      "TSLA": {
-        "company": "TESLA INC",
-        "date": "2026-12-18",
-        "market_value": 204611836.11,
-        "share_price": 376.03,
-        "shares": 544137.0,
-        "ticker": "TSLA",
-        "weight": 13.0
-      },
-      "TSM": {
-        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
-        "date": "2026-12-18",
-        "market_value": 42212458.33,
-        "share_price": 357.07,
-        "shares": 118219.0,
-        "ticker": "TSM",
-        "weight": 2.68
-      },
-      "WRD": {
-        "company": "WERIDE INC-ADR",
-        "date": "2026-12-18",
-        "market_value": 11005683.71,
-        "share_price": 2.87,
-        "shares": 3834733.0,
-        "ticker": "WRD",
-        "weight": 0.7
-      },
-      "XE": {
-        "company": "X-ENERGY INC",
-        "date": "2026-12-18",
-        "market_value": 14769408.7,
-        "share_price": 8.78,
-        "shares": 1682165.0,
-        "ticker": "XE",
-        "weight": 0.94
-      }
-    },
-    "ARKW": {
-      "ABNB": {
-        "company": "AIRBNB INC-CLASS A",
-        "date": "2026-10-06",
-        "market_value": 17710208.01,
-        "share_price": 164.07,
-        "shares": 107943.0,
-        "ticker": "ABNB",
-        "weight": 0.78
-      },
-      "AMD": {
-        "company": "ADVANCED MICRO DEVICES",
-        "date": "2026-10-06",
-        "market_value": 70164682.0,
-        "share_price": 631.75,
-        "shares": 111064.0,
-        "ticker": "AMD",
-        "weight": 3.1
-      },
-      "AMZN": {
-        "company": "AMAZON.COM INC",
-        "date": "2026-10-06",
-        "market_value": 84290649.0,
-        "share_price": 251.4,
-        "shares": 335285.0,
-        "ticker": "AMZN",
-        "weight": 3.73
-      },
-      "AVGO": {
-        "company": "BROADCOM INC",
-        "date": "2026-10-06",
-        "market_value": 58559502.89,
-        "share_price": 362.51,
-        "shares": 161539.0,
-        "ticker": "AVGO",
-        "weight": 2.59
-      },
-      "BLSH": {
-        "company": "BULLISH",
-        "date": "2026-10-06",
-        "market_value": 34642352.85,
-        "share_price": 34.35,
-        "shares": 1008511.0,
-        "ticker": "BLSH",
-        "weight": 1.53
-      },
-      "BMNR": {
-        "company": "BITMINE IMMERSION TECHNOLOGI",
-        "date": "2026-10-06",
-        "market_value": 47113242.27,
-        "share_price": 26.79,
-        "shares": 1758613.0,
-        "ticker": "BMNR",
-        "weight": 2.08
-      },
-      "CBRS": {
-        "company": "CEREBRAS SYSTEMS INC - A",
-        "date": "2026-10-06",
-        "market_value": 58214189.05,
-        "share_price": 181.55,
-        "shares": 320651.0,
-        "ticker": "CBRS",
-        "weight": 2.58
-      },
-      "COIN": {
-        "company": "COINBASE GLOBAL INC -CLASS A",
-        "date": "2026-10-06",
-        "market_value": 84733820.7,
-        "share_price": 188.22,
-        "shares": 450185.0,
-        "ticker": "COIN",
-        "weight": 3.75
-      },
-      "CRCL": {
-        "company": "CIRCLE INTERNET GROUP INC",
-        "date": "2026-10-06",
-        "market_value": 92414519.4,
-        "share_price": 83.3,
-        "shares": 1109418.0,
-        "ticker": "CRCL",
-        "weight": 4.09
-      },
-      "CRWD": {
-        "company": "CROWDSTRIKE HOLDINGS INC - A",
-        "date": "2026-10-06",
-        "market_value": 51080907.12,
-        "share_price": 272.67,
-        "shares": 187336.0,
-        "ticker": "CRWD",
-        "weight": 2.26
-      },
-      "CRWV": {
-        "company": "COREWEAVE INC-CL A",
-        "date": "2026-10-06",
-        "market_value": 86800117.5,
-        "share_price": 87.39,
-        "shares": 993250.0,
-        "ticker": "CRWV",
-        "weight": 3.84
-      },
-      "DASH": {
-        "company": "DOORDASH INC - A",
-        "date": "2026-10-06",
-        "market_value": 20910217.26,
-        "share_price": 191.77,
-        "shares": 109038.0,
-        "ticker": "DASH",
-        "weight": 0.92
-      },
-      "DDOG": {
-        "company": "DATADOG INC - CLASS A",
-        "date": "2026-10-06",
-        "market_value": 55107200.06,
-        "share_price": 276.42,
-        "shares": 199364.0,
-        "ticker": "DDOG",
-        "weight": 2.44
-      },
-      "DKNG UW": {
-        "company": "DRAFTKINGS INC-CL A",
-        "date": "2026-10-06",
-        "market_value": 14233735.6,
-        "share_price": 19.6,
-        "shares": 726211.0,
-        "ticker": "DKNG UW",
-        "weight": 0.63
-      },
-      "ETHQ/U": {
-        "company": "3IQ ETHER STAKING ETF",
-        "date": "2026-10-06",
-        "market_value": 9575141.03,
-        "share_price": 10.57,
-        "shares": 905879.0,
-        "ticker": "ETHQ/U",
-        "weight": 0.42
-      },
-      "FIG": {
-        "company": "FIGMA INC-CL A",
-        "date": "2026-10-06",
-        "market_value": 20401883.37,
-        "share_price": 22.01,
-        "shares": 926937.0,
-        "ticker": "FIG",
-        "weight": 0.9
-      },
-      "GENI": {
-        "company": "GENIUS SPORTS LTD",
-        "date": "2026-10-06",
-        "market_value": 16831013.48,
-        "share_price": 5.99,
-        "shares": 2809852.0,
-        "ticker": "GENI",
-        "weight": 0.74
-      },
-      "GOOG": {
-        "company": "ALPHABET INC-CL C",
-        "date": "2026-10-06",
-        "market_value": 73152583.14,
-        "share_price": 343.83,
-        "shares": 212758.0,
-        "ticker": "GOOG",
-        "weight": 3.24
-      },
-      "GTLB": {
-        "company": "GITLAB INC-CL A",
-        "date": "2026-10-06",
-        "market_value": 37623479.5,
-        "share_price": 51.5,
-        "shares": 730553.0,
-        "ticker": "GTLB",
-        "weight": 1.66
-      },
-      "HOOD": {
-        "company": "ROBINHOOD MARKETS INC - A",
-        "date": "2026-10-06",
-        "market_value": 99087304.39,
-        "share_price": 114.11,
-        "shares": 868349.0,
-        "ticker": "HOOD",
-        "weight": 4.38
-      },
-      "MELI": {
-        "company": "MERCADOLIBRE INC",
-        "date": "2026-10-06",
-        "market_value": 23951632.53,
-        "share_price": 1860.61,
-        "shares": 12873.0,
-        "ticker": "MELI",
-        "weight": 1.06
-      },
-      "META": {
-        "company": "META PLATFORMS INC-CLASS A",
-        "date": "2026-10-06",
-        "market_value": 95289636.0,
-        "share_price": 741.9,
-        "shares": 128440.0,
-        "ticker": "META",
-        "weight": 4.22
-      },
-      "NET": {
-        "company": "CLOUDFLARE INC - CLASS A",
-        "date": "2026-10-06",
-        "market_value": 52704469.41,
-        "share_price": 359.49,
-        "shares": 146609.0,
-        "ticker": "NET",
-        "weight": 2.33
-      },
-      "NFLX": {
-        "company": "NETFLIX INC",
-        "date": "2026-10-06",
-        "market_value": 20884837.5,
-        "share_price": 67.5,
-        "shares": 309405.0,
-        "ticker": "NFLX",
-        "weight": 0.92
-      },
-      "NVDA": {
-        "company": "NVIDIA CORP",
-        "date": "2026-10-06",
-        "market_value": 99357793.3,
-        "share_price": 238.9,
-        "shares": 415897.0,
-        "ticker": "NVDA",
-        "weight": 4.39
-      },
-      "P": {
-        "company": "EVERPURE INC-A",
-        "date": "2026-10-06",
-        "market_value": 42128495.64,
-        "share_price": 143.88,
-        "shares": 292803.0,
-        "ticker": "P",
-        "weight": 1.86
-      },
-      "PLTR": {
-        "company": "PALANTIR TECHNOLOGIES INC-A",
-        "date": "2026-10-06",
-        "market_value": 60350037.2,
-        "share_price": 189.4,
-        "shares": 318638.0,
-        "ticker": "PLTR",
-        "weight": 2.67
-      },
-      "RBLX": {
-        "company": "ROBLOX CORP -CLASS A",
-        "date": "2026-10-06",
-        "market_value": 42897105.0,
-        "share_price": 44.58,
-        "shares": 962250.0,
-        "ticker": "RBLX",
-        "weight": 1.9
-      },
-      "RBRK": {
-        "company": "RUBRIK INC-A",
-        "date": "2026-10-06",
-        "market_value": 47230082.48,
-        "share_price": 122.68,
-        "shares": 384986.0,
-        "ticker": "RBRK",
-        "weight": 2.09
-      },
-      "SHOP": {
-        "company": "SHOPIFY INC - CLASS A",
-        "date": "2026-10-06",
-        "market_value": 96210099.0,
-        "share_price": 160.11,
-        "shares": 600900.0,
-        "ticker": "SHOP",
-        "weight": 4.26
-      },
-      "SNOW": {
-        "company": "SNOWFLAKE INC",
-        "date": "2026-10-06",
-        "market_value": 21573662.59,
-        "share_price": 338.99,
-        "shares": 63641.0,
-        "ticker": "SNOW",
-        "weight": 0.95
-      },
-      "SOLQ/U": {
-        "company": "3IQ SOLANA STAKING ETF",
-        "date": "2026-10-06",
-        "market_value": 5668922.4,
-        "share_price": 9.84,
-        "shares": 576110.0,
-        "ticker": "SOLQ/U",
-        "weight": 0.25
-      },
-      "SPCX": {
-        "company": "SPACE EXPLORATION TECHN-CL A",
-        "date": "2026-10-06",
-        "market_value": 111683103.66,
-        "share_price": 171.09,
-        "shares": 652774.0,
-        "ticker": "SPCX",
-        "weight": 4.94
-      },
-      "SPOT": {
-        "company": "SPOTIFY TECHNOLOGY SA",
-        "date": "2026-10-06",
-        "market_value": 23179154.25,
-        "share_price": 483.05,
-        "shares": 47985.0,
-        "ticker": "SPOT",
-        "weight": 1.03
-      },
-      "TOST": {
-        "company": "TOAST INC-CLASS A",
-        "date": "2026-10-06",
-        "market_value": 24940049.12,
-        "share_price": 30.04,
-        "shares": 830228.0,
-        "ticker": "TOST",
-        "weight": 1.1
-      },
-      "TSLA": {
-        "company": "TESLA INC",
-        "date": "2026-10-06",
-        "market_value": 169814578.67,
-        "share_price": 378.73,
-        "shares": 448379.0,
-        "ticker": "TSLA",
-        "weight": 7.51
-      },
-      "TSM": {
-        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
-        "date": "2026-10-06",
-        "market_value": 52673836.6,
-        "share_price": 485.8,
-        "shares": 108427.0,
-        "ticker": "TSM",
-        "weight": 2.33
-      },
-      "XYZ": {
-        "company": "BLOCK INC",
-        "date": "2026-10-06",
-        "market_value": 75651947.91,
-        "share_price": 76.23,
-        "shares": 992417.0,
-        "ticker": "XYZ",
-        "weight": 3.35
-      }
-    },
-    "ARKX": {
-      "2618": {
-        "company": "JD LOGISTICS INC",
-        "date": "2026-12-18",
-        "market_value": 6238559.87,
-        "share_price": 1.16,
-        "shares": 5362458.0,
-        "ticker": "2618",
-        "weight": 0.99
-      },
-      "6301": {
-        "company": "KOMATSU LTD",
-        "date": "2026-12-18",
-        "market_value": 18019060.58,
-        "share_price": 36.77,
-        "shares": 490025.0,
-        "ticker": "6301",
-        "weight": 2.87
-      },
-      "ACHR": {
-        "company": "ARCHER AVIATION INC-A",
-        "date": "2026-12-18",
-        "market_value": 15797433.6,
-        "share_price": 2.72,
-        "shares": 5807880.0,
-        "ticker": "ACHR",
-        "weight": 2.51
-      },
-      "AIR": {
-        "company": "AIRBUS SE",
-        "date": "2026-12-18",
-        "market_value": 5921387.93,
-        "share_price": 211.17,
-        "shares": 28041.0,
-        "ticker": "AIR",
-        "weight": 0.94
-      },
-      "AMD": {
-        "company": "ADVANCED MICRO DEVICES",
-        "date": "2026-12-18",
-        "market_value": 19498535.1,
-        "share_price": 507.18,
-        "shares": 38445.0,
-        "ticker": "AMD",
-        "weight": 3.1
-      },
-      "AMZN": {
-        "company": "AMAZON.COM INC",
-        "date": "2026-12-18",
-        "market_value": 32481933.15,
-        "share_price": 259.43,
-        "shares": 125205.0,
-        "ticker": "AMZN",
-        "weight": 5.17
-      },
-      "ANT": {
-        "company": "ANTHROPIC PBC-CL A",
-        "date": "2026-12-18",
-        "market_value": 11508200.0,
-        "share_price": 137.5,
-        "shares": 83696.0,
-        "ticker": "ANT",
-        "weight": 1.83
-      },
-      "AVAV": {
-        "company": "AEROVIRONMENT INC",
-        "date": "2026-12-18",
-        "market_value": 47026543.68,
-        "share_price": 133.92,
-        "shares": 351154.0,
-        "ticker": "AVAV",
-        "weight": 7.49
-      },
-      "BWXT": {
-        "company": "BWX TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 9902694.54,
-        "share_price": 133.09,
-        "shares": 74406.0,
-        "ticker": "BWXT",
-        "weight": 1.58
-      },
-      "DASH": {
-        "company": "DOORDASH INC - A",
-        "date": "2026-12-18",
-        "market_value": 11617608.22,
-        "share_price": 169.94,
-        "shares": 68363.0,
-        "ticker": "DASH",
-        "weight": 1.85
-      },
-      "DE": {
-        "company": "DEERE & CO",
-        "date": "2026-12-18",
-        "market_value": 35986015.6,
-        "share_price": 613.52,
-        "shares": 58655.0,
-        "ticker": "DE",
-        "weight": 5.73
-      },
-      "ESLT": {
-        "company": "ELBIT SYSTEMS LTD",
-        "date": "2026-12-18",
-        "market_value": 9448919.2,
-        "share_price": 842.45,
-        "shares": 11216.0,
-        "ticker": "ESLT",
-        "weight": 1.5
-      },
-      "GOOG": {
-        "company": "ALPHABET INC-CL C",
-        "date": "2026-12-18",
-        "market_value": 22703166.3,
-        "share_price": 275.29,
-        "shares": 82470.0,
-        "ticker": "GOOG",
-        "weight": 3.61
-      },
-      "GRMN UN": {
-        "company": "GARMIN LTD",
-        "date": "2026-12-18",
-        "market_value": 2388237.88,
-        "share_price": 273.16,
-        "shares": 8743.0,
-        "ticker": "GRMN UN",
-        "weight": 0.38
-      },
-      "HO": {
-        "company": "THALES SA",
-        "date": "2026-12-18",
-        "market_value": 12527419.88,
-        "share_price": 284.0,
-        "shares": 44111.0,
-        "ticker": "HO",
-        "weight": 1.99
-      },
-      "JOBY": {
-        "company": "JOBY AVIATION INC",
-        "date": "2026-12-18",
-        "market_value": 10648861.44,
-        "share_price": 3.36,
-        "shares": 3169304.0,
-        "ticker": "JOBY",
-        "weight": 1.69
-      },
-      "KTOS": {
-        "company": "KRATOS DEFENSE & SECURITY",
-        "date": "2026-12-18",
-        "market_value": 36476487.86,
-        "share_price": 32.59,
-        "shares": 1119254.0,
-        "ticker": "KTOS",
-        "weight": 5.81
-      },
-      "LHX": {
-        "company": "L3HARRIS TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 41397477.78,
-        "share_price": 257.97,
-        "shares": 160474.0,
-        "ticker": "LHX",
-        "weight": 6.59
-      },
-      "LMT": {
-        "company": "LOCKHEED MARTIN CORP",
-        "date": "2026-12-18",
-        "market_value": 6959171.6,
-        "share_price": 582.65,
-        "shares": 11944.0,
-        "ticker": "LMT",
-        "weight": 1.11
-      },
-      "LUNR": {
-        "company": "INTUITIVE MACHINES INC",
-        "date": "2026-12-18",
-        "market_value": 14946667.94,
-        "share_price": 9.37,
-        "shares": 1595162.0,
-        "ticker": "LUNR",
-        "weight": 2.38
-      },
-      "NVDA": {
-        "company": "NVIDIA CORP",
-        "date": "2026-12-18",
-        "market_value": 23536764.57,
-        "share_price": 137.77,
-        "shares": 170841.0,
-        "ticker": "NVDA",
-        "weight": 3.75
-      },
-      "PLTR": {
-        "company": "PALANTIR TECHNOLOGIES INC-A",
-        "date": "2026-12-18",
-        "market_value": 26190275.6,
-        "share_price": 194.8,
-        "shares": 134447.0,
-        "ticker": "PLTR",
-        "weight": 4.17
-      },
-      "RKLB": {
-        "company": "ROCKET LAB CORP",
-        "date": "2026-12-18",
-        "market_value": 40353563.0,
-        "share_price": 56.75,
-        "shares": 711076.0,
-        "ticker": "RKLB",
-        "weight": 6.42
-      },
-      "SNPS": {
-        "company": "SYNOPSYS INC",
-        "date": "2026-12-18",
-        "market_value": 7955295.04,
-        "share_price": 474.32,
-        "shares": 16772.0,
-        "ticker": "SNPS",
-        "weight": 1.27
-      },
-      "SPCX": {
-        "company": "SPACE EXPLORATION TECHN-CL A",
-        "date": "2026-12-18",
-        "market_value": 77033043.53,
-        "share_price": 152.41,
-        "shares": 505433.0,
-        "ticker": "SPCX",
-        "weight": 12.26
-      },
-      "TDY": {
-        "company": "TELEDYNE TECHNOLOGIES INC",
-        "date": "2026-12-18",
-        "market_value": 8224131.39,
-        "share_price": 658.51,
-        "shares": 12489.0,
-        "ticker": "TDY",
-        "weight": 1.31
-      },
-      "TER": {
-        "company": "TERADYNE INC",
-        "date": "2026-12-18",
-        "market_value": 14126596.0,
-        "share_price": 255.2,
-        "shares": 55355.0,
-        "ticker": "TER",
-        "weight": 2.25
-      },
-      "TRMB": {
-        "company": "TRIMBLE INC",
-        "date": "2026-12-18",
-        "market_value": 22483180.44,
-        "share_price": 56.39,
-        "shares": 398744.0,
-        "ticker": "TRMB",
-        "weight": 3.58
-      },
-      "TSLA": {
-        "company": "TESLA INC",
-        "date": "2026-12-18",
-        "market_value": 24795418.2,
-        "share_price": 376.03,
-        "shares": 65940.0,
-        "ticker": "TSLA",
-        "weight": 3.95
-      },
-      "TSM": {
-        "company": "TAIWAN SEMICONDUCTOR-SP ADR",
-        "date": "2026-12-18",
-        "market_value": 5980565.43,
-        "share_price": 357.07,
-        "shares": 16749.0,
-        "ticker": "TSM",
-        "weight": 0.95
-      },
-      "XE": {
-        "company": "X-ENERGY INC",
-        "date": "2026-12-18",
-        "market_value": 5912487.12,
-        "share_price": 8.78,
-        "shares": 673404.0,
-        "ticker": "XE",
-        "weight": 0.94
       }
     }
   }
