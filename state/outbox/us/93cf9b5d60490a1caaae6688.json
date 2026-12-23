@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-23T00:25:47+00:00",
           "id": "8509bbce3b254f1088266197f1d1cccf",
+          "reference": "",
           "started_at": "2026-12-23T00:25:45+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [5日上涨 +5.64% · 阈值监控 · 5日涨跌] VOO（标普500 ETF）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-23\n  - 📦 变动详情：最新价 $668.74，近 5 个交易日累计 +5.64%，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST · 查看原文 https://finance.yahoo.com/quote/VOO",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜标普500 ETF 5日上涨 +5.64%"
     }
   ]
