@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-23T23:54:02+00:00",
           "id": "13d85b1674024ab89274062d37207c10",
+          "reference": "",
           "started_at": "2026-12-23T23:54:00+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [非计划卖出 · SEC Form 4 公告] COST（开市客 · 会员制零售）\n  - 👤 主体：Rubanenko Yoram (Executive Vice President)\n  - 📅 时间：非计划卖出日 2026-12-22（具体时刻未披露）｜SEC 申报日 2026-12-23｜EDGAR 受理 2026-12-23 16:13:34 EST\n  - 📦 变动详情：非10b5-1临时卖出 2,473 股 @ $1,043.20（套现 $2,579,924，占其个人持股 -23.2%，剩余 8,207 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/909832/000090983226000197/0000909832-26-000197-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜COSTCO WHOLESALE CORP /NEW 非计划卖出"
     }
   ]
