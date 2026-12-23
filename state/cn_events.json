@@ -7777,6 +7777,45 @@
       "supersedes": 0
     }
   ],
+  "159633e93314e05705f85d81": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T08:16:22+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "8f3d97d73cef8a4505b4315a",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "华正新材",
+        "actor_tier": "cn_notice",
+        "company": "华正新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华正新材:浙江华正新材料股份有限公司关于以集中竞价交易方式回购股份的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-23 15:48:57 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603186/AN202612231833040176.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833040176",
+        "source_label": "上市公司公告",
+        "summary": "华正新材:浙江华正新材料股份有限公司关于以集中竞价交易方式回购股份的进展公告",
+        "ticker": "603186",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "159b29fd6dcc4810d973d13b": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -10965,6 +11004,45 @@
         "source_label": "上市公司公告",
         "summary": "成大生物:辽宁成大生物股份有限公司关于以集中竞价交易方式回购公司股份的回购报告书",
         "ticker": "688739",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1e6b0d2efd50d58d7a4eb63e": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T08:16:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "886f62c239456bd91b4f7291",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "宁波建工",
+        "actor_tier": "cn_notice",
+        "company": "宁波建工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "宁波建工:宁波建工关于全资子公司中标G527石浦至长街段(岳井洋大桥及接线)宁海段土建施工的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 15:52:24 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601789/AN202612231833040364.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833040364",
+        "source_label": "上市公司公告",
+        "summary": "宁波建工:宁波建工关于全资子公司中标G527石浦至长街段(岳井洋大桥及接线)宁海段土建施工的公告",
+        "ticker": "601789",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -34924,6 +35002,45 @@
         "source_label": "上市公司公告",
         "summary": "德明利:关于调整2024年限制性股票激励计划回购价格及回购注销部分限制性股票的公告",
         "ticker": "001309",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "576d3220961fe2dc6ab3bbca": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T08:16:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "24dd96e079163d690a4cba55",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "宁波建工",
+        "actor_tier": "cn_notice",
+        "company": "宁波建工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "宁波建工:宁波建工关于控股子公司中标228国道海曙段工程(姚江-通途路)南段、北段项目施工的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 15:52:27 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601789/AN202612231833040366.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833040366",
+        "source_label": "上市公司公告",
+        "summary": "宁波建工:宁波建工关于控股子公司中标228国道海曙段工程(姚江-通途路)南段、北段项目施工的公告",
+        "ticker": "601789",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -60929,6 +61046,45 @@
         "source_label": "上市公司公告",
         "summary": "特锐德:关于公司预中标国网项目的提示性公告",
         "ticker": "300001",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9c2be7f3fbb94aebeb48b450": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T08:16:22+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "56d1e5d842fae933b2d3a3ad",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "超图软件",
+        "actor_tier": "cn_notice",
+        "company": "超图软件",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "超图软件:关于海外项目中标公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-23 16:05:10 北京时间",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300036/AN202612231833040819.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612231833040819",
+        "source_label": "上市公司公告",
+        "summary": "超图软件:关于海外项目中标公告",
+        "ticker": "300036",
         "value_usd": 0.0
       },
       "supersedes": 0
