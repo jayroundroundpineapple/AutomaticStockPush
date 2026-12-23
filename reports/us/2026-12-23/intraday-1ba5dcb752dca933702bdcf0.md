@@ -1,0 +1,4 @@
+- 🟢 **[首次举牌 · SEC 13D 举牌]** **`EVGO`（EVgo Inc.）**
+  - 👤 **主体**：Soros Fund Management
+  - 📅 **时间**：权益披露触发日 2026-12-15｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 20:33:38 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **5.80%**（`8,279,424` 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t... · [查看原文](https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm)

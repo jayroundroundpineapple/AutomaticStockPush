@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:b607a0445d59628635209675",
+  "created_at": "2026-12-23T04:04:06+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "19aef360fb665669a03f8b2a/398b533d93ea7ae78967b990"
+    ],
+    "report": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`EVGO`（EVgo Inc.）**\n  - 👤 **主体**：Soros Fund Management\n  - 📅 **时间**：权益披露触发日 2026-12-15｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 20:33:38 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **5.80%**（`8,279,424` 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t... · [查看原文](https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`EVGO`（EVgo Inc.）**\n  - 👤 **主体**：Soros Fund Management\n  - 📅 **时间**：权益披露触发日 2026-12-15｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 20:33:38 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **5.80%**（`8,279,424` 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t... · [查看原文](https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜EVgo Inc. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`EVGO`（EVgo Inc.）**\n  - 👤 **主体**：Soros Fund Management\n  - 📅 **时间**：权益披露触发日 2026-12-15｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 20:33:38 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **5.80%**（`8,279,424` 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t... · [查看原文](https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜EVgo Inc. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次举牌 · SEC 13D 举牌] EVGO（EVgo Inc.）\n  - 👤 主体：Soros Fund Management\n  - 📅 时间：权益披露触发日 2026-12-15｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 20:33:38 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13D] 持股 5.80%（8,279,424 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t... · 查看原文 https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜EVgo Inc. 首次举牌"
+    }
+  ]
+}

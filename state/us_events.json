@@ -2189,6 +2189,42 @@
       "supersedes": 0
     }
   ],
+  "10a12e1b4e74bbb5d5314d99": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T04:04:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "78779442d995d08a494e6ed4",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "BlackRock ESG Capital Allocation Term Trust",
+        "delta_pct": 11.64,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1864843/000106299326006670/0001062993-26-006670-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006670",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **11.64%**（`11,582,372` 股）",
+        "ticker": "ECAT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "10c7f6e2e944d4f632f795bb": [
     {
       "daily": "us:daily:2026-12-16",
@@ -3274,6 +3310,43 @@
         "summary": "非10b5-1临时卖出 **129,350 股** @ $18.82（套现 **$2,434,367**，占其个人持股 **-50.8%**，剩余 `125,212` 股）",
         "ticker": "SBH",
         "value_usd": 2434367.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "19aef360fb665669a03f8b2a": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "us:intraday:b607a0445d59628635209675",
+      "fast_at": "2026-12-23T04:04:06+00:00",
+      "first_seen": "2026-12-23T04:04:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "398b533d93ea7ae78967b990",
+      "signal": {
+        "action_label": "首次举牌",
+        "actor": "Soros Fund Management",
+        "actor_tier": "macro_alpha",
+        "company": "EVgo Inc.",
+        "delta_pct": 5.8,
+        "event_date": "2026-12-15",
+        "evidence": {},
+        "filing_at": "2026-12-23T01:33:38.000Z",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 98,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/0000902664-26-004953-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000902664-26-004953",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D`] 持股 **5.80%**（`8,279,424` 股） ｜ 声明意图: The Reporting Persons acquired the shares of Class A Common Stock for investment purposes in the ordinary course of business, and not with t...",
+        "ticker": "EVGO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -8888,6 +8961,42 @@
         "summary": "持股数减少 **-1,715 股**（约 $432,849，当前权重 2.50%）",
         "ticker": "AMZN",
         "value_usd": 432848.85
+      },
+      "supersedes": 0
+    }
+  ],
+  "48e6c6153a5527983d49076f": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T04:04:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d2514566b6cad94f3927be32",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Steven Sarracino, Activant Ventures Advisors III, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Better Home & Finance Holding Co",
+        "delta_pct": 5.9,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1835856/000090883426000632/0000908834-26-000632-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000908834-26-000632",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.90%**（`864,545` 股） ｜ 声明意图: This Amendment No. 9 hereby amends and supplements Item 4 of the Schedule 13D by adding the following thereto:\n\n\"The disclosure set forth in...",
+        "ticker": "BETR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -15671,6 +15780,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G`] 持股 **5.00%**（`3,568,389` 股）",
         "ticker": "PHVS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7d9c1e9616beb7fc0934ab81": [
+    {
+      "daily": "",
+      "day": "2026-12-23",
+      "fast": "",
+      "first_seen": "2026-12-23T04:04:06+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "85447d1f7014a140b840f8b3",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Fivespan Partners, LP, Dylan Haggart",
+        "actor_tier": "activist_13d",
+        "company": "BLACKLINE, INC.",
+        "delta_pct": 7.4,
+        "event_date": "2026-12-18",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-22",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1666134/000121390026132042/0001213900-26-132042-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-132042",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **7.40%**（`4,233,002` 股）",
+        "ticker": "BL",
         "value_usd": 0.0
       },
       "supersedes": 0
