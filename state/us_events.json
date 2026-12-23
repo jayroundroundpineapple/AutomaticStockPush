@@ -241,6 +241,42 @@
       "supersedes": 0
     }
   ],
+  "0131947f7814f83fbd840dd7": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d0e3d92f8bf2f17a36bbd50a",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Factor Bioscience LLC, Factor Bioscience Inc.",
+        "actor_tier": "activist_13d",
+        "company": "Tempest Therapeutics, Inc.",
+        "delta_pct": 18.1,
+        "event_date": "2026-11-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1544227/000208818326000005/0002088183-26-000005-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0002088183-26-000005",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **18.10%**（`4,377,687` 股）",
+        "ticker": "TPST",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "01336b182944b12e7d05405f": [
     {
       "daily": "us:daily:2026-12-04",
@@ -9817,6 +9853,42 @@
       "supersedes": 0
     }
   ],
+  "4bfbe0db43077674dbd53ff7": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c701026540eb55e6efa91537",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "HK EDUCATION VISION HOLDING CO., Ltd, China Education Vision Holding Co., Ltd.",
+        "actor_tier": "activist_13d",
+        "company": "Jinxin Technology Holding Co",
+        "delta_pct": 22.8,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1967631/000121390026132143/0001213900-26-132143-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-132143",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **22.80%**（`598,357,330` 股）",
+        "ticker": "NAMI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4c4e1d3df145513f9761b336": [
     {
       "daily": "us:daily:2026-12-22",
@@ -13085,6 +13157,43 @@
       "supersedes": 0
     }
   ],
+  "6460e770c464aec40dda4277": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "us:intraday:c6bbb097afc3ad05d531bc58",
+      "fast_at": "2026-12-23T19:45:21+00:00",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "d3b7ff9cd5e9a54506f4230a",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "2 家大股东同步（Senn Nikolaus Beat(6.30%)，Byland Christina Elisabeth(69.60%)）",
+        "actor_tier": "multi_13dg",
+        "company": "RedCloud Holdings plc",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2027360/000149315226058092/0001493152-26-058092-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0001493152-26-058092:0001493152-26-058095",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：Senn Nikolaus Beat(6.30%) ； Byland Christina Elisabeth(69.60%)",
+        "ticker": "RCT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "649115286f717e7a0e515d82": [
     {
       "daily": "us:daily:2026-12-04",
@@ -13864,6 +13973,67 @@
         "summary": "持股数减少 **-1,029 股**（约 $262,663，当前权重 2.50%）",
         "ticker": "AMZN",
         "value_usd": 262662.54
+      },
+      "supersedes": 0
+    }
+  ],
+  "6a39eaca45a71bfac25d6966": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "us:intraday:f0ce3144a2ba8b7036f4035a",
+      "fast_at": "2026-12-23T19:45:21+00:00",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "9d9a6e79f2f9a8ba4aff627b",
+      "signal": {
+        "action_label": "5日上涨 +5.64%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "纳指100 ETF",
+        "delta_pct": 5.64,
+        "event_date": "2026-12-24",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 1.0,
+            "as_of": "2026-12-24 03:44 CST",
+            "as_of_cst_day": "2026-12-24",
+            "change_20d_pct": 5.77,
+            "change_5d_pct": 5.64,
+            "change_pct": 0.86,
+            "currency": "USD",
+            "drawdown_pct": -11.52,
+            "high_52w": 762.86,
+            "ma20": 654.57,
+            "ma200": 688.18,
+            "ma50": 673.76,
+            "prev_close": 669.19,
+            "price": 674.95,
+            "quote_day": "2026-12-23",
+            "rsi14": 54.8,
+            "symbol": "QQQ",
+            "url": "https://finance.yahoo.com/quote/QQQ",
+            "volume_ratio": 0.74
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/QQQ",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:QQQ:2026-12-24:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$674.95**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST",
+        "ticker": "QQQ",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -22915,6 +23085,42 @@
       "supersedes": 0
     }
   ],
+  "af3ca64e1f5b0f4944c3b271": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "66f9fc9533f58b6648eef6fc",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Byland Christina Elisabeth",
+        "actor_tier": "activist_13d",
+        "company": "RedCloud Holdings plc",
+        "delta_pct": 69.6,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2027360/000149315226058095/0001493152-26-058095-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-058095",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **69.60%**（`2,680,858` 股） ｜ 声明意图: The Reporting Person has no current plans relating to (a) through (j) of Item 4. The Reporting Person may, at any time and from time to time...",
+        "ticker": "RCT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "af9f33387f891fb544ce77ef": [
     {
       "daily": "us:daily:2026-12-18",
@@ -26641,6 +26847,42 @@
       "supersedes": 0
     }
   ],
+  "cb92b341b966b8d21572d9b9": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "8ef7fa64c8c92f4718f31fd5",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Robert E. Robotti, Robotti & Company, Incorporated",
+        "actor_tier": "activist_13d",
+        "company": "Tidewater Inc.",
+        "delta_pct": 4.7,
+        "event_date": "2026-12-17",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/98222/000114036126049378/0001140361-26-049378-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001140361-26-049378",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.70%**（`2,330,002` 股）",
+        "ticker": "TDW",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cc1a5f47501643a4514a67f3": [
     {
       "daily": "us:daily:2026-12-23",
@@ -27459,6 +27701,42 @@
         "summary": "同区间持股增加，按快照价格估算约 **$734,540**",
         "ticker": "KTOS",
         "value_usd": 734540.24
+      },
+      "supersedes": 0
+    }
+  ],
+  "d0700d1484b505f80060d548": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f1a0b1ba16ca917d6bec54ee",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "A-6684 Ltd., A-6684 Capital Ltd.",
+        "actor_tier": "holder_13g",
+        "company": "TOFUTTI BRANDS INC",
+        "delta_pct": 15.5,
+        "event_date": "2026-12-22",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/730349/000149315226058060/0001493152-26-058060-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001493152-26-058060",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **15.50%**（`797,100` 股）",
+        "ticker": "TOFB",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -31853,6 +32131,42 @@
       "supersedes": 0
     }
   ],
+  "f170d34230a191b8fd30b4bd": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3d8fce4be6213a9274b4d49f",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Senn Nikolaus Beat",
+        "actor_tier": "activist_13d",
+        "company": "RedCloud Holdings plc",
+        "delta_pct": 6.3,
+        "event_date": "2026-12-10",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2027360/000149315226058092/0001493152-26-058092-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-058092",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.30%**（`241,645` 股） ｜ 声明意图: The Reporting Person has no current plans, other than as a member of the Board, relating to (a) through (j) of Item 4. The Reporting Person ...",
+        "ticker": "RCT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f1783af90f4a52b95baf2a0c": [
     {
       "daily": "us:daily:2026-12-17",
@@ -33083,6 +33397,67 @@
       "supersedes": 0
     }
   ],
+  "f8e94ae72b7ca96f11f586b9": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "us:intraday:e9eccfea202c6a3e726f9079",
+      "fast_at": "2026-12-23T19:45:21+00:00",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "aebbe030fd4606510e6ad9c1",
+      "signal": {
+        "action_label": "5日上涨 +12.73%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "英伟达",
+        "delta_pct": 12.73,
+        "event_date": "2026-12-24",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 1.0,
+            "as_of": "2026-12-24 03:44 CST",
+            "as_of_cst_day": "2026-12-24",
+            "change_20d_pct": -10.56,
+            "change_5d_pct": 12.73,
+            "change_pct": 2.99,
+            "currency": "USD",
+            "drawdown_pct": -42.9,
+            "high_52w": 243.37,
+            "ma20": 137.86,
+            "ma200": 198.28,
+            "ma50": 168.76,
+            "prev_close": 134.93,
+            "price": 138.97,
+            "quote_day": "2026-12-23",
+            "rsi14": 45.4,
+            "symbol": "NVDA",
+            "url": "https://finance.yahoo.com/quote/NVDA",
+            "volume_ratio": 0.66
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://finance.yahoo.com/quote/NVDA",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:NVDA:2026-12-24:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$138.97**，近 5 个交易日累计 **`+12.73%`**，触发 ±8.0% 阈值；行情时间 2026-12-24 03:44 CST",
+        "ticker": "NVDA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f8f6b984de45c242feec5049": [
     {
       "daily": "us:daily:2026-12-19",
@@ -33600,6 +33975,67 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **4.90%**（`724,547` 股）",
         "ticker": "BRN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fc24acd8189e08320193451f": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "us:intraday:08eb4684c56f2417c47d64ef",
+      "fast_at": "2026-12-23T19:45:21+00:00",
+      "first_seen": "2026-12-23T19:45:21+00:00",
+      "groups": [
+        "watchlist_signals",
+        "opportunity_signals"
+      ],
+      "revision": "a18219091e2c6e9d765a0e2c",
+      "signal": {
+        "action_label": "5日上涨 +5.30%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "标普500 ETF",
+        "delta_pct": 5.3,
+        "event_date": "2026-12-24",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 1.0,
+            "as_of": "2026-12-24 03:44 CST",
+            "as_of_cst_day": "2026-12-24",
+            "change_20d_pct": 1.97,
+            "change_5d_pct": 5.3,
+            "change_pct": 0.57,
+            "currency": "USD",
+            "drawdown_pct": -6.23,
+            "high_52w": 718.47,
+            "ma20": 663.03,
+            "ma200": 677.38,
+            "ma50": 679.53,
+            "prev_close": 669.94,
+            "price": 673.73,
+            "quote_day": "2026-12-23",
+            "rsi14": 53.7,
+            "symbol": "VOO",
+            "url": "https://finance.yahoo.com/quote/VOO",
+            "volume_ratio": 0.9
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/VOO",
+        "signal_type": "OPPORTUNITY",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:VOO:2026-12-24:5d:UP",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$673.73**，近 5 个交易日累计 **`+5.30%`**，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST",
+        "ticker": "VOO",
         "value_usd": 0.0
       },
       "supersedes": 0

@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:f0ce3144a2ba8b7036f4035a",
+  "created_at": "2026-12-23T19:45:21+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "6a39eaca45a71bfac25d6966/9d9a6e79f2f9a8ba4aff627b"
+    ],
+    "report": "- 🟢 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`QQQ`（纳指100 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-24\n  - 📦 **变动详情**：最新价 **$674.95**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST · [查看原文](https://finance.yahoo.com/quote/QQQ)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`QQQ`（纳指100 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-24\n  - 📦 **变动详情**：最新价 **$674.95**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST · [查看原文](https://finance.yahoo.com/quote/QQQ)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜纳指100 ETF 5日上涨 +5.64%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[5日上涨 +5.64% · 阈值监控 · 5日涨跌]** **`QQQ`（纳指100 ETF）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-24\n  - 📦 **变动详情**：最新价 **$674.95**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST · [查看原文](https://finance.yahoo.com/quote/QQQ)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜纳指100 ETF 5日上涨 +5.64%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [5日上涨 +5.64% · 阈值监控 · 5日涨跌] QQQ（纳指100 ETF）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-24\n  - 📦 变动详情：最新价 $674.95，近 5 个交易日累计 +5.64%，触发 ±5.0% 阈值；行情时间 2026-12-24 03:44 CST · 查看原文 https://finance.yahoo.com/quote/QQQ",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜纳指100 ETF 5日上涨 +5.64%"
+    }
+  ]
+}
