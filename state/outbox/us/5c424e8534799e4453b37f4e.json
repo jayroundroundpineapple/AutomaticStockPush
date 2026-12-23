@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-23T00:25:10+00:00",
           "id": "bfbce0a07ac24366859002948a1d3d08",
+          "reference": "",
           "started_at": "2026-12-23T00:25:08+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🟢 **[持仓修订/重申 · SEC 13D 举牌]** **`KOD`（Kodiak Sciences Inc.）**\n  - 👤 **主体**：Baker Bros. Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-22｜EDGAR 受理 2026-12-22 16:32:09 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持股 **34.40%**（`23,596,387` 股） ｜ 声明意图: Item 4 of Schedule 13D is supplemented and amended, as the case may be, as follows:\n\nThe disclosure in Item 6 below is incorporated herein b... · [查看原文](https://www.sec.gov/Archives/edgar/data/1263508/000110465926140130/0001104659-26-140130-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Kodiak Sciences Inc. 持仓修订/重申"
     },
     {
