@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`TRCK`（Track Group, Inc.）**
+  - 👤 **主体**：2 家大股东同步（CRC Founders Fund, LP(38.60%)，JCP Investment Partnership, LP(37.90%)）
+  - 📅 **时间**：SEC 披露日 2026-12-23｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：CRC Founders Fund, LP(38.60%) ； JCP Investment Partnership, LP(37.90%) · [查看原文](https://www.sec.gov/Archives/edgar/data/1045942/000092189526003383/0000921895-26-003383-index.htm)

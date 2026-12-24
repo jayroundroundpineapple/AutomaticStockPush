@@ -93,7 +93,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -3.29,
@@ -114,28 +114,28 @@
       "volume_ratio": 0.69
     },
     "AMD": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
-      "change_20d_pct": 7.53,
-      "change_5d_pct": 17.28,
-      "change_pct": 126.91,
+      "change_20d_pct": 17.99,
+      "change_5d_pct": 7.3,
+      "change_pct": 2.52,
       "currency": "USD",
       "drawdown_pct": -25.95,
       "high_52w": 658.52,
-      "ma20": 446.96,
-      "ma200": 455.33,
-      "ma50": 489.84,
-      "prev_close": 214.9,
+      "ma20": 450.08,
+      "ma200": 456.7,
+      "ma50": 487.24,
+      "prev_close": 475.64,
       "price": 487.62,
       "quote_day": "2026-12-23",
-      "rsi14": 53.2,
+      "rsi14": 53.1,
       "symbol": "AMD",
       "url": "https://finance.yahoo.com/quote/AMD",
-      "volume_ratio": 0.61
+      "volume_ratio": 0.83
     },
     "AMZN": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 8.3,
@@ -156,7 +156,7 @@
       "volume_ratio": 0.92
     },
     "AVGO": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 32.74,
@@ -177,7 +177,7 @@
       "volume_ratio": 0.71
     },
     "GOOGL": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 3.72,
@@ -198,7 +198,7 @@
       "volume_ratio": 0.59
     },
     "META": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 23.8,
@@ -219,7 +219,7 @@
       "volume_ratio": 0.78
     },
     "MSFT": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -7.24,
@@ -240,7 +240,7 @@
       "volume_ratio": 0.62
     },
     "MU": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 22.43,
@@ -261,7 +261,7 @@
       "volume_ratio": 0.71
     },
     "NVDA": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -9.38,
@@ -282,7 +282,7 @@
       "volume_ratio": 0.66
     },
     "QQQ": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 6.14,
@@ -303,7 +303,7 @@
       "volume_ratio": 0.74
     },
     "SMH": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 5.84,
@@ -324,7 +324,7 @@
       "volume_ratio": 0.9
     },
     "TSLA": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 2.43,
@@ -345,7 +345,7 @@
       "volume_ratio": 0.5
     },
     "TSM": {
-      "age_minutes": 168.4,
+      "age_minutes": 427.2,
       "as_of": "2026-12-24 05:04 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 0.19,
@@ -366,7 +366,7 @@
       "volume_ratio": 0.69
     },
     "VOO": {
-      "age_minutes": 172.4,
+      "age_minutes": 431.2,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 2.22,
@@ -445,5 +445,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-24 07:52 CST"
+  "updated_at": "2026-12-24 12:11 CST"
 }

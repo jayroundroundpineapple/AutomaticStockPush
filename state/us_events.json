@@ -9710,11 +9710,84 @@
       "supersedes": 0
     }
   ],
-  "489f12a97cfea3c6d91603bb": [
+  "478bf156f0affbe21b3ecd80": [
     {
       "daily": "",
       "day": "2026-12-24",
       "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b4135695d2459c908f73ba33",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Bong Lau, SLSFM Holdings Limited",
+        "actor_tier": "activist_13d",
+        "company": "Intelligent Living Application Group Inc.",
+        "delta_pct": 43.8,
+        "event_date": "2026-12-16",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1814963/000149315226058247/0001493152-26-058247-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-058247",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **43.80%**（`1,434,000` 股） ｜ 声明意图: Item 4 of the Original Schedule 13D is hereby amended and supplemented by adding the following:\n\nThe Transfer was effected for estate and ta...",
+        "ticker": "ILAG",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4871adb7c8a981c98ba133ec": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d2826b3dc59c141bff334644",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "CHURCHILL SPONSOR XI LLC, M. Klein Associates, Inc.",
+        "actor_tier": "activist_13d",
+        "company": "Agility Robotics, Inc.",
+        "delta_pct": 5.19,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026132672/0001213900-26-132672-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-132672",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.19%**（`12,572,500` 股） ｜ 声明意图: The following amends and restates the information set forth in Item 4 of Amendment No. 2 by adding the following at the end thereof:\n\nOn Dec...",
+        "ticker": "AGLT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "489f12a97cfea3c6d91603bb": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "us:intraday:fe2c3352d95431e98683a152",
+      "fast_at": "2026-12-24T04:11:28+00:00",
       "first_seen": "2026-12-23T23:52:38+00:00",
       "groups": [
         "watchlist_signals",
@@ -12193,6 +12266,42 @@
       "supersedes": 0
     }
   ],
+  "597aa920076ecad85de86f3d": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f8dac46cbc90b32de2e0fc45",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Ezra J. Cattan, Saul Cattan",
+        "actor_tier": "activist_13d",
+        "company": "NEXTNRG, INC.",
+        "delta_pct": 23.5,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1817004/000121390026132664/0001213900-26-132664-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-132664",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **23.50%**（`660,900` 股）",
+        "ticker": "NXXT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "597ad358e0697e5b3cadb083": [
     {
       "daily": "us:daily:2026-12-09",
@@ -13018,7 +13127,8 @@
     {
       "daily": "",
       "day": "2026-12-24",
-      "fast": "",
+      "fast": "us:intraday:fe2c3352d95431e98683a152",
+      "fast_at": "2026-12-24T04:11:28+00:00",
       "first_seen": "2026-12-23T23:52:38+00:00",
       "groups": [
         "watchlist_signals",
@@ -15664,6 +15774,42 @@
       "supersedes": 0
     }
   ],
+  "72705e3718171aad4cb336e7": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1150d48d9ba905e5b2fc1588",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Egan Kevin, Kiewiet Lee",
+        "actor_tier": "activist_13d",
+        "company": "SRX Global Inc.",
+        "delta_pct": 7.0,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1471727/000092189526003397/0000921895-26-003397-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003397",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **7.00%**（`1,605,070` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 23, 2026, Mr. Egan, on behalf of the Reporting Persons, delivered a letter to th...",
+        "ticker": "SRXH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7274aba3b9e3098064b68338": [
     {
       "daily": "us:daily:2026-12-22",
@@ -17962,6 +18108,42 @@
       "supersedes": 0
     }
   ],
+  "82850cf3f4487f6bae02ae2f": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "0fe2e2e20c046ea8d25d2222",
+      "signal": {
+        "action_label": "计划减持",
+        "actor": "Shotwell Gwynne (总裁兼首席运营官(COO) / 董事)",
+        "actor_tier": "insider_10b5_1",
+        "company": "SPACE EXPLORATION TECHNOLOGIES CORP",
+        "delta_pct": -2.8150089439625217,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "2026-12-24T02:45:09.000Z",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 40,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926140710/0001104659-26-140710-index.htm",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "FORM4",
+        "source_id": "0001104659-26-140710:7",
+        "source_label": "SEC Form 4 公告",
+        "summary": "预设10b5-1计划卖出 **71,902 股**（$10,942,765，持仓变动 -2.8%，交易后持 `2,482,335` 股）",
+        "ticker": "SPCX",
+        "value_usd": 10942765.379999999
+      },
+      "supersedes": 0
+    }
+  ],
   "82d436f8b2cee31880b1e1af": [
     {
       "daily": "us:daily:2026-12-16",
@@ -18646,6 +18828,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **16.80%**（`12,056,390` 股） ｜ 声明意图: Overbrook235 LLC does not have any plans or proposals that relate to or would result in any of the matters listed in Item 4 of Schedule 13D ...",
         "ticker": "DKS",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8779c8b848f21f32fd372949": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f61c52dc7de0c4578067c625",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Tether Global Investments Fund, S.I.C.A.F., S.A., Tether International, S.A. de C.V.",
+        "actor_tier": "activist_13d",
+        "company": "ADECOAGRO S.A.",
+        "delta_pct": 73.4,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1499505/000110465926140695/0001104659-26-140695-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-140695",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **73.40%**（`105,880,368` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented to add the following:\n\nEffective on December 21, 2026, Tether International, S.A. de C.V. transfer...",
+        "ticker": "AGRO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -19362,7 +19580,8 @@
     {
       "daily": "",
       "day": "2026-12-24",
-      "fast": "",
+      "fast": "us:intraday:fe2c3352d95431e98683a152",
+      "fast_at": "2026-12-24T04:11:28+00:00",
       "first_seen": "2026-12-23T23:52:38+00:00",
       "groups": [
         "watchlist_signals",
@@ -27398,6 +27617,42 @@
       "supersedes": 0
     }
   ],
+  "c58587c82379f690ce3a93d7": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T04:11:28+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "38e093d759510f9f7d93854e",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Bruce Bernstein",
+        "actor_tier": "activist_13d",
+        "company": "XWELL, Inc.",
+        "delta_pct": 11.6,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-23",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926140709/0001104659-26-140709-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-140709",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **11.60%**（`1,284,447` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented as follows:\n\n\"On August 25, 2026, pursuant to the Plan and the RSA Agreement, the Reporting Person...",
+        "ticker": "XWEL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c67af5c35381fb5cdf4e9e22": [
     {
       "daily": "us:daily:2026-12-22",
@@ -27511,7 +27766,8 @@
     {
       "daily": "",
       "day": "2026-12-24",
-      "fast": "",
+      "fast": "us:intraday:fe2c3352d95431e98683a152",
+      "fast_at": "2026-12-24T04:11:28+00:00",
       "first_seen": "2026-12-23T23:52:38+00:00",
       "groups": [
         "watchlist_signals",
@@ -34069,7 +34325,8 @@
     {
       "daily": "",
       "day": "2026-12-24",
-      "fast": "",
+      "fast": "us:intraday:de8d175817b6d4fece9c3643",
+      "fast_at": "2026-12-24T04:11:28+00:00",
       "first_seen": "2026-12-23T23:52:38+00:00",
       "groups": [
         "non_watchlist_consensus"
