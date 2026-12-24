@@ -7561,6 +7561,45 @@
       "supersedes": 0
     }
   ],
+  "14418ac60dbe80c9e949434d": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T07:38:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "77ddb8bb58c17e54820c9e79",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "山东钢铁",
+        "actor_tier": "cn_notice",
+        "company": "山东钢铁",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山东钢铁:山东钢铁股份有限公司关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 11:51:52 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600022/AN202612241833080259.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833080259",
+        "source_label": "上市公司公告",
+        "summary": "山东钢铁:山东钢铁股份有限公司关于以集中竞价交易方式回购股份的预案",
+        "ticker": "600022",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1471158e87b160a6d5243a97": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -11110,6 +11149,45 @@
         "source_label": "上市公司公告",
         "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
         "ticker": "002146",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1d0dac2b83d59784ddd28e69": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T07:38:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "36f30a87a922761957fbcc9b",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "奥来德",
+        "actor_tier": "cn_notice",
+        "company": "奥来德",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "奥来德:全资子公司签署日常经营重大合同的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 15:32:47 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688378/AN202612241833087927.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833087927",
+        "source_label": "上市公司公告",
+        "summary": "奥来德:全资子公司签署日常经营重大合同的公告",
+        "ticker": "688378",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -55968,6 +56046,45 @@
         "source_label": "上市公司公告",
         "summary": "物产中大:物产中大关于以集中竞价交易方式回购股份的预案",
         "ticker": "600704",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "898cd9d9e45be20ba8115d0a": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T07:38:04+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "6420bea5bb204c61abdbe3f1",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:投资者关系活动记录表",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 07:42:06 北京时间",
+        "filing_date": "2026-12-24",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612241833064523.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833064523",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:投资者关系活动记录表",
+        "ticker": "300308",
         "value_usd": 0.0
       },
       "supersedes": 0
