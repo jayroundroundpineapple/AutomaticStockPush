@@ -99,15 +99,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-24T07:29:26+00:00",
           "id": "05a9c5b543e745f0abf3aa9d3b3170be",
+          "reference": "",
           "started_at": "2026-12-24T07:29:24+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：本期共核实 68 项美股监管与机构披露（共识 6 / 风险 18），AVGO 动向权重最高（涉及 $5179万）。\n\n**关键共振与信号交叉**\n- PRLD于12月21日获OrbiMed买入$800万并于12月23日披露17.30%举牌，Baker Bros.同日披露14.10%，顶级基金共振。\n- 12月22日至23日ARK系ETF增持ACHR约$269万、减持SHOP约$177万，同时减持SPCX、TSLA。\n- 12月23日ARKK/ARKW买入TSM、CRSP，卖出SHOP、ANT；12月22日ARKX买入ACHR、ARKF买入KLAR。\n\n**核心标的一句话归纳**\n- **`AVGO`**：12月21日至23日3位高管非计划集群卖出合计$2590万，CEO TAN HOCK E于12月21日、23日分别套现$746万、$975万，SEC于12月23日18:33:59 EST受理；12月24日收盘+14.41%、5日+10.80%。\n- **`COST`**：12月14日至22日5位高管非计划集群卖出合计$1074万，Rubanenko Yoram于12月22日卖出$258万，SEC于12月23日16:13:34 EST受理。\n- **`MU`**：董事Wright MaryAnn于12月21日至23日连续非计划卖出三笔合计约$392万，SEC于12月23日18:49:21 EST受理；12月18日触发13G披露持股9.60%（5,721,299股），12月23日申报。\n- **`NVDA`**：12月24日收盘+4.36%至$140.81，近5个交易日累计+12.73%，触发行情阈值雷达，无内部人披露。\n- **`QQQ`**：12月24日收盘+8.86%至$677.26，近5个交易日累计+5.64%，触发行情阈值雷达。\n- **`VOO`**：12月24日近5个交易日累计+5.30%至$673.73，触发行情阈值雷达。\n- **`SPCX`**：总裁兼COO Shotwell Gwynne于12月21日按10b5-1计划减持71,902股约$1094万，SEC于12月23日21:45:09 EST受理；ARKK于12月22日至23日快照减持2,420股约$36.4万。\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-24/daily-25e643d516f1da81d69ef2b1.md)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 21 项更新 · 2026-12-24"
     }
   ]
