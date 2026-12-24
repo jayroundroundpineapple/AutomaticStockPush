@@ -399,6 +399,45 @@
       "supersedes": 0
     }
   ],
+  "00cf23514b0794c9ee8be4fb": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ff04265725430f0d834a8e15",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新澳股份",
+        "actor_tier": "cn_notice",
+        "company": "新澳股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新澳股份:新澳股份关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 17:26:16 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603889/AN202612241833093076.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833093076",
+        "source_label": "上市公司公告",
+        "summary": "新澳股份:新澳股份关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+        "ticker": "603889",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "00d2b312bad9d2718603e8db": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -5646,6 +5685,45 @@
         "summary": "成交金额 5,880 万元，成交价 ¥144.80，折溢价 +0.00%。解读：机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
         "ticker": "688525",
         "value_usd": 58799200.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0e65dfef7600314db2c4ea59": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "699efb1caf722df1201c6b14",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "傲农生物",
+        "actor_tier": "cn_notice",
+        "company": "傲农生物",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "傲农生物:福建傲农生物科技集团股份有限公司股权激励限制性股票回购注销实施公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 17:32:21 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603363/AN202612241833093301.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833093301",
+        "source_label": "上市公司公告",
+        "summary": "傲农生物:福建傲农生物科技集团股份有限公司股权激励限制性股票回购注销实施公告",
+        "ticker": "603363",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -20678,6 +20756,45 @@
       "supersedes": 0
     }
   ],
+  "317f52d5aa145a96032557dd": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "01ba2be63550e916834f7b1d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第四次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 16:52:05 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612241833091242.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833091242",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第四次风险提示公告",
+        "ticker": "600537",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3191de5727aacff092261cd0": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -24126,6 +24243,45 @@
         "value_usd": 0.0
       },
       "supersedes": 1
+    }
+  ],
+  "3a3b60c24c7b591eef9fa9e1": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "157bad536d7bd00803de2c51",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "傲农生物",
+        "actor_tier": "cn_notice",
+        "company": "傲农生物",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "傲农生物:北京市中伦律师事务所关于福建傲农生物科技集团股份有限公司2026年限制性股票激励计划回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-24 17:32:10 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603363/AN202612241833093300.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833093300",
+        "source_label": "上市公司公告",
+        "summary": "傲农生物:北京市中伦律师事务所关于福建傲农生物科技集团股份有限公司2026年限制性股票激励计划回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "603363",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
     }
   ],
   "3a52a94cb6da564b14676b3a": [
@@ -30607,6 +30763,45 @@
         "source_label": "上市公司公告",
         "summary": "华懋科技:华懋科技关于2026年第二次以集中竞价交易方式回购公司股份方案的公告",
         "ticker": "603306",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4b5bbed6d6c99a04bb16c8ac": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2d1d0996201aaf0ad7d7599f",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新泉股份",
+        "actor_tier": "cn_notice",
+        "company": "新泉股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新泉股份:江苏新泉汽车饰件股份有限公司关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 16:28:49 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603179/AN202612241833090251.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833090251",
+        "source_label": "上市公司公告",
+        "summary": "新泉股份:江苏新泉汽车饰件股份有限公司关于回购注销部分限制性股票的公告",
+        "ticker": "603179",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -59127,6 +59322,45 @@
       "supersedes": 0
     }
   ],
+  "905a25f67efe3c3456f0ed1a": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "559606fb5631746ff3009aff",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新泉股份",
+        "actor_tier": "cn_notice",
+        "company": "新泉股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新泉股份:江苏新泉汽车饰件股份有限公司关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 16:28:49 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603179/AN202612241833090256.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833090256",
+        "source_label": "上市公司公告",
+        "summary": "新泉股份:江苏新泉汽车饰件股份有限公司关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+        "ticker": "603179",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "906d254031e3a04c1e650977": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -59206,6 +59440,45 @@
         "summary": "竞价交易增持 13,200 股，均价 ¥75.58，成交额 100 万元，占总股本 0.0013%，变动后持 230,500 股，同窗期内已有 3 位董监高买入",
         "ticker": "002353",
         "value_usd": 997656.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "90a15198ccb40f522e5b44d6": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "414d81342d021f69822e571c",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新泉股份",
+        "actor_tier": "cn_notice",
+        "company": "新泉股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新泉股份:上海市锦天城律师事务所关于江苏新泉汽车饰件股份有限公司2026年限制性股票激励计划部分限制性股票回购注销相关事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-24 16:28:49 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603179/AN202612241833090252.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833090252",
+        "source_label": "上市公司公告",
+        "summary": "新泉股份:上海市锦天城律师事务所关于江苏新泉汽车饰件股份有限公司2026年限制性股票激励计划部分限制性股票回购注销相关事项的法律意见书",
+        "ticker": "603179",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -85337,6 +85610,45 @@
         "source_label": "上市公司公告",
         "summary": "国仪公司:国仪公司关于签订日常经营重大合同的公告",
         "ticker": "688828",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "dc3abf77f9825fee8e4dada5": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T09:38:44+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "61d0f15548d09e8c98f49143",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "陕建股份",
+        "actor_tier": "cn_notice",
+        "company": "陕建股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "陕建股份:陕西建工集团股份有限公司重大项目中标公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 17:31:17 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600248/AN202612241833093257.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833093257",
+        "source_label": "上市公司公告",
+        "summary": "陕建股份:陕西建工集团股份有限公司重大项目中标公告",
+        "ticker": "600248",
         "value_usd": 0.0
       },
       "supersedes": 0
