@@ -50128,6 +50128,45 @@
       "supersedes": 0
     }
   ],
+  "77639af018c326dfcd97964e": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T12:08:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "12ea1d9165be380e03280943",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "ST易购",
+        "actor_tier": "cn_notice",
+        "company": "ST易购",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST易购:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 20:02:10 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002024/AN202612241833100791.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833100791",
+        "source_label": "上市公司公告",
+        "summary": "ST易购:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+        "ticker": "002024",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7785d1c147b4c29c4b14aee3": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -52606,6 +52645,45 @@
         "summary": "北向席位主导。买方前五合计 10.25 亿元，卖方前五合计 6.01 亿元（买前三：沪股通专用净买5.53 亿元；中信证券股份有限公司临安净买1.40 亿元；高盛(中国)证券有限责任净买1.16 亿元）。上榜日涨跌 +3.52%。上榜原因：有价格涨跌幅限制的日换手率达到20%的前五只证券。",
         "ticker": "600410",
         "value_usd": 401546059.78999996
+      },
+      "supersedes": 0
+    }
+  ],
+  "7f13a67bbfb17b1a7558890c": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T12:08:36+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "a3484728ecec1740281546f4",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "青松建化",
+        "actor_tier": "cn_notice",
+        "company": "青松建化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "青松建化:青松建化关于持股5%以上股东及其一致行动人权益变动触及1%刻度暨增持计划实施进展的提示性公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-24 19:06:41 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600425/AN202612241833099435.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833099435",
+        "source_label": "上市公司公告",
+        "summary": "青松建化:青松建化关于持股5%以上股东及其一致行动人权益变动触及1%刻度暨增持计划实施进展的提示性公告",
+        "ticker": "600425",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -90379,6 +90457,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST东珠:东珠生态环保股份有限公司关于公司股票可能存在因市值低于5亿元而终止上市的第七次风险提示公告",
         "ticker": "603359",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e6e007e4b5800f97dfd99457": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T12:08:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "79d309446442bc89602ed231",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST发展",
+        "actor_tier": "cn_notice",
+        "company": "*ST发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST发展:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 19:05:11 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000838/AN202612241833099253.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833099253",
+        "source_label": "上市公司公告",
+        "summary": "*ST发展:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+        "ticker": "000838",
         "value_usd": 0.0
       },
       "supersedes": 0
