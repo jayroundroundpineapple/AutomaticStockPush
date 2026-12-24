@@ -60252,6 +60252,45 @@
       "supersedes": 0
     }
   ],
+  "910e33fa7a86c8f28be2e147": [
+    {
+      "daily": "",
+      "day": "2026-12-24",
+      "fast": "",
+      "first_seen": "2026-12-24T14:43:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "743b0ceb815fb00b62c29bdf",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "行云科技",
+        "actor_tier": "cn_notice",
+        "company": "行云科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "行云科技:北京国枫律师事务所关于行云科技股份有限公司签署重大合同的法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-24 20:32:07 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300209/AN202612241833101731.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612241833101731",
+        "source_label": "上市公司公告",
+        "summary": "行云科技:北京国枫律师事务所关于行云科技股份有限公司签署重大合同的法律意见书",
+        "ticker": "300209",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "912a8e46c01898c0a8dfc5b5": [
     {
       "daily": "cn:daily:2026-12-05",
