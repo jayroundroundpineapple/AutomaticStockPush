@@ -395,6 +395,54 @@
       "ticker": "VOO",
       "time": "2026-12-24 03:45 CST",
       "url": "https://finance.yahoo.com/quote/VOO"
+    },
+    {
+      "action": "收盘上涨 +4.36%",
+      "company": "英伟达",
+      "day": "2026-12-24",
+      "direction": "UP",
+      "kind": "intraday",
+      "score": 90,
+      "summary": "最新价 **$140.81**（昨收 $134.93，收盘涨跌幅 **`+4.36%`**，触发 ±3.0% 阈值；行情时间 2026-12-24 05:00 CST）",
+      "ticker": "NVDA",
+      "time": "2026-12-24 15:28 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "收盘上涨 +14.41%",
+      "company": "博通",
+      "day": "2026-12-24",
+      "direction": "UP",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$399.65**（昨收 $349.32，收盘涨跌幅 **`+14.41%`**，触发 ±4.0% 阈值；行情时间 2026-12-24 05:00 CST）",
+      "ticker": "AVGO",
+      "time": "2026-12-24 15:28 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "5日上涨 +10.80%",
+      "company": "博通",
+      "day": "2026-12-24",
+      "direction": "UP",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$399.65**，近 5 个交易日累计 **`+10.80%`**，触发 ±10.0% 阈值；行情时间 2026-12-24 05:00 CST",
+      "ticker": "AVGO",
+      "time": "2026-12-24 15:28 CST",
+      "url": "https://finance.yahoo.com/quote/AVGO"
+    },
+    {
+      "action": "收盘上涨 +8.86%",
+      "company": "纳指100 ETF",
+      "day": "2026-12-24",
+      "direction": "UP",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$677.26**（昨收 $622.11，收盘涨跌幅 **`+8.86%`**，触发 ±2.0% 阈值；行情时间 2026-12-24 05:00 CST）",
+      "ticker": "QQQ",
+      "time": "2026-12-24 15:28 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
     }
   ],
   "drawdown": {
@@ -455,13 +503,17 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2026-12-24 12:11 CST",
+  "last_run": "2026-12-24 15:28 CST",
   "notified": {
     "day": "2026-12-24",
     "keys": [
       "NVDA:5d:UP",
       "QQQ:5d:UP",
-      "VOO:5d:UP"
+      "VOO:5d:UP",
+      "NVDA:intraday:UP",
+      "AVGO:intraday:UP",
+      "AVGO:5d:UP",
+      "QQQ:intraday:UP"
     ]
   }
 }
