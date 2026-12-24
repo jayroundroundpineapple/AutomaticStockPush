@@ -86,78 +86,15 @@
     }
   ],
   "ant": {
-    "changes": [
-      {
-        "delta_shares": -1065.0,
-        "direction": "SELL",
-        "est_flow_usd": 146810.25,
-        "from": "2026-12-22",
-        "funds": [
-          "ARKK"
-        ],
-        "qualified": false,
-        "resonance": false,
-        "single_flow_usd": 146810.25,
-        "to": "2026-12-23"
-      },
-      {
-        "delta_shares": 329.0,
-        "direction": "BUY",
-        "est_flow_usd": 45352.65,
-        "from": "2026-12-22",
-        "funds": [
-          "ARKG"
-        ],
-        "qualified": false,
-        "resonance": false,
-        "single_flow_usd": 45352.65,
-        "to": "2026-12-23"
-      }
-    ],
+    "changes": [],
     "enabled": true,
-    "holdings": [
-      {
-        "date": "2026-12-23",
-        "etf": "ARKF",
-        "market_value": 13355735.1,
-        "shares": 96886.0,
-        "weight": 2.05
-      },
-      {
-        "date": "2026-12-23",
-        "etf": "ARKG",
-        "market_value": 35485898.4,
-        "shares": 257424.0,
-        "weight": 1.99
-      },
-      {
-        "date": "2026-12-23",
-        "etf": "ARKK",
-        "market_value": 220343437.65,
-        "shares": 1598429.0,
-        "weight": 3.88
-      },
-      {
-        "date": "2026-12-23",
-        "etf": "ARKQ",
-        "market_value": 38330295.3,
-        "shares": 278058.0,
-        "weight": 2.39
-      },
-      {
-        "date": "2026-12-23",
-        "etf": "ARKX",
-        "market_value": 11537493.6,
-        "shares": 83696.0,
-        "weight": 1.8
-      }
-    ],
-    "latest_date": "2026-12-23",
+    "holdings": [],
+    "latest_date": "",
     "name": "Anthropic · AI大模型",
     "source_note": "ANT 为非上市资产，通过 ARK ETF 每日持仓快照监控其增减持",
     "ticker": "ANT",
-    "total_market_value": 319052860.05,
-    "total_shares": 2314493.0
+    "total_market_value": 0.0,
+    "total_shares": 0.0
   },
   "baseline_initialized": false,
   "coverage_notes": [],
@@ -204,7 +141,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -3.29,
@@ -225,7 +162,7 @@
       "volume_ratio": 0.69
     },
     "AMD": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 17.99,
@@ -246,7 +183,7 @@
       "volume_ratio": 0.83
     },
     "AMZN": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 8.3,
@@ -267,19 +204,19 @@
       "volume_ratio": 0.92
     },
     "AVGO": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 32.74,
       "change_5d_pct": 10.8,
-      "change_pct": 14.41,
+      "change_pct": 2.75,
       "currency": "USD",
       "drawdown_pct": -19.26,
       "high_52w": 495.0,
       "ma20": 346.01,
       "ma200": 369.09,
       "ma50": 337.07,
-      "prev_close": 349.32,
+      "prev_close": 388.94,
       "price": 399.65,
       "quote_day": "2026-12-23",
       "rsi14": 66.9,
@@ -288,7 +225,7 @@
       "volume_ratio": 0.71
     },
     "GOOGL": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 3.72,
@@ -309,7 +246,7 @@
       "volume_ratio": 0.59
     },
     "META": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 23.8,
@@ -330,7 +267,7 @@
       "volume_ratio": 0.78
     },
     "MSFT": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -7.24,
@@ -351,7 +288,7 @@
       "volume_ratio": 0.62
     },
     "MU": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 22.43,
@@ -372,7 +309,7 @@
       "volume_ratio": 0.71
     },
     "NVDA": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": -9.38,
@@ -393,19 +330,19 @@
       "volume_ratio": 0.66
     },
     "QQQ": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 6.14,
       "change_5d_pct": 6.0,
-      "change_pct": 8.86,
+      "change_pct": 1.21,
       "currency": "USD",
       "drawdown_pct": -11.22,
       "high_52w": 762.86,
       "ma20": 654.68,
       "ma200": 688.19,
       "ma50": 673.8,
-      "prev_close": 622.11,
+      "prev_close": 669.19,
       "price": 677.26,
       "quote_day": "2026-12-23",
       "rsi14": 55.5,
@@ -414,7 +351,7 @@
       "volume_ratio": 0.74
     },
     "SMH": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 5.84,
@@ -435,7 +372,7 @@
       "volume_ratio": 0.9
     },
     "TSLA": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 2.43,
@@ -456,7 +393,7 @@
       "volume_ratio": 0.5
     },
     "TSM": {
-      "age_minutes": 624.7,
+      "age_minutes": 867.7,
       "as_of": "2026-12-24 05:04 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 0.19,
@@ -477,7 +414,7 @@
       "volume_ratio": 0.69
     },
     "VOO": {
-      "age_minutes": 628.7,
+      "age_minutes": 871.7,
       "as_of": "2026-12-24 05:00 CST",
       "as_of_cst_day": "2026-12-24",
       "change_20d_pct": 2.22,
@@ -556,5 +493,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-24 15:28 CST"
+  "updated_at": "2026-12-24 19:31 CST"
 }
