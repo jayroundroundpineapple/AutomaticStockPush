@@ -5775,6 +5775,45 @@
       "supersedes": 0
     }
   ],
+  "0e4ebb895166721acd04dbaa": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T11:56:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "68ca157416f3b0286ef758e6",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "博源化工",
+        "actor_tier": "cn_notice",
+        "company": "博源化工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "博源化工:上海荣正企业咨询服务(集团)股份有限公司关于内蒙古博源化工股份有限公司2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项之独立财务顾问报告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-25 19:53:08 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000683/AN202612251833151724.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833151724",
+        "source_label": "上市公司公告",
+        "summary": "博源化工:上海荣正企业咨询服务(集团)股份有限公司关于内蒙古博源化工股份有限公司2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项之独立财务顾问报告",
+        "ticker": "000683",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0e65dfef7600314db2c4ea59": [
     {
       "daily": "cn:daily:2026-12-25",
@@ -64127,6 +64166,45 @@
       "supersedes": 0
     }
   ],
+  "9399627761888addeca20d88": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T11:56:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "23ff3d758f49f5d9f4e5367f",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "博源化工",
+        "actor_tier": "cn_notice",
+        "company": "博源化工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "博源化工:北京市鼎业律师事务所关于内蒙古博源化工股份有限公司2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售事项及回购注销部分限制性股票的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-25 19:53:08 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000683/AN202612251833151734.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833151734",
+        "source_label": "上市公司公告",
+        "summary": "博源化工:北京市鼎业律师事务所关于内蒙古博源化工股份有限公司2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售事项及回购注销部分限制性股票的法律意见书",
+        "ticker": "000683",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "93b4c57220f02fec1fdcdf69": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -66644,6 +66722,60 @@
         "summary": "二级市场减持 5,275,505 股，未给出成交均价，金额待核实，变动占总股本 4.30%",
         "ticker": "688720",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9aace70ec3cadfc0378ad9e6": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T11:56:59+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "67548d4b7a36d46ba3b07dd2",
+      "signal": {
+        "action_label": "权益变动（减持）",
+        "actor": "泸州老窖集团有限责任公司",
+        "actor_tier": "cn_stake",
+        "company": "华西证券",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华西证券:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "泸州老窖集团有限责任公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "协议转让",
+            "ratio_delta": -4.9,
+            "ratio_from": 18.13,
+            "ratio_to": 13.23
+          }
+        },
+        "filing_at": "2026-12-25 19:17:13 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 65,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002926/AN202612251833149965.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612251833149965",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 18.13% → 13.23%（-4.90pct）｜协议转让｜疑似产业资本｜资金来源 自有资金",
+        "ticker": "002926",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -88430,6 +88562,45 @@
       "supersedes": 0
     }
   ],
+  "d6d77606d96e2b70a2fe8737": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T11:56:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8ecd0e02176fa0dccbd80471",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "博源化工",
+        "actor_tier": "cn_notice",
+        "company": "博源化工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "博源化工:关于回购注销部分限制性股票的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 19:53:08 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000683/AN202612251833151740.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833151740",
+        "source_label": "上市公司公告",
+        "summary": "博源化工:关于回购注销部分限制性股票的公告",
+        "ticker": "000683",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d7315ae7f19ffa438cee3a43": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -99223,6 +99394,45 @@
         "source_label": "上市公司公告",
         "summary": "路德科技:关于以集中竞价交易方式回购公司股份方案的公告",
         "ticker": "688156",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f22bebad6cd77092e824000e": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T11:56:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "694cbaa29e5364bd55e06d10",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "博源化工",
+        "actor_tier": "cn_notice",
+        "company": "博源化工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "博源化工:董事会薪酬与考核委员会关于2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项的审核意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-25 19:53:08 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000683/AN202612251833151749.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833151749",
+        "source_label": "上市公司公告",
+        "summary": "博源化工:董事会薪酬与考核委员会关于2023年限制性股票激励计划首次授予部分第三个解除限售期解除限售条件成就及回购注销部分限制性股票相关事项的审核意见",
+        "ticker": "000683",
         "value_usd": 0.0
       },
       "supersedes": 0
