@@ -1,30 +1,5 @@
 {
-  "alerts_today": [
-    {
-      "action": "5日下跌 -11.59%",
-      "company": "美光科技",
-      "day": "2026-12-25",
-      "direction": "DOWN",
-      "kind": "5d",
-      "score": 86,
-      "summary": "最新价 **$760.19**，近 5 个交易日累计 **`-11.59%`**，触发 ±10.0% 阈值；行情时间 2026-12-25 02:00 CST",
-      "ticker": "MU",
-      "time": "2026-12-25 15:42 CST",
-      "url": "https://finance.yahoo.com/quote/MU"
-    },
-    {
-      "action": "ARK 减持 ANT",
-      "company": "Anthropic · AI大模型",
-      "day": "2026-12-25",
-      "direction": "DOWN",
-      "kind": "ant_ark",
-      "score": 88,
-      "summary": "ARK 持仓快照 2026-12-23 至 2026-12-24：合计**减持 -21,802 股**（按快照价格估算约 **$3,333,744**，2 只 ARK ETF 同向共振，触发 ANT 监控阈值）",
-      "ticker": "ANT",
-      "time": "2026-12-25 15:42 CST",
-      "url": "https://arkfunds.io/"
-    }
-  ],
+  "alerts_today": [],
   "ant": {
     "changes": [],
     "enabled": true,
@@ -39,7 +14,7 @@
   "baseline_initialized": false,
   "coverage_notes": [],
   "enabled": true,
-  "generated_day": "2026-12-25",
+  "generated_day": "2026-12-26",
   "groups": {
     "core": {
       "drawdown_levels": [
@@ -78,10 +53,10 @@
     }
   },
   "last_session_day": "2026-12-24",
-  "session": "closed",
+  "session": "open",
   "symbols": {
     "AAPL": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": -2.79,
@@ -102,7 +77,7 @@
       "volume_ratio": 0.53
     },
     "AMD": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 18.49,
@@ -123,7 +98,7 @@
       "volume_ratio": 0.55
     },
     "AMZN": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 12.18,
@@ -144,7 +119,7 @@
       "volume_ratio": 0.53
     },
     "AVGO": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 32.41,
@@ -165,7 +140,7 @@
       "volume_ratio": 0.51
     },
     "GOOGL": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 7.25,
@@ -186,7 +161,7 @@
       "volume_ratio": 0.55
     },
     "META": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 20.82,
@@ -207,7 +182,7 @@
       "volume_ratio": 0.54
     },
     "MSFT": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": -4.76,
@@ -228,7 +203,7 @@
       "volume_ratio": 0.44
     },
     "MU": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 26.43,
@@ -249,7 +224,7 @@
       "volume_ratio": 0.58
     },
     "NVDA": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": -5.0,
@@ -270,7 +245,7 @@
       "volume_ratio": 0.7
     },
     "QQQ": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 7.4,
@@ -291,7 +266,7 @@
       "volume_ratio": 0.63
     },
     "SMH": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 6.2,
@@ -312,7 +287,7 @@
       "volume_ratio": 0.69
     },
     "TSLA": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 3.52,
@@ -333,7 +308,7 @@
       "volume_ratio": 0.59
     },
     "TSM": {
-      "age_minutes": 1033.2,
+      "age_minutes": 1528.2,
       "as_of": "2026-12-25 02:02 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 1.69,
@@ -354,7 +329,7 @@
       "volume_ratio": 0.58
     },
     "VOO": {
-      "age_minutes": 1035.2,
+      "age_minutes": 1530.2,
       "as_of": "2026-12-25 02:00 CST",
       "as_of_cst_day": "2026-12-25",
       "change_20d_pct": 3.31,
@@ -433,5 +408,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-25 19:15 CST"
+  "updated_at": "2026-12-26 03:30 CST"
 }
