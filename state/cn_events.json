@@ -1672,6 +1672,45 @@
       "supersedes": 0
     }
   ],
+  "0497b332cbbea14cc80a9dc3": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "d32c0c9fd54d2c16d8e18ec8",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST赛为",
+        "actor_tier": "cn_notice",
+        "company": "*ST赛为",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST赛为:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示暨可能因市值终止上市的第一次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 20:31:10 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300044/AN202612251833152735.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833152735",
+        "source_label": "上市公司公告",
+        "summary": "*ST赛为:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示暨可能因市值终止上市的第一次风险提示公告",
+        "ticker": "300044",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "04bb9081a534f85fbd187dbc": [
     {
       "daily": "",
@@ -37979,6 +38018,45 @@
       "supersedes": 0
     }
   ],
+  "56c88096efc616915e6b5321": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "4eccd7fcaa9c5c63374649c0",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于公司股票将被终止上市暨停牌的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 20:20:17 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612251833152488.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833152488",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于公司股票将被终止上市暨停牌的风险提示公告",
+        "ticker": "000826",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "56e8e8679ce4317f27e09245": [
     {
       "daily": "",
@@ -40861,6 +40939,45 @@
         "source_label": "上市公司公告",
         "summary": "晋亿实业:晋亿实业股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "601002",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5d9977e393f8d0e40b3a1f0d": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "74e06dc19ee8c8f96d5920ab",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST启环",
+        "actor_tier": "cn_notice",
+        "company": "*ST启环",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST启环:关于收到终止上市事先告知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 20:20:16 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000826/AN202612251833152492.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833152492",
+        "source_label": "上市公司公告",
+        "summary": "*ST启环:关于收到终止上市事先告知书的公告",
+        "ticker": "000826",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -45507,6 +45624,45 @@
         "summary": "机构+北向共振买。买方前五合计 2.95 亿元，卖方前五合计 2.13 亿元（买前三：深股通专用净买2,700 万元；机构专用净买4,201 万元；开源证券股份有限公司西安净卖479 万元）。上榜日涨跌 +12.65%。上榜原因：连续三个交易日内，涨幅偏离值累计达到30%的证券。",
         "ticker": "300258",
         "value_usd": 44648469.91
+      },
+      "supersedes": 0
+    }
+  ],
+  "6961a7d127473bcdcd581834": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e16b3a6929edae600cebb004",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "*ST赛为",
+        "actor_tier": "cn_notice",
+        "company": "*ST赛为",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST赛为:关于股票交易异常波动暨退市风险的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 20:31:10 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300044/AN202612251833152736.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833152736",
+        "source_label": "上市公司公告",
+        "summary": "*ST赛为:关于股票交易异常波动暨退市风险的提示性公告",
+        "ticker": "300044",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -68485,6 +68641,45 @@
         "source_label": "上市公司公告",
         "summary": "冠石科技:关于回购注销部分限制性股票完成的公告",
         "ticker": "605588",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a005714a64720502828e9fad": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "de4669cfd42137b6db568f4e",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "绿地控股",
+        "actor_tier": "cn_notice",
+        "company": "绿地控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "绿地控股:绿地控股关于公司第一大股东增持计划实施完毕暨增持结果的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-25 20:11:43 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600606/AN202612251833152396.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833152396",
+        "source_label": "上市公司公告",
+        "summary": "绿地控股:绿地控股关于公司第一大股东增持计划实施完毕暨增持结果的公告",
+        "ticker": "600606",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -104036,6 +104231,45 @@
         "summary": "二级市场增持 2,619,000 股，按披露均价估算 1,533 万元，变动占总股本 0.70%，变动后持股 12.10%",
         "ticker": "002769",
         "value_usd": 15327173.7
+      },
+      "supersedes": 0
+    }
+  ],
+  "fd27aa75363d0362fddff1d2": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T14:36:36+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "246d432bdd0f529de23ce15b",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第八次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 19:55:55 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612251833151817.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833151817",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第八次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
