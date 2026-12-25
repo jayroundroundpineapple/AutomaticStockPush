@@ -1672,6 +1672,45 @@
       "supersedes": 0
     }
   ],
+  "04bb9081a534f85fbd187dbc": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T07:50:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0ebafe2178765e0527f8dda8",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "华康洁净",
+        "actor_tier": "cn_notice",
+        "company": "华康洁净",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华康洁净:关于项目中标及收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 11:38:09 北京时间",
+        "filing_date": "2026-12-25",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301235/AN202612251833129760.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833129760",
+        "source_label": "上市公司公告",
+        "summary": "华康洁净:关于项目中标及收到中标通知书的公告",
+        "ticker": "301235",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "04d249f6aaae98ba5f9869a6": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -96643,6 +96682,45 @@
         "summary": "二级市场买卖增持 14,300 股，均价 ¥69.86，成交额 100 万元，占总股本 0.0098%，变动后持 44,700 股，同窗期内已有 3 位董监高买入",
         "ticker": "603124",
         "value_usd": 998955.1
+      },
+      "supersedes": 0
+    }
+  ],
+  "ef19b1d945fc45b71c791904": [
+    {
+      "daily": "",
+      "day": "2026-12-25",
+      "fast": "",
+      "first_seen": "2026-12-25T07:50:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0923b90be3de1e08c9eca8b6",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "永杰新材",
+        "actor_tier": "cn_notice",
+        "company": "永杰新材",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "永杰新材:关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-25 15:36:26 北京时间",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603271/AN202612251833140312.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612251833140312",
+        "source_label": "上市公司公告",
+        "summary": "永杰新材:关于以集中竞价交易方式回购股份的预案",
+        "ticker": "603271",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
