@@ -36,15 +36,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-25T07:43:17+00:00",
           "id": "5da6a0835add44fbbad999de95114c6f",
+          "reference": "f80010ff849a4aad8d214cacd5c6c91c",
           "started_at": "2026-12-25T07:43:14+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：ARK系ETF在2026-12-23至12-24快照期集中减持AI、半导体与生物科技持仓，仅CRSP、TSM等少数获增持；美光5日跌11.59%触发阈值，VIX 14.82低波平稳。\n\n**关键共振与信号交叉**\n- ARKK于2026-12-23至12-24同步减持TSLA、SPCX、AMD、AMZN、META、GOOG、NVDA，合计约1.9亿美元\n- ARKG与ARKK于2026-12-23至12-24同向减持TEM、TWST、TXG、BEAM、ABSI、NTLA，生物科技集群减仓\n- ANT于2026-12-24被ARKG、ARKK合计减持约333万美元，另于2026-12-23被ARKW卖出10,463股\n- ARK于2026-12-22至12-24买入CRSP、TSM、ACHR、KLAR，卖出SHOP、PLTR，方向分化\n\n**核心标的一句话归纳**\n- **`ANT`**：2026-12-24持仓快照：ARKG、ARKK合计减持21,802股，约333万美元，2只ETF同向共振触发监控阈值；另2026-12-23 ARKW卖出10,463股。\n- **`MU`**：2026-12-25行情数据：最新价760.19美元，近5个交易日累计-11.59%，触发±10%阈值；行情时间2026-12-25 02:00 CST。\n- **`TSLA`**：2026-12-23至12-24持仓快照：ARKK持股减少20,520股，约809万美元，当前权重11.70%；另2026-12-24 ARKK卖出8,760股。\n- **`SPCX`**：2026-12-23至12-24持仓快照：ARKK持股减少43,560股，约675万美元，当前权重9.76%。\n- **`AMD`**：2026-12-23至12-24持仓快照：ARKK持股减少3,636股，约177万美元，当前权重2.58%。\n- **`AMZN`**：2026-12-23至12-24持仓快照：ARKK持股减少5,670股，约155万美元，当前权重2.25%。\n- **`META`**：2026-12-23至12-24持仓快照：ARKK持股减少1,908股，约139万美元，当前权重2.03%。\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-25/daily-06cd2b8bdf09855ce18e0f35.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 9 项更新 · 2026-12-25"
     },
     {
