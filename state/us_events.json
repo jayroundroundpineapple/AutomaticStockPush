@@ -22248,6 +22248,66 @@
       "supersedes": 0
     }
   ],
+  "9932b3aaee3511dc9625e83b": [
+    {
+      "daily": "us:daily:2026-12-26",
+      "day": "2026-12-26",
+      "fast": "",
+      "first_seen": "2026-12-26T07:19:31+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "1cf496af40487022d6a5d1fb",
+      "signal": {
+        "action_label": "5日下跌 -11.59%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "美光科技",
+        "delta_pct": -11.59,
+        "event_date": "2026-12-26",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 2239.0,
+            "as_of": "2026-12-25 02:00 CST",
+            "as_of_cst_day": "2026-12-25",
+            "change_20d_pct": 26.43,
+            "change_5d_pct": -11.59,
+            "change_pct": -1.41,
+            "currency": "USD",
+            "drawdown_pct": -39.43,
+            "high_52w": 1255.0,
+            "ma20": 744.08,
+            "ma200": 810.04,
+            "ma50": 776.24,
+            "prev_close": 771.03,
+            "price": 760.19,
+            "quote_day": "2026-12-24",
+            "rsi14": 49.9,
+            "symbol": "MU",
+            "url": "https://finance.yahoo.com/quote/MU",
+            "volume_ratio": 0.58
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-26",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:MU:2026-12-26:5d:DOWN",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$760.19**，近 5 个交易日累计 **`-11.59%`**，触发 ±10.0% 阈值；行情时间 2026-12-25 02:00 CST",
+        "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9956a63c49a814af47d8a2bc": [
     {
       "daily": "us:daily:2026-12-05",
