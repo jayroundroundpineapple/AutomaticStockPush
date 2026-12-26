@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-26T07:19:39+00:00",
           "id": "f8fd386a74744800af48f7af9215cfc8",
+          "reference": "3e72be1385204b47b044807cec01ab2e",
           "started_at": "2026-12-26T07:19:36+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "# 📊 美股聪明钱每日汇总早报\n\n## 🧭 买方 AI 结构化速览（DeepSeek）\n\n**本窗口主线**：披露面偏淡，ARK在12月22日至24日多空双向调仓，美光12月26日触发5日下跌11.59%的行情风险信号。\n\n**关键共振与信号交叉**\n- ARK于12月23日至24日买入CRSP、TSM，卖出TSLA、ANT、SHOP；12月22日买入ACHR、KLAR，卖出SHOP、PLTR。\n- 美光12月26日近5个交易日累计下跌11.59%，触发±10%阈值，为唯一风险信号。\n\n**核心标的一句话归纳**\n- **`MU`**：美光科技12月26日触发行情阈值雷达：最新价760.19美元，近5个交易日累计下跌11.59%，行情时间2026-12-25 02:00 CST；当日无内部人增减持披露。\n- **`CRSP`**：ARKK于12月24日买入CRSP 25,401股，为当日ARK买入方向披露之一。\n- **`TSLA`**：ARKK于12月24日卖出TSLA 8,760股，与同日CRSP买入形成调仓方向对照。\n- **`TSM`**：ARKW于12月23日买入TSM 9,176股，为当日ARK买入方向披露之一。\n- **`SHOP`**：ARKW于12月23日卖出SHOP 8,927股，ARKF于12月22日卖出SHOP 9,361股，连续两日减持。\n- **`ACHR`**：ARKX于12月22日买入ACHR 555,626股，为当期ARK披露中股数最大的买入记录。\n- **`KLAR`**：ARKF于12月22日买入KLAR 107,240股，与同日SHOP卖出同属ARKF调仓。\n- **`PLTR`**：ARKX于12月22日卖出PLTR 7,860股，与同日ACHR买入形成调仓方向对照。\n\n> ⚠️ 本简报基于公开数据自动整理，仅为信息效率工具，不构成任何投资建议；数据存在滞后与口径误差，据此操作风险自担。\n\n> 报告生成 2026-12-26 15:18:41 CST\n\n### 我的关注\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-26/daily-acb4e413c89d178b2a872219.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股早报｜自选 1 项更新 · 2026-12-26"
     },
     {
