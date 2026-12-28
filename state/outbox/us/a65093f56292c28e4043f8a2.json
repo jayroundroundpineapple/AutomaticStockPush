@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-28T23:36:00+00:00",
           "id": "e5918dd6fb2946b1a7a9d5142dc9f417",
+          "reference": "",
           "started_at": "2026-12-28T23:35:57+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`FFM`（Fairmount Biotech Opportunit）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:00:02 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.70%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526510680/0001193125-26-510680-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜Fairmount Biotech Opportunities Corp. 首次披露"
     },
     {
