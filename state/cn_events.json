@@ -633,6 +633,45 @@
       "supersedes": 0
     }
   ],
+  "01411e9940281cd80f1fecfc": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T13:56:11+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "81305f2d70d4ef7fb7223b25",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "隆达股份",
+        "actor_tier": "cn_notice",
+        "company": "隆达股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "隆达股份:关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 20:53:31 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688231/AN202612281833234856.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833234856",
+        "source_label": "上市公司公告",
+        "summary": "隆达股份:关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688231",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0148d2fb9c13898fd144079b": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -5039,6 +5078,45 @@
         "summary": "二级市场减持 6,181,795 股，未给出成交均价，金额待核实，变动占总股本 3.68%",
         "ticker": "688652",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "0bd4a9b546db102cdce1ff05": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T13:56:11+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0eb80506ec36e286ddc916f9",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "盾安环境",
+        "actor_tier": "cn_notice",
+        "company": "盾安环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "盾安环境:关于回购注销2025年限制性股票与股票期权激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 20:48:08 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002011/AN202612281833234561.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833234561",
+        "source_label": "上市公司公告",
+        "summary": "盾安环境:关于回购注销2025年限制性股票与股票期权激励计划部分限制性股票的公告",
+        "ticker": "002011",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -67014,6 +67092,45 @@
       "supersedes": 1
     }
   ],
+  "924835bb12c5574ae1135ba3": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T13:56:11+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d7590c6bd1853d263fbce200",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "ST合力泰",
+        "actor_tier": "cn_notice",
+        "company": "ST合力泰",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST合力泰:关于控股股东权益变动触及1%刻度暨增持计划实施完成的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 20:39:08 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002217/AN202612281833233856.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833233856",
+        "source_label": "上市公司公告",
+        "summary": "ST合力泰:关于控股股东权益变动触及1%刻度暨增持计划实施完成的公告",
+        "ticker": "002217",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "924cc522afcd35a24e3bfe04": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -75458,6 +75575,45 @@
         "source_label": "上市公司公告",
         "summary": "康辰药业:北京国枫律师事务所关于北京康辰药业股份有限公司终止实施2026年限制性股票激励计划及回购注销限制性股票的法律意见书",
         "ticker": "603590",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a98d410aed4eb4feb9488320": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T13:56:11+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "09daf64759f81fd577802eeb",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "盾安环境",
+        "actor_tier": "cn_notice",
+        "company": "盾安环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "盾安环境:上海市方达律师事务所关于盾安环境2023年限制性股票与股票期权激励计划回购注销及注销、2025年限制性股票与股票期权激励计划第一个解除限售期解除限售及回购注销、第一个行权期行权及注销的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 20:48:08 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002011/AN202612281833234562.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833234562",
+        "source_label": "上市公司公告",
+        "summary": "盾安环境:上海市方达律师事务所关于盾安环境2023年限制性股票与股票期权激励计划回购注销及注销、2025年限制性股票与股票期权激励计划第一个解除限售期解除限售及回购注销、第一个行权期行权及注销的法律意见书",
+        "ticker": "002011",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -89130,6 +89286,45 @@
         "source_label": "上市公司公告",
         "summary": "围海股份:关于工程项目预中标公示及签订重大合同的公告",
         "ticker": "002586",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ce2be1642937665b2551a618": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T13:56:11+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b4ba69cbf3c4aefb558f5f44",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "盾安环境",
+        "actor_tier": "cn_notice",
+        "company": "盾安环境",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "盾安环境:关于回购注销2023年限制性股票与股票期权激励计划部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 20:48:08 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002011/AN202612281833234560.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833234560",
+        "source_label": "上市公司公告",
+        "summary": "盾安环境:关于回购注销2023年限制性股票与股票期权激励计划部分限制性股票的公告",
+        "ticker": "002011",
         "value_usd": 0.0
       },
       "supersedes": 0
