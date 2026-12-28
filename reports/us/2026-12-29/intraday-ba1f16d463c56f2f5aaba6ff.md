@@ -1,0 +1,4 @@
+- 🟢 **[首次举牌 · SEC 13D 举牌]** **`RACC`（Oak Hill Bio Inc.）**
+  - 👤 **主体**：RA Capital Management
+  - 📅 **时间**：权益披露触发日 2026-12-23｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:27:13 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **27.00%**（`9,060,273` 股） ｜ 声明意图: The Reporting Persons acquired the securities reported herein for investment purposes and, other than in connection with the Business Combin... · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000320/0001346824-26-000320-index.htm)

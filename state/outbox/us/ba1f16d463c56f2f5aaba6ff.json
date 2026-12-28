@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:6a7aed49bec94f54c6b7e886",
+  "created_at": "2026-12-28T23:35:51+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "5e9834874c3ab3939d6c2399/5cde87b6d01842416e0d9cca"
+    ],
+    "report": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`RACC`（Oak Hill Bio Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-23｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:27:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **27.00%**（`9,060,273` 股） ｜ 声明意图: The Reporting Persons acquired the securities reported herein for investment purposes and, other than in connection with the Business Combin... · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000320/0001346824-26-000320-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`RACC`（Oak Hill Bio Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-23｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:27:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **27.00%**（`9,060,273` 股） ｜ 声明意图: The Reporting Persons acquired the securities reported herein for investment purposes and, other than in connection with the Business Combin... · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000320/0001346824-26-000320-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Oak Hill Bio Inc. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次举牌 · SEC 13D 举牌]** **`RACC`（Oak Hill Bio Inc.）**\n  - 👤 **主体**：RA Capital Management\n  - 📅 **时间**：权益披露触发日 2026-12-23｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:27:13 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13D`] 持股 **27.00%**（`9,060,273` 股） ｜ 声明意图: The Reporting Persons acquired the securities reported herein for investment purposes and, other than in connection with the Business Combin... · [查看原文](https://www.sec.gov/Archives/edgar/data/1346824/000134682426000320/0001346824-26-000320-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Oak Hill Bio Inc. 首次举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次举牌 · SEC 13D 举牌] RACC（Oak Hill Bio Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：权益披露触发日 2026-12-23｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:27:13 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13D] 持股 27.00%（9,060,273 股） ｜ 声明意图: The Reporting Persons acquired the securities reported herein for investment purposes and, other than in connection with the Business Combin... · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000134682426000320/0001346824-26-000320-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Oak Hill Bio Inc. 首次举牌"
+    }
+  ]
+}

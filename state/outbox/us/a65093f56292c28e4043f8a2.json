@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:a916c189a10852d098966b59",
+  "created_at": "2026-12-28T23:35:51+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "f0d5a4dff72b0fc7a0f69609/0e0ee73fe07a5b9e45abe1a3"
+    ],
+    "report": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`FFM`（Fairmount Biotech Opportunit）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:00:02 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.70%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526510680/0001193125-26-510680-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`FFM`（Fairmount Biotech Opportunit）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:00:02 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.70%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526510680/0001193125-26-510680-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Fairmount Biotech Opportunities Corp. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 **[首次披露 · SEC 13G 大股东]** **`FFM`（Fairmount Biotech Opportunit）**\n  - 👤 **主体**：Perceptive Advisors\n  - 📅 **时间**：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:00:02 EST｜逐笔买卖时间未知\n  - 📦 **变动详情**：[`SCHEDULE 13G`] 持股 **6.70%**（`500,000` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1224962/000119312526510680/0001193125-26-510680-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Fairmount Biotech Opportunities Corp. 首次披露"
+    },
+    {
+      "attempts": [],
+      "body": "- 🟢 [首次披露 · SEC 13G 大股东] FFM（Fairmount Biotech Opportunit）\n  - 👤 主体：Perceptive Advisors\n  - 📅 时间：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-28｜EDGAR 受理 2026-12-28 16:00:02 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 6.70%（500,000 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1224962/000119312526510680/0001193125-26-510680-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Fairmount Biotech Opportunities Corp. 首次披露"
+    }
+  ]
+}

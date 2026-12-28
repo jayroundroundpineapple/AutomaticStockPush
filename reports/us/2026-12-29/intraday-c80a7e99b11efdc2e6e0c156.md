@@ -1,0 +1,4 @@
+- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`NTRP`（NextTrip, Inc.）**
+  - 👤 **主体**：3 家大股东同步（David Jiang(12.20%)，Donald Monaco(17.20%)，William Kerby(16.50%)）
+  - 📅 **时间**：SEC 披露日 2026-12-28｜逐笔买卖时间未知
+  - 📦 **变动详情**：密集披露 5%+ 权益举牌：David Jiang(12.20%) ； Donald Monaco(17.20%) ； William Kerby(16.50%) · [查看原文](https://www.sec.gov/Archives/edgar/data/788611/000149315226058306/0001493152-26-058306-index.htm)
