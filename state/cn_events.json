@@ -22378,6 +22378,45 @@
       "supersedes": 0
     }
   ],
+  "3001485d6ef2da22e91b852a": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9175340491803878fc737491",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "信隆健康",
+        "actor_tier": "cn_notice",
+        "company": "信隆健康",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "信隆健康:关于2023年限制性股票激励计划第二个解除限售期解除限售条件未成就相关的部分限制性股票回购注销完成的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 17:14:06 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002105/AN202612281833223377.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833223377",
+        "source_label": "上市公司公告",
+        "summary": "信隆健康:关于2023年限制性股票激励计划第二个解除限售期解除限售条件未成就相关的部分限制性股票回购注销完成的公告",
+        "ticker": "002105",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "30100ad233e2259624eec531": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -36662,6 +36701,45 @@
       "supersedes": 0
     }
   ],
+  "5079cba60f4bd8adffccbde5": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "71a4d4e1862532512b1dff56",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "炬华科技",
+        "actor_tier": "cn_notice",
+        "company": "炬华科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "炬华科技:关于重大经营合同预中标的提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 16:35:05 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300360/AN202612281833221625.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833221625",
+        "source_label": "上市公司公告",
+        "summary": "炬华科技:关于重大经营合同预中标的提示性公告",
+        "ticker": "300360",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5089aeea55f0b571f29149d4": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -36981,6 +37059,45 @@
         "source_label": "上市公司公告",
         "summary": "明阳智能:关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "601615",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "519c1e741103f488edb5bc9a": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9f7102fb1f36fbad501d7a4f",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "长久物流",
+        "actor_tier": "cn_notice",
+        "company": "长久物流",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "长久物流:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 16:53:28 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603569/AN202612281833222580.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833222580",
+        "source_label": "上市公司公告",
+        "summary": "长久物流:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "603569",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -81258,6 +81375,45 @@
       "supersedes": 0
     }
   ],
+  "bcb9854cdd65007415461c72": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "bdd6e3e94d4a1b0c8579b2ec",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 17:15:42 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612281833223428.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833223428",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bd1b3b6a86de3e6dd2d1770c": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -92327,6 +92483,45 @@
       "supersedes": 0
     }
   ],
+  "d9965a91a14f71903e982e8e": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "cb1d96213e7a22dea2bcf4be",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "铜峰电子",
+        "actor_tier": "cn_notice",
+        "company": "铜峰电子",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "铜峰电子:铜峰电子关于控股股东首次增持公司股份暨增持计划进展的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 16:59:37 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600237/AN202612281833222769.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833222769",
+        "source_label": "上市公司公告",
+        "summary": "铜峰电子:铜峰电子关于控股股东首次增持公司股份暨增持计划进展的公告",
+        "ticker": "600237",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d9c1b9515fab0f8d881c674d": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -94819,6 +95014,45 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票连续停牌直至终止上市、实施换股吸收合并的提示性公告",
         "ticker": "113681",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "df5fc9315c91428fa10074a7": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "be416e03ba144a1212181f23",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "迎丰股份",
+        "actor_tier": "cn_notice",
+        "company": "迎丰股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "迎丰股份:迎丰股份关于以集中竞价交易方式回购股份比例达到4%暨回购进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 16:33:30 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605055/AN202612281833221565.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833221565",
+        "source_label": "上市公司公告",
+        "summary": "迎丰股份:迎丰股份关于以集中竞价交易方式回购股份比例达到4%暨回购进展公告",
+        "ticker": "605055",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -107625,6 +107859,45 @@
         "source_label": "上市公司公告",
         "summary": "派诺科技:北京汉坤律师事务所关于珠海派诺科技股份有限公司回购注销部分限制性股票的法律意见书",
         "ticker": "920375",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "fd7c2ef5fd6b32e860eeb410": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T09:17:52+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "1fd99f18d8679d6622f23ba6",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST华西",
+        "actor_tier": "cn_notice",
+        "company": "*ST华西",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华西:关于公司股票可能被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 16:53:04 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002630/AN202612281833222571.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833222571",
+        "source_label": "上市公司公告",
+        "summary": "*ST华西:关于公司股票可能被终止上市的风险提示公告",
+        "ticker": "002630",
         "value_usd": 0.0
       },
       "supersedes": 0
