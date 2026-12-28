@@ -4357,6 +4357,45 @@
       "supersedes": 0
     }
   ],
+  "0adcf6d9d1660fee423f131f": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f5357183d2289aea3e3fd348",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "秦川机床",
+        "actor_tier": "cn_notice",
+        "company": "秦川机床",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "秦川机床:董事会薪酬与考核委员会关于调整首期限制性股票激励计划回购价格及回购注销部分限制性股票的核查意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:27:16 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000837/AN202612281833230762.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833230762",
+        "source_label": "上市公司公告",
+        "summary": "秦川机床:董事会薪酬与考核委员会关于调整首期限制性股票激励计划回购价格及回购注销部分限制性股票的核查意见",
+        "ticker": "000837",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0ade56f647a5ad6152efd99a": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -13040,6 +13079,45 @@
       "supersedes": 0
     }
   ],
+  "1ddaa529848126f8d57f571c": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "4ab0d709ace4cf832cf1f47b",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST尔雅",
+        "actor_tier": "cn_notice",
+        "company": "*ST尔雅",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST尔雅:湖北美尔雅股份有限公司关于公司股票可能被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 18:50:31 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600107/AN202612281833227700.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833227700",
+        "source_label": "上市公司公告",
+        "summary": "*ST尔雅:湖北美尔雅股份有限公司关于公司股票可能被终止上市的风险提示公告",
+        "ticker": "600107",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1de67476fe5f25800f6b57be": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -17553,6 +17631,45 @@
       "supersedes": 0
     }
   ],
+  "26e98157dc9f92bbd5a32e80": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bd37a4ae19cf67f495b8ce8a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "妙可蓝多",
+        "actor_tier": "cn_notice",
+        "company": "妙可蓝多",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "妙可蓝多:关于拟回购注销部分股份减少注册资本暨通知债权人的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:50:23 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600882/AN202612281833231475.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833231475",
+        "source_label": "上市公司公告",
+        "summary": "妙可蓝多:关于拟回购注销部分股份减少注册资本暨通知债权人的公告",
+        "ticker": "600882",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "26f0256bd8526eb69379fb95": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -19261,6 +19378,45 @@
         "source_label": "上市公司公告",
         "summary": "奥特维:无锡奥特维科技股份有限公司关于以集中竞价交易方式回购公司股份的回购报告书",
         "ticker": "118042",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "297d3176049856fbe1b2b7d7": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f83e5616010b30a74b8cee3e",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "ST华谊",
+        "actor_tier": "cn_notice",
+        "company": "ST华谊",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST华谊:关于公司股票存在可能因股价低于面值被终止上市的风险提示性公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 19:38:07 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300027/AN202612281833231150.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833231150",
+        "source_label": "上市公司公告",
+        "summary": "ST华谊:关于公司股票存在可能因股价低于面值被终止上市的风险提示性公告",
+        "ticker": "300027",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -24452,6 +24608,45 @@
         "summary": "二级市场买卖增持 30,000 股，均价 ¥38.08，成交额 114 万元，占总股本 0.03%，变动后持 590,000 股",
         "ticker": "688607",
         "value_usd": 1142490.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "3451e1aaffe865d8f3e763f4": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7b27074c81ede5d7d7795efb",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "秦川机床",
+        "actor_tier": "cn_notice",
+        "company": "秦川机床",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "秦川机床:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 19:26:21 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000837/AN202612281833230749.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833230749",
+        "source_label": "上市公司公告",
+        "summary": "秦川机床:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+        "ticker": "000837",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -35191,6 +35386,45 @@
       "supersedes": 0
     }
   ],
+  "4c9d13be51da2e483a21ec07": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "0b30c0fcb0c0110fcc4c9626",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "章鼓转债",
+        "actor_tier": "cn_notice",
+        "company": "章鼓转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST章鼓:关于公司股票交易被叠加实施其他风险警示和可能被实施退市风险警示相关事项的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 20:27:31 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/127093/AN202612281833233409.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833233409",
+        "source_label": "上市公司公告",
+        "summary": "ST章鼓:关于公司股票交易被叠加实施其他风险警示和可能被实施退市风险警示相关事项的进展公告",
+        "ticker": "127093",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4cab13ec9ea4ddfadbb274c7": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -43156,6 +43390,45 @@
       "supersedes": 0
     }
   ],
+  "5e7fe24fc613bee79cb23f1e": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bf6343f7b9135e794871d330",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "绿地控股",
+        "actor_tier": "cn_notice",
+        "company": "绿地控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "绿地控股:绿地控股关于持股5%以上股东增持计划实施完毕暨增持结果的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 20:01:23 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600606/AN202612281833232148.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833232148",
+        "source_label": "上市公司公告",
+        "summary": "绿地控股:绿地控股关于持股5%以上股东增持计划实施完毕暨增持结果的公告",
+        "ticker": "600606",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5e9860cafd6808e22b8d9913": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -46458,6 +46731,45 @@
       "supersedes": 0
     }
   ],
+  "65c6539fe4b9d431b0253837": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d45167d3f948c867bd84b6b0",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "司南导航",
+        "actor_tier": "cn_notice",
+        "company": "司南导航",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "司南导航:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 19:01:17 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688592/AN202612281833228114.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833228114",
+        "source_label": "上市公司公告",
+        "summary": "司南导航:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "688592",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "65e5ad08f3749c7c411424ec": [
     {
       "daily": "cn:daily:2026-12-23",
@@ -47046,6 +47358,45 @@
         "summary": "机构席位净买入 1.59 亿元。买入 3.73 亿元，卖出 2.14 亿元。上榜日涨跌 +6.59%。 席位结构：机构专席主导（买前三：机构专用净买5,794 万元；机构专用净买5,672 万元；机构专用净买1.13 亿元）。上榜原因：日换手率达到20%的前5只证券。",
         "ticker": "000530",
         "value_usd": 158984812.08
+      },
+      "supersedes": 0
+    }
+  ],
+  "67b8073590bbceea32a13a50": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "8aed808daed2b2e644043715",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "ST章鼓",
+        "actor_tier": "cn_notice",
+        "company": "ST章鼓",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST章鼓:关于公司股票交易被叠加实施其他风险警示和可能被实施退市风险警示相关事项的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 20:27:31 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002598/AN202612281833233409.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833233409",
+        "source_label": "上市公司公告",
+        "summary": "ST章鼓:关于公司股票交易被叠加实施其他风险警示和可能被实施退市风险警示相关事项的进展公告",
+        "ticker": "002598",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -55526,6 +55877,45 @@
       "supersedes": 0
     }
   ],
+  "792bb0d3243ebd30cccb206f": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "e702f36efaadd50769d8ba9e",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "妙可蓝多",
+        "actor_tier": "cn_notice",
+        "company": "妙可蓝多",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "妙可蓝多:关于拟回购注销2025年员工持股计划部分股份的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:50:25 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600882/AN202612281833231468.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833231468",
+        "source_label": "上市公司公告",
+        "summary": "妙可蓝多:关于拟回购注销2025年员工持股计划部分股份的公告",
+        "ticker": "600882",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "794e13dfe79cf541e90d5a57": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -55567,6 +55957,45 @@
         "summary": "竞价交易增持 15,200 股，均价 ¥66.20，成交额 101 万元，占总股本 0.0026%，变动后持 16,110,200 股，同窗期内已有 2 位董监高买入",
         "ticker": "002851",
         "value_usd": 1006240.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "795a57584c6e5909fd907c9d": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "e1077761c3f06ad175f279a7",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "南华期货",
+        "actor_tier": "cn_notice",
+        "company": "南华期货",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南华期货:南华期货股份有限公司关于控股股东之一致行动人增持计划进展暨增持计划调整的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-28 18:51:41 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603093/AN202612281833227528.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833227528",
+        "source_label": "上市公司公告",
+        "summary": "南华期货:南华期货股份有限公司关于控股股东之一致行动人增持计划进展暨增持计划调整的公告",
+        "ticker": "603093",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -55896,6 +56325,45 @@
         "source_label": "上市公司公告",
         "summary": "长光华芯:关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "688048",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7a15ae934a5f9c5fecf250f4": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "40345bbcf6433cff27f802a2",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "妙可蓝多",
+        "actor_tier": "cn_notice",
+        "company": "妙可蓝多",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "妙可蓝多:上海市锦天城律师事务所关于上海妙可蓝多食品科技股份有限公司2025年员工持股计划回购注销部分股份的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:50:23 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600882/AN202612281833231476.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833231476",
+        "source_label": "上市公司公告",
+        "summary": "妙可蓝多:上海市锦天城律师事务所关于上海妙可蓝多食品科技股份有限公司2025年员工持股计划回购注销部分股份的法律意见书",
+        "ticker": "600882",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -61853,6 +62321,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST高科:中国高科关于以集中竞价交易方式回购公司股份比例达到1%暨回购进展公告",
         "ticker": "600730",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "889201654cdf3858698e56e4": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a6a47969b9e2faf7fa31bd4a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "秦川机床",
+        "actor_tier": "cn_notice",
+        "company": "秦川机床",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "秦川机床:关于调整首期限制性股票激励计划回购价格及回购注销部分限制性股票的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:27:16 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000837/AN202612281833230768.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833230768",
+        "source_label": "上市公司公告",
+        "summary": "秦川机床:关于调整首期限制性股票激励计划回购价格及回购注销部分限制性股票的公告",
+        "ticker": "000837",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -68399,6 +68906,45 @@
       "supersedes": 0
     }
   ],
+  "979939fa1c8cd0fa80f5f75e": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "db7ab20be7345fcf8d332099",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "中公教育",
+        "actor_tier": "cn_notice",
+        "company": "中公教育",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中公教育:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 18:39:05 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002607/AN202612281833227262.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833227262",
+        "source_label": "上市公司公告",
+        "summary": "中公教育:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+        "ticker": "002607",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "97ace5bb710768d78d1295bb": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -68511,6 +69057,45 @@
         "source_label": "上市公司公告",
         "summary": "海立股份:海立股份关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "900910",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "986c78ced6339598c72e82e3": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d3d3ac68667cc33986a12fa2",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "妙可蓝多",
+        "actor_tier": "cn_notice",
+        "company": "妙可蓝多",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "妙可蓝多:董事会薪酬与考核委员会关于注销部分股票期权、回购注销员工持股计划部分股份事项的核查意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-28 19:50:26 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600882/AN202612281833231469.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833231469",
+        "source_label": "上市公司公告",
+        "summary": "妙可蓝多:董事会薪酬与考核委员会关于注销部分股票期权、回购注销员工持股计划部分股份事项的核查意见",
+        "ticker": "600882",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -68903,6 +69488,45 @@
         "source_label": "上市公司公告",
         "summary": "威迈斯:关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "688612",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "99219401418756fc3a0ce166": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a5302f720cde27e131ab4968",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "广东宏大",
+        "actor_tier": "cn_notice",
+        "company": "广东宏大",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广东宏大:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 18:56:06 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002683/AN202612281833228003.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833228003",
+        "source_label": "上市公司公告",
+        "summary": "广东宏大:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+        "ticker": "002683",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -73359,6 +73983,45 @@
       "supersedes": 0
     }
   ],
+  "a4dbfa31063e43ea7d201989": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "48d998f0ec7cb07ec2954207",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "ST标准",
+        "actor_tier": "cn_notice",
+        "company": "ST标准",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST标准:标准股份关于以集中竞价交易方式回购股份的方案",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 19:15:33 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600302/AN202612281833230256.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833230256",
+        "source_label": "上市公司公告",
+        "summary": "ST标准:标准股份关于以集中竞价交易方式回购股份的方案",
+        "ticker": "600302",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a4de52b90fb30dfde8506a74": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -73605,6 +74268,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST西旅:简式权益变动报告书",
         "ticker": "000610",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a684619ef87c08895f5cc35b": [
+    {
+      "daily": "",
+      "day": "2026-12-28",
+      "fast": "",
+      "first_seen": "2026-12-28T12:36:34+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "052a4917916d57a5ef6622f0",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "秦川机床",
+        "actor_tier": "cn_notice",
+        "company": "秦川机床",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "秦川机床:北京金诚同达(西安)律师事务所关于秦川机床工具集团股份公司回购注销部分限制性股票的法律意见书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-28 19:27:16 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000837/AN202612281833230759.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612281833230759",
+        "source_label": "上市公司公告",
+        "summary": "秦川机床:北京金诚同达(西安)律师事务所关于秦川机床工具集团股份公司回购注销部分限制性股票的法律意见书",
+        "ticker": "000837",
         "value_usd": 0.0
       },
       "supersedes": 0
