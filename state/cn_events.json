@@ -3568,6 +3568,45 @@
       "supersedes": 0
     }
   ],
+  "08dbc41d37f9fa30cf677398": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-28T17:36:05+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c3dbba4c1567ccd1ee9776b2",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:详式权益变动报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 00:22:17 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612291833245638.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833245638",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:详式权益变动报告书",
+        "ticker": "002501",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0934291132a851e3abd01479": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -13674,6 +13713,45 @@
         "summary": "二级市场买卖增持 54,100 股，均价 ¥10.81，成交额 58 万元，占总股本 0.0064%，变动后持 868,580 股，同窗期内已有 5 位董监高买入",
         "ticker": "603505",
         "value_usd": 584658.7
+      },
+      "supersedes": 0
+    }
+  ],
+  "1f0ac941b92bb55f83b4209d": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-28T17:36:05+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "bb742b585386e5e735332c07",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第七次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 00:22:17 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612291833245639.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833245639",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第七次风险提示公告",
+        "ticker": "002501",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -66764,6 +66842,45 @@
         "summary": "二级市场增持 2,259,300 股，未给出成交均价，金额待核实，变动占总股本 1.30%，变动后持股 1.86%",
         "ticker": "300500",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "91b1d14a3ad3601d442f63d0": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-28T17:36:05+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "f03cfb24221b1a4d3a175997",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%及5%整数倍的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-29 00:22:17 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612291833245637.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833245637",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于控股股东及其一致行动人增持计划进展暨权益变动触及1%及5%整数倍的公告",
+        "ticker": "002501",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
