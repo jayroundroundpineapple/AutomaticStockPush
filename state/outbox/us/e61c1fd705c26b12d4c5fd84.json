@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-29T21:01:21+00:00",
           "id": "6c9a49204a9045ce9892a4452ed364e4",
+          "reference": "6d08439fb15f410a81c3383033c46935",
           "started_at": "2026-12-29T21:01:18+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[盘中下跌 -16.40% · 阈值监控 · 日内涨跌]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · [查看原文](https://finance.yahoo.com/quote/TSLA)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜特斯拉 盘中下跌 -16.40%"
     },
     {
