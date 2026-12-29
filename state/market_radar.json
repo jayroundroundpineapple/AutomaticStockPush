@@ -1,15 +1,91 @@
 {
-  "alerts_today": [],
+  "alerts_today": [
+    {
+      "action": "ARK 减持 ANT",
+      "company": "Anthropic · AI大模型",
+      "day": "2026-12-29",
+      "direction": "DOWN",
+      "kind": "ant_ark",
+      "score": 86,
+      "summary": "ARK 持仓快照 2026-12-24 至 2026-12-28：合计**减持 -7,455 股**（按快照价格估算约 **$1,170,808**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）",
+      "ticker": "ANT",
+      "time": "2026-12-29 16:22 CST",
+      "url": "https://arkfunds.io/"
+    }
+  ],
   "ant": {
-    "changes": [],
+    "changes": [
+      {
+        "delta_shares": -7455.0,
+        "direction": "SELL",
+        "est_flow_usd": 1170807.75,
+        "from": "2026-12-24",
+        "funds": [
+          "ARKK"
+        ],
+        "qualified": true,
+        "resonance": false,
+        "single_flow_usd": 1170807.75,
+        "to": "2026-12-28"
+      },
+      {
+        "delta_shares": 1316.0,
+        "direction": "BUY",
+        "est_flow_usd": 206677.8,
+        "from": "2026-12-24",
+        "funds": [
+          "ARKG"
+        ],
+        "qualified": false,
+        "resonance": false,
+        "single_flow_usd": 206677.8,
+        "to": "2026-12-28"
+      }
+    ],
     "enabled": true,
-    "holdings": [],
-    "latest_date": "",
+    "holdings": [
+      {
+        "date": "2026-12-28",
+        "etf": "ARKF",
+        "market_value": 15215946.3,
+        "shares": 96886.0,
+        "weight": 2.29
+      },
+      {
+        "date": "2026-12-28",
+        "etf": "ARKG",
+        "market_value": 40221761.4,
+        "shares": 256108.0,
+        "weight": 2.26
+      },
+      {
+        "date": "2026-12-28",
+        "etf": "ARKK",
+        "market_value": 246851818.2,
+        "shares": 1571804.0,
+        "weight": 4.34
+      },
+      {
+        "date": "2026-12-28",
+        "etf": "ARKQ",
+        "market_value": 43669008.9,
+        "shares": 278058.0,
+        "weight": 2.69
+      },
+      {
+        "date": "2026-12-28",
+        "etf": "ARKX",
+        "market_value": 13144456.8,
+        "shares": 83696.0,
+        "weight": 2.02
+      }
+    ],
+    "latest_date": "2026-12-28",
     "name": "Anthropic · AI大模型",
     "source_note": "ANT 为非上市资产，通过 ARK ETF 每日持仓快照监控其增减持",
     "ticker": "ANT",
-    "total_market_value": 0.0,
-    "total_shares": 0.0
+    "total_market_value": 359102991.6,
+    "total_shares": 2286552.0
   },
   "baseline_initialized": false,
   "coverage_notes": [],
@@ -56,7 +132,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": -4.12,
@@ -77,7 +153,7 @@
       "volume_ratio": 0.29
     },
     "AMD": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 14.04,
@@ -98,7 +174,7 @@
       "volume_ratio": 0.34
     },
     "AMZN": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 7.84,
@@ -119,7 +195,7 @@
       "volume_ratio": 0.33
     },
     "AVGO": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 29.38,
@@ -140,7 +216,7 @@
       "volume_ratio": 0.28
     },
     "GOOGL": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 5.53,
@@ -161,7 +237,7 @@
       "volume_ratio": 0.37
     },
     "META": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 15.92,
@@ -182,7 +258,7 @@
       "volume_ratio": 0.36
     },
     "MSFT": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": -5.91,
@@ -203,7 +279,7 @@
       "volume_ratio": 0.26
     },
     "MU": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 15.35,
@@ -224,7 +300,7 @@
       "volume_ratio": 0.39
     },
     "NVDA": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": -5.74,
@@ -245,7 +321,7 @@
       "volume_ratio": 0.42
     },
     "QQQ": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 4.25,
@@ -266,7 +342,7 @@
       "volume_ratio": 0.39
     },
     "SMH": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 2.69,
@@ -287,7 +363,7 @@
       "volume_ratio": 0.46
     },
     "TSLA": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": -3.54,
@@ -308,7 +384,7 @@
       "volume_ratio": 0.4
     },
     "TSM": {
-      "age_minutes": 495.1,
+      "age_minutes": 678.8,
       "as_of": "2026-12-29 05:04 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": -1.5,
@@ -329,7 +405,7 @@
       "volume_ratio": 0.29
     },
     "VOO": {
-      "age_minutes": 499.1,
+      "age_minutes": 682.8,
       "as_of": "2026-12-29 05:00 CST",
       "as_of_cst_day": "2026-12-29",
       "change_20d_pct": 1.41,
@@ -408,5 +484,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-29 13:19 CST"
+  "updated_at": "2026-12-29 16:22 CST"
 }

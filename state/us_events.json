@@ -713,6 +713,42 @@
       "supersedes": 0
     }
   ],
+  "0429f3301a9077868907b7d3": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "650cebe3e25dd97062e91d5b",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "ALPHABET INC-CL C",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:GOOG",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-1,120 股**（约 $323,904，当前权重 1.21%）",
+        "ticker": "GOOG",
+        "value_usd": 323904.0
+      },
+      "supersedes": 0
+    }
+  ],
   "042dd7994f450b3c86ffe364": [
     {
       "daily": "us:daily:2026-12-04",
@@ -2120,7 +2156,7 @@
   ],
   "0e7664dfb77a72749d12dec5": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -2518,7 +2554,7 @@
   ],
   "10e21acbff8bced8b39ab2bc": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -5111,7 +5147,7 @@
   ],
   "22a96a9930f0cedaabde8bc6": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -6776,6 +6812,42 @@
       "supersedes": 0
     }
   ],
+  "2dbc43a549df8cff9a94d56f": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "3c9ff7d0f9ef1db3c29bbdaa",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "SPACE EXPLORATION TECH CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:SPCX",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-16,940 股**（约 $2,628,241，当前权重 9.73%）",
+        "ticker": "SPCX",
+        "value_usd": 2628241.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2dbe34cc79c11be99d31e3a3": [
     {
       "daily": "us:daily:2026-12-17",
@@ -7501,6 +7573,42 @@
       "supersedes": 0
     }
   ],
+  "33b00197e671c4a7c2075d26": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "def1a8099c7a80847bb55828",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "TESLA INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:TSLA",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-16,740 股**（约 $6,587,525，当前权重 11.57%）",
+        "ticker": "TSLA",
+        "value_usd": 6587524.8
+      },
+      "supersedes": 0
+    }
+  ],
   "33cff2919de7a781c7d8a069": [
     {
       "daily": "us:daily:2026-12-17",
@@ -7539,7 +7647,7 @@
   ],
   "33e26da50f899b26c0ac668a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "us:intraday:058b5536d1132e3b600ebd86",
       "fast_at": "2026-12-29T04:54:12+00:00",
@@ -8326,7 +8434,7 @@
   ],
   "386452a725c1af8e19e47053": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -9450,7 +9558,7 @@
   ],
   "3fd399c7f5a2976a8bab0593": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -11418,7 +11526,7 @@
   ],
   "4f450dbbe759ed935835d08d": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -11490,7 +11598,7 @@
   ],
   "4f8dd36682d462e862a2da9a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -11995,7 +12103,7 @@
   ],
   "53abddb5f1ad140c3a695192": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -12598,7 +12706,7 @@
   ],
   "565bd9aa5217b4714b7a26ba": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -12995,7 +13103,7 @@
   ],
   "58e1c2710a461a24f4ebd356": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -13840,7 +13948,7 @@
   ],
   "5e9834874c3ab3939d6c2399": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "us:intraday:6a7aed49bec94f54c6b7e886",
       "fast_at": "2026-12-28T23:35:51+00:00",
@@ -14021,7 +14129,7 @@
   ],
   "5f0552cb782be2ba38ab8145": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -14051,6 +14159,42 @@
         "summary": "[`SCHEDULE 13D/A`] 持股 **6.70%**（`6,563,209` 股）",
         "ticker": "OXLC",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5f6a0b6e7d61434ec7f8eca0": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "c67444f120c83a8d2b1df67f",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "NVIDIA CORP",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:NVDA",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-2,107 股**（约 $298,836，当前权重 1.11%）",
+        "ticker": "NVDA",
+        "value_usd": 298835.81
       },
       "supersedes": 0
     }
@@ -14093,7 +14237,7 @@
   ],
   "5fc28df430cda4091c868069": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "us:intraday:bff9170f62eb4def0ca05391",
       "fast_at": "2026-12-28T23:35:51+00:00",
@@ -17070,7 +17214,7 @@
   ],
   "73a9b1ba09433878260e3bee": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -18157,7 +18301,7 @@
   ],
   "7c5089fa6d9c2477b0a360bd": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -19406,7 +19550,7 @@
   ],
   "82a6f12d7b40c9f8e4675fee": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -19624,7 +19768,7 @@
   ],
   "847b65f828b62d2cdc47687f": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -20347,7 +20491,7 @@
   ],
   "885fba943bbdc5d1c83f4411": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -21716,6 +21860,93 @@
       "supersedes": 0
     }
   ],
+  "918d5255c881d3c0daf721d5": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "ea6cd332c8a4215548ff83fe",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "ADVANCED MICRO DEVICES",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:AMD",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-1,414 股**（约 $680,275，当前权重 2.53%）",
+        "ticker": "AMD",
+        "value_usd": 680275.4
+      },
+      "supersedes": 0
+    }
+  ],
+  "91bb7d23b3e984332e273848": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "bed5fe8dbd46c1b8356c8b80",
+      "signal": {
+        "action_label": "ARK 减持 ANT",
+        "actor": "1 只 ARK ETF（ARKK）",
+        "actor_tier": "active_etf",
+        "company": "Anthropic · AI大模型",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {
+          "ant": {
+            "delta_shares": -7455.0,
+            "direction": "SELL",
+            "est_flow_usd": 1170807.75,
+            "from": "2026-12-24",
+            "funds": [
+              "ARKK"
+            ],
+            "qualified": true,
+            "resonance": false,
+            "single_flow_usd": 1170807.75,
+            "to": "2026-12-28"
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-28",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 86,
+        "sec_url": "https://arkfunds.io/",
+        "signal_type": "RISK",
+        "source": "ANT_RADAR",
+        "source_id": "radar:us:ANT:ark:SELL:2026-12-24:2026-12-28",
+        "source_label": "ANT 持仓监控（ARK ETF）",
+        "summary": "ARK 持仓快照 2026-12-24 至 2026-12-28：合计**减持 -7,455 股**（按快照价格估算约 **$1,170,808**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）",
+        "ticker": "ANT",
+        "value_usd": 1170807.75
+      },
+      "supersedes": 0
+    }
+  ],
   "92012ed938ff56d0fb24740c": [
     {
       "daily": "us:daily:2026-12-02",
@@ -22211,7 +22442,7 @@
   ],
   "94f432b8758f0927c8207d6a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -22864,7 +23095,7 @@
   ],
   "98532d0e11ea3a3246b94360": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -23609,6 +23840,42 @@
         "summary": "同区间持股增加，按快照价格估算约 **$15,793,687**",
         "ticker": "AMD",
         "value_usd": 15793687.350000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "9bab572f54e1c832215cea10": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "a2aa7b878e34cac692ca850c",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "META PLATFORMS INC-CLASS A",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:META",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-742 股**（约 $546,772，当前权重 2.04%）",
+        "ticker": "META",
+        "value_usd": 546772.38
       },
       "supersedes": 0
     }
@@ -29434,7 +29701,7 @@
   ],
   "c5aaf697d7ee01d2295b229a": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -31232,7 +31499,7 @@
   ],
   "d130347d350d557453e77b6e": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -31777,7 +32044,7 @@
   ],
   "d3b197614945b267e19d9b41": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -32282,6 +32549,43 @@
       "supersedes": 0
     }
   ],
+  "d65c7176162ffa67b4a70188": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "non_watchlist_consensus",
+        "opportunity_signals"
+      ],
+      "revision": "73b64ce0f70fffeab3a50913",
+      "signal": {
+        "action_label": "多ETF持股增加",
+        "actor": "2 只主动ETF（ARKG, ARKK）",
+        "actor_tier": "etf_consensus",
+        "company": "CRISPR THERAPEUTICS AG",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-24",
+        "score": 86,
+        "sec_url": "",
+        "signal_type": "CONSENSUS",
+        "source": "ETF_CONSENSUS",
+        "source_id": "",
+        "source_label": "主动管理 ETF 共振",
+        "summary": "同区间持股增加，按快照价格估算约 **$806,613**",
+        "ticker": "CRSP",
+        "value_usd": 806612.6000000001
+      },
+      "supersedes": 0
+    }
+  ],
   "d6aa1b91840d87f0b6573593": [
     {
       "daily": "us:daily:2026-12-04",
@@ -32356,7 +32660,7 @@
   ],
   "d711b1654201508fbc5f7f5c": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -33010,7 +33314,7 @@
   ],
   "dc176602d696ca701c0ed80f": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -33192,7 +33496,7 @@
   ],
   "de18e3002e3694977427e1ee": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-28T23:35:51+00:00",
@@ -33264,7 +33568,7 @@
   ],
   "de7db852933be78d071ace58": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -34260,7 +34564,7 @@
   ],
   "e54b331b82c30a1af7b57679": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -35972,7 +36276,7 @@
   ],
   "f0ab62e076364d33a9812cf2": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -36082,7 +36386,7 @@
   ],
   "f0d5a4dff72b0fc7a0f69609": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "us:intraday:a916c189a10852d098966b59",
       "fast_at": "2026-12-28T23:35:51+00:00",
@@ -37133,7 +37437,7 @@
   ],
   "f5e9ec7b248a86113d9d3044": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -37860,6 +38164,42 @@
       "supersedes": 0
     }
   ],
+  "f978f1889b283a2dccf4a4dd": [
+    {
+      "daily": "us:daily:2026-12-29",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:23:17+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "d8891da1431f69dfa75edced",
+      "signal": {
+        "action_label": "持股数减少",
+        "actor": "主动ETF ARKK",
+        "actor_tier": "active_etf",
+        "company": "AMAZON.COM INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "2026-12-24",
+        "score": 78,
+        "sec_url": "",
+        "signal_type": "RISK",
+        "source": "ETF_DIFF",
+        "source_id": "ARKK:2026-12-28:AMZN",
+        "source_label": "主动管理 ETF (ARKK)",
+        "summary": "持股数减少 **-2,205 股**（约 $604,633，当前权重 2.24%）",
+        "ticker": "AMZN",
+        "value_usd": 604633.0499999999
+      },
+      "supersedes": 0
+    }
+  ],
   "f9b9d58a397173cbf518b437": [
     {
       "daily": "us:daily:2026-12-19",
@@ -38355,7 +38695,7 @@
   ],
   "fcc893e6c9b1dbb680d825a3": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
@@ -38752,7 +39092,7 @@
   ],
   "fec5ecd126cedbd2d10dec69": [
     {
-      "daily": "",
+      "daily": "us:daily:2026-12-29",
       "day": "2026-12-29",
       "fast": "",
       "first_seen": "2026-12-29T04:54:12+00:00",
