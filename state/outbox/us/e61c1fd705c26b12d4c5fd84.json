@@ -47,11 +47,17 @@
       "title": "美股｜特斯拉 盘中下跌 -16.40%"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "fc78b87aa889484189ea2f39d9742bd0",
+          "started_at": "2026-12-29T21:01:26+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [盘中下跌 -16.40% · 阈值监控 · 日内涨跌] TSLA（特斯拉 · 电动车/自动驾驶）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-30\n  - 📦 变动详情：最新价 $384.24（昨收 $459.64，日内涨跌幅 -16.40%，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · 查看原文 https://finance.yahoo.com/quote/TSLA",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜特斯拉 盘中下跌 -16.40%"
     }
   ]
