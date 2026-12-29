@@ -6518,6 +6518,45 @@
       "supersedes": 0
     }
   ],
+  "0e4170920e9f3364b7ccbc5d": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f8cd3fbbd983da084c4fd348",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST泉为",
+        "actor_tier": "cn_notice",
+        "company": "*ST泉为",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST泉为:关于公司股票可能被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 19:54:46 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300716/AN202612291833322489.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833322489",
+        "source_label": "上市公司公告",
+        "summary": "*ST泉为:关于公司股票可能被终止上市的风险提示公告",
+        "ticker": "300716",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0e441f1677d1b911acf9b516": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -8087,6 +8126,45 @@
         "source_label": "上市公司公告",
         "summary": "华远控股:华远控股简式权益变动报告书(北京市华远集团有限公司)",
         "ticker": "600743",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "11ff4668605c799cd8cc0a2a": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "0f1b58a68b0907d564e1a2d5",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第八次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 19:58:12 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612291833322597.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833322597",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第八次风险提示公告",
+        "ticker": "002146",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -35289,6 +35367,45 @@
         "summary": "营业部主导。买方前五合计 3.35 亿元，卖方前五合计 4.49 亿元（买前三：国泰海通证券股份有限公司净买7,689 万元；深股通专用净卖9,689 万元；开源证券股份有限公司西安净买7,055 万元）。上榜日涨跌 +10.01%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002407",
         "value_usd": 96891203.96
+      },
+      "supersedes": 0
+    }
+  ],
+  "49fe793e1e562705fdac7a79": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "941c084b6c2868bdca4d2e6e",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "麦格米特",
+        "actor_tier": "cn_notice",
+        "company": "麦格米特",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "麦格米特:北京市嘉源律师事务所关于深圳麦格米特电气股份有限公司2025年限制性股票激励计划调整、限售期解锁及回购注销部分限制性股票事项的法律意见书",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 20:15:09 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002851/AN202612291833323288.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323288",
+        "source_label": "上市公司公告",
+        "summary": "麦格米特:北京市嘉源律师事务所关于深圳麦格米特电气股份有限公司2025年限制性股票激励计划调整、限售期解锁及回购注销部分限制性股票事项的法律意见书",
+        "ticker": "002851",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -63479,6 +63596,45 @@
       "supersedes": 0
     }
   ],
+  "854de321da55e5a34a95998f": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "40a27dc34a0e8a3da330c014",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST龙大",
+        "actor_tier": "cn_notice",
+        "company": "ST龙大",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST龙大:关于公司股票交易可能被实施退市风险警示的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 20:16:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002726/AN202612291833323379.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323379",
+        "source_label": "上市公司公告",
+        "summary": "ST龙大:关于公司股票交易可能被实施退市风险警示的风险提示公告",
+        "ticker": "002726",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "856f422a56fa17b9a4289ba5": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -67618,6 +67774,60 @@
       "supersedes": 0
     }
   ],
+  "8dfa1761d1b25e32435a86bc": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d1588ee454c4cdeaa43d88ff",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "宁波农商发展集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "索宝蛋白",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "索宝蛋白:宁波索宝蛋白科技股份有限公司简式权益变动报告书(宁波农商发展集团有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "宁波农商发展集团有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "协议转让",
+            "ratio_delta": -8.0,
+            "ratio_from": 8.0,
+            "ratio_to": 0.0
+          }
+        },
+        "filing_at": "2026-12-29 20:19:55 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603231/AN202612291833323620.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612291833323620",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 8.00% → 0.00%（-8.00pct）｜协议转让｜疑似产业资本｜资金来源 自有资金",
+        "ticker": "603231",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8e06409d85c59653a7c65ff3": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -69727,6 +69937,45 @@
       "supersedes": 0
     }
   ],
+  "91f374cbee6ed8d7ebad47da": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4e6d4ed3ed0eddbe45a6d769",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "麦格米特",
+        "actor_tier": "cn_notice",
+        "company": "麦格米特",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "麦格米特:董事会薪酬与考核委员会关于公司回购注销2025年限制性股票激励计划部分限制性股票及调整回购价格的审核意见",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 20:15:09 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002851/AN202612291833323320.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323320",
+        "source_label": "上市公司公告",
+        "summary": "麦格米特:董事会薪酬与考核委员会关于公司回购注销2025年限制性股票激励计划部分限制性股票及调整回购价格的审核意见",
+        "ticker": "002851",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "91f926db1d9635d0370afa59": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -70116,6 +70365,45 @@
         "source_label": "上市公司公告",
         "summary": "重庆建工:重庆建工关于工程项目中标的公告",
         "ticker": "600939",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "928475d91e15aefc971eaef2": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "09dd51cb701a2f71e1c71c26",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "索宝蛋白",
+        "actor_tier": "cn_notice",
+        "company": "索宝蛋白",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "索宝蛋白:宁波索宝蛋白科技股份有限公司简式权益变动报告书(复星惟实及一致行动人复星惟盈)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 20:19:55 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603231/AN202612291833323619.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323619",
+        "source_label": "上市公司公告",
+        "summary": "索宝蛋白:宁波索宝蛋白科技股份有限公司简式权益变动报告书(复星惟实及一致行动人复星惟盈)",
+        "ticker": "603231",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -73376,6 +73664,60 @@
         "summary": "二级市场增持 3,147,700 股，按披露均价估算 3,437 万元，变动占总股本 0.11%，变动后持股 2.14%",
         "ticker": "000729",
         "value_usd": 34369736.300000004
+      },
+      "supersedes": 0
+    }
+  ],
+  "9a00aaf6492075d2b22d29eb": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "abe10a294768c6265cea6317",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "深圳市投资控股有限公司（盖章）",
+        "actor_tier": "cn_stake",
+        "company": "*ST英飞",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST英飞:简式权益变动报告书(深投控)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "不变",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "深圳市投资控股有限公司（盖章）",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-29 20:16:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002528/AN202612291833323378.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612291833323378",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似私募/资管｜被动稀释，非主动买入",
+        "ticker": "002528",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -82975,6 +83317,45 @@
       "supersedes": 0
     }
   ],
+  "b3a7bf7598dc4efe344b301c": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9cf1888ca08cc40585a5e402",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "腾达建设",
+        "actor_tier": "cn_notice",
+        "company": "腾达建设",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "腾达建设:腾达建设关于以集中竞价交易方式回购股份方案暨回购报告书",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 19:46:30 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600512/AN202612291833322090.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833322090",
+        "source_label": "上市公司公告",
+        "summary": "腾达建设:腾达建设关于以集中竞价交易方式回购股份方案暨回购报告书",
+        "ticker": "600512",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "b3bb5f4d7d9c24d33088986a": [
     {
       "daily": "",
@@ -85326,6 +85707,45 @@
         "source_label": "上市公司公告",
         "summary": "动力新科:动力新科关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "900920",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "b85b3743a43484e5df8e0f59": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ed358bfaca109e71bc5924b4",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "麦格米特",
+        "actor_tier": "cn_notice",
+        "company": "麦格米特",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "麦格米特:关于回购注销2025年限制性股票激励计划部分限制性股票及调整回购价格的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 20:15:09 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002851/AN202612291833323305.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323305",
+        "source_label": "上市公司公告",
+        "summary": "麦格米特:关于回购注销2025年限制性股票激励计划部分限制性股票及调整回购价格的公告",
+        "ticker": "002851",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -98012,6 +98432,45 @@
         "source_label": "上市公司公告",
         "summary": "博源化工:关于回购注销部分限制性股票的公告",
         "ticker": "000683",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d6dc7751aa266eb724f2fef5": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T13:19:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "162b732a665c408c475502e1",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST英飞",
+        "actor_tier": "cn_notice",
+        "company": "*ST英飞",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST英飞:简式权益变动报告书(刘肇怀、JHL、张衍锋)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 20:16:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002528/AN202612291833323371.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833323371",
+        "source_label": "上市公司公告",
+        "summary": "*ST英飞:简式权益变动报告书(刘肇怀、JHL、张衍锋)",
+        "ticker": "002528",
         "value_usd": 0.0
       },
       "supersedes": 0
