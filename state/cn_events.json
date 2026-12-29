@@ -14556,6 +14556,45 @@
       "supersedes": 0
     }
   ],
+  "1fc41ba33208ee976f81036e": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "d2e0e9bac80d8960be86806a",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋发展",
+        "actor_tier": "cn_notice",
+        "company": "镇洋发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票终止上市的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 17:53:17 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603213/AN202612291833314821.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833314821",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票终止上市的公告",
+        "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1fec6455241aaa264e76fa0e": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -16675,6 +16714,60 @@
       "supersedes": 0
     }
   ],
+  "251c5a6bd667b4a6d877517f": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "011b08c8704ee80329dfd536",
+      "signal": {
+        "action_label": "权益变动（持股比例未变）",
+        "actor": "朱文怡",
+        "actor_tier": "cn_stake",
+        "company": "润达医疗",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "润达医疗:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "不变",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "朱文怡",
+            "holder_kind": "自然人",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 0.0,
+            "ratio_from": 3.03,
+            "ratio_to": 3.03
+          }
+        },
+        "filing_at": "2026-12-29 18:01:30 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 52,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603108/AN202612291833315266.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612291833315266",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 3.03% → 3.03%（+0.00pct）｜疑似自然人｜直接持股比例未变，变动或在间接持股/表决权层面",
+        "ticker": "603108",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "251e4e836351edb2088ce873": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -18063,6 +18156,45 @@
       "supersedes": 0
     }
   ],
+  "26c3af71b42b8e30e57d09d8": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "81e56b722ef6c3b39f06ca9d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST华西",
+        "actor_tier": "cn_notice",
+        "company": "*ST华西",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华西:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示暨可能因市值被终止上市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 18:04:05 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002630/AN202612291833315376.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833315376",
+        "source_label": "上市公司公告",
+        "summary": "*ST华西:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示暨可能因市值被终止上市的风险提示公告",
+        "ticker": "002630",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "26d8ef27dc7d95b142abb392": [
     {
       "daily": "cn:daily:2026-12-25",
@@ -19187,6 +19319,45 @@
       "supersedes": 0
     }
   ],
+  "283e67a1b2c991afe87ca517": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b4b7f469e3d695efe4cef025",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "光云科技",
+        "actor_tier": "cn_notice",
+        "company": "光云科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "光云科技:关于以集中竞价交易方式回购公司股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 18:12:25 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688365/AN202612291833316166.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833316166",
+        "source_label": "上市公司公告",
+        "summary": "光云科技:关于以集中竞价交易方式回购公司股份方案的公告",
+        "ticker": "688365",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "28452febf3abeaf71b11446e": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -20099,6 +20270,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST启环:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
         "ticker": "000826",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "29b99406b0a98f4f9515a6ef": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "227e7c03a964769972a62534",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第七次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 17:02:34 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612291833309677.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833309677",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第七次风险提示公告",
+        "ticker": "600537",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -37156,6 +37366,45 @@
       "supersedes": 0
     }
   ],
+  "4e114d711de8e9cf43befcc9": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5f243c5d4301154452d3adc0",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "祥生医疗",
+        "actor_tier": "cn_notice",
+        "company": "祥生医疗",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "祥生医疗:祥生医疗关于回购注销2025年限制性股票激励计划部分限制性股票及减少注册资本暨通知债权人的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 17:08:47 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688358/AN202612291833310837.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833310837",
+        "source_label": "上市公司公告",
+        "summary": "祥生医疗:祥生医疗关于回购注销2025年限制性股票激励计划部分限制性股票及减少注册资本暨通知债权人的公告",
+        "ticker": "688358",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4e452c0530ca03ebcb345952": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -51524,6 +51773,45 @@
         "source_label": "上市公司公告",
         "summary": "恩捷股份:国浩律师(上海)事务所关于云南恩捷新材料(集团)股份有限公司回购注销部分限制性股票及调整回购价格之法律意见书",
         "ticker": "002812",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6d1ecf9c87b434f08c58bbb9": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "3d9c4a1f2673220e25ee9f81",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST动力",
+        "actor_tier": "cn_notice",
+        "company": "*ST动力",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST动力:关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 17:30:23 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300152/AN202612291833313144.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833313144",
+        "source_label": "上市公司公告",
+        "summary": "*ST动力:关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
+        "ticker": "300152",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -73571,6 +73859,45 @@
       "supersedes": 1
     }
   ],
+  "9d15d9604a43220f34c7598b": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "17d74d41c500dab439cd0e99",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "海航控股",
+        "actor_tier": "cn_notice",
+        "company": "海航控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海航控股:关于控股股东之一致行动人增持公司股份暨增持计划的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 17:30:52 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600221/AN202612291833312695.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833312695",
+        "source_label": "上市公司公告",
+        "summary": "海航控股:关于控股股东之一致行动人增持公司股份暨增持计划的公告",
+        "ticker": "600221",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9d56b3986362e6f9f679fd67": [
     {
       "daily": "cn:daily:2026-12-26",
@@ -75023,6 +75350,45 @@
         "source_label": "上市公司公告",
         "summary": "南芯科技:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "118070",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "a1d47a81c0d0ff5ea7a5a7f6": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "31e1a7d8c4f4531ece157199",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "海控B股",
+        "actor_tier": "cn_notice",
+        "company": "海控B股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海航控股:关于控股股东之一致行动人增持公司股份暨增持计划的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 17:30:52 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/900945/AN202612291833312695.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833312695",
+        "source_label": "上市公司公告",
+        "summary": "海航控股:关于控股股东之一致行动人增持公司股份暨增持计划的公告",
+        "ticker": "900945",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -78747,6 +79113,45 @@
         "summary": "集中竞价增持 4,177,600 股，均价 ¥2.39，成交额 1,000 万元，占总股本 0.35%，变动后持 4,177,600 股，同窗期内已有 6 位董监高买入",
         "ticker": "300110",
         "value_usd": 10000756.64
+      },
+      "supersedes": 0
+    }
+  ],
+  "ab5831f8b7e3d52271a3a0ae": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "4d24ac7c4e7ed7fcb092b5cc",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "舍得酒业",
+        "actor_tier": "cn_notice",
+        "company": "舍得酒业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "舍得酒业:舍得酒业关于回购注销2023年员工持股计划部分股份并减少公司注册资本暨通知债权人的公告",
+          "stage": "plan"
+        },
+        "filing_at": "2026-12-29 17:48:39 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600702/AN202612291833314654.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833314654",
+        "source_label": "上市公司公告",
+        "summary": "舍得酒业:舍得酒业关于回购注销2023年员工持股计划部分股份并减少公司注册资本暨通知债权人的公告",
+        "ticker": "600702",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -84342,6 +84747,45 @@
         "source_label": "上市公司公告",
         "summary": "山东路桥:简式权益变动报告书",
         "ticker": "000498",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ba47640f04f287be35684c4c": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "9d314e2a09e084169550b16d",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST晶华",
+        "actor_tier": "cn_notice",
+        "company": "*ST晶华",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST晶华:晶华微关于公司股票可能存在因市值低于3亿元而终止上市的首次风险提示暨可能被实施重大违法强制退市的风险提示公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 17:53:52 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688130/AN202612291833314843.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833314843",
+        "source_label": "上市公司公告",
+        "summary": "*ST晶华:晶华微关于公司股票可能存在因市值低于3亿元而终止上市的首次风险提示暨可能被实施重大违法强制退市的风险提示公告",
+        "ticker": "688130",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -102481,6 +102925,45 @@
         "source_label": "上市公司公告",
         "summary": "泰禾智能:泰禾智能关于控股股东增持计划实施完毕暨增持结果公告",
         "ticker": "603656",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e52146ee20a0d2d697e3cb9f": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T10:15:50+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b4e1d9e2304fcaf3cbfb72b8",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "镇洋转债",
+        "actor_tier": "cn_notice",
+        "company": "镇洋转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票终止上市的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 17:53:17 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/113681/AN202612291833314821.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833314821",
+        "source_label": "上市公司公告",
+        "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司A股股票终止上市的公告",
+        "ticker": "113681",
         "value_usd": 0.0
       },
       "supersedes": 0
