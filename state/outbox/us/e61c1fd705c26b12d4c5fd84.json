@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:1c84730cf68d6e20f3b99e31",
+  "created_at": "2026-12-29T21:00:38+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "652896504d4054c9769fdc32/4b9b32554bf08d2ed1830d21"
+    ],
+    "report": "- 🔴 **[盘中下跌 -16.40% · 阈值监控 · 日内涨跌]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · [查看原文](https://finance.yahoo.com/quote/TSLA)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔴 **[盘中下跌 -16.40% · 阈值监控 · 日内涨跌]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · [查看原文](https://finance.yahoo.com/quote/TSLA)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜特斯拉 盘中下跌 -16.40%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 **[盘中下跌 -16.40% · 阈值监控 · 日内涨跌]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · [查看原文](https://finance.yahoo.com/quote/TSLA)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜特斯拉 盘中下跌 -16.40%"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔴 [盘中下跌 -16.40% · 阈值监控 · 日内涨跌] TSLA（特斯拉 · 电动车/自动驾驶）\n  - 👤 主体：行情阈值雷达（Yahoo Finance）\n  - 📅 时间：数据截至 2026-12-30\n  - 📦 变动详情：最新价 $384.24（昨收 $459.64，日内涨跌幅 -16.40%，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · 查看原文 https://finance.yahoo.com/quote/TSLA",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜特斯拉 盘中下跌 -16.40%"
+    }
+  ]
+}

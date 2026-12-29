@@ -15072,6 +15072,67 @@
       "supersedes": 0
     }
   ],
+  "652896504d4054c9769fdc32": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "us:intraday:1c84730cf68d6e20f3b99e31",
+      "fast_at": "2026-12-29T21:00:38+00:00",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "4b9b32554bf08d2ed1830d21",
+      "signal": {
+        "action_label": "盘中下跌 -16.40%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "特斯拉",
+        "delta_pct": -16.4,
+        "event_date": "2026-12-30",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 0.3,
+            "as_of": "2026-12-30 05:00 CST",
+            "as_of_cst_day": "2026-12-30",
+            "change_20d_pct": -7.13,
+            "change_5d_pct": -1.86,
+            "change_pct": -16.4,
+            "currency": "USD",
+            "drawdown_pct": -17.03,
+            "high_52w": 463.12,
+            "ma20": 383.32,
+            "ma200": 378.84,
+            "ma50": 384.03,
+            "prev_close": 459.64,
+            "price": 384.24,
+            "quote_day": "2026-12-29",
+            "rsi14": 50.8,
+            "symbol": "TSLA",
+            "url": "https://finance.yahoo.com/quote/TSLA",
+            "volume_ratio": 0.65
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/TSLA",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:TSLA:2026-12-30:intraday:DOWN",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST）",
+        "ticker": "TSLA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "65a158d28c913bc8a5d0318e": [
     {
       "daily": "us:daily:2026-12-17",
@@ -16738,6 +16799,44 @@
         "summary": "买入 **171 股** @ $22.85（金额 **$3,908**，持仓变动 **+1.3%**，交易后持 `13,207` 股，非计划主动买入）",
         "ticker": "VTVT",
         "value_usd": 3907.8801000000003
+      },
+      "supersedes": 0
+    }
+  ],
+  "70c8cb63521244cc3aa980ff": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "us:intraday:1a6c4002e0b8f38df3b4ca25",
+      "fast_at": "2026-12-29T21:00:38+00:00",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "d12ace4026affb0937115413",
+      "signal": {
+        "action_label": "盘中急跌 -4.55%",
+        "actor": "盘中行情雷达（腾讯美股行情）",
+        "actor_tier": "price_anomaly",
+        "company": "美光科技",
+        "delta_pct": -4.55,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "PRICE_ANOMALY",
+        "source_id": "price_move:us:MU:2026-12-30:DOWN",
+        "source_label": "盘中价格异动",
+        "summary": "最新价 **$712.33**（昨收 $746.26，涨跌幅 **`-4.55%`**，触发 ±4.0% 异动阈值；行情时间 2026-12-30 04:59 CST）",
+        "ticker": "MU",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -20201,6 +20300,44 @@
       "supersedes": 0
     }
   ],
+  "86970327e186595d275fa983": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "us:intraday:0a17b89309430542f40c5ff4",
+      "fast_at": "2026-12-29T21:00:38+00:00",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "44a3eb002935e5b4d4a3d729",
+      "signal": {
+        "action_label": "非计划拟减持",
+        "actor": "Wright MaryAnn (10%大股东)",
+        "actor_tier": "affiliate_144_discretionary",
+        "company": "MICRON TECHNOLOGY INC",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "2026-12-29T20:54:56.000Z",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/723125/000195917326009007/0001959173-26-009007-index.htm",
+        "signal_type": "RISK",
+        "source": "FORM144",
+        "source_id": "0001959173-26-009007",
+        "source_label": "SEC Form 144 拟减持",
+        "summary": "非10b5-1临时拟卖出 **5,000 股**（申报市值 **$3,916,186**）",
+        "ticker": "MU",
+        "value_usd": 3916186.5
+      },
+      "supersedes": 0
+    }
+  ],
   "86eebcb3ec94c44eef4ff1cc": [
     {
       "daily": "us:daily:2026-12-16",
@@ -22943,6 +23080,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **6.20%**（`2,479,803` 股） ｜ 声明意图: This Schedule 13D/A No. 1 amends and restates Item 4 of the Original Schedule 13D as follows:\n\nThe Reporting Person acquired the 2,479,803 U...",
         "ticker": "HUGOTON ROYA",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "973d48667281aa72c1929a97": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b81503d6b790d1d0bc0789c7",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "JONAS HOWARD S",
+        "actor_tier": "activist_13d",
+        "company": "Rafael Holdings, Inc.",
+        "delta_pct": 5.3,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026133481/0001213900-26-133481-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-133481",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.30%**（`2,742,801` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented as follows:\n\nOn December 21, 2026, upon further review, Mr. Jonas determined that the 12,299,207 s...",
+        "ticker": "RFL",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -27474,6 +27647,67 @@
         "summary": "同区间持股增加，按快照价格估算约 **$319,522**",
         "ticker": "BEAM",
         "value_usd": 319522.3
+      },
+      "supersedes": 0
+    }
+  ],
+  "b6e9a6d99d4eb7377e00c266": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "us:intraday:524f10f05b61ac7ea3a1a5b4",
+      "fast_at": "2026-12-29T21:00:38+00:00",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "b174bcc6f2eae5304c88667b",
+      "signal": {
+        "action_label": "盘中下跌 -4.55%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "美光科技",
+        "delta_pct": -4.55,
+        "event_date": "2026-12-30",
+        "evidence": {
+          "kind": "intraday",
+          "metrics": {
+            "age_minutes": 1.3,
+            "as_of": "2026-12-30 04:59 CST",
+            "as_of_cst_day": "2026-12-30",
+            "change_20d_pct": 3.17,
+            "change_5d_pct": -10.96,
+            "change_pct": -4.55,
+            "currency": "USD",
+            "drawdown_pct": -43.24,
+            "high_52w": 1255.0,
+            "ma20": 750.14,
+            "ma200": 813.17,
+            "ma50": 769.21,
+            "prev_close": 746.26,
+            "price": 712.33,
+            "quote_day": "2026-12-29",
+            "rsi14": 44.8,
+            "symbol": "MU",
+            "url": "https://finance.yahoo.com/quote/MU",
+            "volume_ratio": 0.64
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:MU:2026-12-30:intraday:DOWN",
+        "source_label": "阈值监控 · 日内涨跌",
+        "summary": "最新价 **$712.33**（昨收 $746.26，日内涨跌幅 **`-4.55%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 04:59 CST）",
+        "ticker": "MU",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -33239,6 +33473,67 @@
       "supersedes": 0
     }
   ],
+  "db608c294ad0bc4809009817": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "us:intraday:524f10f05b61ac7ea3a1a5b4",
+      "fast_at": "2026-12-29T21:00:38+00:00",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "6014adaa63a22e69dd93d8bc",
+      "signal": {
+        "action_label": "5日下跌 -10.96%",
+        "actor": "行情阈值雷达（Yahoo Finance）",
+        "actor_tier": "market_radar",
+        "company": "美光科技",
+        "delta_pct": -10.96,
+        "event_date": "2026-12-30",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 1.3,
+            "as_of": "2026-12-30 04:59 CST",
+            "as_of_cst_day": "2026-12-30",
+            "change_20d_pct": 3.17,
+            "change_5d_pct": -10.96,
+            "change_pct": -4.55,
+            "currency": "USD",
+            "drawdown_pct": -43.24,
+            "high_52w": 1255.0,
+            "ma20": 750.14,
+            "ma200": 813.17,
+            "ma50": 769.21,
+            "prev_close": 746.26,
+            "price": 712.33,
+            "quote_day": "2026-12-29",
+            "rsi14": 44.8,
+            "symbol": "MU",
+            "url": "https://finance.yahoo.com/quote/MU",
+            "volume_ratio": 0.64
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:MU:2026-12-30:5d:DOWN",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$712.33**，近 5 个交易日累计 **`-10.96%`**，触发 ±10.0% 阈值；行情时间 2026-12-30 04:59 CST",
+        "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "db954d5a8d47a76928bcc189": [
     {
       "daily": "us:daily:2026-12-10",
@@ -38412,6 +38707,42 @@
         "summary": "买入 **1 股** @ $20.55（金额 **$21**，持仓变动 **+0.0%**，交易后持 `13,020` 股，非计划主动买入）",
         "ticker": "VTVT",
         "value_usd": 20.545
+      },
+      "supersedes": 0
+    }
+  ],
+  "fa95cea06d2605378fbc5de2": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-29T21:00:38+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c17250d074ce7b894da7803c",
+      "signal": {
+        "action_label": "微调",
+        "actor": "LPE Middle East Limited, Letterone Investment Holdings S.A.",
+        "actor_tier": "activist_13d",
+        "company": "VEON LTD.",
+        "delta_pct": 0.03999999999999915,
+        "event_date": "2026-12-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312526511422/0001193125-26-511422-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001193125-26-511422",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **45.50%**（`807,667,187` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended and supplemented to add the following at the end thereof:\n\nOn December 24, 2026, LPE and the Is...",
+        "ticker": "VEON",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
