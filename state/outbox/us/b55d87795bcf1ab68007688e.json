@@ -1,0 +1,40 @@
+{
+  "batch": "us:intraday:058b5536d1132e3b600ebd86",
+  "created_at": "2026-12-29T04:54:12+00:00",
+  "kind": "intraday",
+  "market": "us",
+  "metadata": {
+    "config_version": "049cabbc9814f57d881e9477b1bc96cd72f5aa1db9597d88907a6d0d38364f8d",
+    "events": [
+      "33e26da50f899b26c0ac668a/a1945e222c758c287b122eef"
+    ],
+    "report": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`SRL`（Scully Royalty Ltd.）**\n  - 👤 **主体**：2 家大股东同步（Peter R. Kellogg(35.40%)，SUBIN NEIL S(12.80%)）\n  - 📅 **时间**：SEC 披露日 2026-12-28｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Peter R. Kellogg(35.40%) ； SUBIN NEIL S(12.80%) · [查看原文](https://www.sec.gov/Archives/edgar/data/16859/000121390026133239/0001213900-26-133239-index.htm)",
+    "summary_engine": "template"
+  },
+  "parts": [
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`SRL`（Scully Royalty Ltd.）**\n  - 👤 **主体**：2 家大股东同步（Peter R. Kellogg(35.40%)，SUBIN NEIL S(12.80%)）\n  - 📅 **时间**：SEC 披露日 2026-12-28｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Peter R. Kellogg(35.40%) ； SUBIN NEIL S(12.80%) · [查看原文](https://www.sec.gov/Archives/edgar/data/16859/000121390026133239/0001213900-26-133239-index.htm)",
+      "channel": "pushplus",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Scully Royalty Ltd. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 **[多方同步举牌 · SEC 13D/13G 多方同步]** **`SRL`（Scully Royalty Ltd.）**\n  - 👤 **主体**：2 家大股东同步（Peter R. Kellogg(35.40%)，SUBIN NEIL S(12.80%)）\n  - 📅 **时间**：SEC 披露日 2026-12-28｜逐笔买卖时间未知\n  - 📦 **变动详情**：密集披露 5%+ 权益举牌：Peter R. Kellogg(35.40%) ； SUBIN NEIL S(12.80%) · [查看原文](https://www.sec.gov/Archives/edgar/data/16859/000121390026133239/0001213900-26-133239-index.htm)",
+      "channel": "wecom",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Scully Royalty Ltd. 多方同步举牌"
+    },
+    {
+      "attempts": [],
+      "body": "- 🔥 [多方同步举牌 · SEC 13D/13G 多方同步] SRL（Scully Royalty Ltd.）\n  - 👤 主体：2 家大股东同步（Peter R. Kellogg(35.40%)，SUBIN NEIL S(12.80%)）\n  - 📅 时间：SEC 披露日 2026-12-28｜逐笔买卖时间未知\n  - 📦 变动详情：密集披露 5%+ 权益举牌：Peter R. Kellogg(35.40%) ； SUBIN NEIL S(12.80%) · 查看原文 https://www.sec.gov/Archives/edgar/data/16859/000121390026133239/0001213900-26-133239-index.htm",
+      "channel": "bark",
+      "part": 1,
+      "status": "pending",
+      "title": "美股｜Scully Royalty Ltd. 多方同步举牌"
+    }
+  ]
+}
