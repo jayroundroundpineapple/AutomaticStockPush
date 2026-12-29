@@ -246,3 +246,140 @@ def diff_etf_snapshots(
 
     deltas.sort(key=lambda d: abs(d.est_flow_usd), reverse=True)
     return deltas
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    n = len(ordered)
+    mid = n // 2
+    return ordered[mid] if n % 2 else (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+def detect_ark_rebalance(
+    deltas: list[EtfHoldingDelta] | None,
+    *,
+    min_positions: int = 5,
+    min_share: float = 0.7,
+    tolerance: float = 0.2,
+) -> dict[str, dict[str, Any]]:
+    """Flag fund-level proportional rebalances (e.g. ARKK trimming ~0.47% of almost every holding).
+
+    An ETF is flagged when at least ``min_positions`` and ``min_share`` of its changed positions
+    moved in the same direction by nearly the same percentage of prior shares. Such basket-wide
+    moves are usually cash-raising / rebalance mechanics rather than a stock-specific view, so
+    downstream copy should not read them as targeted bullish/bearish calls.
+    """
+    by_fund: dict[str, list[EtfHoldingDelta]] = {}
+    for d in deltas or []:
+        etf = str(getattr(d, "etf", "") or "").strip().upper()
+        action = str(getattr(d, "action", "") or "").upper()
+        prev = float(getattr(d, "shares_prev", 0.0) or 0.0)
+        delta = float(getattr(d, "delta_shares", 0.0) or 0.0)
+        if not etf or action not in {"INCREASE", "DECREASE"} or prev <= 0 or abs(delta) < 1.0:
+            continue
+        by_fund.setdefault(etf, []).append(d)
+
+    result: dict[str, dict[str, Any]] = {}
+    for etf, rows in by_fund.items():
+        sells = [r for r in rows if r.delta_shares < 0]
+        buys = [r for r in rows if r.delta_shares > 0]
+        dominant_buy = len(buys) > len(sells)
+        dominant = buys if dominant_buy else sells
+        if len(dominant) < min_positions or len(dominant) / len(rows) < min_share:
+            continue
+        ratios = {id(r): r.delta_shares / r.shares_prev * 100.0 for r in dominant}
+        median = _median(list(ratios.values()))
+        if abs(median) < 0.05:
+            continue
+        band = max(abs(median) * tolerance, 0.03)
+        matched = [r for r in dominant if abs(ratios[id(r)] - median) <= band]
+        if len(matched) < min_positions or len(matched) / len(rows) < min_share:
+            continue
+        matched_ids = {id(r) for r in matched}
+        exceptions: list[dict[str, Any]] = []
+        for r in rows:
+            if id(r) in matched_ids:
+                continue
+            ratio = r.delta_shares / r.shares_prev * 100.0
+            exceptions.append(
+                {
+                    "ticker": str(r.ticker).upper(),
+                    "direction": "BUY" if r.delta_shares > 0 else "SELL",
+                    "ratio_pct": round(ratio, 2),
+                    "delta_shares": round(r.delta_shares, 2),
+                    "multiple": round(abs(ratio / median), 2) if median else None,
+                }
+            )
+        exceptions.sort(key=lambda e: abs(e["ratio_pct"]), reverse=True)
+        verb = "加仓" if dominant_buy else "减仓"
+        result[etf] = {
+            "etf": etf,
+            "direction": "BUY" if dominant_buy else "SELL",
+            "ratio_pct": round(median, 2),
+            "matched": len(matched),
+            "changed": len(rows),
+            "label": f"{etf} 全组合约 {median:+.2f}% 等比例{verb}（{len(matched)}/{len(rows)} 只变动持仓同幅）",
+            "matched_tickers": sorted({str(r.ticker).upper() for r in matched}),
+            "exceptions": exceptions,
+        }
+    return result
+
+
+def rebalance_role(rebalance: dict[str, dict[str, Any]] | None, etf: str, ticker: str) -> dict[str, Any] | None:
+    """Return how (etf, ticker) sits inside a detected rebalance: component or exception."""
+    info = (rebalance or {}).get(str(etf or "").strip().upper())
+    if not info:
+        return None
+    tk = str(ticker or "").strip().upper()
+    if tk in set(info.get("matched_tickers") or []):
+        return {
+            "etf": info["etf"],
+            "role": "component",
+            "ratio_pct": info["ratio_pct"],
+            "direction": info["direction"],
+            "label": info["label"],
+        }
+    for ex in info.get("exceptions") or []:
+        if str(ex.get("ticker") or "").upper() == tk:
+            return {
+                "etf": info["etf"],
+                "role": "exception",
+                "ratio_pct": ex.get("ratio_pct"),
+                "direction": ex.get("direction"),
+                "multiple": ex.get("multiple"),
+                "fund_ratio_pct": info["ratio_pct"],
+                "label": info["label"],
+            }
+    return None
+
+
+def rebalance_note(role: dict[str, Any] | None) -> str:
+    """Human-readable Chinese note for a signal summary / fact pack."""
+    if not role:
+        return ""
+    etf = role.get("etf") or "ARK"
+    fund_ratio = role.get("fund_ratio_pct", role.get("ratio_pct"))
+    fund_verb = "加仓" if float(fund_ratio or 0) > 0 else "减仓"
+    if role.get("role") == "component":
+        return f"属 {etf} 全组合约 {float(fund_ratio):+.2f}% 等比例{fund_verb}的一部分，非针对单只标的的定向信号"
+    ratio = float(role.get("ratio_pct") or 0.0)
+    if role.get("direction") and role.get("direction") != ("BUY" if float(fund_ratio or 0) > 0 else "SELL"):
+        return f"方向与 {etf} 全组合约 {float(fund_ratio):+.2f}% 等比例{fund_verb}相反，属例外调整"
+    multiple = role.get("multiple")
+    mult_txt = f"，约为组合幅度的 {float(multiple):.1f} 倍" if multiple else ""
+    return f"幅度 {ratio:+.2f}% 偏离 {etf} 全组合等比例{fund_verb}（{float(fund_ratio):+.2f}%）{mult_txt}，属额外调整"
+
+
+def rebalance_ticker_summary(rebalance: dict[str, dict[str, Any]] | None, ticker: str) -> str:
+    """One-line per-ticker context across all funds that had a proportional rebalance."""
+    tk = str(ticker or "").strip().upper()
+    parts: list[str] = []
+    for info in (rebalance or {}).values():
+        role = rebalance_role(rebalance, info.get("etf", ""), tk)
+        if not role:
+            continue
+        if role["role"] == "component":
+            parts.append(f"{info['etf']} 等比例{('加仓' if info['direction'] == 'BUY' else '减仓')} {float(info['ratio_pct']):+.2f}% 的一环")
+        else:
+            parts.append(f"{info['etf']} 例外（{float(role.get('ratio_pct') or 0):+.2f}%，组合 {float(info['ratio_pct']):+.2f}%）")
+    return "；".join(parts)

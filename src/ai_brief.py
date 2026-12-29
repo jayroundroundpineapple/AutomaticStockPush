@@ -10,6 +10,7 @@ from typing import Any
 
 from src.analyzer import AnalysisBundle, SmartSignal
 from src.cn_analyzer import CnAnalysisBundle
+from src.etf_tracker import rebalance_ticker_summary
 from src.event_time import describe_time
 
 
@@ -272,6 +273,7 @@ def build_us_fact_pack(bundle: AnalysisBundle, *, max_tickers: int = 15) -> dict
         if tk and tk not in {"VIX", "PCR", "MACRO"}:
             by_ticker[tk].append(sig)
 
+    rebalance = getattr(bundle, "etf_rebalance", {}) or {}
     ticker_packs: list[dict[str, Any]] = []
     for tk, rows in by_ticker.items():
         rows.sort(key=lambda s: (s.score, s.value_usd), reverse=True)
@@ -307,6 +309,7 @@ def build_us_fact_pack(bundle: AnalysisBundle, *, max_tickers: int = 15) -> dict
                 "sources": sources,
                 "total_value_usd": round(total_val),
                 "total_value_text": format_usd(total_val) if total_val else "",
+                "ark_rebalance": rebalance_ticker_summary(rebalance, tk),
                 "events": events,
             }
         )
@@ -341,6 +344,7 @@ def build_us_fact_pack(bundle: AnalysisBundle, *, max_tickers: int = 15) -> dict
             "etf_count": len(v["etfs"]),
             "etfs": v["etfs"],
             "shares": round(v["shares"]),
+            "rebalance": rebalance_ticker_summary(rebalance, v["ticker"]),
         }
         for v in sorted(ark_grouped.values(), key=lambda x: (x["date"], len(x["etfs"]), x["shares"]), reverse=True)[:10]
     ]
@@ -385,8 +389,32 @@ def build_us_fact_pack(bundle: AnalysisBundle, *, max_tickers: int = 15) -> dict
         "macro": {"vix": vix, "pcr": pcr, "upcoming": macro_events},
         "tickers": ticker_packs,
         "ark_summary": ark_summary,
+        "rebalance_notes": _rebalance_notes(rebalance),
         "spotlight_13f": spotlights,
     }
+
+
+def _rebalance_notes(rebalance: dict[str, Any]) -> list[str]:
+    """Summarize proportional-rebalance detections so the AI brief does not misread them as stock calls."""
+    notes: list[str] = []
+    for info in (rebalance or {}).values():
+        label = str(info.get("label") or "").strip()
+        if not label:
+            continue
+        exceptions = []
+        for ex in (info.get("exceptions") or [])[:4]:
+            ratio = float(ex.get("ratio_pct") or 0.0)
+            if ex.get("direction") and ex.get("direction") != info.get("direction"):
+                suffix = "反向"
+            elif ex.get("multiple"):
+                suffix = f"约 {float(ex['multiple']):.1f} 倍"
+            else:
+                suffix = ""
+            exceptions.append(f"{ex.get('ticker')} {ratio:+.2f}%" + (f"（{suffix}）" if suffix else ""))
+        if exceptions:
+            label += "；例外：" + "、".join(exceptions)
+        notes.append(label)
+    return notes
 
 
 def build_cn_fact_pack(bundle: CnAnalysisBundle, *, max_tickers: int = 15) -> dict[str, Any]:
@@ -533,8 +561,13 @@ def build_rule_sections(fact_pack: dict[str, Any]) -> dict[str, Any]:
             parts.append(f"涉及 {t['total_value_text']}")
         if t["buy_count"] and (t.get("sell_count") or t.get("risk_count")):
             parts.append("多空信号并存，需跟踪后续披露")
+        if t.get("ark_rebalance"):
+            parts.append(str(t["ark_rebalance"]))
         briefs.append({"ticker": t["ticker"], "summary": "，".join(p for p in parts if p)})
 
+    rebalance_notes = fact_pack.get("rebalance_notes") or []
+    if rebalance_notes:
+        cross = [f"组合调仓识别：{'；'.join(str(n) for n in rebalance_notes[:2])}"] + cross
     return {
         "market_theme": theme,
         "cross_signals": cross[:4],
@@ -561,7 +594,8 @@ def build_brief_prompt(fact_pack: dict[str, Any], guidance: str = "") -> str:
         + "1) 只依据下方 JSON 事实，必须在要点或归纳中写明增持/减持/成交的具体日期（或日期区间）；若 `disclosure_time`/`time_text` 含精确到小时分钟的披露/受理时刻可一并注明，未披露小时分钟时只写到某一天，严禁编造几点几分或未出现的金额/比例；\n"
         + "2) 允许将 JSON 中的美元/人民币整数金额换算为万美元/亿美元/万元/亿元（保留最多两位小数）；\n"
         + "3) 不得出现买入/卖出指令、目标价、止损价或收益承诺，多空分歧标的可提示「多空信号并存、需跟踪后续披露」；\n"
-        + "4) watchlist_briefs 的 ticker 必须原样取自下方 JSON 的 tickers/ark_summary/etf_flows。\n\n"
+        + "4) watchlist_briefs 的 ticker 必须原样取自下方 JSON 的 tickers/ark_summary/etf_flows；\n"
+        + "5) 若 rebalance_notes 或某标的的 ark_rebalance 显示某基金为「全组合约 X% 等比例加仓/减仓」，必须把相关个股写成「该基金全组合等比例调仓的一部分」，严禁解读为对该标的的定向看多/看空；只有被标注为「例外」的标的才可单独描述为该基金的差异化动作（并写明偏离幅度或倍数）。\n\n"
         + json.dumps(fact_pack, ensure_ascii=False)
     )
 

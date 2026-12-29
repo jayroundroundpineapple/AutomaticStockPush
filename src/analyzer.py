@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from src.etf_tracker import EtfHoldingDelta
+from src.etf_tracker import EtfHoldingDelta, detect_ark_rebalance, rebalance_note, rebalance_role
 from src.event_time import disclosure_time, market_day
 from src.parsers import (
     Form144Filing,
@@ -57,6 +57,7 @@ class AnalysisBundle:
     risk_signals: list[SmartSignal] = field(default_factory=list)
     etf_deltas: list[EtfHoldingDelta] = field(default_factory=list)
     ark_trades: list[dict[str, Any]] = field(default_factory=list)
+    etf_rebalance: dict[str, Any] = field(default_factory=dict)
     elite_13f_alerts: list[SmartSignal] = field(default_factory=list)
     spotlight_profiles: list[dict[str, Any]] = field(default_factory=list)
     vix_snapshot: dict[str, Any] = field(default_factory=dict)
@@ -64,6 +65,16 @@ class AnalysisBundle:
     upcoming_events: list[dict[str, Any]] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
     coverage_notes: list[str] = field(default_factory=list)
+
+
+def _all_rebalance_component(rebalance: dict[str, Any], deltas: list[EtfHoldingDelta]) -> bool:
+    if not rebalance or not deltas:
+        return False
+    for d in deltas:
+        role = rebalance_role(rebalance, d.etf, d.ticker)
+        if not role or role.get("role") != "component":
+            return False
+    return True
 
 
 def merge_provider_signals(bundle: AnalysisBundle, signals: list[SmartSignal]) -> None:
@@ -294,6 +305,7 @@ def run_sec_analysis(
         lookback_window=f"{cutoff_date} ~ {end_date}",
         etf_deltas=etf_deltas,
         ark_trades=ark_trades,
+        etf_rebalance=detect_ark_rebalance(etf_deltas),
     )
     new_seen = set(seen_accessions)
     new_13dg_hist = dict(history_13dg)
@@ -867,6 +879,11 @@ def run_sec_analysis(
 
         if d.ticker in watched_all and abs(d.est_flow_usd) >= 100_000:
             verb = {"NEW": "快照新出现", "EXIT": "快照中消失", "INCREASE": "持股数增加", "DECREASE": "持股数减少"}[d.action]
+            role = rebalance_role(bundle.etf_rebalance, d.etf, d.ticker)
+            role_note = rebalance_note(role)
+            summary = f"{verb} **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）"
+            if role_note:
+                summary += f"；{role_note}"
             bundle.watchlist_signals.append(
                 SmartSignal(
                     signal_type="OPPORTUNITY" if d.delta_shares > 0 else "RISK",
@@ -875,7 +892,7 @@ def run_sec_analysis(
                     company=d.company,
                     actor=f"主动ETF {d.etf}",
                     actor_tier="active_etf",
-                    summary=f"{verb} **{d.delta_shares:+,.0f} 股**（约 ${abs(d.est_flow_usd):,.0f}，当前权重 {d.weight_curr:.2f}%）",
+                    summary=summary,
                     event_date=d.date,
                     period_start=d.previous_date,
                     source_id=f"{d.etf}:{d.date}:{d.ticker}",
@@ -899,7 +916,10 @@ def run_sec_analysis(
                 company=dlist[0].company,
                 actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"同区间持股增加，按快照价格估算约 **${tot_flow:,.0f}**",
+                summary=(
+                    f"同区间持股增加，按快照价格估算约 **${tot_flow:,.0f}**"
+                    + ("；均为各基金全组合等比例加仓的一部分" if _all_rebalance_component(bundle.etf_rebalance, dlist) else "")
+                ),
                 event_date=dlist[0].date,
                 period_start=previous_date,
                 action_label="多ETF持股增加",
@@ -923,7 +943,10 @@ def run_sec_analysis(
                 company=dlist[0].company,
                 actor=f"{len({d.etf for d in dlist})} 只主动ETF（{funds_str}）",
                 actor_tier="etf_consensus",
-                summary=f"同区间持股减少，按快照价格估算约 **${tot_flow:,.0f}**",
+                summary=(
+                    f"同区间持股减少，按快照价格估算约 **${tot_flow:,.0f}**"
+                    + ("；均为各基金全组合等比例减仓的一部分" if _all_rebalance_component(bundle.etf_rebalance, dlist) else "")
+                ),
                 event_date=dlist[0].date,
                 period_start=previous_date,
                 action_label="多ETF持股减少",

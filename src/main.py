@@ -80,6 +80,7 @@ def scan(args) -> int:
     vix_state: dict[str, Any] = read_json(VIX_STATE_PATH, {})
     radar_cfg: dict[str, Any] = read_json(RADAR_CONFIG_PATH, {})
     radar_state: dict[str, Any] = read_json(RADAR_STATE_PATH, {})
+    radar_prev_snapshot: dict[str, Any] = read_json(RADAR_SNAPSHOT_PATH, {})
     if radar_cfg:
         cfg["market_radar"] = radar_cfg
     etf_prev_blob: dict[str, Any] = read_json(ETF_PREV_PATH, {})
@@ -152,6 +153,7 @@ def scan(args) -> int:
         etf_snapshot=curr_etf_snap if args.mode == "daily" else None,
         etf_deltas=etf_deltas if args.mode == "daily" else None,
         allow_closed=args.mode == "daily",
+        prev_snapshot=radar_prev_snapshot,
     )
     if radar_signals:
         if any(sig.source == "ANT_RADAR" for sig in radar_signals):

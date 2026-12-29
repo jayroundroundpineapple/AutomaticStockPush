@@ -20,7 +20,7 @@ A 股晚报和盘中快讯会在微信正文先给出买卖方向、信号偏利
 
 ## 美股阈值监控（NVDA / 科技股 / QQQ / VOO / ANT）
 
-`config/market_radar.json` 配置监控宇宙与阈值：核心 NVDA、科技股篮子（AAPL/MSFT/GOOGL/AMZN/META/AVGO/TSLA/AMD/TSM/MU）、QQQ/VOO/SMH，以及 ANT（Anthropic，通过 ARK ETF 每日持仓变动监控）。美股盘中每 10 分钟与早报扫描会刷新 `state/market_radar.json`；触发日内涨跌 ±%、5 日涨跌 ±% 或 52 周回撤新档位时走快讯通道推送（同标的同类型每日只提醒一次，首次运行只记录基线不补推）。在 SaaS 控制台（`python3 -m src.saas.web_portal`）的「市场监控」页可查看最新快照、今日告警与 ANT 持仓。
+`config/market_radar.json` 配置监控宇宙与阈值：核心 NVDA、科技股篮子（AAPL/MSFT/GOOGL/AMZN/META/AVGO/TSLA/AMD/TSM/MU）、QQQ/VOO/SMH，以及 ANT（Anthropic，通过 ARK ETF 每日持仓变动监控）。美股盘中每 10 分钟与早报扫描会刷新 `state/market_radar.json`；触发日内涨跌 ±%、5 日涨跌 ±% 或 52 周回撤新档位时走快讯通道推送（同标的同类型每日只提醒一次，首次运行只记录基线不补推）。ARK 某只 ETF 若对几乎全部持仓做同幅变动（如全组合约 -0.47%），会被识别为「全组合等比例调仓」：相关信号、ANT 快讯与 AI 早报摘要会注明这只是组合层面微调而非针对单只标的的定向看空/看多，幅度明显偏离的标的（如约 2 倍）才作为例外单独提示。盘中轮次不重拉 ARK 持仓，控制台沿用最近一次早报的 ANT 快照。在 SaaS 控制台（`python3 -m src.saas.web_portal`）的「市场监控」页可查看最新快照、今日告警与 ANT 持仓。
 
 ## 运行和验证
 

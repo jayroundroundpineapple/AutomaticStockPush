@@ -210,7 +210,7 @@
     const antParts = [];
     if (holdings.length) {
       antParts.push(
-        `<div class="radar-ant-summary">ARK 合计持有 <strong>${fmtNum(ant.total_shares, 0)}</strong> 股 · 快照市值约 <strong>$${fmtNum(ant.total_market_value, 0)}</strong> · 截至 ${esc(ant.latest_date || "—")}</div>`
+        `<div class="radar-ant-summary">ARK 合计持有 <strong>${fmtNum(ant.total_shares, 0)}</strong> 股 · 快照市值约 <strong>$${fmtNum(ant.total_market_value, 0)}</strong> · 截至 ${esc(ant.latest_date || "—")}${ant.carried_forward ? ` <span class="badge badge-muted" title="盘中轮次不拉取 ARK 持仓，沿用 ${esc(ant.carried_from || "最近一次早报")} 的收盘快照">沿用最近收盘快照</span>` : ""}</div>`
       );
       antParts.push(`
         <div class="table-wrap">
@@ -236,8 +236,8 @@
           <div class="hb-list">
             ${changes.map((c) => `
               <div class="hb-item">
-                <span><strong>${c.direction === "BUY" ? "增持" : "减持"}</strong> ${fmtNum(c.delta_shares, 0)} 股（约 $${fmtNum(c.est_flow_usd, 0)}） · ${esc((c.funds || []).join("、"))}</span>
-                <span class="muted">${esc(c.from || "—")} → ${esc(c.to || "—")} · ${c.qualified ? '<span class="badge badge-danger">已触发阈值</span>' : '<span class="badge badge-muted">未达阈值</span>'}</span>
+                <span><strong>${c.direction === "BUY" ? "增持" : "减持"}</strong> ${fmtNum(c.delta_shares, 0)} 股（约 $${fmtNum(c.est_flow_usd, 0)}） · ${esc((c.funds || []).join("、"))}${c.rebalance ? ' <span class="badge badge-muted" title="' + esc(c.rebalance_note || "") + '">组合等比例调仓</span>' : ""}</span>
+                <span class="muted">${esc(c.from || "—")} → ${esc(c.to || "—")} · ${c.qualified ? '<span class="badge badge-danger">已触发阈值</span>' : '<span class="badge badge-muted">未达阈值</span>'}</span>${c.rebalance_note ? `<span class="muted">${esc(c.rebalance_note)}</span>` : ""}
               </div>`).join("")}
           </div>
         </div>`);

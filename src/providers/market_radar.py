@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.request
 
 from src.analyzer import SmartSignal
+from src.etf_tracker import detect_ark_rebalance, rebalance_note, rebalance_role
 from src.http_utils import get_ssl_context
 from src.providers.price_anomaly import (
     DEFAULT_MAX_QUOTE_AGE_MINUTES,
@@ -525,6 +526,7 @@ def evaluate_ant_signals(
     day: str | None = None,
     now: datetime | None = None,
     silent: bool = False,
+    rebalance: dict[str, Any] | None = None,
 ) -> tuple[list[SmartSignal], dict[str, Any], dict[str, Any]]:
     """Build ANT (Anthropic) alerts from ARK ETF holding deltas.
 
@@ -538,10 +540,13 @@ def evaluate_ant_signals(
         return [], state, {}
     ticker = str(ant_cfg.get("ticker") or "ANT").strip().upper()
     name = str(ant_cfg.get("name") or "Anthropic · AI大模型")
-    deltas = [d for d in (etf_deltas or []) if str(getattr(d, "ticker", "")).strip().upper() == ticker
+    all_deltas = list(etf_deltas or [])
+    deltas = [d for d in all_deltas if str(getattr(d, "ticker", "")).strip().upper() == ticker
               and _finite(getattr(d, "delta_shares", 0)) not in (None, 0.0)]
     if not deltas:
         return [], state, {}
+    if rebalance is None:
+        rebalance = detect_ark_rebalance(all_deltas)
     min_flow = float(ant_cfg.get("min_flow_usd", 250000))
     res_funds = int(ant_cfg.get("resonance_min_funds", 2))
     res_flow = float(ant_cfg.get("resonance_min_flow_usd", 300000))
@@ -564,6 +569,15 @@ def evaluate_ant_signals(
         single_flow = max(abs(float(r.est_flow_usd)) for r in rows)
         resonance = len(funds) >= res_funds and total_flow >= res_flow
         qualifies = resonance or total_flow >= min_flow
+        roles = [rebalance_role(rebalance, str(r.etf), ticker) for r in rows]
+        roles = [role for role in roles if role]
+        mechanical = bool(roles) and len(roles) == len(rows) and all(role.get("role") == "component" for role in roles)
+        rebalance_notes = []
+        if mechanical:
+            for role in roles:
+                note = rebalance_note(role)
+                if note and note not in rebalance_notes:
+                    rebalance_notes.append(note)
         change = {
             "direction": direction,
             "from": prev_date,
@@ -574,6 +588,8 @@ def evaluate_ant_signals(
             "single_flow_usd": round(single_flow, 2),
             "resonance": resonance,
             "qualified": qualifies,
+            "rebalance": mechanical,
+            "rebalance_note": "；".join(rebalance_notes),
         }
         today_changes.append(change)
         if not qualifies:
@@ -587,6 +603,16 @@ def evaluate_ant_signals(
         arrow = "增持" if direction == "BUY" else "减持"
         funds_str = "、".join(funds)
         reason = f"{len(funds)} 只 ARK ETF 同向共振" if resonance else "单只 ARK ETF 大额变动"
+        rebalance_note_text = "；".join(rebalance_notes)
+        summary = (
+            f"ARK 持仓快照 {prev_date or '上一期'} 至 {snap_date or '本期'}：合计**{arrow} {total_shares:+,.0f} 股**"
+            f"（按快照价格估算约 **${total_flow:,.0f}**，{reason}，触发 ANT 监控阈值）"
+        )
+        if mechanical and rebalance_note_text:
+            summary += f"；但{rebalance_note_text}"
+        action_label = f"ARK {arrow} ANT"
+        if mechanical:
+            action_label = f"ARK 等比例调仓 · {arrow} ANT"
         sig = SmartSignal(
             signal_type="OPPORTUNITY" if direction == "BUY" else "RISK",
             source="ANT_RADAR",
@@ -594,14 +620,11 @@ def evaluate_ant_signals(
             company=name,
             actor=f"{len(funds)} 只 ARK ETF（{funds_str}）",
             actor_tier="active_etf",
-            summary=(
-                f"ARK 持仓快照 {prev_date or '上一期'} 至 {snap_date or '本期'}：合计**{arrow} {total_shares:+,.0f} 股**"
-                f"（按快照价格估算约 **${total_flow:,.0f}**，{reason}，触发 ANT 监控阈值）"
-            ),
+            summary=summary,
             event_date=snap_date or day,
             filing_date=snap_date or day,
             period_start=prev_date,
-            action_label=f"ARK {arrow} ANT",
+            action_label=action_label,
             source_label="ANT 持仓监控（ARK ETF）",
             value_usd=total_flow,
             delta_pct=0.0,
@@ -659,6 +682,7 @@ def collect_market_radar_signals(
     allow_closed: bool = False,
     history_fetcher: Callable[[str], dict[str, Any] | None] | None = None,
     tiingo_token: str | None = None,
+    prev_snapshot: dict[str, Any] | None = None,
 ) -> tuple[list[SmartSignal], dict[str, Any], dict[str, Any]]:
     """Collect metrics, evaluate price + ANT thresholds, and build the console snapshot."""
     cfg = cfg or {}
@@ -726,7 +750,10 @@ def collect_market_radar_signals(
 
     ant_cfg = cfg.get("ant") or {}
     ticker = str(ant_cfg.get("ticker") or "ANT").strip().upper()
-    ant_signals, state, ant_changes = evaluate_ant_signals(etf_deltas, cfg, state=state, day=day, now=now_cst, silent=baseline)
+    etf_rebalance = detect_ark_rebalance(etf_deltas or [])
+    ant_signals, state, ant_changes = evaluate_ant_signals(
+        etf_deltas, cfg, state=state, day=day, now=now_cst, silent=baseline, rebalance=etf_rebalance,
+    )
     signals.extend(ant_signals)
     if baseline:
         state["initialized"] = day
@@ -738,7 +765,19 @@ def collect_market_radar_signals(
         **_ant_holdings_snapshot(etf_snapshot, ticker),
         "changes": ant_changes.get("changes", []) if ant_changes else [],
     }
+    # Intraday rounds do not fetch ARK holdings; keep showing the latest daily snapshot
+    # instead of blanking the ANT panel until the next morning digest.
+    if not ant_section.get("holdings") and isinstance(prev_snapshot, dict):
+        prev_ant = prev_snapshot.get("ant") if isinstance(prev_snapshot.get("ant"), dict) else {}
+        if prev_ant.get("holdings"):
+            for key in ("holdings", "total_shares", "total_market_value", "latest_date"):
+                ant_section[key] = prev_ant.get(key)
+            if not ant_section.get("changes"):
+                ant_section["changes"] = prev_ant.get("changes") or []
+            ant_section["carried_forward"] = True
+            ant_section["carried_from"] = str(prev_snapshot.get("updated_at") or "")
     snapshot["ant"] = ant_section
+    snapshot["etf_rebalance"] = etf_rebalance
     snapshot["baseline_initialized"] = baseline
     notes = list(coverage)
     if baseline:
