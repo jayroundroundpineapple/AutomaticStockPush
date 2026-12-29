@@ -7976,6 +7976,45 @@
       "supersedes": 0
     }
   ],
+  "11aa49ae4efdd34845956220": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:36:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "971ea1ff3ba80b72acae5caa",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "江河集团",
+        "actor_tier": "cn_notice",
+        "company": "江河集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "江河集团:江河集团关于重大工程中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 15:50:56 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601886/AN202612291833305932.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833305932",
+        "source_label": "上市公司公告",
+        "summary": "江河集团:江河集团关于重大工程中标的公告",
+        "ticker": "601886",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "11be57342c2e6b3336b665ab": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -20964,6 +21003,45 @@
         "source_label": "上市公司公告",
         "summary": "焦作万方:焦作万方铝业股份有限公司关于公司第一大股东的间接控股股东杭州锦江集团有限公司因非本公司事项收到《立案告知书》的公告",
         "ticker": "000612",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2b447516e32b420f35748bb3": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:36:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a7bbd4cdb0edccad0e16628c",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "迦南智能",
+        "actor_tier": "cn_notice",
+        "company": "迦南智能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "迦南智能:关于重大经营合同中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 16:22:11 北京时间",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300880/AN202612291833307388.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833307388",
+        "source_label": "上市公司公告",
+        "summary": "迦南智能:关于重大经营合同中标的公告",
+        "ticker": "300880",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -34790,6 +34868,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST东珠:东珠生态环保股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
         "ticker": "603359",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "4a8bb560744ba5f07dcd437e": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:36:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d92c9c1974ba4daf2bda75b2",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "安徽建工",
+        "actor_tier": "cn_notice",
+        "company": "安徽建工",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "安徽建工:安徽建工关于项目中标的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 15:59:07 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600502/AN202612291833306191.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833306191",
+        "source_label": "上市公司公告",
+        "summary": "安徽建工:安徽建工关于项目中标的公告",
+        "ticker": "600502",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -97107,6 +97224,45 @@
         "source_label": "上市公司公告",
         "summary": "冰轮环境:关于回购注销部分股权激励限制性股票的公告",
         "ticker": "000811",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d995f168560914125c39cf35": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T08:36:19+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "ddaf1e90ce839acabe4eb526",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "利君股份",
+        "actor_tier": "cn_notice",
+        "company": "利君股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "利君股份:关于全资子公司签订重大合同的进展公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-29 15:49:07 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002651/AN202612291833305799.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833305799",
+        "source_label": "上市公司公告",
+        "summary": "利君股份:关于全资子公司签订重大合同的进展公告",
+        "ticker": "002651",
         "value_usd": 0.0
       },
       "supersedes": 0
