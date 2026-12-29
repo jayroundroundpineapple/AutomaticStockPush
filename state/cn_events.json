@@ -14226,6 +14226,45 @@
       "supersedes": 0
     }
   ],
+  "1ecd41aefb1b4620878faebe": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T15:40:42+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2b87c616a6249d669305e422",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST华幸",
+        "actor_tier": "cn_notice",
+        "company": "*ST华幸",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华幸:华夏幸福基业股份有限公司简式权益变动报告书(平安人寿)",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 22:18:45 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600340/AN202612291833327159.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833327159",
+        "source_label": "上市公司公告",
+        "summary": "*ST华幸:华夏幸福基业股份有限公司简式权益变动报告书(平安人寿)",
+        "ticker": "600340",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1edcb08eb9ae56ca50586f1f": [
     {
       "daily": "cn:daily:2026-12-25",
@@ -24153,6 +24192,60 @@
       "supersedes": 0
     }
   ],
+  "3050124c96a8d5188c4d7677": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T15:40:42+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "aba130a1b6ac9beadd62cd90",
+      "signal": {
+        "action_label": "权益变动（被动稀释）",
+        "actor": "华夏幸福基业控股股份公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST华幸",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华幸:华夏幸福基业股份有限公司简式权益变动报告书(华夏控股)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "可能继续减持",
+            "fund_source": "",
+            "holder": "华夏幸福基业控股股份公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": true,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          }
+        },
+        "filing_at": "2026-12-29 22:18:45 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600340/AN202612291833327161.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612291833327161",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似产业资本｜未来12个月 可能继续减持｜被动稀释，非主动买入",
+        "ticker": "600340",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "307237cc5db117be2a4721ec": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -27373,6 +27466,45 @@
         "source_label": "上市公司公告",
         "summary": "*ST三房:江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
         "ticker": "110092",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "36b56e565216da5ace8aaf39": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T15:40:42+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c29fbe3914272363ec542efb",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "辽港股份",
+        "actor_tier": "cn_notice",
+        "company": "辽港股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "辽港股份:辽宁港口股份有限公司关于以集中竞价交易方式回购公司股份方案的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 22:03:36 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601880/AN202612291833326736.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833326736",
+        "source_label": "上市公司公告",
+        "summary": "辽港股份:辽宁港口股份有限公司关于以集中竞价交易方式回购公司股份方案的公告",
+        "ticker": "601880",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -49875,6 +50007,61 @@
         "source_label": "上市公司公告",
         "summary": "杭电股份:关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603618",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6820228d39a3cc40e9b3a50a": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "cn:intraday:925c54fd01ce2fdad4509ebb",
+      "fast_at": "2026-12-29T15:40:43+00:00",
+      "first_seen": "2026-12-29T15:40:42+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d9231cc70bdf4c5246f4b106",
+      "signal": {
+        "action_label": "举牌（持股至 20.54%）",
+        "actor": "杭州骋风而今企业管理合伙企业（有限合",
+        "actor_tier": "cn_stake",
+        "company": "*ST华幸",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华幸:华夏幸福基业股份有限公司详式权益变动报告书(杭州骋风而今)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "杭州骋风而今企业管理合伙企业（有限合",
+            "holder_kind": "私募/资管",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 20.54,
+            "ratio_from": 0.0,
+            "ratio_to": 20.54
+          }
+        },
+        "filing_at": "2026-12-29 22:18:53 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600340/AN202612291833327160.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612291833327160",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 20.54%（+20.54pct）｜疑似私募/资管｜资金来源 自有资金",
+        "ticker": "600340",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -110040,6 +110227,45 @@
         "source_label": "上市公司公告",
         "summary": "中际旭创:H股公告(翌日披露报表)",
         "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f0cd83c8838ed448c6547ef7": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T15:40:42+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3208538a422ff28355f7c01a",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST华幸",
+        "actor_tier": "cn_notice",
+        "company": "*ST华幸",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华幸:中天国富证券有限公司关于华夏幸福基业股份有限公司详式权益变动报告书之财务顾问核查意见",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 22:18:45 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600340/AN202612291833327158.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833327158",
+        "source_label": "上市公司公告",
+        "summary": "*ST华幸:中天国富证券有限公司关于华夏幸福基业股份有限公司详式权益变动报告书之财务顾问核查意见",
+        "ticker": "600340",
         "value_usd": 0.0
       },
       "supersedes": 0
