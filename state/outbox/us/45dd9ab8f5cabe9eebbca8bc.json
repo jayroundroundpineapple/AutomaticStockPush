@@ -16,15 +16,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-29T21:00:43+00:00",
           "id": "6a9a28717fe54abca6e2c04a6c970f7e",
+          "reference": "8c8d6a19ff3a493eaef4a520dc7d2450",
           "started_at": "2026-12-29T21:00:40+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[盘中下跌 -4.55% · 阈值监控 · 日内涨跌]** **`MU`（美光科技 · DRAM/HBM存储）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$712.33**（昨收 $746.26，日内涨跌幅 **`-4.55%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 04:59 CST） · [查看原文](https://finance.yahoo.com/quote/MU)\n\n- 🔴 **[5日下跌 -10.96% · 阈值监控 · 5日涨跌]** **`MU`（美光科技 · DRAM/HBM存储）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：最新价 **$712.33**，近 5 个交易日累计 **`-10.96%`**，触发 ±10.0% 阈值；行情时间 2026-12-30 04:59 CST · [查看原文](https://finance.yahoo.com/quote/MU)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜美光科技 盘中下跌 -4.55% · 2 项"
     },
     {
