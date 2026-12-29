@@ -30957,6 +30957,45 @@
       "supersedes": 0
     }
   ],
+  "41340cc96df08e4fa72c7ba7": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T09:02:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0f3e310aef432ad1b9296f06",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "永贵转债",
+        "actor_tier": "cn_notice",
+        "company": "永贵转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "永贵智能:关于公司控股子公司近期收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 16:51:40 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123253/AN202612291833309033.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833309033",
+        "source_label": "上市公司公告",
+        "summary": "永贵智能:关于公司控股子公司近期收到中标通知书的公告",
+        "ticker": "123253",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "41493c26c17e459dfac3dd81": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -75306,6 +75345,45 @@
       "supersedes": 0
     }
   ],
+  "a2c18b93c6722fa6e559f85a": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T09:02:25+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1796295a4ec2fa0877cdd571",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "永贵智能",
+        "actor_tier": "cn_notice",
+        "company": "永贵智能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "永贵智能:关于公司控股子公司近期收到中标通知书的公告",
+          "stage": "disclosure"
+        },
+        "filing_at": "2026-12-29 16:51:40 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300351/AN202612291833309033.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833309033",
+        "source_label": "上市公司公告",
+        "summary": "永贵智能:关于公司控股子公司近期收到中标通知书的公告",
+        "ticker": "300351",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a2d32727f5ac7cebb6fe54fd": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -100774,6 +100852,45 @@
         "source_label": "上市公司公告",
         "summary": "海兴电力:杭州海兴电力科技股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "603556",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e0c322e9a57c864f6e93fb16": [
+    {
+      "daily": "",
+      "day": "2026-12-29",
+      "fast": "",
+      "first_seen": "2026-12-29T09:02:25+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "374164bce5bc94678280262b",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "兴发集团",
+        "actor_tier": "cn_notice",
+        "company": "兴发集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "兴发集团:湖北兴发化工集团股份有限公司关于持股5%以上股东首次增持公司股份暨增持计划进展的公告",
+          "stage": "progress"
+        },
+        "filing_at": "2026-12-29 16:54:40 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600141/AN202612291833309157.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612291833309157",
+        "source_label": "上市公司公告",
+        "summary": "兴发集团:湖北兴发化工集团股份有限公司关于持股5%以上股东首次增持公司股份暨增持计划进展的公告",
+        "ticker": "600141",
         "value_usd": 0.0
       },
       "supersedes": 0
