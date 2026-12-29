@@ -32,15 +32,18 @@
     {
       "attempts": [
         {
+          "code": "0",
+          "finished_at": "2026-12-29T21:01:12+00:00",
           "id": "474737fd6dd443bc8ec435903b6bd6a8",
+          "reference": "",
           "started_at": "2026-12-29T21:01:10+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`MU`（美光科技 · DRAM/HBM存储）**\n  - 👤 **主体**：Wright MaryAnn (10%大股东)\n  - 📅 **时间**：拟售日 2026-12-29｜实际成交待确认｜SEC 申报日 2026-12-29｜EDGAR 受理 2026-12-29 15:54:56 EST\n  - 📦 **变动详情**：非10b5-1临时拟卖出 **5,000 股**（申报市值 **$3,916,186**） · [查看原文](https://www.sec.gov/Archives/edgar/data/723125/000195917326009007/0001959173-26-009007-index.htm)",
       "channel": "wecom",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜MICRON TECHNOLOGY INC 非计划拟减持"
     },
     {
