@@ -15664,6 +15664,46 @@
       "supersedes": 0
     }
   ],
+  "211405c39c3e34198ba5c265": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "272edc65dea38d78046e29e3",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST兴化",
+        "actor_tier": "cn_notice",
+        "company": "ST兴化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST兴化:关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:39:09 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002109/AN202612301833385230.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385230",
+        "source_label": "上市公司公告",
+        "summary": "ST兴化:关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告",
+        "ticker": "002109",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "21166394a272d9c095d19bc1": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -32695,6 +32735,46 @@
       "supersedes": 0
     }
   ],
+  "408ecf597ec5958a1efa9c4c": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "a6079831f23d2167f1291279",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "诺泰生物",
+        "actor_tier": "cn_notice",
+        "company": "诺泰生物",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "诺泰生物:关于日常经营重大合同的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:41:12 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688076/AN202612301833385375.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385375",
+        "source_label": "上市公司公告",
+        "summary": "诺泰生物:关于日常经营重大合同的进展公告",
+        "ticker": "688076",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4099c64eb1ea0e307d64096a": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -42106,6 +42186,46 @@
       "supersedes": 0
     }
   ],
+  "53e3748f6137e6b6ce927a0f": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "75618303f40e9a824df5beac",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "龙建股份",
+        "actor_tier": "cn_notice",
+        "company": "龙建股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "龙建股份:龙建股份工程项目中标公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:47:01 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600853/AN202612301833385616.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385616",
+        "source_label": "上市公司公告",
+        "summary": "龙建股份:龙建股份工程项目中标公告",
+        "ticker": "600853",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "541c910df708dffc025efc09": [
     {
       "daily": "cn:daily:2026-12-23",
@@ -46894,6 +47014,46 @@
         "source_label": "上市公司公告",
         "summary": "*ST启环:关于收到终止上市事先告知书的公告",
         "ticker": "000826",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "5d9faaa7f8f75a58a3051e1e": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "5732aae7c4e4ff4178c4684b",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "城地香江",
+        "actor_tier": "cn_notice",
+        "company": "城地香江",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "城地香江:上海城地香江数据科技股份有限公司关于子公司签订重大合同进展的公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:38:37 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603887/AN202612301833385185.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385185",
+        "source_label": "上市公司公告",
+        "summary": "城地香江:上海城地香江数据科技股份有限公司关于子公司签订重大合同进展的公告",
+        "ticker": "603887",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -61911,6 +62071,46 @@
         "summary": "二级市场增持 1,981,500 股，按披露均价估算 3,321 万元，变动占总股本 0.02%，变动后持股 52.90%",
         "ticker": "600188",
         "value_usd": 33210138.150000002
+      },
+      "supersedes": 0
+    }
+  ],
+  "7d4e530b93302714697f53fd": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bed1a3648b2cf4ebbf789e9c",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "无锡振华",
+        "actor_tier": "cn_notice",
+        "company": "无锡振华",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "无锡振华:关于2024年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:35:11 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/605319/AN202612301833384938.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833384938",
+        "source_label": "上市公司公告",
+        "summary": "无锡振华:关于2024年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "605319",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -102367,6 +102567,46 @@
       "supersedes": 0
     }
   ],
+  "d8b3a21dfad96c341e629228": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2f2fbeeca9918cb8e0ac6669",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "华菱线缆",
+        "actor_tier": "cn_notice",
+        "company": "华菱线缆",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华菱线缆:湖南华菱线缆股份有限公司关于项目中标的自愿性信息披露公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:49:33 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001208/AN202612301833385764.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385764",
+        "source_label": "上市公司公告",
+        "summary": "华菱线缆:湖南华菱线缆股份有限公司关于项目中标的自愿性信息披露公告",
+        "ticker": "001208",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d8be247e21961926770f4810": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -107498,6 +107738,46 @@
       "supersedes": 0
     }
   ],
+  "e3778b529b648688648e077c": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7d78a0d12e93bc8d7334e06c",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "龙建转债",
+        "actor_tier": "cn_notice",
+        "company": "龙建转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "龙建股份:龙建股份工程项目中标公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:47:01 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/110100/AN202612301833385616.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833385616",
+        "source_label": "上市公司公告",
+        "summary": "龙建股份:龙建股份工程项目中标公告",
+        "ticker": "110100",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e3960c814c4a58de585be0ff": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -107813,6 +108093,46 @@
         "summary": "竞价交易增持 663,700 股，均价 ¥1.13，成交额 75 万元，占总股本 0.01%，变动后持 1,353,400 股，同窗期内已有 5 位董监高买入",
         "ticker": "002607",
         "value_usd": 749981.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e41905e5904ee75b73aa6000": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:57:27+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a32971bd227e673c76fcde47",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "中国中铁",
+        "actor_tier": "cn_notice",
+        "company": "中国中铁",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中国中铁:中国中铁海外重大工程中标公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:37:03 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601390/AN202612301833384927.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833384927",
+        "source_label": "上市公司公告",
+        "summary": "中国中铁:中国中铁海外重大工程中标公告",
+        "ticker": "601390",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
