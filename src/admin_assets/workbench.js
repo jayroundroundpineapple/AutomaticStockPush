@@ -36,10 +36,16 @@ function run(fn) {
   return async event => {
     event?.preventDefault();
     const target = event?.currentTarget;
+    const form = target?.tagName === "FORM";
+    if (form && target.hasAttribute("aria-busy")) return;
+    if (form) target.setAttribute("aria-busy", "true");
     if (target?.tagName === "BUTTON") target.disabled = true;
     try { await fn(event); }
     catch (e) { notify(e.message); }
-    finally { if (target) target.disabled = false; }
+    finally {
+      if (form) target.removeAttribute("aria-busy");
+      if (target?.tagName === "BUTTON") target.disabled = false;
+    }
   };
 }
 async function api(action, extra={}) {
@@ -69,9 +75,19 @@ async function load() {
   renderNotes();
   renderHealth();
 }
-async function change(action, extra) {
-  await api(action,extra);
-  await load();
+// A quick note can follow a rating before its response arrives. Refresh the
+// version between writes in this tab. Never retry a conflicting server write.
+let pending = Promise.resolve();
+function enqueue(operation) {
+  const result = pending.then(operation);
+  pending = result.catch(()=>{});
+  return result;
+}
+function change(action, extra) {
+  return enqueue(async()=>{
+    await api(action,extra);
+    await load();
+  });
 }
 function tab(name) {
   document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== name);
@@ -172,7 +188,7 @@ async function detail(id) {
   $("note").onsubmit=run(async()=>{await change("note",{id,...Object.fromEntries(new FormData($("note")))});$("article").close();notify("已加入研究复盘");});
   document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=run(async()=>{
     await change("rate",{id,rating:b.dataset.rate});
-    document.querySelectorAll("[data-rate]").forEach(a=>a.classList.toggle("primary",a===b));
+    if (b.isConnected) document.querySelectorAll("[data-rate]").forEach(a=>a.classList.toggle("primary",a===b));
   }));
   if (!$("article").open) $("article").showModal();
   $("article").scrollTop=0;
@@ -323,9 +339,9 @@ document.addEventListener("click",event=>{
     tab("feed");
   }
 });
-$("refresh").onclick=run(async()=>{await load();notify("已重新读取本机档案");});
-$("asOf").onchange=run(load);
-$("resetDate").onclick=run(async()=>{$("asOf").value="";await load();});
+$("refresh").onclick=run(async()=>{await enqueue(load);notify("已重新读取本机档案");});
+$("asOf").onchange=run(()=>enqueue(load));
+$("resetDate").onclick=run(async()=>{$("asOf").value="";await enqueue(load);});
 for(const id of ["market","query","days","sort"]) $(id).oninput=()=>{limit=35;renderFeed();};
 $("more").onclick=()=>{limit+=35;renderFeed();};
-load().catch(err=>$("message").textContent=err.message);
+enqueue(load).catch(err=>$("message").textContent=err.message);

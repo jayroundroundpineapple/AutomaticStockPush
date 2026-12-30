@@ -60,12 +60,25 @@ async function main() {
   await click(".event");
   await page.waitForSelector("#detail .detailTitle");
   await shot("detail");
+  // Hold the rating response until a note is submitted in the same dialog.
+  let releaseRating, ratingStored;
+  const waitForNote = new Promise(resolve=>{ releaseRating=resolve; });
+  const waitForRating = new Promise(resolve=>{ ratingStored=resolve; });
+  await page.route(endpoint,async route=>{
+    if (route.request().postDataJSON()?.action !== "rate") return route.fallback();
+    const response = await route.fetch();
+    ratingStored();
+    await waitForNote;
+    await route.fulfill({response});
+  });
   await click("[data-rate]");
+  await waitForRating;
   await click("#writeNote");
   await page.fill("#reason","核对原始公告");
   await page.fill('[name=counter]',"原始口径已更正");
   await page.fill('[name=due]',"2026-01-01");
   await click("#note button");
+  releaseRating();
   await page.waitForSelector("#article",{state:"hidden"});
   await click("[data-tab=notes]");
   assert.match(await page.locator("#journal").textContent(),/核对原始公告/);
