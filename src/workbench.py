@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from src.dca_monitor import evaluate_etf_dca
+from src.dca_monitor import evaluate_etf_dca, verified_price_series
 from src.health import timestamp
 from src.market_sessions import ZONES, latest_close_day
 from src.read_models import document, manifest, receipt, version
@@ -93,24 +93,30 @@ def explain(item, cfg):
 def dca_rows(root, now):
     config = document(root / "config/dca.json", {})
     prices = document(root / "state/dca_prices.json", {})
+    sources = document(root / "state/dca_price_sources.json", {})
     state = document(root / "state/dca_state.json", {})
     for item in config.get("etfs", []):
         key = item["ticker"]
-        series = prices.get(key, [])
+        raw = prices.get(key, [])
         prior = state.get(key, {})
-        if len(series) < 2:
-            yield {"key": key, "name": item["name"], "valid": False}
+        anchor = str(item.get("trigger_anchor") or "ath").lower()
+        required = {"1y": 252, "3m": 63, "6m": 126, "1m": 21}.get(anchor, 2)
+        series = verified_price_series(raw, sources.get(key, []))
+        if len(series) < required:
+            yield {"key": key, "name": item["name"], "valid": False, "anchor": anchor,
+                   "day": raw[-1][0] if raw else "", "alerted": prior.get("alerted_level"),
+                   "entered": prior.get("level_entered_on"), "sampleCount": len(series),
+                   "required": required}
             continue
         m, _ = evaluate_etf_dca(item, series, prior, config["reset_drawdown_pct"])
         next_level = next((l for l in sorted(item["levels"], key=lambda l: l["level"])
                            if l["level"] > max(m.current_level, prior.get("alerted_level", 0))), {})
-        required = {"1y": 252, "3m": 63, "6m": 126, "1m": 21}.get(m.trigger_anchor, 2)
         yield {"key": key, "name": item["name"], "day": m.latest_date, "level": m.current_level,
                "dd": round(m.windows[m.trigger_anchor].drawdown_pct, 2), "anchor": m.trigger_anchor,
                "entered": prior.get("level_entered_on"), "alerted": prior.get("alerted_level"),
                "trend": m.ma200_cross, "next": next_level.get("drawdown_pct"),
                "reset": config["reset_drawdown_pct"],
-               "valid": len(series) >= required and m.latest_date == latest_close_day(m.market, now)}
+               "valid": m.latest_date == latest_close_day(m.market, now)}
 
 
 class Workbench:

@@ -171,3 +171,27 @@ class ReadModelTests(unittest.TestCase):
             self.assertEqual(read()["missing_archives"],[batch])
             path.unlink()
             self.assertFalse(read()["batches"])
+
+class DcaProvenanceTests(unittest.TestCase):
+    def test_unverified_history_cannot_set_current_drawdown(self):
+        from datetime import timedelta
+        from src.workbench import dca_rows
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            item = dict(ticker="US1", name="demo", role="fixture", levels=[],
+                        trigger_anchor="1m", market="US")
+            write_json(root/"config/dca.json", dict(etfs=[item], reset_drawdown_pct=2))
+            history = [[(NOW.date()-timedelta(days=i)).isoformat(), 10] for i in range(21, 0, -1)]
+            write_json(root/"state/dca_prices.json", {"US1": history})
+            get = lambda: next(dca_rows(root, NOW))
+            row = get()
+            self.assertEqual(row["day"], history[-1][0])
+            self.assertFalse(row["valid"])
+            self.assertNotIn("dd", row)
+            meta = dict(source="Tiingo", adjustment="复权", close_type="完成日线")
+            write_json(root/"state/dca_price_sources.json", {"US1": [dict(meta=meta, prices=history)]})
+            self.assertTrue(get()["valid"])
+            history[-1][1] = 12
+            write_json(root/"state/dca_prices.json", {"US1": history})
+            self.assertNotIn("level", get())

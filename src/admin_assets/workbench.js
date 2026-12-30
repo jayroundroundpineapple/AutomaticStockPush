@@ -126,7 +126,8 @@ function renderHealth() {
   $("indices").innerHTML = data.dca.map(d=>'<div class="sheet pad"><div class="spread"><h2>'+esc(d.name)+'</h2>'+
     (d.valid?tag("收盘日期相符"):tag("仅历史 · 待核验","warn"))+'</div><div class="tileNumber">'+
     (d.dd==null?"—":esc(d.dd)+"%　L"+esc(d.level))+'</div><small>'+esc(d.key)+" · "+esc(d.day||"无收盘数据")+
-    " · "+esc({"1y":"一年","3m":"三个月"}[d.anchor]||d.anchor)+"回撤</small>"+
+    " · "+esc({"1y":"一年","3m":"三个月","6m":"半年","1m":"一个月","ath":"缓存期"}[d.anchor]||d.anchor)+"回撤"+
+    (d.required?" · 同口径收盘数据 "+esc(d.sampleCount)+"/"+esc(d.required)+" 条":"")+"</small>"+
     facts([["最高已提醒档",d.alerted==null?"未登记":"L"+d.alerted],["进入该档",d.entered||"暂无记录"],
       ["趋势变化",({CROSSED_ABOVE:"收复 MA200",CROSSED_BELOW:"跌破 MA200"})[d.trend]||"未记录穿越"],
       ["下一次核对",d.valid?((d.next?"回撤达 "+d.next+"%":"已达最高档")+"，回撤低于 "+d.reset+"% 时重置"):"等待有效数据"]])+'</div>').join("");

@@ -156,6 +156,70 @@ def merge_price_series(existing: list[list[Any]], incoming: list[list[Any]]) -> 
     return [merged[day] for day in sorted(merged)]
 
 
+def _price_source_path() -> str:
+    return os.path.join(os.path.dirname(PRICES_CACHE_PATH), "dca_price_sources.json")
+
+
+def _documented_close(meta):
+    return (isinstance(meta, dict) and meta.get("source") in ("腾讯", "Tiingo")
+            and meta.get("adjustment") in ("复权", "前复权", "原始日线", "供应商日线（细分口径未记录）")
+            and meta.get("close_type") == "完成日线")
+
+
+def _source_rows(prices, groups):
+    """Reattach metadata only when the stored evidence matches both date and price."""
+    evidence = {day: (price, group["meta"]) for group in groups for day, price in group["prices"]}
+    rows = []
+    for row in prices:
+        day, price = row[:2]
+        previous = evidence.get(day)
+        meta = row[2] if len(row) > 2 else None
+        if len(row) == 2 and previous and price == previous[0]:
+            meta = previous[1]
+        if _documented_close(meta):
+            rows.append([day, price, meta])
+        else:
+            rows.append([day, price])
+    return rows
+
+
+def _source_groups(rows):
+    by_basis = {}
+    for row in rows:
+        if len(row) == 3:
+            meta = row[2]
+            basis = (meta["source"], meta["adjustment"], meta["close_type"])
+            group = by_basis.setdefault(basis, {"meta": meta, "prices": []})
+            group["prices"].append(row[:2])
+    return list(by_basis.values())
+
+
+def _verified_tail(rows):
+    if not rows or len(rows[-1]) != 3:
+        return []
+    basis = rows[-1][2]
+    index = len(rows) - 1
+    while index > 0 and len(rows[index - 1]) == 3 and rows[index - 1][2] == basis:
+        index -= 1
+    return rows[index:]
+
+
+def verified_price_series(prices, source_groups):
+    """Return the contiguous, same-basis tail of documented completed bars for a ticker.
+
+    prices are the legacy [date, price] rows. source_groups is the corresponding
+    ticker entry in dca_price_sources.json; an absent record gives no verified series.
+    """
+    return _verified_tail(_source_rows(prices, source_groups))
+
+
+def _save_price_caches(result):
+    # Each file is atomically replaced. If interrupted between writes the reader's
+    # date+price join cannot attach new metadata to a different old close.
+    _save_json(_price_source_path(), result["updated_sources"])
+    _save_json(PRICES_CACHE_PATH, result["updated_cache"])
+
+
 def compute_rsi(prices: list[float], period: int = 14) -> float:
     """Compute Wilder's RSI(14) on closing prices."""
     if len(prices) <= period:
@@ -543,7 +607,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def _fetch_us_close_fallback(ticker: str, expected: str, existing: list[list[Any]]) -> list[list[Any]]:
     """Use completed daily bars only; a current quote cannot authenticate an EOD close."""
-    count = 15 if existing and len(existing[-1]) > 2 and existing[-1][2].get("source") == "腾讯" else 2000
+    count = 15 if len(existing) >= 252 and len(existing[-1]) > 2 and existing[-1][2].get("source") == "腾讯" else 2000
     for suffix in (".OQ", ".AM", ".N", ""):
         try:
             rows = fetch_tencent_kline(f"us{ticker}{suffix}", count=count)
@@ -578,7 +642,14 @@ def evaluate_dca_report(
     reset_pct = float(cfg.get("reset_drawdown_pct", 2.0))
 
     metrics_list: list[EtfDcaMetrics] = []
-    updated_cache = dict(prices_cache)
+    source_cache = _load_json(_price_source_path(), {})
+    updated_cache = {tk: [r[:2] for r in rows] for tk, rows in prices_cache.items()}
+    updated_sources = dict(source_cache)
+    # Normalize experimental inline-source caches, including other markets, before
+    # writing the shared legacy file. This also preserves their source evidence.
+    for tk, rows in prices_cache.items():
+        if any(len(r) > 2 for r in rows):
+            updated_sources[tk] = _source_groups(_source_rows(rows, source_cache.get(tk, [])))
     updated_state = dict(dca_state)
 
     missing: list[str] = []
@@ -587,57 +658,63 @@ def evaluate_dca_report(
             continue
         tk = etf_cfg["ticker"]
         src = str(etf_cfg.get("source") or "tiingo")
-        existing = prices_cache.get(tk, [])
-        series: list[list[Any]] = []
+        existing = _source_rows(prices_cache.get(tk, []), updated_sources.get(tk, []))
+        verified = _verified_tail(existing)
         incoming: list[list[Any]] = []
 
         expected = latest_close_day(etf_cfg["market"], ref_now)
         verified_source = "腾讯" if src == "tencent" else "Tiingo"
         if src == "tencent":
             try:
-                count = 30 if len(existing) >= 300 and len(existing[-1]) > 2 else 2000
+                count = 30 if len(verified) >= 300 and verified[-1][2]["source"] == "腾讯" else 2000
                 incoming = fetch_tencent_kline(tk, count=count)
-                series = merge_price_series(existing, incoming)
             except Exception as exc:  # noqa: BLE001
                 print(f"[DCA] Tencent fetch failed for {tk}: {exc}", file=sys.stderr)
-                series = existing
         else:
             if tiingo_token:
                 try:
-                    if existing and len(existing[-1]) > 2 and existing[-1][2].get("source") == "Tiingo":
-                        last_dt = datetime.strptime(str(existing[-1][0]), "%Y-%m-%d").date()
+                    if len(verified) >= 252 and verified[-1][2]["source"] == "Tiingo":
+                        last_dt = datetime.strptime(str(verified[-1][0]), "%Y-%m-%d").date()
                         start_dt = (last_dt - timedelta(days=7)).isoformat()
                     else:
                         start_dt = str(etf_cfg.get("start_date") or cfg.get("history_start_date", "1999-01-01"))
                     incoming = fetch_tiingo_eod(tk, start_dt, tiingo_token)
-                    series = merge_price_series(existing, incoming)
                 except Exception as exc:  # noqa: BLE001
                     print(f"[DCA] Tiingo fetch failed for {tk}: {type(exc).__name__}", file=sys.stderr)
-                    series = existing
             else:
                 print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
-                series = existing
             if not any(str(row[0]) == expected for row in incoming):
-                fb_rows = _fetch_us_close_fallback(tk, expected, existing)
+                fb_rows = _fetch_us_close_fallback(tk, expected, verified)
                 if fb_rows:
                     verified_source = "腾讯"
                     incoming = fb_rows
-                    series = merge_price_series(existing, incoming)
 
-        if incoming and expected:
-            # Compare like with like when switching providers. Legacy two-field rows are readable,
-            # but their price basis cannot be used to extend newly audited series.
-            basis = incoming[-1][2].get("adjustment") if len(incoming[-1]) > 2 else None
-            if basis:
-                series = merge_price_series([r for r in existing if len(r) > 2 and
-                    r[2].get("source") == verified_source and r[2].get("adjustment") == basis], incoming)
-        # Today’s Tencent record before the close is a live quote; exclude it from both evaluation and cache.
-        series = [r for r in series if (not expected or str(r[0]) <= expected) and math.isfinite(float(r[1])) and float(r[1]) > 0]
+        # Legacy adapters can return a single batch of plain daily bars. Their provenance
+        # is known for this response; never infer a basis for untouched historical rows.
+        fresh = []
+        for row in incoming:
+            day, px = row[:2]
+            if not expected or str(day) > expected or not math.isfinite(float(px)) or float(px) <= 0:
+                continue
+            meta = row[2] if len(row) > 2 else {
+                "source": verified_source,
+                "adjustment": "复权" if verified_source == "Tiingo" else "供应商日线（细分口径未记录）",
+                "close_type": "完成日线",
+            }
+            if _documented_close(meta):
+                fresh.append([day, px, meta])
+        joined = merge_price_series(existing, fresh)
+        if joined:
+            updated_cache[tk] = [r[:2] for r in joined]
+        groups = _source_groups(joined)
+        if groups or tk in updated_sources:
+            updated_sources[tk] = groups
+        eligible = [r for r in joined if not expected or str(r[0]) <= expected]
+        series = _verified_tail(eligible)
         if len(series) < 2:
             missing.append(etf_cfg.get("display_ticker", tk))
             continue
 
-        updated_cache[tk] = series
         prev_state = dca_state.get(tk, {})
         metrics, new_st = evaluate_etf_dca(
             etf_cfg,
@@ -645,14 +722,10 @@ def evaluate_dca_report(
             prev_state,
             reset_drawdown_pct=reset_pct,
         )
-        meta = series[-1][2] if len(series[-1]) > 2 else {}
-        if any(r[0] == metrics.latest_date for r in incoming):
-            metrics.source = verified_source
-            metrics.adjustment = "复权" if verified_source == "Tiingo" else "未记录"
-            metrics.close_type = "完成日线"
-        metrics.source = meta.get("source", metrics.source)
-        metrics.adjustment = meta.get("adjustment", metrics.adjustment)
-        metrics.close_type = meta.get("close_type", metrics.close_type)
+        meta = series[-1][2]
+        metrics.source = meta["source"]
+        metrics.adjustment = meta["adjustment"]
+        metrics.close_type = meta["close_type"]
         day = datetime.fromisoformat(metrics.latest_date).date()
         intervals = session_intervals(metrics.market, day)
         metrics.close_at = intervals[-1][1].isoformat() if intervals else ""
@@ -664,7 +737,7 @@ def evaluate_dca_report(
             metrics.freshness = "交易日历待核验，暂停触发"
         elif len(series) < required:
             metrics.freshness = f"收盘样本 {len(series)}/{required} 条，暂停触发"
-        elif expected != metrics.latest_date or not any(str(row[0]) == expected for row in incoming):
+        elif expected != metrics.latest_date or not any(str(row[0]) == expected for row in fresh):
             metrics.freshness = f"缓存截至 {metrics.latest_date}，未获取应有收盘 {expected}，暂停触发"
         if metrics.freshness:
             metrics.triggered_new_level = False
@@ -678,14 +751,14 @@ def evaluate_dca_report(
         metrics.weekly_changes = [f"{e['date']} · {'；'.join(e['reasons'])}" for e in history]
         metrics_list.append(metrics)
 
-    if not metrics_list:
+    if not metrics_list and updated_cache == prices_cache and updated_sources == source_cache:
         return None
 
     cn_metrics = [m for m in metrics_list if m.market == "CN"]
     us_metrics = [m for m in metrics_list if m.market == "US"]
-    cn_should_push = force or (mode == "weekly" and bool(cn_metrics)) or any(m.has_event for m in cn_metrics)
-    us_should_push = force or (mode == "weekly" and bool(us_metrics)) or any(m.has_event for m in us_metrics)
-    should_push = force or mode == "weekly" or any(m.has_event for m in metrics_list)
+    cn_should_push = bool(cn_metrics) and (force or mode == "weekly" or any(m.has_event for m in cn_metrics))
+    us_should_push = bool(us_metrics) and (force or mode == "weekly" or any(m.has_event for m in us_metrics))
+    should_push = cn_should_push or us_should_push
     md = render_dca_markdown(metrics_list, mode=mode)
     cn_md = render_dca_markdown(cn_metrics, mode=mode) if cn_metrics else ""
     us_md = render_dca_markdown(us_metrics, mode=mode) if us_metrics else ""
@@ -711,6 +784,7 @@ def evaluate_dca_report(
         "us_title": dca_title(us_metrics, mode) if us_metrics else "",
         "us_markdown": us_md,
         "updated_cache": updated_cache,
+        "updated_sources": updated_sources,
         "updated_state": updated_state,
     }
 
@@ -765,7 +839,7 @@ def _run(args: argparse.Namespace) -> int:
         record = queue.enqueue(batch, full_title, notification_body(mkt_md, "dca", day, kind, batch), kind,
                                metadata={"report": mkt_md})
         archive_report(report_dir, "dca", day, kind, batch, record["metadata"]["report"])
-    _save_json(PRICES_CACHE_PATH, result["updated_cache"])
+    _save_price_caches(result)
     _save_json(DCA_STATE_PATH, result["updated_state"])
     return 0 if args.prepare_only else queue.drain()
 
