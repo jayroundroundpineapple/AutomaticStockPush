@@ -47,11 +47,17 @@
   },
   "parts": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "c18d9fd77a8447a4acd739995231dd81",
+          "started_at": "2026-12-30T07:57:43+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "# 📊 美股聪明钱每日汇总早报\n> 报告生成 2026-12-30 15:56:43 CST\n\n### 我的关注\n- 🔴 **[非计划拟减持 · SEC Form 144 拟减持]** **`MU`（美光科技 · DRAM/HBM存储）**\n  - 👤 **主体**：Wright MaryAnn (10%大股东)\n  - 📅 **时间**：拟售日 2026-12-29｜实际成交待确认｜SEC 申报日 2026-12-29｜EDGAR 受理 2026-12-29 15:54:56 EST\n  - 📦 **变动详情**：【已发快讯（渠道受理）】非10b5-1临时拟卖出 **5,000 股**（申报市值 **$3,916,186**） · [查看原文](https://www.sec.gov/Archives/edgar/data/723125/000195917326009007/0001959173-26-009007-index.htm)\n- 🔴 **[ARK 等比例调仓 · 减持 ANT · ANT 持仓监控（ARK ETF）]** **`ANT`（Anthropic · AI大模型）**\n  - 👤 **主体**：1 只 ARK ETF（ARKK）\n  - 📅 **时间**：持仓快照 2026-12-28 至 2026-12-29｜逐笔买卖时间未知\n  - 📦 **变动详情**：ARK 持仓快照 2026-12-28 至 2026-12-29：合计**减持 -5,325 股**（按快照价格估算约 **$820,902**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）；但属 ARKK 全组合约 -0.34% 等比例减仓的一部分，非针对单只标的的定向信号 · [查看原文](https://arkfunds.io/)\n- 🔴 **[盘中下跌 -16.40% · 阈值监控 · 日内涨跌]** **`TSLA`（特斯拉 · 电动车/自动驾驶）**\n  - 👤 **主体**：行情阈值雷达（Yahoo Finance）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：【已发快讯（渠道受理）】最新价 **$384.24**（昨收 $459.64，日内涨跌幅 **`-16.40%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST） · [查看原文](https://finance.yahoo.com/quote/TSLA)\n\n[完整报告与逐笔时间](https://github.com/jayroundroundpineapple/AutomaticStockPush/blob/main/reports/us/2026-12-30/daily-e9ea01822e7d663a74ebaac9.md)",
       "channel": "pushplus",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股早报｜自选 16 项更新 · 2026-12-30"
     },
     {
