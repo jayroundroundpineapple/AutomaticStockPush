@@ -663,10 +663,6 @@ def main(argv: list[str] | None = None) -> int:
         print("错误：请先设置至少 8 位的 SAAS_SECRET_KEY 环境变量（用于字段级加密用户推送凭证）。", file=sys.stderr)
         return 1
 
-    from src.saas.release import run_cloud, use_pinned_cloud
-    if use_pinned_cloud(args, argv):
-        return run_cloud("web_portal", args)
-
     raw_hosts = os.getenv("SAAS_PORTAL_HOSTS", "").strip()
     allowed = {h.strip() for h in raw_hosts.split(",") if h.strip()} or None
 
