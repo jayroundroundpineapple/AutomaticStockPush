@@ -15,15 +15,18 @@
     {
       "attempts": [
         {
+          "code": "200",
+          "finished_at": "2026-12-30T20:06:30+00:00",
           "id": "c27c7cd2a599423ebed4ea11c9e53967",
+          "reference": "4af0238879db4151885386f532ddbf53",
           "started_at": "2026-12-30T20:06:27+00:00",
-          "status": "sending"
+          "status": "accepted"
         }
       ],
       "body": "- 🔴 **[回撤 -12.56%（L3） · 阈值监控 · 高点回撤]** **`QQQ`（纳指100 ETF）**\n  - 👤 **主体**：行情阈值雷达（腾讯美股行情）\n  - 📅 **时间**：数据截至 2026-12-30\n  - 📦 **变动详情**：较 52 周高点 **$762.86** 回撤 **`-12.56%`**，触发第 3 档回撤阈值（≥12.0%）；现价 $667.07（日涨跌 -1.13%）；行情时间 2026-12-31 04:05 CST · [查看原文](https://finance.yahoo.com/quote/QQQ)",
       "channel": "pushplus",
       "part": 1,
-      "status": "sending",
+      "status": "accepted",
       "title": "美股｜纳指100 ETF 回撤 -12.56%（L3）"
     },
     {
