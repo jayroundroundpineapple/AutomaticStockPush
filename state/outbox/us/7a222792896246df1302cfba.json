@@ -47,11 +47,17 @@
       "title": "美股｜Serapha Bio, Inc. 首次披露"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "e35674c774194dde98577128bf5ee4c9",
+          "started_at": "2026-12-30T01:49:04+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🟢 [首次披露 · SEC 13G 大股东] AATD（Serapha Bio, Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：权益披露触发日 2026-12-18｜SEC 申报日 2026-12-29｜EDGAR 受理 2026-12-29 16:30:16 EST｜逐笔买卖时间未知\n  - 📦 变动详情：[SCHEDULE 13G] 持股 9.90%（1,089,183 股） · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000134682426000322/0001346824-26-000322-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜Serapha Bio, Inc. 首次披露"
     }
   ]
