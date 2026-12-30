@@ -16,6 +16,43 @@ CHECKPOINTS = "dispatch_checkpoints"
 MAX_CLAIMS = 3  # One call per claim, plus at most one explicit throttling retry per call.
 TERMINAL = {"accepted", "cancelled"}
 
+# The old store kept one status/code, not individual HTTP attempts. Only allow
+# replays of documented rejections; a timeout could be recorded as "failed".
+LEGACY_REJECTION_CODES = {
+    "400", "401", "403", "404", "405", "410", "413", "415", "422", "429",
+    "45009", "45011", "130101", "9499", "93000",
+}
+
+
+def _legacy_replayable(row, mode):
+    if mode == "intraday":
+        # One signal status represented ALL fragments sent for a group of up to
+        # six signals. Even a 429 may coexist with successful sibling fragments.
+        return row["status"] == "retry" and row.get("code") == "overflow"
+    return row["status"] in {"failed", "retry"} and str(row.get("code")) in LEGACY_REJECTION_CODES
+
+
+def _review_prior_plan(doc, mode, legacy):
+    """Quarantine eligible work created by earlier journal code before recovery."""
+    if doc.get("legacy_reviewed"):
+        return False
+    if mode == "intraday":
+        # The first journal version skipped accepted/sending signals outright.
+        # It did not keep each group's signal IDs, so we cannot subdivide its
+        # existing pending groups when an ambiguous signal had been admitted.
+        known = set(doc["seen"])
+        blocked = any(r["part_hash"] in known and r["status"] not in {"accepted", "sending"}
+                      and not _legacy_replayable(r, mode) for r in legacy)
+    else:
+        blocked = any(not _legacy_replayable(r, mode) for r in legacy)
+    if blocked:
+        for group in doc["groups"]:
+            for part in group:
+                if part["status"] in {"pending", "retry", "failed"}:
+                    part.update(status="unknown", code="legacy-batch-needs-review")
+    doc["legacy_reviewed"] = True
+    return True
+
 
 class DeliveryCancelled(Exception):
     """Raised before a network submission when the original authorization has lapsed."""
@@ -113,14 +150,16 @@ class Journal:
         return self.rows("delivery_logs", key)
 
     def legacy_period_sent(self, period_batch):
+        # Old 13F wave IDs differ from new ones. Include ambiguous legacy
+        # receipts when the caller checks whether reconstructing a wave is safe.
         if hasattr(self.store, "_session"):
             with self.store._session() as conn:
-                return conn.execute(
-                    "SELECT 1 FROM delivery_logs WHERE market='us' AND (batch_id=? OR batch_id LIKE ?) "
-                    "AND status IN ('sending','accepted') LIMIT 1", (period_batch, period_batch + ":%")).fetchone() is not None
-        query = {"select":"id","market":"eq.us","status":"in.(sending,accepted)","limit":"1",
+                rows = conn.execute("SELECT status,code FROM delivery_logs WHERE market='us' "
+                                    "AND (batch_id=? OR batch_id LIKE ?)", (period_batch, period_batch + ":%"))
+                return any(not _legacy_replayable(dict(r), "13f") for r in rows)
+        query = {"select":"id,status,code","market":"eq.us",
                  "or": f"(batch_id.eq.{period_batch},batch_id.like.{period_batch}:*)"}
-        return bool(self.store._request("GET","delivery_logs",query=query))
+        return any(not _legacy_replayable(r, "13f") for r in self._all_pages("delivery_logs", query, "id"))
 
     def cancelled_counts(self, key):
         rows = self.rows(MANIFESTS, key)
@@ -133,27 +172,34 @@ class Journal:
     def register(self, key, mode, now, candidates, render, channel, legacy, scope=None):
         """Freeze each notification's text, part boundaries and source IDs before sending."""
         def edit(doc):
+            reviewed = _review_prior_plan(doc, mode, legacy)
             guards = doc.setdefault("scopes", [None] * len(doc["groups"]))
             known = set(doc["seen"])
             fresh = [(k, v) for k, v in candidates if k not in known]
             if not fresh:
-                return False, len(candidates)
-            # Historic digests had no immutable plan. Never replay them implicitly.
-            old = {r["part_hash"]: r["status"] for r in legacy}
-            frozen = []
-            if mode != "intraday" and any(v in {"sending","accepted"} for v in old.values()):
-                frozen = [{"status":"unknown", "code":"legacy-batch-needs-review", "title":"", "body":""}]
-                doc["groups"].append(frozen)
-                guards.append(None)
+                return reviewed, len(candidates)
+            blocked = {r["part_hash"]: r["status"] for r in legacy if not _legacy_replayable(r, mode)}
+            if mode == "intraday":
+                quarantine = [k for k, _ in fresh if k in blocked and blocked[k] != "accepted"]
+                eligible = [(k, v) for k, v in fresh if k not in blocked]
             else:
-                eligible = [(k,v) for k,v in fresh if old.get(k) not in {"sending","accepted"}]
-                chunk_size = 6 if mode == "intraday" else max(1, len(eligible))
-                for start in range(0, len(eligible), chunk_size):
-                    entries = eligible[start:start + chunk_size]
-                    parts = [{"title": t, "body": b, "status":"pending", "code":""} for t,b in render([v for _,v in entries])]
-                    if parts:
-                        doc["groups"].append(parts)
-                        guards.append(scope([v for _,v in entries]) if scope else None)
+                # Historic digest text and part boundaries were never frozen.
+                quarantine = sorted(blocked)
+                eligible = [] if blocked else fresh
+            if quarantine:
+                # Intraday evidence is per signal. For digests only the entire
+                # batch can be reconciled because its old boundaries aren't available.
+                references = [[k] for k in quarantine] if mode == "intraday" else [quarantine]
+                doc["groups"].append([{"status": "unknown", "code": "legacy-batch-needs-review",
+                                       "legacy_parts": ids, "title": "", "body": ""} for ids in references])
+                guards.append(None)
+            chunk_size = 6 if mode == "intraday" else max(1, len(eligible))
+            for start in range(0, len(eligible), chunk_size):
+                entries = eligible[start:start + chunk_size]
+                parts = [{"title": t, "body": b, "status":"pending", "code":""} for t,b in render([v for _,v in entries])]
+                if parts:
+                    doc["groups"].append(parts)
+                    guards.append(scope([v for _,v in entries]) if scope else None)
             doc["seen"].extend(k for k,_ in fresh)
             doc.setdefault("channel", channel)
             return True, len(candidates) - len(fresh)
@@ -182,6 +228,8 @@ class Journal:
 
             def claim(doc):
                 changed = False
+                if doc["groups"] and not doc.get("legacy_reviewed"):
+                    changed = _review_prior_plan(doc, mode, self.legacy(key))
                 outstanding = dict(unknown_parts=0, pending_parts=0, cancelled_parts=0)
                 guards = doc.get("scopes", [])
                 for i, group in enumerate(doc["groups"]):
@@ -366,6 +414,8 @@ class Journal:
                 raise ValueError("fragment not found") from None
             if part["status"]!="unknown":
                 raise ValueError("only unknown fragments require manual confirmation")
+            if outcome == "retry" and part["code"] == "legacy-batch-needs-review" and not part.get("body"):
+                raise ValueError("legacy delivery has no immutable message to retry")
             part.pop("token",None)
             part.update(status=outcome,code="operator-verified",finished=now.isoformat())
             return True,None

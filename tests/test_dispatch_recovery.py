@@ -168,6 +168,43 @@ class DispatchRecoveryTests(unittest.TestCase):
             self.assertEqual(runner._run_thirteen_f_cycle(self.store,args,"five"),0)
             self.assertEqual(post.call_count,4)
 
+    def test_cloud_13f_resumes_frozen_wave_before_contacting_data_sources(self):
+        from types import SimpleNamespace
+        from src.sec13f import ThirteenFProfile
+        period = "2026-09-30"
+        journal = Journal(self.store)
+        wave = {"id": "us:13f:2026-09-30:w1:rtest", "title": "frozen", "body": "original",
+                "alt": "", "signals": [], "versions": {"001": ["filing"]}, "coverage": "ok"}
+        self.assertTrue(journal.save_checkpoint("13f", period, 0, {"released": {}, "pending": wave}))
+        args = SimpleNamespace(role="cloud", force=False, dry_run=False, no_llm=True)
+        with patch.object(runner, "ROOT_DIR", Path(self.tmp.name)), patch.object(runner, "datetime") as clock, \
+             patch("src.sec13f.build_thirteen_f_profile", return_value=ThirteenFProfile()) as fetch, \
+             patch.object(runner, "dispatch_to_subscribers", return_value={"sent_parts": 1}) as post:
+            clock.now.return_value = self.now
+            self.assertEqual(runner._run_thirteen_f_cycle(self.store, args, "scheduled"), 0)
+            fetch.assert_not_called()
+            self.assertEqual(post.call_args.kwargs["batch_id"], wave["id"])
+            self.assertEqual(post.call_args.kwargs["public_body"], "original")
+            self.assertEqual(journal.previous("13f", period)[1]["released"], wave["versions"])
+            self.assertEqual(runner._run_thirteen_f_cycle(self.store, args, "scheduled"), 1)
+            self.assertEqual(self.store.get_heartbeat("cloud", "us:13f:scan")["status"], "coverage_gap")
+            post.assert_called_once()
+
+    def test_cloud_13f_does_not_start_an_old_quarter_on_a_late_retry(self):
+        from types import SimpleNamespace
+        from src.sec13f import ThirteenFProfile, FundDiff
+        older = ThirteenFProfile(period="2026-06-30", stats={"funds_total": 1})
+        older.funds = [FundDiff("001", "test", "elite", period=older.period, filing_versions=["filing"])]
+        older.fresh_ciks = ["001"]
+        args = SimpleNamespace(role="cloud", force=False, dry_run=False, no_llm=True)
+        with patch.object(runner, "ROOT_DIR", Path(self.tmp.name)), patch.object(runner, "datetime") as clock, \
+             patch("src.sec13f.build_thirteen_f_profile", return_value=older), \
+             patch.object(runner, "dispatch_to_subscribers") as post:
+            clock.now.return_value = self.now
+            self.assertEqual(runner._run_thirteen_f_cycle(self.store, args, "scheduled"), 1)
+            post.assert_not_called()
+            self.assertEqual(self.store.get_heartbeat("cloud", "us:13f:scan")["status"], "coverage_gap")
+
     def test_incomplete_quotes_and_failed_real_notice_never_report_quiet(self):
         ref=self.now.replace(hour=15,minute=10)
         self.store.claim_delivery_lock(self.user.id,"cn:intraday:today","cn","actual",now=self.now)

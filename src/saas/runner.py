@@ -1,4 +1,4 @@
-"""Unified primary/fallback SaaS runner shared by cloud server (primary) and GitHub Actions sentinel (fallback)."""
+"""SaaS jobs for GitHub Actions and standalone installations."""
 
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
 from src.saas.dispatch_journal import Journal
+from src.saas.crypto import decrypt_secret, encrypt_secret
 from src.saas.digest_scope import filings_complete, pool, public_bundle, subscriber_notes
 from src.saas.scan_coverage import record_scan
 from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
@@ -166,6 +167,21 @@ def _title_from_body(body: str, fallback: str) -> str:
     return fallback
 
 
+def _cloud_cluster(store):
+    """Keep the cross-session stock universe out of shared Actions caches."""
+    journal = Journal(store)
+    version, previous = journal.previous("market-cache", "us-cluster")
+    state = (json.loads(decrypt_secret(previous["data"], store.secret_key)) if version else
+             _load_json(ROOT_DIR / "state" / "us_cluster.json", {}))
+
+    def save():
+        payload = encrypt_secret(json.dumps(state, separators=(",", ":")), store.secret_key)
+        if not journal.save_checkpoint("market-cache", "us-cluster", version, {"data": payload}):
+            raise RuntimeError("美股缓存已更新，稍后重新采集")
+
+    return state, save
+
+
 def _collect_market_payload(
     market: str,
     mode: str,
@@ -184,8 +200,7 @@ def _collect_market_payload(
     Returns (title, signals, public_body, should_dispatch, dca_payload, alt_body).
 
     `alt_body` is the AI-enhanced CN digest; only users with `ai_analysis_enabled` receive it.
-    Note: SaaS always scans with an empty seen-set and relies on DB atomic delivery_logs locks
-    for exact-once per-user idempotency, avoiding cross-interference with single-user Git state.
+    Subscriber deliveries use persistent per-recipient manifests, separate from personal Git state.
     """
     today_cn = datetime.now(CST).strftime("%m-%d")
     evidence = scan_evidence if scan_evidence is not None else {}
@@ -249,9 +264,15 @@ def _collect_market_payload(
 
         hist_13dg = _load_json(ROOT_DIR / "state" / "sec_13dg_history.json", {})
         cluster_path = ROOT_DIR / "state" / "saas_us_cluster.json"
-        cluster_state = _load_json(cluster_path, None)
-        if not isinstance(cluster_state, dict):
-            cluster_state = _load_json(ROOT_DIR / "state" / "us_cluster.json", {})
+        if isinstance(store, SupabaseSaasStore):
+            cluster_state, save_cluster = _cloud_cluster(store)
+        else:
+            cluster_state = _load_json(cluster_path, None)
+            if not isinstance(cluster_state, dict):
+                cluster_state = _load_json(ROOT_DIR / "state" / "us_cluster.json", {})
+
+            def save_cluster():
+                _save_json(cluster_path, cluster_state)
         bundle, updated_seen, _ = run_sec_analysis(
             client=client,
             cfg=cfg,
@@ -264,7 +285,7 @@ def _collect_market_payload(
             mode=mode,
         )
         if save_state:
-            _save_json(cluster_path, cluster_state)
+            save_cluster()
         bundle.coverage_notes.extend(coverage)
         f8k_sigs, _ = collect_8k_signals(
             client,
@@ -752,7 +773,7 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="--mode receipt 时指定回执类型：收盘无事回执 / 政策线日间、夜间无事回执",
     )
-    parser.add_argument("--role", choices=["primary", "fallback"], default="primary")
+    parser.add_argument("--role", choices=["primary", "fallback", "cloud"], default="primary")
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--stale-minutes", type=int, default=45)
     parser.add_argument(
@@ -789,13 +810,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not os.getenv("SAAS_SECRET_KEY", "").strip():
         print("[SaaS-Runner] 未配置 SAAS_SECRET_KEY，跳过多用户 SaaS 分发。")
-        return 0
+        return int(args.role == "cloud")
 
-    from src.saas.release import run_pinned_sender, use_pinned_sender
-    if use_pinned_sender(args, argv):
-        return run_pinned_sender(args)
-
+    from src.saas.release import authorize_runner
     store = open_saas_store(db_path=args.db)
+    authorize_runner(store, args)
     day_str = _batch_day(args.market, args.mode)
     batch_id = f"{args.market}:{args.mode}:{day_str}"
     if args.market == "dca" and args.mode == "trigger":
@@ -814,7 +833,8 @@ def main(argv: list[str] | None = None) -> int:
         stats = dispatch_quiet_receipts(store, kind, dry_run=args.dry_run)
         print(f"[SaaS-Receipt] role={args.role} kind={kind} stats={stats}", flush=True)
         if not args.dry_run:
-            store.record_heartbeat(args.role, f"{args.market}:receipt", receipt_batch_id(kind), status=delivery_status(stats))
+            receipt_key = f"receipt:{kind}" if args.role == "cloud" else f"{args.market}:receipt"
+            store.record_heartbeat(args.role, receipt_key, receipt_batch_id(kind), status=delivery_status(stats))
         return int(delivery_status(stats)!="ok")
 
     if args.market == "policy":
@@ -907,6 +927,44 @@ def _run_thirteen_f_cycle(
         print("[SaaS-13F] 配置未启用，跳过。")
         return 0
 
+    journal = Journal(store)
+    pushed_path = ROOT_DIR / "state" / "sec_13f_pushed.json"
+    today = datetime.now(CST).date()
+    quarter_start = today.replace(month=((today.month - 1) // 3) * 3 + 1, day=1)
+    expected_period = (quarter_start - timedelta(days=1)).isoformat()
+
+    def deliver_wave(period, wave, version, released):
+        """Resume the saved message and filing versions without rebuilding the profile."""
+        result = dispatch_to_subscribers(
+            store=store, market="us", mode="13f", batch_id=wave["id"],
+            base_title=wave["title"], public_body=wave["body"], alt_body=wave["alt"],
+            signals=[SmartSignal(**item) for item in wave["signals"]], dry_run=args.dry_run,
+        )
+        status = delivery_status(result)
+        print(f"[SaaS-13F] batch={wave['id']} coverage={wave['coverage']} delivery={status} stats={result}")
+        if args.dry_run:
+            return 0
+        if status in {"ok", "cancelled"}:
+            updated = dict(released)
+            for cik, filings in wave["versions"].items():
+                updated[cik] = sorted(set(released.get(cik, ())) | set(filings))
+            settled = {"released": updated, "last_wave": {"id": wave["id"], "delivery": status}}
+            if not journal.save_checkpoint("13f", period, version, settled):
+                # Another worker may have settled this exact wave; do not
+                # publish a success for a competing or unfinished checkpoint.
+                _, other = journal.previous("13f", period)
+                return int(other.get("last_wave") != settled["last_wave"] or status != "ok")
+            written = _load_json(pushed_path, {})
+            written[period] = sorted(updated)
+            _save_json(pushed_path, written)
+        store.record_heartbeat(args.role, "us:13f", f"us:13f:{period}",
+                               status=wave["coverage"] if status == "ok" else status)
+        return int(status != "ok")
+
+    version, ledger = journal.previous("13f", expected_period)
+    if ledger.get("pending"):
+        return deliver_wave(expected_period, ledger["pending"], version, ledger.get("released", {}))
+
     base_cfg = _load_json(ROOT_DIR / "config" / "watchlist.json", {})
     cfg = merge_config_with_subscribers(base_cfg, store, "us")
     ua = os.getenv("SEC_USER_AGENT") or cfg.get("sec_user_agent", "AutomaticStockPush contact@automaticstockpush.org")
@@ -914,7 +972,6 @@ def _run_thirteen_f_cycle(
 
     table_path = ROOT_DIR / "state" / "sec_13f_tables.json"
     cusip_path = ROOT_DIR / "state" / "cusip_ticker_cache.json"
-    pushed_path = ROOT_DIR / "state" / "sec_13f_pushed.json"
     table_cache = _load_json(table_path, {})
     cusip_cache = _load_json(cusip_path, {})
     pushed_state = _load_json(pushed_path, {})
@@ -929,35 +986,20 @@ def _run_thirteen_f_cycle(
             save_json(str(cusip_path), mapper.cache)
         save_json(str(table_path), table_cache)
 
-    if not profile.period:
-        print("[SaaS-13F] 本次没有取到 13F-HR，跳过（可能处于披露空窗期）。")
-        return 0
+    current_required = args.role == "cloud" and not args.force
+    if not profile.period or (current_required and profile.period != expected_period):
+        print(f"[SaaS-13F] 未取得 {expected_period} 的有效申报，本次不新建投递批次。", file=sys.stderr)
+        if not args.dry_run:
+            store.record_heartbeat(args.role, "us:13f:scan", batch_id, status="coverage_gap")
+        return 1
+    if not args.dry_run:
+        store.record_heartbeat(args.role, "us:13f:scan", batch_id, status="ok")
 
     period_batch = f"us:13f:{profile.period}"
-    journal=Journal(store)
-    version, ledger=journal.previous("13f",profile.period)
-    released=ledger.get("released", {})
-    def deliver_wave(wave, version):
-        result=dispatch_to_subscribers(store=store, market="us", mode="13f", batch_id=wave["id"],
-                         base_title=wave["title"], public_body=wave["body"], alt_body=wave["alt"],
-                         signals=[SmartSignal(**item) for item in wave["signals"]], dry_run=args.dry_run)
-        status=delivery_status(result)
-        print(f"[SaaS-13F] batch={wave['id']} coverage={wave['coverage']} delivery={status} stats={result}")
-        if args.dry_run:
-            return 0
-        if status in {"ok", "cancelled"}:
-            updated = {c: sorted(set(released.get(c, ())) | set(items)) for c,items in wave["versions"].items()}
-            updated = {**released, **updated}
-            if journal.save_checkpoint("13f",profile.period,version,{"released":updated, "last_wave":{"id":wave["id"], "delivery":status}}):
-                written=_load_json(pushed_path,{})
-                written[profile.period]=sorted(updated)
-                _save_json(pushed_path,written)
-                store.record_heartbeat(args.role,"us:13f",period_batch,status=wave["coverage"] if status=="ok" else status)
-        else:
-            store.record_heartbeat(args.role,"us:13f",period_batch,status=status)
-        return int(status!="ok")
+    version, ledger = journal.previous("13f", profile.period)
+    released = ledger.get("released", {})
     if ledger.get("pending"):
-        return deliver_wave(ledger["pending"],version)
+        return deliver_wave(profile.period, ledger["pending"], version, released)
     fresh_set = set(
         profile.fresh_ciks
         or [f.cik for f in profile.funds if f.period == profile.period and not f.stale and not f.error]
@@ -1049,7 +1091,7 @@ def _run_thirteen_f_cycle(
         if not journal.save_checkpoint("13f",profile.period,version,{"released":released,"pending":wave}):
             return 1
         version+=1
-    return deliver_wave(wave,version)
+    return deliver_wave(profile.period, wave, version, released)
 
 
 def _run_market_cycle(
@@ -1064,6 +1106,10 @@ def _run_market_cycle(
     arg_price_only = bool(getattr(args, "price_only", False))
     eff_price_only = arg_price_only or price_only
     hb_market = f"{args.market}:price" if arg_price_only else args.market
+    if args.role == "cloud":
+        hb_market = f"{args.market}:{args.mode}"
+        if args.mode == "trigger" and args.session:
+            hb_market += ":" + args.session
     evidence={}
     title, signals, public_body, should_send, dca_payload, alt_body = _collect_market_payload(
         market=args.market,

@@ -1,12 +1,13 @@
 name: saas-13f-profile
 
 # 13F 季度画像：披露窗口在 2/5/8/11 月中旬（季末后 45 天），大机构集中在截止日前后几天交表。
-# 这里在窗口内每天跑一次，靠「报告期」心跳去重 —— 同一个 period 只推一次，
-# 所以多跑几天不会重复打扰，反而能接住晚交表的机构（第一次跑完整了就锁定）。
+# 数据库按季度记录已投递的申报版本和待完成波次。
 on:
   schedule:
     # 北京时间 09:00（UTC 01:00），2/5/8/11 月的 10–20 日
     - cron: "0 1 10-20 2,5,8,11 *"
+    # 在原窗口结束后的五天，北京时间 09:00 和 21:00 恢复待投波次并补查本季迟交申报。
+    - cron: "0 1,13 21-25 2,5,8,11 *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,7 +33,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -52,6 +52,7 @@ jobs:
       # 判据用响应头 ratelimit-limit：免费档 25 次/分钟，带 key 250 次/分钟。
       # 只打印长度和限流值，不打印 key 本身。
       - name: 验证 OpenFIGI API Key
+        continue-on-error: true
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: |
@@ -90,11 +91,11 @@ jobs:
         run: |
           if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
             echo "未配置 Supabase / SAAS_SECRET_KEY，跳过。"
-            exit 0
+            exit 1
           fi
           EXTRA=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "$INPUT_DRY" = "true" ]; then EXTRA="$EXTRA --dry-run"; fi
             if [ "$INPUT_FORCE" = "true" ]; then EXTRA="$EXTRA --force"; fi
           fi
-          python -m src.saas.runner --market us --mode 13f --role primary $EXTRA
+          python -m src.saas.runner --market us --mode 13f --role cloud $EXTRA
