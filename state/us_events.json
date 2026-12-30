@@ -8008,6 +8008,42 @@
       "supersedes": 0
     }
   ],
+  "35f1ebecb0b6bb32bc9b1280": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T04:13:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8a6c3e6f07669c893f8706d0",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "RCM Eos PIPE HOLDINGS, LLC, Slawin Kevin M.",
+        "actor_tier": "activist_13d",
+        "company": "Pulmatrix, Inc.",
+        "delta_pct": 69.5,
+        "event_date": "2026-12-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1574235/000149315226058644/0001493152-26-058644-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001493152-26-058644",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **69.50%**（`3,781,524` 股） ｜ 声明意图: The information set forth in Items 3 and 6 of this Schedule 13D is incorporated herein by reference.\n\nRCM Eos acquired the securities of Iss...",
+        "ticker": "PULM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "365e2416bc59736d7217d36b": [
     {
       "daily": "us:daily:2026-12-10",
@@ -18787,6 +18823,42 @@
       "supersedes": 0
     }
   ],
+  "7ccee9df7a4c67cdfc3c2511": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T04:13:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "dbd58c1c58e837f92e3d1cb3",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "First Light Asset Management, LLC, Mathew P. Arens",
+        "actor_tier": "activist_13d",
+        "company": "Health Catalyst, Inc.",
+        "delta_pct": 17.26,
+        "event_date": "2026-12-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1636422/000092963826004899/0000929638-26-004899-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000929638-26-004899",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **17.26%**（`13,144,682` 股）",
+        "ticker": "HCAT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7cd8801caf03c6eb94fe160e": [
     {
       "daily": "us:daily:2026-12-04",
@@ -19494,6 +19566,42 @@
         "source_label": "阈值监控 · 5日涨跌",
         "summary": "最新价 **$358.04**，近 5 个交易日累计 **`+10.78%`**，触发 ±10.0% 阈值；行情时间 2026-12-22 05:04 CST",
         "ticker": "TSM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "80e6514bb38bfebb75699d14": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T04:13:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b2cf2086e73012a3c741f5d4",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "BNY MELLON STRATEGIC MUNICIPALS, INC.",
+        "delta_pct": 0.7300000000000004,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/818972/000106299326006705/0001062993-26-006705-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006705",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **0.73 个百分点** → 持股 **12.85%**（`8,007,282` 股） ｜ 声明意图: On December 28, 2026, Saba Capital Master Fund, Ltd., a private fund advised by Saba Capital, submitted to the Issuer a notice of intent inf...",
+        "ticker": "LEO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -26048,6 +26156,42 @@
       "supersedes": 0
     }
   ],
+  "a92bd0ba1ac7bf0cc63672a3": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T04:13:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "771c9c1143311a279092e705",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Saba Capital Management, L.P., Boaz R. Weinstein",
+        "actor_tier": "activist_13d",
+        "company": "BNY Mellon Strategic Municipal Bond Fund, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/855887/000106299326006703/0001062993-26-006703-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001062993-26-006703",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **12.43%**（`6,142,837` 股） ｜ 声明意图: On December 28, 2026, Saba Capital Master Fund, Ltd., a private fund advised by Saba Capital, submitted to the Issuer a notice of intent inf...",
+        "ticker": "DSM",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a94efb0736679da04c74be47": [
     {
       "daily": "us:daily:2026-12-16",
@@ -30837,6 +30981,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **38.20%**（`9,214,757` 股）",
         "ticker": "TPST",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ca420929c7da8a6589710556": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T04:13:39+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "69291d9bc2003905ec9e5ed5",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "CCI Onshore LLC, Gascon Partners",
+        "actor_tier": "activist_13d",
+        "company": "Icahn Enterprises L.P.",
+        "delta_pct": 88.92,
+        "event_date": "2026-12-23",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-29",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/813762/000153949726003432/0001539497-26-003432-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001539497-26-003432",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **88.92%**（`787,059,822` 股）",
+        "ticker": "IEP",
         "value_usd": 0.0
       },
       "supersedes": 0
