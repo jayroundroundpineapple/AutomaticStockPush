@@ -5182,6 +5182,42 @@
       "supersedes": 0
     }
   ],
+  "21bb1913c781eb27276ea850": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:55:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "5d32ea83fee39ea9ec8ba916",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Sinovation Fund IV, L.P., Sinovation Fund Management IV, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "TIAN RUIXIANG HOLDINGS LTD",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1782941/000118518526006283/0001185185-26-006283-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001185185-26-006283",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.00%**（`0` 股） ｜ 声明意图: Item 4 of the Original Filing is hereby amended and supplemented by adding the following:\n\nOn December 28, 2026, the Issuer, the Purchaser, ...",
+        "ticker": "TIAN RUIXIAN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "227753458844557b6719065d": [
     {
       "daily": "us:daily:2026-12-09",
@@ -7305,6 +7341,42 @@
         "summary": "买入 **2,500 股** @ $23.51（金额 **$58,775**，持仓变动 **+4.0%**，交易后持 `65,781` 股，非计划主动买入）",
         "ticker": "PRPO",
         "value_usd": 58775.00000000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "3116fc77ed2d58051684bdcb": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:55:51+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "dcc904bb062125dc6989f2d4",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Zheng Mingjie",
+        "actor_tier": "activist_13d",
+        "company": "WEBUY GLOBAL LTD",
+        "delta_pct": 3.46,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1946703/000121390026133808/0001213900-26-133808-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001213900-26-133808",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **3.46%**（`262,000` 股） ｜ 声明意图: The information contained in Item 2(c) of this Schedule 13D is incorporated herein by reference.\n\nThe Reporting Person acquired beneficial o...",
+        "ticker": "WBUY",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -21427,6 +21499,42 @@
         "summary": "同区间持股减少，按快照价格估算约 **$1,121,814**",
         "ticker": "NTRA",
         "value_usd": 1121814.45
+      },
+      "supersedes": 0
+    }
+  ],
+  "894113606298954b94396db0": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:55:51+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "24ad5a5be2e22237af4c4653",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Daniel Freifeld, Farragut Square Global Master Fund, LP",
+        "actor_tier": "activist_13d",
+        "company": "Marti Technologies, Inc.",
+        "delta_pct": 12.86,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1852767/000121390026133823/0001213900-26-133823-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-133823",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **12.86%**（`12,120,418` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended by adding the following:\n\nThe information set forth in Items 3 and 6 of this Amendment is incor...",
+        "ticker": "MRT",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }

@@ -50,6 +50,8 @@
     }
   ],
   "ant": {
+    "carried_forward": true,
+    "carried_from": "2026-12-30 15:57 CST",
     "changes": [
       {
         "delta_shares": -5325.0,
@@ -132,111 +134,7 @@
     "TSM 时间或昨收待核验"
   ],
   "enabled": true,
-  "etf_rebalance": {
-    "ARKG": {
-      "changed": 34,
-      "direction": "BUY",
-      "etf": "ARKG",
-      "exceptions": [],
-      "label": "ARKG 全组合约 +0.13% 等比例加仓（34/34 只变动持仓同幅）",
-      "matched": 34,
-      "matched_tickers": [
-        "ABSI",
-        "ADPT",
-        "ALMR",
-        "ANT",
-        "ARCT UQ",
-        "BEAM",
-        "BFLY",
-        "CDNA",
-        "CERS",
-        "CMPS",
-        "CRSP",
-        "FRNM",
-        "GENB",
-        "GH",
-        "IAM",
-        "ILMN",
-        "IONS",
-        "KYMR",
-        "LLY",
-        "MASS",
-        "NRIX",
-        "NTLA",
-        "NTRA",
-        "PACB",
-        "PRME",
-        "QSI",
-        "RXRX",
-        "SCTX",
-        "SDGR",
-        "TEM",
-        "TWST",
-        "TXG",
-        "VCYT",
-        "WGS"
-      ],
-      "ratio_pct": 0.13
-    },
-    "ARKK": {
-      "changed": 40,
-      "direction": "SELL",
-      "etf": "ARKK",
-      "exceptions": [
-        {
-          "delta_shares": -4679.0,
-          "direction": "SELL",
-          "multiple": 0.4,
-          "ratio_pct": -0.13,
-          "ticker": "CRSP"
-        }
-      ],
-      "label": "ARKK 全组合约 -0.34% 等比例减仓（39/40 只变动持仓同幅）",
-      "matched": 39,
-      "matched_tickers": [
-        "ABSI",
-        "ACHR",
-        "AMD",
-        "AMZN",
-        "ANT",
-        "ARKY",
-        "BEAM",
-        "BLSH",
-        "BMNR",
-        "BWXT",
-        "CBRS",
-        "CERS",
-        "COIN",
-        "CRCL",
-        "CRWV",
-        "GOOG",
-        "HOOD",
-        "KTOS",
-        "META",
-        "NET",
-        "NTLA",
-        "NTRA",
-        "NVDA",
-        "PACB",
-        "PLTR",
-        "RKLB",
-        "RXRX",
-        "SHOP",
-        "SOFI",
-        "SPCX",
-        "TEM",
-        "TSLA",
-        "TSM",
-        "TWST",
-        "TXG",
-        "VCYT",
-        "WGS",
-        "XE",
-        "XYZ"
-      ],
-      "ratio_pct": -0.34
-    }
-  },
+  "etf_rebalance": {},
   "generated_day": "2026-12-30",
   "groups": {
     "core": {
@@ -279,7 +177,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -2.99,
@@ -303,7 +201,7 @@
       "volume_ratio": 0.53
     },
     "AMD": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 11.49,
@@ -327,7 +225,7 @@
       "volume_ratio": 0.6
     },
     "AMZN": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 5.89,
@@ -351,7 +249,7 @@
       "volume_ratio": 0.53
     },
     "AVGO": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 22.72,
@@ -375,7 +273,7 @@
       "volume_ratio": 0.47
     },
     "GOOGL": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -3.26,
@@ -399,7 +297,7 @@
       "volume_ratio": 0.5
     },
     "META": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 13.99,
@@ -423,7 +321,7 @@
       "volume_ratio": 0.62
     },
     "MSFT": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -5.21,
@@ -447,7 +345,7 @@
       "volume_ratio": 0.41
     },
     "MU": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 3.17,
@@ -471,7 +369,7 @@
       "volume_ratio": 0.64
     },
     "NVDA": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -8.15,
@@ -486,16 +384,16 @@
       "ma50": 164.22,
       "prev_close": 141.85,
       "price": 140.11,
-      "provider": "腾讯美股行情",
+      "provider": "Yahoo Finance",
       "quote_day": "2026-12-29",
       "rsi14": 46.2,
-      "source_at": "2026-12-30T05:00:01+08:00",
+      "source_at": "2026-12-30T05:00:00+08:00",
       "symbol": "NVDA",
       "url": "https://finance.yahoo.com/quote/NVDA",
       "volume_ratio": 0.54
     },
     "QQQ": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 2.52,
@@ -519,7 +417,7 @@
       "volume_ratio": 0.64
     },
     "SMH": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -1.16,
@@ -543,7 +441,7 @@
       "volume_ratio": 0.7
     },
     "TSLA": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -7.13,
@@ -567,7 +465,7 @@
       "volume_ratio": 0.65
     },
     "TSM": {
-      "age_minutes": 653.2,
+      "age_minutes": 891.7,
       "as_of": "2026-12-30 05:03 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": -6.23,
@@ -591,7 +489,7 @@
       "volume_ratio": 0.65
     },
     "VOO": {
-      "age_minutes": 657.0,
+      "age_minutes": 895.6,
       "as_of": "2026-12-30 05:00 CST",
       "as_of_cst_day": "2026-12-30",
       "change_20d_pct": 0.6,
@@ -673,5 +571,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-30 15:57 CST"
+  "updated_at": "2026-12-30 19:55 CST"
 }
