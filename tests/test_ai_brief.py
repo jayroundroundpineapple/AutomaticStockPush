@@ -382,7 +382,8 @@ class AiBriefV2Tests(unittest.TestCase):
         _, body = built  # type: ignore[misc]
         self.assertIn("我的自选关注与专属解读", body)
         self.assertIn("AI · Gemini", body)
-        self.assertIn("其余自选（002156）本周期暂未触发重大公告或资金异动", body)
+        self.assertIn("其余自选（002156）在本报告中没有匹配条目", body)
+        self.assertNotIn("暂未触发重大公告", body)
 
     def test_v1_header_stays_on_first_fragment_and_disclaimer_on_last(self):
         from types import SimpleNamespace

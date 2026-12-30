@@ -20,8 +20,7 @@ if ROOT_DIR not in sys.path:
 
 from src.http_utils import get_ssl_context  # noqa: E402
 from src.delivery import (DeliveryQueue, add_delivery_arguments, archive_report, atomic_write, exclusive, fingerprint, notification_body, preview_only, read_json)
-from src.market_sessions import latest_close_day
-from src.providers.price_anomaly import fetch_us_quotes_tencent  # noqa: E402
+from src.market_sessions import latest_close_day, session_intervals
 from src.v1_format import (  # noqa: E402
     UNIFIED_DISCLAIMER,
     ascii_progress_bar,
@@ -74,6 +73,16 @@ class EtfDcaMetrics:
     sample_count: int = 0
     freshness: str = ""
     weekly_changes: list[str] = field(default_factory=list)
+    trend_changed: bool = False
+    source: str = "历史缓存（来源未记录）"
+    adjustment: str = "未记录"
+    close_type: str = "历史日线"
+    close_at: str = ""
+    level_entered_on: str = ""
+
+    @property
+    def has_event(self) -> bool:
+        return not self.freshness and (self.triggered_new_level or self.trend_changed)
 
 
 def _load_json(path: str, default: Any) -> Any:
@@ -103,7 +112,7 @@ def fetch_tiingo_eod(ticker: str, start_date: str, token: str, timeout: int = 25
         dt = str(row.get("date") or "")[:10]
         adj = row.get("adjClose")
         if dt and adj is not None and float(adj) > 0 and math.isfinite(float(adj)):
-            out.append([dt, round(float(adj), 4)])
+            out.append([dt, round(float(adj), 4), {"source": "Tiingo", "adjustment": "复权", "close_type": "完成日线"}])
     return out
 
 
@@ -134,17 +143,81 @@ def fetch_tencent_kline(code: str, count: int = 1500, timeout: int = 20) -> list
             dt = str(row[0])[:10]
             close_px = float(row[2])
             if dt and close_px > 0:
-                out.append([dt, round(close_px, 4)])
+                out.append([dt, round(close_px, 4), {"source": "腾讯", "adjustment": "前复权" if node.get("qfqday") else "原始日线", "close_type": "完成日线"}])
     return out
 
 
 def merge_price_series(existing: list[list[Any]], incoming: list[list[Any]]) -> list[list[Any]]:
     """Merge and sort [date, price] series cleanly without duplicates."""
-    merged: dict[str, float] = {str(r[0]): float(r[1]) for r in existing if len(r) >= 2}
-    for r in incoming:
-        if len(r) >= 2:
-            merged[str(r[0])] = float(r[1])
-    return [[dt, merged[dt]] for dt in sorted(merged.keys())]
+    merged = {}
+    for row in [*existing, *incoming]:
+        if isinstance(row, list) and len(row) >= 2:
+            merged[str(row[0])] = row
+    return [merged[day] for day in sorted(merged)]
+
+
+def _price_source_path() -> str:
+    return os.path.join(os.path.dirname(PRICES_CACHE_PATH), "dca_price_sources.json")
+
+
+def _documented_close(meta):
+    return (isinstance(meta, dict) and meta.get("source") in ("腾讯", "Tiingo")
+            and meta.get("adjustment") in ("复权", "前复权", "原始日线", "供应商日线（细分口径未记录）")
+            and meta.get("close_type") == "完成日线")
+
+
+def _source_rows(prices, groups):
+    """Reattach metadata only when the stored evidence matches both date and price."""
+    evidence = {day: (price, group["meta"]) for group in groups for day, price in group["prices"]}
+    rows = []
+    for row in prices:
+        day, price = row[:2]
+        previous = evidence.get(day)
+        meta = row[2] if len(row) > 2 else None
+        if len(row) == 2 and previous and price == previous[0]:
+            meta = previous[1]
+        if _documented_close(meta):
+            rows.append([day, price, meta])
+        else:
+            rows.append([day, price])
+    return rows
+
+
+def _source_groups(rows):
+    by_basis = {}
+    for row in rows:
+        if len(row) == 3:
+            meta = row[2]
+            basis = (meta["source"], meta["adjustment"], meta["close_type"])
+            group = by_basis.setdefault(basis, {"meta": meta, "prices": []})
+            group["prices"].append(row[:2])
+    return list(by_basis.values())
+
+
+def _verified_tail(rows):
+    if not rows or len(rows[-1]) != 3:
+        return []
+    basis = rows[-1][2]
+    index = len(rows) - 1
+    while index > 0 and len(rows[index - 1]) == 3 and rows[index - 1][2] == basis:
+        index -= 1
+    return rows[index:]
+
+
+def verified_price_series(prices, source_groups):
+    """Return the contiguous, same-basis tail of documented completed bars for a ticker.
+
+    prices are the legacy [date, price] rows. source_groups is the corresponding
+    ticker entry in dca_price_sources.json; an absent record gives no verified series.
+    """
+    return _verified_tail(_source_rows(prices, source_groups))
+
+
+def _save_price_caches(result):
+    # Each file is atomically replaced. If interrupted between writes the reader's
+    # date+price join cannot attach new metadata to a different old close.
+    _save_json(_price_source_path(), result["updated_sources"])
+    _save_json(PRICES_CACHE_PATH, result["updated_cache"])
 
 
 def compute_rsi(prices: list[float], period: int = 14) -> float:
@@ -170,7 +243,7 @@ def compute_rsi(prices: list[float], period: int = 14) -> float:
 def _window_drawdown(series: list[list[Any]], lookback_bars: int | None, label: str) -> WindowDrawdown:
     sub = series[-lookback_bars:] if (lookback_bars and len(series) > lookback_bars) else series
     latest_price = float(series[-1][1])
-    peak_dt, peak_px = max(sub, key=lambda x: float(x[1]))
+    peak_dt, peak_px = max(sub, key=lambda x: float(x[1]))[:2]
     peak_px_f = float(peak_px)
     dd = ((latest_price - peak_px_f) / peak_px_f * 100.0) if peak_px_f > 0 else 0.0
     return WindowDrawdown(label=label, peak_price=peak_px_f, peak_date=str(peak_dt), drawdown_pct=dd)
@@ -243,14 +316,17 @@ def evaluate_etf_dca(
     else:
         new_alerted = last_alerted
 
-    if ma200_cross == "CROSSED_BELOW" and latest_date != last_date:
-        triggered = True
+    trend_changed = bool(ma200_cross and latest_date != last_date)
+    if trend_changed and ma200_cross == "CROSSED_BELOW":
         reasons.append("收盘跌破 MA200 年线")
-    elif ma200_cross == "CROSSED_ABOVE" and latest_date != last_date:
-        triggered = True
+    elif trend_changed:
         reasons.append("收盘重新站上 MA200")
 
+    entered = latest_date if triggered else str(prev_etf_state.get("level_entered_on") or "")
+    if not new_alerted:
+        entered = ""
     new_state = {
+        "level_entered_on": entered,
         "alerted_level": new_alerted,
         "last_date": latest_date,
         "trigger_anchor": anchor_key,
@@ -281,6 +357,8 @@ def evaluate_etf_dca(
         triggered_new_level=triggered,
         trigger_reasons=reasons,
         sample_count=len(series),
+        trend_changed=trend_changed,
+        level_entered_on=entered,
     )
     return metrics, new_state
 
@@ -304,16 +382,27 @@ def _render_etf_block(m: EtfDcaMetrics) -> list[str]:
         averages.append(f"RSI(14) {m.rsi14:.1f}")
     anchor = m.windows[m.trigger_anchor]
     bar = ascii_progress_bar(anchor.drawdown_pct, full_scale_pct=20.0)
-    if m.triggered_new_level and m.trigger_reasons:
+    if m.has_event and m.trigger_reasons:
         status_tail = "；".join(m.trigger_reasons)
     elif m.current_level == 0:
         status_tail = "未触及加仓门槛，按基准计划定投"
     else:
         status_tail = "维持当前档位，无新阈值突破"
+    if m.freshness:
+        status = "数据待核验，暂停档位判断"
+    elif m.triggered_new_level:
+        status = f"新进 Level {m.current_level}（{m.level_label}），规则倍率 {m.multiplier}｜{status_tail}"
+    elif m.trend_changed:
+        status = f"原档位 L{m.current_level}；趋势变化：{status_tail}，无新进档"
+    else:
+        status = f"当前 Level {m.current_level}（{m.level_label}），规则倍率 {m.multiplier}｜{status_tail}"
+    if m.level_entered_on and not m.freshness:
+        status += f"；本轮最高已提醒档位进入日 {m.level_entered_on}"
     lines = [
         f"### {m.display_ticker} · {m.name}（{m.role}）",
-        f"- 🌡️ 当前状态：Level {m.current_level}（{m.level_label}）→ **建议倍率 {m.multiplier}**｜{status_tail}",
+        f"- 🌡️ 当前状态：{status}",
         f"- 🧾 最新收盘：{m.latest_date} · {_fmt_px(m.latest_price, m.unit)}（{m.day_change_pct:+.2f}%）",
+        f"- 数据来源：{m.source} · {m.adjustment} · {m.close_type} · {m.close_at or m.latest_date}",
         f"- 🌡️ 触发基准：{bar} {anchor.drawdown_pct:.2f}%（{anchor.label}高点 {_fmt_px(anchor.peak_price, m.unit)} @ {anchor.peak_date}）",
         f"- 📌 多周期对比：{horizons}",
         f"- 🧭 均线与超卖：{' · '.join(averages) if averages else '样本累计中'}",
@@ -345,10 +434,12 @@ def _dca_product_name(metrics: list[EtfDcaMetrics], mode: str) -> str:
 
 
 def _dca_headline_summary(metrics: list[EtfDcaMetrics], mode: str) -> str:
-    ranked = _rank_dca_metrics(metrics)
+    ranked = _rank_dca_metrics([m for m in metrics if not m.freshness])
     if not ranked:
         return "暂无有效指数行情数据"
     triggered = [m for m in ranked if m.triggered_new_level]
+    if not triggered and mode != "weekly" and any(m.trend_changed for m in ranked):
+        return "MA200 趋势变化，本轮无新增回撤档位"
     focus = triggered if triggered else [m for m in ranked if m.current_level > 0]
     if not focus:
         if mode == "weekly":
@@ -366,7 +457,7 @@ def _dca_headline_summary(metrics: list[EtfDcaMetrics], mode: str) -> str:
 
 def dca_title(metrics: list[EtfDcaMetrics], mode: str) -> str:
     product = _dca_product_name(metrics, mode)
-    ranked = _rank_dca_metrics(metrics)
+    ranked = _rank_dca_metrics([m for m in metrics if not m.freshness])
     if mode == "weekly":
         active = [m for m in ranked if m.triggered_new_level or m.current_level > 0]
         picks = active[:2] if active else ranked[:1]
@@ -376,7 +467,7 @@ def dca_title(metrics: list[EtfDcaMetrics], mode: str) -> str:
         return f"{product}｜{' · '.join(pills)}"
     triggered = [m for m in ranked if m.triggered_new_level]
     if not triggered:
-        return f"{product}｜无新增档位触发"
+        return "指数趋势｜MA200 穿越，无新增档位" if any(m.trend_changed for m in ranked) else f"{product}｜无新增档位触发"
     pills = []
     for m in triggered[:2]:
         dd = m.windows[m.trigger_anchor].drawdown_pct
@@ -386,12 +477,16 @@ def dca_title(metrics: list[EtfDcaMetrics], mode: str) -> str:
 
 
 def _dca_buy_side_l5(metrics_list: list[EtfDcaMetrics], mode: str) -> str:
-    ranked = _rank_dca_metrics(metrics_list)
+    ranked = _rank_dca_metrics([m for m in metrics_list if not m.freshness])
     triggered = [m for m in ranked if m.triggered_new_level]
     deepest = ranked[0] if ranked else None
     max_mult = deepest.multiplier if deepest else "1.0x"
-    if triggered:
-        wl_note = f"本轮触发 {len(triggered)} 项（最高 {triggered[0].display_ticker} L{triggered[0].current_level} · {triggered[0].multiplier}），可按对应倍率执行加仓。"
+    if not ranked:
+        wl_note = "收盘数据待核验，暂停判断。"
+    elif not triggered and any(m.trend_changed for m in ranked) and mode != "weekly":
+        wl_note = "本轮仅有均线趋势变化，未进入新的回撤档。"
+    elif triggered:
+        wl_note = f"本轮触发 {len(triggered)} 项（最高 {triggered[0].display_ticker} L{triggered[0].current_level} · {triggered[0].multiplier}），已达到配置的回撤条件。"
     elif deepest and deepest.current_level > 0:
         wl_note = f"{deepest.display_ticker} 当前位于 L{deepest.current_level}（建议倍率 {max_mult}），暂未突破下一档，按现有倍率定投即可。"
     else:
@@ -404,8 +499,10 @@ def _dca_buy_side_l5(metrics_list: list[EtfDcaMetrics], mode: str) -> str:
     if oversold:
         mkt_bits.append(f"RSI(14)≤35 超卖：{'、'.join(oversold)}")
     mkt_note = "；".join(mkt_bits) if mkt_bits else "主要指数均未现深跌共振，维持中性估值节奏。"
+    if not ranked:
+        mkt_note = "可核验的技术指标样本不足。"
     flow_note = (
-        "定投策略只依据指数自身收盘回撤与 MA200 状态触发，单日涨跌不改变分档阈值。"
+        "回撤档位依据指数自身收盘回撤触发，MA200 穿越单列为趋势变化，单日涨跌不改变分档阈值。"
         if mode != "weekly"
         else "本周以最新收盘点位与多周期高点重算体温档位，作为下周期分批投入基准。"
     )
@@ -428,11 +525,7 @@ def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger"
     title_text = dca_title(metrics_list, mode)
     mark = "🌡️" if mode == "weekly" else "🚨"
     tickers_cov = "、".join(m.display_ticker for m in metrics_list) or "无"
-    sources = " / ".join(
-        label
-        for key, label in (("US", "Tiingo复权收盘"), ("CN", "腾讯指数日线"))
-        if any(m.market == key for m in metrics_list)
-    ) or "公开指数行情"
+    sources = " / ".join(dict.fromkeys(m.source for m in metrics_list)) or "来源待核验"
     header = format_v1_header(
         window=window,
         generated_at=now_str,
@@ -450,8 +543,8 @@ def render_dca_markdown(metrics_list: list[EtfDcaMetrics], mode: str = "trigger"
         else:
             lines.extend(f"- {m.display_ticker} · {text}" for m, text in changes)
         lines.append("")
-    for key, heading in (("US", "美股核心指数 · Tiingo 复权收盘"), ("CN", "A股核心指数 · 腾讯指数日线")):
-        chosen = [m for m in metrics_list if m.market == key and (mode == "weekly" or m.triggered_new_level)]
+    for key, heading in (("US", "美股核心指数"), ("CN", "A股核心指数")):
+        chosen = [m for m in metrics_list if m.market == key and (mode == "weekly" or m.has_event)]
         if chosen:
             lines.append(f"## 📈 {heading}")
             for m in chosen:
@@ -513,28 +606,17 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _fetch_us_close_fallback(ticker: str, expected: str, existing: list[list[Any]]) -> list[list[Any]]:
-    """Zero-key US daily close fallback via Tencent US kline + real-time quote when Tiingo is unavailable."""
-    rows: list[list[Any]] = []
+    """Use completed daily bars only; a current quote cannot authenticate an EOD close."""
+    count = 15 if len(existing) >= 252 and len(existing[-1]) > 2 and existing[-1][2].get("source") == "腾讯" else 2000
     for suffix in (".OQ", ".AM", ".N", ""):
         try:
-            krows = fetch_tencent_kline(f"us{ticker}{suffix}", count=15)
-            if krows:
-                rows = [r for r in krows if str(r[0]) <= expected]
-                if rows:
-                    break
-        except Exception:  # noqa: BLE001
+            rows = fetch_tencent_kline(f"us{ticker}{suffix}", count=count)
+        except (ValueError, RuntimeError, OSError):
             continue
-    try:
-        qmap = fetch_us_quotes_tencent([ticker])
-    except Exception:  # noqa: BLE001
-        qmap = {}
-    q = qmap.get(ticker)
-    if q and q.get("quote_day_et") and str(q["quote_day_et"]) <= expected:
-        q_day = str(q["quote_day_et"])
-        rows = merge_price_series(rows, [[q_day, float(q["price"])]])
-    if not rows and existing:
-        return []
-    return rows
+        completed = [r for r in rows if str(r[0]) <= expected]
+        if completed:
+            return completed
+    return []
 
 
 def evaluate_dca_report(
@@ -542,11 +624,12 @@ def evaluate_dca_report(
     force: bool = False,
     now: datetime | None = None,
     ignore_state: bool = False,
+    market: str = "all",
+    prior_state: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Evaluate all configured index/ETF DCA rules without writing disk state.
+    """Evaluate the selected market only. Pass a durable prior_state for independent consumers.
 
-    `ignore_state=True` 用于无状态的 SaaS 端：不依赖上次提醒到的档位，
-    只要当前处于第 N 档（N≥1）就算触发，由调用方按天去重控制频率。
+    ignore_state is accepted for old callers; it never clears hysteresis.
     """
     ref_now = now or datetime.now(CST)
     tiingo_token = os.environ.get("TIINGO_API_KEY", "").strip()
@@ -555,80 +638,110 @@ def evaluate_dca_report(
 
     cfg = _load_json(DCA_CONFIG_PATH, {})
     prices_cache: dict[str, list[list[Any]]] = _load_json(PRICES_CACHE_PATH, {})
-    dca_state: dict[str, dict[str, Any]] = _load_json(DCA_STATE_PATH, {})
+    dca_state: dict[str, dict[str, Any]] = _load_json(DCA_STATE_PATH, {}) if prior_state is None else prior_state
     reset_pct = float(cfg.get("reset_drawdown_pct", 2.0))
 
     metrics_list: list[EtfDcaMetrics] = []
-    updated_cache = dict(prices_cache)
+    source_cache = _load_json(_price_source_path(), {})
+    updated_cache = {tk: [r[:2] for r in rows] for tk, rows in prices_cache.items()}
+    updated_sources = dict(source_cache)
+    # Normalize experimental inline-source caches, including other markets, before
+    # writing the shared legacy file. This also preserves their source evidence.
+    for tk, rows in prices_cache.items():
+        if any(len(r) > 2 for r in rows):
+            updated_sources[tk] = _source_groups(_source_rows(rows, source_cache.get(tk, [])))
     updated_state = dict(dca_state)
 
     missing: list[str] = []
     for etf_cfg in cfg.get("etfs", []):
+        if market.lower() != "all" and etf_cfg["market"].lower() != market.lower():
+            continue
         tk = etf_cfg["ticker"]
         src = str(etf_cfg.get("source") or "tiingo")
-        existing = prices_cache.get(tk, [])
-        series: list[list[Any]] = []
+        existing = _source_rows(prices_cache.get(tk, []), updated_sources.get(tk, []))
+        verified = _verified_tail(existing)
         incoming: list[list[Any]] = []
 
         expected = latest_close_day(etf_cfg["market"], ref_now)
+        verified_source = "腾讯" if src == "tencent" else "Tiingo"
         if src == "tencent":
             try:
-                count = 30 if len(existing) >= 300 else 2000
+                count = 30 if len(verified) >= 300 and verified[-1][2]["source"] == "腾讯" else 2000
                 incoming = fetch_tencent_kline(tk, count=count)
-                series = merge_price_series(existing, incoming)
             except Exception as exc:  # noqa: BLE001
                 print(f"[DCA] Tencent fetch failed for {tk}: {exc}", file=sys.stderr)
-                series = existing
         else:
             if tiingo_token:
                 try:
-                    if existing:
-                        last_dt = datetime.strptime(str(existing[-1][0]), "%Y-%m-%d").date()
+                    if len(verified) >= 252 and verified[-1][2]["source"] == "Tiingo":
+                        last_dt = datetime.strptime(str(verified[-1][0]), "%Y-%m-%d").date()
                         start_dt = (last_dt - timedelta(days=7)).isoformat()
                     else:
                         start_dt = str(etf_cfg.get("start_date") or cfg.get("history_start_date", "1999-01-01"))
                     incoming = fetch_tiingo_eod(tk, start_dt, tiingo_token)
-                    series = merge_price_series(existing, incoming)
                 except Exception as exc:  # noqa: BLE001
                     print(f"[DCA] Tiingo fetch failed for {tk}: {type(exc).__name__}", file=sys.stderr)
-                    series = existing
             else:
                 print(f"[DCA] TIINGO_API_KEY not set, skipping live update for {tk}", file=sys.stderr)
-                series = existing
             if not any(str(row[0]) == expected for row in incoming):
-                fb_rows = _fetch_us_close_fallback(tk, expected, existing)
+                fb_rows = _fetch_us_close_fallback(tk, expected, verified)
                 if fb_rows:
-                    incoming = merge_price_series(incoming, fb_rows)
-                    series = merge_price_series(series, incoming)
+                    verified_source = "腾讯"
+                    incoming = fb_rows
 
-        # Today’s Tencent record before the close is a live quote; exclude it from both evaluation and cache.
-        series = [r for r in series if str(r[0]) <= expected and math.isfinite(float(r[1])) and float(r[1]) > 0]
+        # Legacy adapters can return a single batch of plain daily bars. Their provenance
+        # is known for this response; never infer a basis for untouched historical rows.
+        fresh = []
+        for row in incoming:
+            day, px = row[:2]
+            if not expected or str(day) > expected or not math.isfinite(float(px)) or float(px) <= 0:
+                continue
+            meta = row[2] if len(row) > 2 else {
+                "source": verified_source,
+                "adjustment": "复权" if verified_source == "Tiingo" else "供应商日线（细分口径未记录）",
+                "close_type": "完成日线",
+            }
+            if _documented_close(meta):
+                fresh.append([day, px, meta])
+        joined = merge_price_series(existing, fresh)
+        if joined:
+            updated_cache[tk] = [r[:2] for r in joined]
+        groups = _source_groups(joined)
+        if groups or tk in updated_sources:
+            updated_sources[tk] = groups
+        eligible = [r for r in joined if not expected or str(r[0]) <= expected]
+        series = _verified_tail(eligible)
         if len(series) < 2:
             missing.append(etf_cfg.get("display_ticker", tk))
             continue
 
-        updated_cache[tk] = series
         prev_state = dca_state.get(tk, {})
-        if ignore_state and prev_state:
-            prev_state = {**prev_state, "alerted_level": 0}
-        elif ignore_state:
-            prev_state = {}
         metrics, new_st = evaluate_etf_dca(
             etf_cfg,
             series,
             prev_state,
             reset_drawdown_pct=reset_pct,
         )
+        meta = series[-1][2]
+        metrics.source = meta["source"]
+        metrics.adjustment = meta["adjustment"]
+        metrics.close_type = meta["close_type"]
+        day = datetime.fromisoformat(metrics.latest_date).date()
+        intervals = session_intervals(metrics.market, day)
+        metrics.close_at = intervals[-1][1].isoformat() if intervals else ""
         prior = dca_state.get(tk, {})
         recent = (ref_now.date() - timedelta(days=6)).isoformat()
         history = [e for e in prior.get("events", []) if recent <= e.get("date", "")]
         required = {"1y": 252, "6m": 126, "3m": 63, "1m": 21}.get(metrics.trigger_anchor, 2)
-        if len(series) < required:
+        if not expected:
+            metrics.freshness = "交易日历待核验，暂停触发"
+        elif len(series) < required:
             metrics.freshness = f"收盘样本 {len(series)}/{required} 条，暂停触发"
-        elif expected != metrics.latest_date or not any(str(row[0]) == expected for row in incoming):
+        elif expected != metrics.latest_date or not any(str(row[0]) == expected for row in fresh):
             metrics.freshness = f"缓存截至 {metrics.latest_date}，未获取应有收盘 {expected}，暂停触发"
         if metrics.freshness:
             metrics.triggered_new_level = False
+            metrics.trend_changed = False
             metrics.trigger_reasons = []
         else:
             if metrics.trigger_reasons:
@@ -638,22 +751,28 @@ def evaluate_dca_report(
         metrics.weekly_changes = [f"{e['date']} · {'；'.join(e['reasons'])}" for e in history]
         metrics_list.append(metrics)
 
-    if not metrics_list:
+    if not metrics_list and updated_cache == prices_cache and updated_sources == source_cache:
         return None
 
     cn_metrics = [m for m in metrics_list if m.market == "CN"]
     us_metrics = [m for m in metrics_list if m.market == "US"]
-    cn_should_push = force or (mode == "weekly" and bool(cn_metrics)) or any(m.triggered_new_level for m in cn_metrics)
-    us_should_push = force or (mode == "weekly" and bool(us_metrics)) or any(m.triggered_new_level for m in us_metrics)
-    should_push = force or mode == "weekly" or any(m.triggered_new_level for m in metrics_list)
+    cn_should_push = bool(cn_metrics) and (force or mode == "weekly" or any(m.has_event for m in cn_metrics))
+    us_should_push = bool(us_metrics) and (force or mode == "weekly" or any(m.has_event for m in us_metrics))
+    should_push = cn_should_push or us_should_push
     md = render_dca_markdown(metrics_list, mode=mode)
     cn_md = render_dca_markdown(cn_metrics, mode=mode) if cn_metrics else ""
     us_md = render_dca_markdown(us_metrics, mode=mode) if us_metrics else ""
     if missing:
         md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
 
+    expected_tickers = [
+        etf["ticker"] for etf in cfg.get("etfs", [])
+        if market.lower() == "all" or etf["market"].lower() == market.lower()
+    ]
     return {
         "now": ref_now,
+        "expected_tickers": expected_tickers,
+        "missing_tickers": sorted(set(expected_tickers) - {m.ticker for m in metrics_list}),
         "metrics_list": metrics_list,
         "should_push": should_push,
         "title": dca_title(metrics_list, mode),
@@ -665,6 +784,7 @@ def evaluate_dca_report(
         "us_title": dca_title(us_metrics, mode) if us_metrics else "",
         "us_markdown": us_md,
         "updated_cache": updated_cache,
+        "updated_sources": updated_sources,
         "updated_state": updated_state,
     }
 
@@ -672,7 +792,7 @@ def evaluate_dca_report(
 def _run(args: argparse.Namespace) -> int:
     now = datetime.now(CST)
     preview = preview_only(args)
-    result = evaluate_dca_report(mode=args.mode, force=args.force, now=now)
+    result = evaluate_dca_report(mode=args.mode, force=args.force, now=now, market=getattr(args, "market", "all"))
     if result is None:
         print("[DCA] No ETF metrics evaluated (check TIINGO_API_KEY or network).", file=sys.stderr)
         if not preview and not args.prepare_only:
@@ -708,13 +828,18 @@ def _run(args: argparse.Namespace) -> int:
     for mkt_k, push_flag, raw_title, mkt_md, mkt_metrics in batches:
         if not push_flag or not mkt_md:
             continue
-        trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in mkt_metrics if m.triggered_new_level)
-        batch = f"dca:{kind}:{mkt_k}:{day}" if kind == "weekly" else "dca:" + fingerprint(day, mkt_k, trigger_key)
+        trigger_key = sorted((m.ticker, m.latest_date, m.trigger_reasons) for m in mkt_metrics if m.has_event)
+        if kind == "weekly":
+            batch = f"dca:{kind}:{mkt_k}:{day}"
+        elif trigger_key:
+            batch = "dca:" + fingerprint(mkt_k, trigger_key)
+        else:
+            batch = "dca:" + fingerprint(day, mkt_k, "forced")
         full_title = f"{mark} {mmdd} {raw_title}" if raw_title and not raw_title.startswith((mark, "🚨", "🌡️")) else raw_title
         record = queue.enqueue(batch, full_title, notification_body(mkt_md, "dca", day, kind, batch), kind,
                                metadata={"report": mkt_md})
         archive_report(report_dir, "dca", day, kind, batch, record["metadata"]["report"])
-    _save_json(PRICES_CACHE_PATH, result["updated_cache"])
+    _save_price_caches(result)
     _save_json(DCA_STATE_PATH, result["updated_state"])
     return 0 if args.prepare_only else queue.drain()
 

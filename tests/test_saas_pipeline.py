@@ -160,14 +160,14 @@ class SaasDispatcherAndRunnerTests(unittest.TestCase):
             act, _ = should_fallback_takeover(store, "us", "intraday", "us:intraday:2026-12-02", stale_minutes=15, now=t_us_closed)
             self.assertEqual(act, "skip")
 
-            # Policy active window (12:00 CST) stale -> alert_only; evening (19:00 CST) -> skip
+            # Policy active window (12:00 CST) stale -> alert_only; evening (19:00 CST) -> fallback on stale primary
             t_pol_open = datetime(2026, 12, 2, 4, 0, tzinfo=timezone.utc)  # 12:00 CST
             store.record_heartbeat("primary", "policy", "policy:wire:2026-12-02", "ok", now=t_pol_open - timedelta(minutes=30))
             act, _ = should_fallback_takeover(store, "policy", "intraday", "policy:wire:2026-12-02", stale_minutes=15, now=t_pol_open)
             self.assertEqual(act, "alert_only")
             t_pol_closed = datetime(2026, 12, 2, 11, 0, tzinfo=timezone.utc)  # 19:00 CST
             act, _ = should_fallback_takeover(store, "policy", "intraday", "policy:wire:2026-12-02", stale_minutes=15, now=t_pol_closed)
-            self.assertEqual(act, "skip")
+            self.assertEqual(act, "run")
 
             # Runner skips sending when DCA trigger finds no breached level.
             # 说明：main() 会先 load_local_env() 读 .env，本机配了 Supabase 时会绕过 --db 直连生产库，
@@ -313,6 +313,13 @@ class SaasWebPortalHttpTests(unittest.TestCase):
                 cache_dir=Path(tmp) / "dir_cache",
                 sender_fn=fake_sender,
             )
+            fixture = {"us": ("NVDA", "NVIDIA"), "cn": ("600519", "贵州茅台")}
+            def offline_directory(_cache, market, _agent):
+                symbol, name = fixture[market]
+                return {"updated": "fixture", "rows": [{"symbol": symbol, "name": name, "exchange": market}]}
+            directory_patch = patch("src.saas.web_portal.directory", side_effect=offline_directory)
+            directory_patch.start()
+            self.addCleanup(directory_patch.stop)
             server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()

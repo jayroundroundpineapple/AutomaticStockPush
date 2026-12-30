@@ -11,7 +11,7 @@ from src.analyzer import SmartSignal
 from src.cn_analyzer import DELISTING_RISK_KWS
 from src.delivery import (DeliveryQueue, archive_report, fingerprint, notification_body, now_utc,
                           read_json, save_json)
-from src.watchlist_config import config_version, fast_alert_enabled
+from src.watchlist_config import config_version, fast_alert_enabled, routing_settings
 
 GROUPS = ("watchlist_signals", "non_watchlist_consensus", "opportunity_signals", "risk_signals", "elite_13f_alerts", "market_news")
 LABEL = {"cn": "A股", "us": "美股"}
@@ -86,7 +86,7 @@ def is_cn_delisting_notice(signal_data: dict) -> bool:
 
 def _quiet_hours(cfg):
     # Times are local to the reader. A block may span midnight.
-    quiet = cfg.get("fast_channel", {}).get("quiet_hours")
+    quiet = routing_settings(cfg).get("quiet_hours")
     if not quiet:
         return False
     now = datetime.now(ZoneInfo(quiet.get("zone", "Asia/Shanghai"))).strftime("%H:%M")
@@ -97,18 +97,19 @@ def _quiet_hours(cfg):
 def _fast_groups(rows, cfg, day):
     batches = defaultdict(list)
     quiet = _quiet_hours(cfg)
-    threshold = int(cfg.get("fast_channel", {}).get("min_score", 85))
-    gap = int(cfg.get("fast_channel", {}).get("group_minutes", 15))
+    settings = routing_settings(cfg)
+    threshold = int(settings.get("min_score", 85))
+    gap = int(settings.get("group_minutes", 15))
     cutoff = (datetime.fromisoformat(now_utc()) - timedelta(minutes=gap)).isoformat()
     recent = {(r["signal"]["ticker"], r["signal"]["source"]) for _, r in rows
               if r.get("fast_at", "") > cutoff}
     for ref, rec in rows:
-        s = _signal(rec)
-        group = (s.ticker, s.source)
+        s = rec["signal"]
+        group = (s["ticker"], s["source"])
         carry = rec.get("held_in_quiet") and rec["day"] == (date.fromisoformat(day) - timedelta(days=1)).isoformat()
-        if (rec["day"] != day and not carry) or rec["fast"] or rec["daily"] or not fast_alert_enabled(cfg, s.ticker):
+        if (rec["day"] != day and not carry) or rec["fast"] or rec["daily"] or not fast_alert_enabled(cfg, s["ticker"]):
             continue
-        if s.score < (70 if s.is_watchlist else threshold) or not s.sec_url:
+        if s["score"] < (70 if s["is_watchlist"] else threshold) or not s["sec_url"]:
             continue
         if quiet:
             rec["held_in_quiet"] = True

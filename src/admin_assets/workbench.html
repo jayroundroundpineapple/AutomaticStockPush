@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoPush · 投资研究工作台</title>
+<link rel="stylesheet" href="/workbench.css"><script src="/workbench.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6ee0b8"/><path d="M6 20h6l5-11 5 18 4-11h5" stroke="#102d35" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>AutoPush</div>
+  <span class="rail-title">个人研究</span>
+  <nav aria-label="研究工作台">
+    <button data-tab="feed" aria-pressed="true">今日关注</button>
+    <button data-tab="portfolio">我的组合</button>
+    <button data-tab="index">指数观察</button>
+    <button data-tab="notes">研究复盘</button>
+    <button data-tab="health">监测状态</button>
+    <a href="/watchlist">自选与提醒</a>
+  </nav>
+  <div class="secure"><span class="dot"></span>仅本机可见<p>读取本地归档<br>研究记录不会发送至渠道</p></div>
+</aside>
+<main>
+  <header><div><small id="clock">本机研究空间</small><h1 id="title">今日关注</h1></div><button id="refresh">↻　刷新归档</button></header>
+  <div id="message" role="status" aria-live="polite"></div>
+  <section id="feed">
+    <div id="overview" class="metrics"></div>
+    <div id="gaps"></div>
+    <div class="sheet">
+      <div class="tools">
+        <div class="pills" id="scope"><button data-scope="all" aria-pressed="true">全部</button><button data-scope="mine">持仓与自选</button><button data-scope="risk">风险</button><button data-scope="new">修订</button><button data-scope="unread">未读</button></div>
+        <div class="row"><select id="market" aria-label="筛选市场"><option value="">全部市场</option><option value="cn">A 股</option><option value="us">美股</option></select><input type="search" id="query" placeholder="搜索证券 / 来源" aria-label="搜索证券或来源"></div>
+      </div>
+      <div class="tools sub"><div class="row"><select id="days" aria-label="选择时间范围"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="0">全部时间</option></select><label>回放至 <input type="date" id="asOf"></label><button id="resetDate" hidden>返回最新</button></div>
+        <select id="sort" aria-label="排序"><option value="rank">持仓、自选与风险优先</option><option value="time">最新发现优先</option></select></div>
+      <div id="result" class="subline"></div><div id="list"></div>
+      <div class="more"><button id="more" hidden>加载更多</button></div>
+    </div>
+  </section>
+  <section id="portfolio" hidden>
+    <div id="balances" class="metrics"></div>
+    <div class="sheet pad"><div class="spread"><h2>本机持仓</h2><div class="row"><button id="undo" hidden>撤销最近导入</button><button id="csv">导入 CSV</button><button class="primary" id="manual">＋ 录入持仓</button></div></div>
+    <p class="hint">按币种独立计价。仅使用最近已完成交易日、手动导入的未复权收盘价。持仓不会自动加入扫描名单。</p>
+    <div id="holdings"></div></div>
+    <div class="sheet pad"><div class="spread"><h2>关注理由与提醒</h2><a href="/watchlist">调整自选与提醒</a></div><p class="hint">展示当前本机配置和交易所当地今天最近一轮的报价核验结果。关注理由仅保存在本机。</p><div id="routes"></div></div>
+    <div class="sheet pad"><h2>数据管理</h2><p class="hint" id="local"></p>
+    <div class="row"><button id="export">导出研究数据 JSON</button><button class="danger" id="clear">清空本机研究记录</button></div></div>
+  </section>
+  <section id="index" hidden><p class="hint">按最近一次本地收盘缓存重算。档位记录表示规则状态，无法证明交易已执行。历史样本缺少来源时需复核。</p><div id="indices" class="tiles"></div></section>
+  <section id="notes" hidden>
+    <div class="sheet pad"><h2>观察记录</h2><div id="journal"></div></div>
+    <div class="sheet pad"><div class="spread"><h2>来源反馈</h2><span class="muted">有用率按已反馈样本计算</span></div><div id="scores"></div></div>
+    <div class="sheet pad"><h2>事件后相对表现</h2><p class="hint">从首次可见后的首个收盘起，比较证券和基准在 1、5、20 个交易日后的涨跌幅差。按同市场、同币种、同口径匹配，缺日不顺延。仅用本机导入价，不推断因果。</p>
+      <form id="compare" class="row">
+        <select aria-label="比较市场" name="exchange"><option value="us">美股</option><option value="cn">A 股</option></select>
+        <input name="symbol" aria-label="证券" placeholder="证券（全部）">
+        <input name="benchmark" aria-label="基准" placeholder="基准代码" value="VOO" required>
+        <select name="source" id="sources" aria-label="事件来源"></select>
+        <select name="kind" id="kinds" aria-label="事件类型"></select><button class="primary">计算</button>
+      </form><div id="comparison"></div>
+    </div>
+  </section>
+  <section id="health" hidden><div id="healthView"></div></section>
+  <footer>本机历史资料 · 时间默认为北京时间 · 仅供研究与复核</footer>
+</main>
+<dialog id="article" aria-labelledby="articleTitle"><div class="spread dialogHead"><h2 id="articleTitle">事件详情</h2><button data-close aria-label="关闭详情">✕</button></div><div id="detail"></div></dialog>
+<dialog id="uploader" aria-labelledby="uploadTitle"><div class="spread dialogHead"><h2 id="uploadTitle">导入本机数据</h2><button data-close aria-label="取消导入">✕</button></div>
+<div class="pad">
+  <form id="entry" class="grid" hidden>
+    <label>市场<select name="market"><option value="cn">A 股 · CNY</option><option value="us">美股 · USD</option></select></label>
+    <label>证券代码<input name="symbol" required></label><label>持有数量<input type="number" step="any" min="0" name="quantity" required></label>
+    <label>单位成本<input type="number" step="any" min="0" name="cost" required></label><label>分组<input name="group" maxlength="40" placeholder="未分组"></label>
+  </form>
+  <div id="fileBox"><select id="kind" aria-label="导入类型"><option value="positions">持仓</option><option value="prices">历史收盘价</option></select> <button id="template">下载模板</button><p id="format" class="hint"></p><input type="file" id="file" accept=".csv,text/csv" aria-label="选择 CSV 文件"></div>
+  <p class="hint">同一市场、证券（价格另按日期）会覆盖旧值。确认前不会写入。</p>
+  <button id="preview" class="primary">预览匹配结果</button><div id="sample"></div>
+  <label id="verify" hidden><input type="checkbox" id="ack">已核对未收录代码，只保存到本机</label>
+  <button id="commit" class="primary" hidden>确认导入</button>
+</div></dialog>
+<dialog id="reasonBox"><form id="focusForm" class="pad">
+  <h2 id="focusKey"></h2><label>关注理由<textarea id="focusText" rows="4" maxlength="500" placeholder="清空并保存可移除这条理由"></textarea></label>
+  <div class="row"><button type="button" data-close>取消</button><button class="primary">保存到本机</button></div>
+</form></dialog>
+<div role="alert" id="toast" hidden></div>
+</body></html>

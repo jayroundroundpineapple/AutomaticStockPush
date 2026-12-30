@@ -8,6 +8,11 @@
     activeTab: "overview",
     codeFilter: "all",
     overview: null,
+    pages: { codes: 1, users: 1 },
+    pageRequests: { codes: 0, users: 0 },
+    drawerRequest: 0,
+    stocks: [],
+
     radar: null,
     drawerUser: null,
     drawerWatchlists: [],
@@ -89,7 +94,7 @@
   function daysLeft(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return 0;
-    return Math.max(0, Math.floor((d.getTime() - Date.now()) / 86400000));
+    return Math.max(0, Math.ceil((d.getTime() - Date.now()) / 86400000));
   }
 
   function planLabel(plan) {
@@ -128,7 +133,38 @@
     const data = await api("/api/admin/overview", {});
     state.overview = data;
     renderAll();
+    await Promise.all(["codes", "users"].map((kind) => {
+      const input = $(kind === "codes" ? "codeSearchInput" : "userSearchInput");
+      if (state.pages[kind] !== 1 || input.value.trim() || (kind === "codes" && state.codeFilter !== "all")) {
+        return loadPage(kind);
+      }
+      ++state.pageRequests[kind];
+      showPage(kind, { page: 1, page_size: 50, rows: data[kind], total: data.stats["total_" + kind] });
+    }));
     if (!silent) toast("数据已刷新", "info");
+  }
+
+  async function loadPage(kind) {
+    const input = $(kind === "codes" ? "codeSearchInput" : "userSearchInput");
+    const req = ++state.pageRequests[kind];
+    try {
+      const data = await api("/api/admin/list", { kind, page: state.pages[kind], page_size: 50,
+        search: input.value.trim(), state: kind === "codes" ? state.codeFilter : "all" });
+      if (req !== state.pageRequests[kind] || !state.overview) return;
+      showPage(kind, data);
+    } catch (err) {
+      if (req === state.pageRequests[kind]) toast(err.message, "err");
+    }
+  }
+
+  function showPage(kind, data) {
+    state.overview[kind] = data.rows;
+    state.pages[kind] = data.page;
+    const pages = Math.max(1, Math.ceil(data.total / data.page_size));
+    $(kind + "Page").textContent = `第 ${data.page} / ${pages} 页 · 共 ${data.total} 条`;
+    $(kind + "Prev").disabled = data.page <= 1;
+    $(kind + "Next").disabled = data.page >= pages;
+    (kind === "codes" ? renderCodesTable : renderUsersTable)();
   }
 
   async function loadRadar(silent = false) {
@@ -251,8 +287,6 @@
     const ov = state.overview;
     if (!ov) return;
     const stats = ov.stats || {};
-    const codes = ov.codes || [];
-    const users = ov.users || [];
 
     $("noteSchemaBanner").hidden = ov.note_schema_ready !== false;
     $("badgeUnusedCodes").textContent = String(stats.unused_redeem_codes ?? 0);
@@ -279,7 +313,7 @@
       <div class="kpi-card">
         <div class="kpi-label">未兑换卡密</div>
         <div class="kpi-value">${stats.unused_redeem_codes ?? 0}</div>
-        <div class="kpi-sub">总卡密记录 ${codes.length} 条</div>
+        <div class="kpi-sub">总卡密记录 ${stats.total_codes ?? 0} 条</div>
       </div>
     `;
 
@@ -300,24 +334,10 @@
         `).join("")
       : `<span class="muted">暂无调度心跳记录</span>`;
 
-    renderCodesTable();
-    renderUsersTable();
   }
 
   function renderCodesTable() {
-    const codes = (state.overview && state.overview.codes) || [];
-    const q = ($("codeSearchInput").value || "").trim().toLowerCase();
-    const filtered = codes.filter((c) => {
-      if (state.codeFilter === "unused" && c.used_by !== null) return false;
-      if (state.codeFilter === "used" && c.used_by === null) return false;
-      if (!q) return true;
-      return (
-        String(c.code || "").toLowerCase().includes(q) ||
-        String(c.note || "").toLowerCase().includes(q) ||
-        String(c.used_by_sub_code || "").toLowerCase().includes(q)
-      );
-    });
-
+    const filtered = state.overview?.codes || [];
     const tbody = $("codesTableBody");
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">暂无匹配的卡密记录</td></tr>`;
@@ -325,7 +345,7 @@
     }
 
     tbody.innerHTML = filtered.map((c) => {
-      const used = c.used_by !== null;
+      const used = c.used_by != null || Boolean(c.used_at);
       const noteHtml = c.note
         ? `<span class="note-text">${esc(c.note)}</span>`
         : `<span class="note-empty">未标注</span>`;
@@ -344,7 +364,7 @@
           <td class="muted">${esc(fmtDate(c.created_at))}</td>
           <td class="col-actions">
             <button type="button" class="btn btn-secondary btn-xs" data-act="copy-code" data-code="${esc(c.code)}">复制</button>
-            ${used ? "" : `<button type="button" class="btn btn-primary btn-xs" data-act="activate-code" data-code="${esc(c.code)}" data-note="${esc(c.note || "")}">替客户激活</button>`}
+            ${used ? "" : `<button type="button" class="btn btn-primary btn-xs" data-act="activate-code" data-code="${esc(c.code)}" data-note="${esc(c.note || "")}">新开户</button> <button type="button" class="btn btn-secondary btn-xs" data-act="renew-code" data-code="${esc(c.code)}">续期原账户</button>`}
           </td>
         </tr>
       `;
@@ -352,16 +372,7 @@
   }
 
   function renderUsersTable() {
-    const users = (state.overview && state.overview.users) || [];
-    const q = ($("userSearchInput").value || "").trim().toLowerCase();
-    const filtered = users.filter((u) => {
-      if (!q) return true;
-      return (
-        String(u.note || "").toLowerCase().includes(q) ||
-        String(u.sub_code || "").toLowerCase().includes(q)
-      );
-    });
-
+    const filtered = state.overview?.users || [];
     const tbody = $("usersTableBody");
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px;">暂无匹配的订阅用户</td></tr>`;
@@ -371,7 +382,7 @@
     tbody.innerHTML = filtered.map((u) => {
       const left = daysLeft(u.expires_at);
       const isPaused = u.status === "paused";
-      const isExpired = left <= 0;
+      const isExpired = u.status === "expired" || new Date(u.expires_at).getTime() <= Date.now();
       const statusBadge = isPaused
         ? `<span class="badge badge-warn">已暂停</span>`
         : isExpired
@@ -406,8 +417,15 @@
 
   // Drawer for Single User
   async function openDrawer(subCode, triggerBtn) {
+    const req = ++state.drawerRequest;
     await withBtn(triggerBtn, "加载...", async () => {
       const res = await api("/api/admin/user-inspect", { sub_code: subCode });
+      if (req !== state.drawerRequest) return;
+      $("routeResult").textContent = "";
+      $("routeTicker").value = "";
+      $("drawerStockInput").value = "";
+      $("stockMatches").textContent = "";
+      state.stocks = [];
       state.drawerUser = res.subscriber;
       state.drawerWatchlists = (res.subscriber.watchlists || []).map((w) => ({ ...w }));
       renderDrawer();
@@ -418,6 +436,7 @@
   }
 
   function closeDrawer() {
+    ++state.drawerRequest;
     $("drawerBackdrop").hidden = true;
     $("userDrawer").hidden = true;
     $("userDrawer").setAttribute("aria-hidden", "true");
@@ -430,8 +449,8 @@
     $("drawerUserTitle").textContent = u.note ? `${u.note}（${u.sub_code}）` : u.sub_code;
     $("drawerPlanBadge").textContent = planLabel(u.plan);
     $("drawerPlanBadge").className = `badge ${u.plan === "pro_19_9" ? "badge-brand" : "badge-muted"}`;
-    $("drawerStatusBadge").textContent = u.status === "paused" ? "已暂停" : `剩余 ${u.days_remaining} 天`;
-    $("drawerStatusBadge").className = `badge ${u.status === "paused" ? "badge-warn" : "badge-ok"}`;
+    $("drawerStatusBadge").textContent = u.status === "paused" ? "已暂停" : u.is_active ? `剩余 ${daysLeft(u.expires_at)} 天` : "已到期";
+    $("drawerStatusBadge").className = `badge ${u.is_active ? "badge-ok" : "badge-warn"}`;
     $("drawerMeta").textContent = `到期时间：${fmtDate(u.expires_at)}`;
     $("drawerNoteInput").value = u.note || "";
     $("btnDrawerToggleStatus").textContent = u.status === "paused" ? "恢复推送" : "暂停推送";
@@ -500,7 +519,7 @@
 
     $("drawerWatchlistRows").innerHTML = list.map((w, idx) => `
       <div class="wl-item">
-        <span><strong>${esc(w.market.toUpperCase())}</strong> · <span class="mono">${esc(w.symbol)}</span></span>
+        <span><strong>${esc(w.market.toUpperCase())}</strong> · <span class="mono">${esc(w.symbol)}</span> ${esc(w.name)} ${w.verified ? "" : '<span class="badge badge-warn">待目录核验</span>'}</span>
         <div class="wl-opts">
           ${u.limits.max_urgent > 0 ? `<label><input type="checkbox" data-wl-urg="${idx}" ${Number(w.urgent) === 1 ? "checked" : ""}> 实时预警</label>` : ""}
           <button type="button" class="btn btn-ghost btn-xs" data-wl-del="${idx}">移除</button>
@@ -606,10 +625,24 @@
     if (!btn) return;
     state.codeFilter = btn.dataset.filter;
     document.querySelectorAll("#codeFilterGroup .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    renderCodesTable();
+    state.pages.codes = 1;
+    loadPage("codes");
   });
-  $("codeSearchInput").addEventListener("input", renderCodesTable);
-  $("userSearchInput").addEventListener("input", renderUsersTable);
+  for (const kind of ["codes", "users"]) {
+    let timer;
+    $(kind === "codes" ? "codeSearchInput" : "userSearchInput").addEventListener("input", () => {
+      clearTimeout(timer);
+      ++state.pageRequests[kind];
+      state.pages[kind] = 1;
+      timer = setTimeout(() => loadPage(kind), 250);
+    });
+    for (const [suffix, step] of [["Prev", -1], ["Next", 1]]) {
+      $(kind + suffix).addEventListener("click", () => {
+        state.pages[kind] = Math.max(1, state.pages[kind] + step);
+        loadPage(kind);
+      });
+    }
+  }
 
   // Codes table delegated actions
   $("codesTableBody").addEventListener("click", async (e) => {
@@ -641,13 +674,22 @@
       return;
     }
 
-    if (act === "activate-code") {
-      const note = window.prompt(`确认替客户激活卡密 ${code}？\n可同时确认或补充客户备注名：`, btn.dataset.note || "");
-      if (note === null) return;
-      await withBtn(btn, "激活中...", async () => {
+    if (act === "activate-code" || act === "renew-code") {
+      const renew = act === "renew-code";
+      const value = window.prompt(renew ? "输入需要续期的原订阅码" : `新开户 · ${code}，可填写客户备注`, renew ? "" : btn.dataset.note || "");
+      if (value === null || (renew && !value.trim())) return;
+      await withBtn(btn, "处理中...", async () => {
         try {
-          const res = await api("/api/admin/activate-code", { code, note: note.trim() });
-          toast(res.message || "激活成功");
+          const payload = { code, operation: renew ? "renew" : "new" };
+          if (renew) {
+            const before = (await api("/api/admin/user-inspect", { sub_code: value.trim() })).subscriber;
+            if (!window.confirm(`为 ${before.note || before.sub_code} 续期？当前到期时间 ${fmtDate(before.expires_at)}`)) return;
+            payload.sub_code = before.sub_code;
+          } else {
+            payload.note = value.trim();
+          }
+          const res = await api("/api/admin/activate-code", payload);
+          toast(renew ? `续期完成：${fmtDate(res.previous_expires_at)} → ${fmtDate(res.subscriber.expires_at)}` : res.message);
           await loadOverview(true);
           switchTab("users");
           if (res.subscriber && res.subscriber.sub_code) {
@@ -727,6 +769,7 @@
     await withBtn($("btnSaveUserNote"), "保存中...", async () => {
       try {
         const res = await api("/api/admin/user-note", { sub_code: state.drawerUser.sub_code, note });
+        if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
         state.drawerUser.note = res.subscriber.note;
         const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
         if (row) row.note = res.subscriber.note;
@@ -745,6 +788,7 @@
     await withBtn($("btnDrawerToggleStatus"), "更新中...", async () => {
       try {
         const res = await api("/api/admin/user-status", { sub_code: state.drawerUser.sub_code, status: next });
+        if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
         state.drawerUser.status = res.subscriber.status;
         const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
         if (row) row.status = res.subscriber.status;
@@ -775,6 +819,7 @@
           channel_type: ctype,
           channel_target: ctarget,
         });
+        if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
         Object.assign(state.drawerUser, res.subscriber);
         const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
         if (row) {
@@ -805,6 +850,20 @@
       }
     });
   }
+
+  $("btnRoutePreview").addEventListener("click", async () => {
+    const user = state.drawerUser;
+    if (!user) return;
+    await withBtn($("btnRoutePreview"), "查询中...", async () => {
+      try {
+        const result = await api("/api/admin/user-route-preview", { sub_code: user.sub_code,
+          market: $("routeMarket").value, ticker: $("routeTicker").value.trim() });
+        if (state.drawerUser?.sub_code !== user.sub_code) return;
+        const outcome = result.eligible ? `符合投递条件 · ${result.channel}` : result.reasons.join("；");
+        $("routeResult").textContent = [outcome, result.verification, "仅预览，未发送"].filter(Boolean).join(" · ");
+      } catch (err) { toast(err.message, "err"); }
+    });
+  });
 
   $("btnAdminPingPush").addEventListener("click", () => runAdminTestPush($("btnAdminPingPush"), "ping", "us"));
   $("btnAdminSimUs").addEventListener("click", () => runAdminTestPush($("btnAdminSimUs"), "intraday", "us"));
@@ -851,6 +910,7 @@
         sub_code: state.drawerUser.sub_code,
         policy_alert_enabled: checked,
       });
+      if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
       state.drawerUser.policy_alert_enabled = Boolean(res.subscriber.policy_alert_enabled);
       const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
       if (row) row.policy_alert_enabled = state.drawerUser.policy_alert_enabled;
@@ -873,6 +933,7 @@
         sub_code: state.drawerUser.sub_code,
         vol_monitor_enabled: checked,
       });
+      if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
       state.drawerUser.vol_monitor_enabled = Boolean(res.subscriber.vol_monitor_enabled);
       const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
       if (row) row.vol_monitor_enabled = state.drawerUser.vol_monitor_enabled;
@@ -895,6 +956,7 @@
         sub_code: state.drawerUser.sub_code,
         ai_analysis_enabled: checked,
       });
+      if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
       state.drawerUser.ai_analysis_enabled = Boolean(res.subscriber.ai_analysis_enabled);
       const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);
       if (row) row.ai_analysis_enabled = state.drawerUser.ai_analysis_enabled;
@@ -908,15 +970,43 @@
     }
   });
 
-  $("btnDrawerAddStock").addEventListener("click", () => {
-    const mkt = $("drawerStockMarket").value;
-    const sym = ($("drawerStockInput").value || "").trim().toUpperCase();
-    if (!sym) return toast("请输入股票代码", "err");
-    if (state.drawerWatchlists.some((w) => w.market === mkt && w.symbol === sym)) {
-      return toast(`${sym} 已在列表中`, "info");
-    }
-    state.drawerWatchlists.push({ market: mkt, symbol: sym, name: sym, urgent: 0, spotlight: mkt === "us" ? 1 : 0 });
+  let directoryRequest = 0;
+  function clearStockMatches() {
+    ++directoryRequest;
+    state.stocks = [];
+    $("stockMatches").textContent = "";
+  }
+  $("drawerStockMarket").addEventListener("change", clearStockMatches);
+  $("drawerStockInput").addEventListener("input", clearStockMatches);
+  $("btnDrawerAddStock").addEventListener("click", async () => {
+    const market = $("drawerStockMarket").value;
+    const query = $("drawerStockInput").value.trim();
+    if (!query) return toast("请输入证券代码或名称", "err");
+    const req = ++directoryRequest;
+    const drawer = state.drawerRequest;
+    await withBtn($("btnDrawerAddStock"), "查询中...", async () => {
+      try {
+        const data = await api("/api/admin/directory", { market, query });
+        if (req !== directoryRequest || state.drawerRequest !== drawer) return;
+        state.stocks = data.rows.map(r => ({ ...r, market }));
+        $("stockMatches").innerHTML = state.stocks.map((r,i) =>
+          `<button type="button" class="btn btn-secondary btn-sm" data-stock="${i}">${esc(r.symbol)} · ${esc(r.name)} · ${esc(r.exchange)}</button>`
+        ).join(" ") || "目录无匹配，请核对市场或代码。";
+        if (data.warning) toast(data.warning, "info");
+      } catch (err) { clearStockMatches(); toast(err.message, "err"); }
+    });
+  });
+  $("stockMatches").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-stock]");
+    if (!btn) return;
+    const row = state.stocks[Number(btn.dataset.stock)];
+    if (!row) return;
+    const existing = state.drawerWatchlists.find(w => w.market === row.market && w.symbol === row.symbol);
+    if (existing) Object.assign(existing, { name: row.name, verified: 1 });
+    else state.drawerWatchlists.push({ market: row.market, symbol: row.symbol, name: row.name,
+      verified: 1, urgent: 0, spotlight: row.market === "us" ? 1 : 0 });
     $("drawerStockInput").value = "";
+    clearStockMatches();
     renderDrawerWatchlists();
   });
 
@@ -942,6 +1032,7 @@
           sub_code: state.drawerUser.sub_code,
           items: state.drawerWatchlists,
         });
+        if (res.subscriber.sub_code !== state.drawerUser?.sub_code) return;
         state.drawerUser.watchlists = res.subscriber.watchlists;
         state.drawerWatchlists = res.subscriber.watchlists.map((w) => ({ ...w }));
         const row = (state.overview.users || []).find((u) => u.sub_code === state.drawerUser.sub_code);

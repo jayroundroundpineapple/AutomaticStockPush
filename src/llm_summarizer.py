@@ -9,6 +9,7 @@ from typing import Any
 import urllib.error
 import urllib.request
 
+from src.ai_evidence import call_with_public_facts, public_text
 from src.ai_brief import (
     build_brief_prompt,
     build_rule_sections,
@@ -263,7 +264,7 @@ def render_fallback_markdown(bundle: AnalysisBundle, mode: str = "daily", engine
 
     lines.append("---")
     lines.append(f"报告方式 · {engine_tag}")
-    return "\n".join(lines)
+    return public_text("\n".join(lines))
 
 
 def _signal_key(sig: SmartSignal) -> tuple:
@@ -312,7 +313,7 @@ def render_fast_alert_markdown(bundle: AnalysisBundle, min_score: int = 85) -> s
 
     if not candidates:
         lines.append("- 本窗口暂无达到 P0 阈值的突发异动。")
-    return "\n".join(lines)
+    return public_text("\n".join(lines))
 
 
 def _headline_choices(bundle: AnalysisBundle) -> list[str]:
@@ -338,7 +339,7 @@ def _select_headlines(response: str, choices: list[str], report: str, engine: st
         raise ValueError("摘要未提供有效的事实编号")
     selected = ["- " + choices[i - 1] for i in dict.fromkeys(ids)]
     head, _, tail = report.partition("\n")
-    return "\n".join([head, "", "**今日速览**", *selected, "", tail.replace("报告方式 · 默认模板兜底", "事实选摘 · " + engine)])
+    return public_text("\n".join([head, "", "**今日速览**", *selected, "", tail.replace("报告方式 · 默认模板兜底", "事实选摘 · " + engine)]))
 
 
 def _call_gemini(prompt: str, api_key: str, timeout: int = 25) -> str:
@@ -499,7 +500,7 @@ def _us_l5_from_sections(
         watchlist_note=wl_note,
         market_note=mkt_note,
         flow_note=flow_note,
-        discipline_note=discipline_note,
+        discipline_note=" ".join(filter(None, [discipline_note, sec.get("_fallback_note")])),
         engine=engine_v1,
     )
 
@@ -614,7 +615,7 @@ def render_compact_us_digest_markdown(
         "",
         UNIFIED_DISCLAIMER,
     ])
-    return "\n".join(lines)
+    return public_text("\n".join(lines))
 
 
 def summarize_with_fallback(
@@ -678,21 +679,21 @@ def summarize_with_fallback(
             brief_md = render_brief_markdown(sections, engine_label=engine_title)
             head, _, tail = raw_md.partition("\n")
             updated_tail = tail.replace("报告方式 · 默认模板兜底", f"AI 结构化总结 · {engine_title}")
-            return "\n".join([head, "", brief_md, "", updated_tail])
+            return public_text("\n".join([head, "", brief_md, "", updated_tail]))
         if choices:
             return _select_headlines(resp_text, choices, raw_md, engine_title)
         raise ValueError("AI response failed v2 schema validation")
 
     if g_key:
         try:
-            return _try_render(_call_gemini(prompt, g_key), "Gemini"), "gemini"
+            return _try_render(call_with_public_facts(_call_gemini, prompt, g_key), "Gemini"), "gemini"
         except Exception as exc:  # noqa: BLE001
-            print(f"[LLM] Gemini failed, falling back to DeepSeek: {exc}", file=sys.stderr)
+            print(f"[LLM] Gemini failed, falling back to DeepSeek: {type(exc).__name__}", file=sys.stderr)
 
     if d_key:
         try:
-            return _try_render(_call_deepseek(prompt, d_key), "DeepSeek"), "deepseek"
+            return _try_render(call_with_public_facts(_call_deepseek, prompt, d_key), "DeepSeek"), "deepseek"
         except Exception as exc:  # noqa: BLE001
-            print(f"[LLM] DeepSeek failed, falling back to deterministic template: {exc}", file=sys.stderr)
+            print(f"[LLM] DeepSeek failed, falling back to deterministic template: {type(exc).__name__}", file=sys.stderr)
 
     return raw_md, "template"

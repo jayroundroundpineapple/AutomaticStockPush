@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
+from functools import lru_cache
+from src.read_models import manifest, version
 from collections import Counter, defaultdict, deque
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -139,6 +142,16 @@ def collect_market(market, state_dir, reports_dir, start, end, sample_rows):
 
 
 def collect(state_dir, reports_dir, markets, start, end, limit=30):
+    state = Path(state_dir).resolve()
+    reports = Path(reports_dir).resolve() if reports_dir else None
+    markets = tuple(markets)
+    signature = tuple((version(state / f"{m}_events.json"), manifest(state / "outbox" / m),
+                       manifest(reports / m, "") if reports else ()) for m in markets)
+    return deepcopy(_collect(state, reports, markets, start, end, limit, signature))
+
+
+@lru_cache(maxsize=4)
+def _collect(state_dir, reports_dir, markets, start, end, limit, signature):
     samples = []
     by_market = {m:collect_market(m, Path(state_dir), Path(reports_dir) if reports_dir else None,
                                   start, end, samples) for m in markets}

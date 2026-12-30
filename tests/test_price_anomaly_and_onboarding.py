@@ -59,7 +59,7 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
                 "url": "https://finance.yahoo.com/quote/NVDA",
                 "provider": "Yahoo Finance",
             },
-            threshold_pct=4.0,
+            threshold_pct=4.0, now=datetime.fromisoformat("2026-12-03T23:11:00+08:00"),
         )
         self.assertIsNotNone(us_up)
         assert us_up is not None
@@ -124,7 +124,7 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
                 "prev_close": 233.0,
                 "change_pct": -5.58,
                 "quote_day": "2026-12-03",
-                "quote_at": "2026-12-03 16:15 CST",
+                "quote_at": "2026-12-03 15:00 CST",
                 "url": "https://quote.eastmoney.com/sh603893.html",
             }
         }
@@ -237,7 +237,7 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertIsNotNone(built)
         assert built is not None
         _, body = built
-        self.assertIn("我的自选平安回执", body)
+        self.assertIn("本报告未匹配", body)
         self.assertIn("`NVDA`", body)
         self.assertIn("`MU`", body)
 
@@ -271,7 +271,10 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertTrue(resp["welcome_push"]["attempted"])
         self.assertEqual(resp["welcome_push"]["sent_markets"], ["US", "CN"])
         self.assertEqual(len(sent), 2)
-        self.assertIn("我的自选平安回执", sent[0][2])
+        self.assertIn("公共归档", sent[0][2])
+        self.assertIn("待当期扫描核实", sent[0][2])
+        self.assertNotIn("我的自选平安回执", sent[0][2])
+        self.assertNotIn(user.sub_code, sent[0][2])
 
         # Re-saving channel should not spam welcome push again unless explicitly requested
         sent.clear()
@@ -576,7 +579,8 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
         self.assertEqual(len(evs2), 1)
         self.assertEqual(evs2[0]["stage"], "confirm")
         self.assertIn("券商ETF", evs2[0]["markdown"])
-        self.assertIn("5.7×", evs2[0]["markdown"])
+        self.assertIn("观察窗样本不足", evs2[0]["markdown"])
+        self.assertNotIn("获资金确认", evs2[0]["markdown"])
         self.assertIn("3812", evs2[0]["markdown"])
 
         # Admin can toggle policy_alert_enabled for BOTH 9.9 and 19.9 users
@@ -606,7 +610,8 @@ class PriceAnomalyAndOnboardingTests(unittest.TestCase):
 
         from src.saas.runner import _in_policy_trading_window
         self.assertTrue(_in_policy_trading_window(datetime(2026, 11, 27, 11, 50, tzinfo=cst)))
-        self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 27, 20, 0, tzinfo=cst)))
+        self.assertTrue(_in_policy_trading_window(datetime(2026, 11, 27, 20, 0, tzinfo=cst)))
+        self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 27, 21, 31, tzinfo=cst)))
         self.assertFalse(_in_policy_trading_window(datetime(2026, 11, 28, 11, 50, tzinfo=cst)))
 
 

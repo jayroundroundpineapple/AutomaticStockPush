@@ -202,37 +202,24 @@ class SaasStoreTests(unittest.TestCase):
         self.assertEqual(new_headers[0].get("apikey"), "sb_secret_abc123")
         self.assertNotIn("authorization", new_headers[0])
 
-    def test_supabase_redeem_claim_first_rollback_and_stats(self):
-        supa = SupabaseSaasStore("https://demo.supabase.co", "service-role-key", secret_key=TEST_KEY)
-        calls: list[tuple[str, str]] = []
-
-        def fake_urlopen(req, timeout=15, context=None):
-            calls.append((req.get_method(), req.full_url))
-            if req.get_method() == "GET" and "/redeem_codes" in req.full_url and "used_by=is.null" in req.full_url:
-                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB"}]))
-            if req.get_method() == "GET" and "/redeem_codes" in req.full_url:
-                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB", "plan": "pro_19_9", "days": 30, "used_by": None, "used_at": None}]))
-            if req.get_method() == "PATCH" and "/redeem_codes" in req.full_url and "used_at=is.null" in req.full_url:
-                return _FakeHttpResponse(json.dumps([{"code": "PRO30D-AAAA-BBBB"}]))
-            if req.get_method() == "POST" and "/users" in req.full_url:
-                raise RuntimeError("transient db error")
-            if req.get_method() == "GET" and "/users" in req.full_url:
-                return _FakeHttpResponse(json.dumps([{"id": 1, "plan": "pro_19_9", "status": "active", "expires_at": "2099-01-01T00:00:00+00:00"}]))
-            if req.get_method() == "GET" and "/user_watchlists" in req.full_url:
-                return _FakeHttpResponse(json.dumps([{"market": "us", "symbol": "NVDA"}]))
-            if req.get_method() == "GET" and "/heartbeats" in req.full_url:
-                return _FakeHttpResponse("[]")
-            return _FakeHttpResponse("[]")
-
-        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
-            with self.assertRaises(RuntimeError):
-                supa.redeem_code("PRO30D-AAAA-BBBB")
-            # Verify claim lock was released on error
-            self.assertTrue(any(m == "PATCH" and "/redeem_codes" in u and "used_at=eq.CLAIM" in u for m, u in calls))
-            stats = supa.stats_summary()
-            self.assertEqual(stats["active_pro_19_9"], 1)
-            self.assertEqual(stats["est_mrr_cny"], 19.9)
-            self.assertEqual(stats["top_watched"][0]["symbol"], "NVDA")
+    def test_supabase_redeem_is_one_transaction_and_fails_closed(self):
+        supa = SupabaseSaasStore("https://example.invalid", "fixture", secret_key=TEST_KEY)
+        with patch.object(supa, "_request", side_effect=RuntimeError("offline failure")) as request:
+            with self.assertRaisesRegex(RuntimeError, "offline failure"):
+                supa.redeem_code("fixture")
+            self.assertEqual(request.call_count, 1)
+            self.assertEqual(request.call_args.args[:2], ("POST", "rpc/autopush_redeem"))
+        with patch.object(supa, "_request", return_value={"error":"该卡密已被兑换使用"}):
+            with self.assertRaisesRegex(ValueError, "已被兑换"):
+                supa.redeem_code("fixture")
+        with patch.object(supa, "_request", side_effect=RuntimeError("PGRST202")) as request:
+            with self.assertRaisesRegex(RuntimeError, "请先执行"):
+                supa.redeem_code("fixture")
+            self.assertEqual(request.call_count, 1)
+        stats = {"active_pro_19_9": 1, "est_mrr_cny": 19.9, "top_watched": [{"symbol": "NVDA"}]}
+        with patch.object(supa, "_request", return_value=stats) as request:
+            self.assertEqual(supa.stats_summary(), stats)
+            self.assertEqual(request.call_args.args[:2], ("POST", "rpc/autopush_stats"))
 
 
 if __name__ == "__main__":

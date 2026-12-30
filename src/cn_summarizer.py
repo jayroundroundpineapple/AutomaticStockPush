@@ -19,6 +19,7 @@ from src.ai_brief import (
     validate_brief_sections,
 )
 from src.analyzer import SmartSignal
+from src.ai_evidence import grounded, call_with_public_facts, public_text, scoped_claim
 from src.cn_commentary import Case, choose_cases, group_cases, model_prompt, parse_analysis, render_intro
 from src.cn_analyzer import CnAnalysisBundle, _fmt_cny
 from src.llm_summarizer import _call_deepseek, _call_gemini
@@ -184,7 +185,7 @@ def _write_intro(cases: list[Case], enable_llm: bool, gemini_key=None, deepseek_
         if not key or not key.strip():
             continue
         try:
-            notes = parse_analysis(fn(prompt, key), cases)
+            notes = parse_analysis(call_with_public_facts(fn, prompt, key), cases)
         except Exception as exc:
             print(f"[CN-AI] {engine} commentary unavailable: {type(exc).__name__}", file=sys.stderr)
             continue
@@ -198,7 +199,7 @@ def compact_cn_intraday(signals: list[SmartSignal], *, enable_llm: bool = True) 
     records = _timeline(signals)
     intro, engine = _write_intro(group_cases(records)[:3], enable_llm)
     details = "\n".join(line for sig in records for line in _format_cn_card(sig))
-    return intro + "\n\n## 逐项证据\n\n" + details, engine
+    return public_text(intro + "\n\n## 逐项证据\n\n" + details), engine
 
 
 _STANCE_WEIGHTS: dict[str, float] = {
@@ -333,8 +334,8 @@ def _ai_buy_side(
             "禁止给出买入/卖出指令、目标价、收益率、仓位比例，禁止引入未提供的新数字。\n\n"
             + "\n".join(f"{t} {n}（{l}）：{'、'.join(dict.fromkeys(r)) or '无'}" for t, n, l, r in groups)
         )
-        allowed_nums = json_allowed_numbers(prompt)
-        allowed_times = json_allowed_times(prompt)
+        allowed_nums = json_allowed_numbers(groups)
+        allowed_times = json_allowed_times(groups)
         rule_sections = None
 
     engine_titles = {"gemini": "Gemini", "deepseek": "DeepSeek"}
@@ -345,7 +346,7 @@ def _ai_buy_side(
         if not key or not key.strip():
             continue
         try:
-            raw = (fn(prompt, key) or "").strip()
+            raw = call_with_public_facts(fn, prompt, key).strip()
         except Exception as exc:  # noqa: BLE001
             print(f"[CN-AI] {engine} action summary unavailable: {type(exc).__name__}", file=sys.stderr)
             continue
@@ -368,6 +369,8 @@ def _ai_buy_side(
         bullets = [ln.strip() for ln in raw.splitlines() if ln.strip().startswith(("-", "*", "·"))]
         check_lines = bullets or [raw]
         valid_bullets = validate_ai_bullets(check_lines, allowed_nums, allowed_times, max_len=240)
+        valid_bullets = [line for line in valid_bullets if
+                         (scoped_claim(line, fact_pack) if has_pack else grounded(line, groups))]
         if not valid_bullets or len(valid_bullets) != len(check_lines):
             print(f"[CN-AI] {engine} action summary rejected (numbers or compliance invalid)")
             continue
@@ -431,7 +434,7 @@ def _cn_l5_from_sections(
         watchlist_note=wl_note,
         market_note=mkt_note,
         flow_note=flow_note,
-        discipline_note=discipline_note,
+        discipline_note=" ".join(filter(None, [discipline_note, sec.get("_fallback_note")])),
         engine=eng_v1,
     )
 
@@ -532,7 +535,7 @@ def _compact_cn_digest(
         f"龙虎榜 {lhb_n} 条 / 大宗 {block_n} 条；已自动折叠 {filtered_n} 条低分常规进展与多日重复项，仅推高信噪比精选。"
     )
     parts.append(UNIFIED_DISCLAIMER)
-    return "\n\n".join(p for p in parts if p), buy_engine
+    return public_text("\n\n".join(p for p in parts if p)), buy_engine
 
 
 def summarize_cn_with_fallback(
@@ -576,7 +579,7 @@ def summarize_cn_with_fallback(
         if engine == "template" and buy_engine != "template":
             engine = buy_engine
         parts.append(summary)
-    return "\n\n".join(parts), engine
+    return public_text("\n\n".join(parts)), engine
 
 
 def render_cn_fallback_markdown(bundle: CnAnalysisBundle, mode: str = "daily", engine_tag: str = "") -> str:

@@ -20,6 +20,9 @@ HIGH_RISK_NOTICE_KWS: tuple[str, ...] = (
     "立案告知书",
     "留置",
     "退市风险",
+    "其他风险警示",
+    "退市整理",
+    "面值退市",
     "预亏",
     "业绩大幅下降",
     "清仓减持",
@@ -146,6 +149,28 @@ def _revision(key: str, row: dict[str, Any]) -> str:
     return f"revision:{key}:{sha256(raw).hexdigest()[:20]}"
 
 
+def _notice_risk_stage(title: str) -> str:
+    warning = any(k in title for k in (*DELISTING_RISK_KWS, "风险警示"))
+    if not warning:
+        return ""
+    # An application to lift one measure can coincide with a new warning on another.
+    if any(k in title for k in ("叠加实施", "继续实施", "继续被实施")):
+        return "additional" if "叠加" in title else "continuing"
+    if any(k in title for k in ("未获", "不予", "未同意", "被驳回")):
+        return "continuing"
+    if any(k in title for k in ("将被实施", "被实施", "实施其他风险警示", "实施退市风险警示")):
+        return "possible" if "可能" in title else "new"
+    if any(k in title for k in ("申请撤销", "申请解除", "拟撤销", "拟解除")):
+        return "relief_requested"
+    if any(k in title for k in ("撤销", "解除")):
+        return "relieved"
+    return "possible" if "可能" in title else "risk_disclosure"
+
+
+def _is_convertible(code: str, name: str) -> bool:
+    return "转债" in name or (len(code) == 6 and code.startswith(("110", "111", "113", "118", "123", "127", "128")))
+
+
 def _notice_stage(title: str, progress: str | None) -> str:
     if progress:
         return "progress"
@@ -265,12 +290,16 @@ def run_cn_analysis(
     stake_pages_deep = max(stake_pages, int(th.get("max_stake_pages_deep", 4)))
     stake_fetched = stake_hits = stake_structured = 0
     notices = client.fetch_major_notices(page_size=60, pages=max(2, int(th.get("max_notice_pages", 20))))
+    issuers = {n["id"]: n for n in notices if not _is_convertible(n["code"], n.get("name") or "")}
     for n in notices:
         code = n["code"]
         title = n["title"]
         is_watched = code in core_codes
         hit_risk = next((k for k in HIGH_RISK_NOTICE_KWS if k in title), None)
         hit_opp = next((k for k in HIGH_OPP_NOTICE_KWS if k in title), None)
+        risk_stage = _notice_risk_stage(title)
+        related_bond = _is_convertible(code, n.get("name") or "") and any(k in title for k in ("股票", "退市风险警示", "其他风险警示"))
+        issuer = issuers.get(n["id"]) if related_bond else None
         is_stake = is_stake_notice(title)
         progress = next((k for k in ("申请撤销", "申请解除", "撤销退市风险警示", "解除退市风险警示", "解除留置", "终止调查", "更正", "进展") if k in title), "")
         if not (is_watched or hit_risk or hit_opp or is_stake):
@@ -293,26 +322,40 @@ def run_cn_analysis(
                 stake_structured += 1
 
         ev_id = f"notice:{n['id']}"
+        if related_bond:
+            ev_id += f":related:{code}"
         rev = _revision(ev_id, {**n, "stake": stake_ev.key_facts() if stake_ev else ""})
         if rev in new_seen:
             continue
 
         # Progress wording ("申请撤销退市风险警示") must outrank the risk keyword it
         # contains, but a structured stake event must not be demoted by "更正 / 进展".
-        if progress and stake_ev is None:
+        if risk_stage in {"relief_requested", "relieved"}:
+            action_lbl = "事项进展（申请解除风险警示）" if risk_stage == "relief_requested" else "事项进展（解除风险警示）"
+            sig_type, score = "WATCHLIST_INFO", 65
+        elif progress in ("解除留置", "终止调查") and not risk_stage and stake_ev is None:
             sig_type, action_lbl, score = "WATCHLIST_INFO", f"事项进展（{progress}）", 55
         elif hit_risk:
+            if risk_stage:
+                hit_risk = next((k for k in DELISTING_RISK_KWS if k in title), hit_risk)
             sig_type, action_lbl = "RISK", f"风险公告（{hit_risk}）"
             score = 96 if (is_watched or hit_risk in ("立案调查", "立案告知书", "留置", "退市风险")) else 88
         elif stake_ev is not None:
             sig_type, action_lbl, score = classify_event(stake_ev)
+        elif progress:
+            sig_type, action_lbl, score = "WATCHLIST_INFO", f"事项进展（{progress}）", 55
         elif hit_opp:
             sig_type, action_lbl = "OPPORTUNITY", f"公司事项（{hit_opp}）"
             score = 90 if is_watched else 82
         else:
             sig_type, action_lbl, score = "WATCHLIST_INFO", "自选常规公告", 50
 
-        evidence: dict[str, Any] = {"stage": _notice_stage(title, progress), "notice_title": title}
+        evidence: dict[str, Any] = {"stage": risk_stage or _notice_stage(title, progress), "notice_title": title,
+            "subject": "issuer_equity" if related_bond else "disclosed_security"}
+        if related_bond:
+            evidence["related_bond"] = code
+            evidence["issuer_code"] = issuer["code"] if issuer else ""
+            action_lbl += " · 发行人股票事项（关联转债）"
         if stake_ev is not None:
             evidence["stake"] = stake_ev.key_facts()
 

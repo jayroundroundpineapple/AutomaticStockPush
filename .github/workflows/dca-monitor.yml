@@ -82,7 +82,12 @@ jobs:
           fi
           mode=trigger
           if [[ "$SCHEDULE" == '35 7 * * 1-5' && "$(date -u +%u)" == '1' ]] || [[ "$MANUAL_MODE" == weekly ]]; then mode=weekly; fi
-          python -m src.saas.runner --market dca --mode "$mode" --role fallback
+          session=()
+          case "$SCHEDULE" in
+            '30 0 * * 2-6') session=(--session us);;
+            '35 7 * * 1-5') session=(--session cn);;
+          esac
+          python -m src.saas.runner --market dca --mode "$mode" --role fallback "${session[@]}"
       - name: 本市场投递回执
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
         run: python -m src.delivery dca >> "$GITHUB_STEP_SUMMARY"

@@ -87,13 +87,14 @@ def scan(args) -> int:
         prev_etf_snap=prev_etf_snap,
         mode=args.mode,
     )
+    quote_coverage = {}
     cn_codes = [str(s.get("code") or "").strip() for s in cfg.get("watchlist", {}).get("core_stocks", []) if s.get("code")]
     if args.mode == "intraday":
-        price_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg)
+        price_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg, coverage=quote_coverage)
         merge_provider_signals(bundle, price_signals)
     elif cn_codes:
         # 日报是收盘后的复盘，允许把当日收盘价异动并入正文，文案为「收盘异动」而非「盘中急跌」
-        closed_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg, allow_closed=True)
+        closed_signals = collect_price_anomaly_signals("cn", cn_codes, cfg=cfg, coverage=quote_coverage, allow_closed=True)
         merge_provider_signals(bundle, closed_signals)
 
     queue = process_bundle("cn", args.mode, cfg, bundle, STATE_DIR, REPORTS_DIR,
@@ -107,7 +108,7 @@ def scan(args) -> int:
         save_json(CN_ETF_PREV_PATH, {"date": market_day("cn"), "holdings": curr_etf_snap})
     if backfill:
         save_json(migrated, {"first_daily": market_day("cn")})
-    record_scan(ROOT_DIR, "cn", cfg)
+    record_scan(ROOT_DIR, "cn", cfg, mode=args.mode, quotes=quote_coverage, sources=bundle.coverage)
     return 0 if args.prepare_only else queue.drain()
 
 

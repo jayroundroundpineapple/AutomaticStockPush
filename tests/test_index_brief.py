@@ -87,7 +87,7 @@ class IndexBriefTests(unittest.TestCase):
         self.assertEqual(_due_index_brief_slots(datetime(2026, 11, 26, 22, 15, tzinfo=CST)), [])
         self.assertEqual(_due_index_brief_slots(datetime(2026, 10, 1, 9, 15, tzinfo=CST)), [])
 
-    def test_us_close_fallback_supports_am_suffix_and_quote_merge(self) -> None:
+    def test_us_close_fallback_supports_am_suffix_and_preserves_completed_bar(self) -> None:
         calls: list[str] = []
 
         def fake_kline(sym: str, count: int = 15):
@@ -103,13 +103,13 @@ class IndexBriefTests(unittest.TestCase):
         }
         with (
             patch("src.dca_monitor.fetch_tencent_kline", side_effect=fake_kline),
-            patch("src.dca_monitor.fetch_us_quotes_tencent", return_value=fake_quotes),
+            patch("src.providers.price_anomaly.fetch_us_quotes_tencent", return_value=fake_quotes),
         ):
             qqq_rows = _fetch_us_close_fallback("QQQ", "2026-12-02", [])
             voo_rows = _fetch_us_close_fallback("VOO", "2026-12-02", [])
 
         self.assertEqual(qqq_rows, [["2026-12-01", 670.0], ["2026-12-02", 666.26]])
-        self.assertEqual(voo_rows, [["2026-12-01", 679.3], ["2026-12-02", 679.55]])
+        self.assertEqual(voo_rows, [["2026-12-01", 679.3], ["2026-12-02", 679.17]])
         self.assertIn("usVOO.AM", calls)
 
     def test_render_dca_brief_and_plan_entitlements(self) -> None:

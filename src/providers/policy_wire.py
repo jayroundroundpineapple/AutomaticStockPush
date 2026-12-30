@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, time as dt_time, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -14,6 +15,8 @@ from urllib.parse import urlunsplit
 import urllib.request
 
 from src.http_utils import get_ssl_context
+from src.market_sessions import session_intervals, trading_minutes_after
+from src.delivery import atomic_write
 
 CST = timezone(timedelta(hours=8))
 DEFAULT_HEADERS = {
@@ -84,7 +87,9 @@ def fetch_eastmoney_724(url: str, timeout: int = 10) -> list[PolicyWireItem]:
     """Fetch latest 7x24 live wire from Eastmoney."""
     raw = _http_get_text(url, timeout=timeout)
     data = json.loads(raw)
-    rows = data.get("data", {}).get("fastNewsList") or []
+    rows = (data.get("data") or {}).get("fastNewsList")
+    if not isinstance(rows, list):
+        raise ValueError("eastmoney response missing list")
     out: list[PolicyWireItem] = []
     for row in rows:
         code = str(row.get("code") or "").strip()
@@ -111,7 +116,9 @@ def fetch_sina_724(url: str, timeout: int = 10) -> list[PolicyWireItem]:
     """Fetch latest 7x24 live wire from Sina Finance."""
     raw = _http_get_text(url, timeout=timeout)
     data = json.loads(raw)
-    rows = data.get("result", {}).get("data", {}).get("feed", {}).get("list") or []
+    rows = (((data.get("result") or {}).get("data") or {}).get("feed") or {}).get("list")
+    if not isinstance(rows, list):
+        raise ValueError("sina response missing list")
     out: list[PolicyWireItem] = []
     for row in rows:
         rid = str(row.get("id") or "").strip()
@@ -140,40 +147,16 @@ def fetch_sina_724(url: str, timeout: int = 10) -> list[PolicyWireItem]:
     return out
 
 
-def compute_confirm_time(triggered_at: datetime, delay_minutes: int = 30) -> datetime:
-    """Compute CST timestamp for Stage-2 capital confirmation (respecting A-share trading & midday break)."""
-    cst = triggered_at.astimezone(CST)
-    day = cst.date()
-    t = cst.time()
+def compute_confirm_time(triggered_at: datetime, delay_minutes: int = 30) -> datetime | None:
+    return trading_minutes_after("CN", triggered_at, delay_minutes)
 
-    # Before morning open (09:30): confirm at 10:00 CST (30m after open)
-    if t < dt_time(9, 30):
-        return datetime.combine(day, dt_time(9, 30), tzinfo=CST) + timedelta(minutes=delay_minutes)
 
-    # Morning session (09:30 - 11:30): add delay; if crosses 11:30 lunch break, carry remaining into 13:00
-    if t < dt_time(11, 30):
-        lunch_start = datetime.combine(day, dt_time(11, 30), tzinfo=CST)
-        target = cst + timedelta(minutes=delay_minutes)
-        if target <= lunch_start:
-            return target
-        overflow = target - lunch_start
-        return datetime.combine(day, dt_time(13, 0), tzinfo=CST) + overflow
-
-    # Midday break (11:30 - 13:00): confirm at 13:00 + delay (default 13:30 CST)
-    if t < dt_time(13, 0):
-        return datetime.combine(day, dt_time(13, 0), tzinfo=CST) + timedelta(minutes=delay_minutes)
-
-    # Afternoon session (13:00 - 14:55): confirm at min(now + delay, 14:55)
-    if t <= dt_time(14, 30):
-        return cst + timedelta(minutes=delay_minutes)
-    if t < dt_time(15, 0):
-        return datetime.combine(day, dt_time(14, 58), tzinfo=CST)
-
-    # After close (>= 15:00): next trading weekday 10:00 CST
-    next_day = day + timedelta(days=1)
-    while next_day.weekday() >= 5:
-        next_day += timedelta(days=1)
-    return datetime.combine(next_day, dt_time(9, 30), tzinfo=CST) + timedelta(minutes=delay_minutes)
+def _source_time(value: str) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(value)
+        return (dt if dt.tzinfo else dt.replace(tzinfo=CST)).astimezone(CST)
+    except (TypeError, ValueError):
+        return None
 
 
 def _extract_points(title: str, body: str) -> list[str]:
@@ -216,7 +199,6 @@ def evaluate_policy_items(
 ) -> list[PolicyAlert]:
     """Filter, tier, cross-validate, and deduplicate 7x24 wire items into objective PolicyAlerts."""
     ref_now = (now or datetime.now(CST)).astimezone(CST)
-    day_str = ref_now.strftime("%Y-%m-%d")
     delay_min = int(rules.get("confirm_delay_minutes", 30))
 
     authorities = [str(x) for x in rules.get("authority_sources", [])]
@@ -238,7 +220,10 @@ def evaluate_policy_items(
             continue
 
         all_kws = t1_hits + t2_hits
-        topic_key = _topic_signature(day_str, all_kws, auth_hits)
+        published = _source_time(item.published_at)
+        if published is None or published > ref_now:
+            continue
+        topic_key = _topic_signature(published.date().isoformat(), all_kws, auth_hits)
         if topic_key in seen_topics:
             continue
 
@@ -278,7 +263,7 @@ def evaluate_policy_items(
         primary: PolicyWireItem = max(b["items"], key=lambda x: len(x.body))
         combined_text = " ".join(f"{it.title} {it.body}" for it in b["items"])
         directions, etf_codes = _match_sectors(combined_text, rules)
-        confirm_dt = compute_confirm_time(ref_now, delay_minutes=delay_min)
+        confirm_dt = compute_confirm_time(_source_time(primary.published_at), delay_minutes=delay_min)
 
         alerts.append(
             PolicyAlert(
@@ -290,7 +275,7 @@ def evaluate_policy_items(
                 etf_codes=etf_codes,
                 sources=sorted(b["sources"]),
                 published_at=primary.published_at or ref_now.strftime("%Y-%m-%d %H:%M"),
-                confirm_at=confirm_dt.isoformat(),
+                confirm_at=confirm_dt.isoformat() if confirm_dt else "",
                 urls=[it.url for it in b["items"] if it.url][:2],
             )
         )
@@ -300,7 +285,7 @@ def evaluate_policy_items(
 def render_policy_flash_card(alert: PolicyAlert, now: datetime | None = None) -> tuple[str, str]:
     """Render Stage-1 policy flash alert (title, markdown)."""
     ref = (now or datetime.now(CST)).astimezone(CST)
-    confirm_hhmm = alert.confirm_at[11:16] if len(alert.confirm_at) >= 16 else "13:30"
+    confirm_hhmm = alert.confirm_at[:16].replace("T", " ") if alert.confirm_at else ""
     tier_tag = "顶层政策" if alert.tier == "tier1_top_policy" else "部委政策"
     src_map = {"eastmoney": "东方财富7×24", "sina": "新浪财经7×24"}
     src_str = " + ".join(src_map.get(s, s) for s in alert.sources)
@@ -321,7 +306,7 @@ def render_policy_flash_card(alert: PolicyAlert, now: datetime | None = None) ->
     if alert.urls:
         links = " / ".join(f"[查看快讯]({u})" for u in alert.urls)
         lines.append(f"- 🔗 **原文链接**：{links}")
-    lines.append(f"- ⏱️ **第二段资金确认**：预计将于 **{confirm_hhmm} CST** 推送对应 ETF 涨跌幅与量能变化")
+    lines.append(f"- ⏱️ **第二段市场观察**：预计于 **{confirm_hhmm} CST** 复核对应 ETF 区间变化" if confirm_hhmm else "- 交易日历待核验，观察窗暂未排定。")
     lines.append("")
     lines.append(POLICY_DISCLAIMER)
     return title, "\n".join(lines)
@@ -386,13 +371,20 @@ def fetch_etf_capital_snapshot(
             vol_ratio = float(parts[49]) if len(parts) > 49 and parts[49] else 0.0  # Tencent field 49 is 量比
         except ValueError:
             continue
+        try:
+            stamp = datetime.strptime(parts[30], "%Y%m%d%H%M%S").replace(tzinfo=CST)
+        except ValueError:
+            stamp = None
+        if code not in etf_codes or not all(math.isfinite(v) for v in (price, amount_wan, chg_pct, vol_ratio)) or price <= 0:
+            continue
         out.append(
             {
+                "quote_at": stamp.isoformat() if stamp else "",
                 "code": code,
                 "name": name,
                 "price": round(price, 3),
                 "change_pct": round(chg_pct, 2),
-                "amount_yi": round(amount_wan / 10000.0, 2),
+                "amount_yi": amount_wan / 10000.0,
                 "vol_ratio": round(vol_ratio, 2),
                 "elapsed_frac": round(_elapsed_trading_fraction(ref_now), 2),
             }
@@ -431,37 +423,40 @@ def render_capital_confirmation_card(
     """Render Stage-2 objective capital confirmation Markdown card."""
     ref = (now or datetime.now(CST)).astimezone(CST)
     policy_title = str(pending.get("title") or "顶层政策")
-    title = f"📈 政策后资金确认｜{policy_title[:24]}"
+    title = f"📈 政策后市场观察｜{policy_title[:24]}"
 
     lines = [
-        f"# 📈 政策后资金确认 · {ref.strftime('%H:%M')}",
+        f"# 📈 政策后市场观察 · {ref.strftime('%H:%M')}",
         "",
         f"关联政策：**{policy_title}**",
         "",
     ]
-    strong_hits = 0
+    starts = {r["code"]: r for r in pending.get("baseline", [])}
+    expected = set(pending.get("etf_codes") or [])
+    start = _source_time(pending.get("start_at"))
+    due = _source_time(pending.get("confirm_at"))
+    covered = set()
     for row in etf_rows:
-        chg = float(row.get("change_pct") or 0.0)
-        vr = float(row.get("vol_ratio") or 0.0)
-        amt = float(row.get("amount_yi") or 0.0)
-        vr_str = f"量比 **{vr:.1f}×**" if vr > 0 else f"成交额 **{amt:.1f} 亿元**"
-        if chg >= 1.0 and (vr >= 1.8 or amt >= 10.0):
-            strong_hits += 1
-        lines.append(
-            f"- **{row['name']}（`{row['code']}`）**：`{chg:+.2f}%` · {vr_str}（成交额 {amt:.1f} 亿元）"
-        )
-
+        code = row["code"]
+        first = starts.get(code) or {}
+        t0, t1 = _source_time(first.get("quote_at")), _source_time(row.get("quote_at"))
+        valid_ticks = all(t and any(a <= t <= b for a, b in session_intervals("CN", t.astimezone(CST).date())) for t in (t0, t1))
+        if not (valid_ticks and start and due and t0 and t1 and start <= t0 < t1 <= ref and due <= t1 <= due + timedelta(minutes=5)
+                and t0 <= start + timedelta(minutes=5) and first.get("price") and row.get("price")):
+            lines.append(f"- {row['name']}（{code}）：观察窗行情待核验。")
+            continue
+        change = (row["price"] / first["price"] - 1) * 100
+        covered.add(code)
+        turnover = "跨日累计成交额不可比较"
+        if t0.date() == t1.date() and row["amount_yi"] >= first["amount_yi"]:
+            turnover = f"区间成交额 {row['amount_yi'] - first['amount_yi']:.2f} 亿元"
+        lines.append(f"- {row['name']}（{code}）：{t0:%m-%d %H:%M} 至 {t1:%m-%d %H:%M} "
+                     f"区间价格 {change:+.2f}%，{turnover}。")
     if breadth:
-        lines.append(f"- 📊 **两市涨跌家数**：涨 **`{breadth['up']}`** 家 : 跌 **`{breadth['down']}`** 家")
-
-    if strong_hits >= 1 and (not breadth or breadth["up"] >= breadth["down"]):
-        verdict = "资金在观察窗口内出现明显放量响应，相关方向获资金确认"
-    elif etf_rows and any(float(r.get("change_pct") or 0.0) > 0 for r in etf_rows):
-        verdict = "相关方向小幅偏强，但放量幅度相对温和，持续性仍待观察"
-    else:
-        verdict = "相关 ETF 暂未出现明显放量上攻，资金对政策响应偏谨慎"
-
-    lines.append(f"- 🔎 **客观观察**：{verdict}（量比基于实时成交与近5日同期均量对比）")
+        lines.append(f"- 最近采集的两市涨跌家数：涨 {breadth['up']} 家，跌 {breadth['down']} 家（来源未提供时点）。")
+    missing = expected - covered
+    lines.append("观察窗样本不足，待核验：" + "、".join(sorted(missing)) if missing or not covered
+                 else "以上为同期行情变化，未验证政策与价格之间的因果关系。")
     lines.append("")
     lines.append(POLICY_DISCLAIMER)
     return title, "\n".join(lines)
@@ -484,8 +479,8 @@ def _load_state(path: Path) -> dict[str, Any]:
 def _save_state(path: Path, state: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     state["seen_topics"] = list(dict.fromkeys(state.get("seen_topics", [])))[-500:]
-    state["pending"] = list(state.get("pending", []))[-50:]
-    path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    state["pending"] = list(state.get("pending", []))
+    atomic_write(path, json.dumps(state, ensure_ascii=False, indent=2))
 
 
 def run_policy_cycle(
@@ -496,6 +491,7 @@ def run_policy_cycle(
     etf_fetcher: Callable[[str], str] | None = None,
     breadth_fetcher: Callable[[str], str] | None = None,
     save_state: bool = True,
+    coverage: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Run one complete policy-wire + Stage-2 confirmation check.
 
@@ -509,17 +505,24 @@ def run_policy_cycle(
     events_out: list[dict[str, Any]] = []
 
     # 1) Fetch & evaluate fresh 7x24 wire items
-    if wire_items is None:
-        wire_items = []
-        ep = rules.get("endpoints", {})
-        for fn, key in ((fetch_eastmoney_724, "eastmoney_724"), (fetch_sina_724, "sina_724")):
-            url = str(ep.get(key) or DEFAULT_ENDPOINTS.get(key) or "").strip()
-            if not url:
-                continue
-            try:
-                wire_items.extend(fn(url))
-            except Exception as exc:  # noqa: BLE001
-                print(f"[PolicyWire] {key} fetch failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+    provided = wire_items
+    wire_items = []
+    for fn, key, source in ((fetch_eastmoney_724, "eastmoney_724", "eastmoney"), (fetch_sina_724, "sina_724", "sina")):
+        receipt = {"status": "partial", "as_of": None, "oldest_at": None, "checked_at": ref_now.isoformat(), "items": 0}
+        try:
+            url = (rules.get("endpoints") or {}).get(key) or DEFAULT_ENDPOINTS[key]
+            rows = fn(url) if provided is None else [r for r in provided if r.source == source]
+            wire_items.extend(rows)
+            stamps = sorted(dt for r in rows if (dt := _source_time(r.published_at)) and dt <= ref_now)
+            receipt.update(items=len(rows))
+            if stamps:
+                receipt.update(status="ok" if len(stamps) == len(rows) else "partial",
+                               as_of=stamps[-1].isoformat(), oldest_at=stamps[0].isoformat())
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            receipt["status"] = "failed"
+            print(f"[PolicyWire] {key} fetch failed: {type(exc).__name__}", file=sys.stderr)
+        if coverage is not None:
+            coverage[key] = receipt
 
     alerts = evaluate_policy_items(wire_items, rules, seen_set, now=ref_now)
     for alert in alerts:
@@ -539,7 +542,9 @@ def run_policy_cycle(
                 "topic_key": alert.topic_key,
                 "title": alert.title,
                 "etf_codes": alert.etf_codes,
+                "published_at": alert.published_at,
                 "confirm_at": alert.confirm_at,
+                "start_at": (start.isoformat() if (start := trading_minutes_after("CN", _source_time(alert.published_at), 0)) else ""),
                 "done": False,
             }
         )
@@ -549,24 +554,40 @@ def run_policy_cycle(
     for p in state.get("pending", []):
         if p.get("done"):
             continue
-        try:
-            due_dt = datetime.fromisoformat(str(p.get("confirm_at") or ""))
-            if due_dt.tzinfo is None:
-                due_dt = due_dt.replace(tzinfo=CST)
-        except ValueError:
-            continue
+        due_dt = _source_time(p.get("confirm_at"))
+        start = _source_time(p.get("start_at"))
+        if due_dt is None:
+            published = _source_time(p.get("published_at"))
+            due_dt = compute_confirm_time(published, int(rules.get("confirm_delay_minutes", 30))) if published else None
+            if not due_dt:
+                remaining_pending.append(p)
+                continue
+            p["confirm_at"] = due_dt.isoformat()
+            start = trading_minutes_after("CN", published, 0)
+            p["start_at"] = start.isoformat() if start else ""
+        if start and start <= ref_now <= start + timedelta(minutes=5) and not p.get("baseline"):
+            try:
+                rows = fetch_etf_capital_snapshot(p["etf_codes"], rules, now=ref_now, fetcher=etf_fetcher)
+                p["baseline"] = [r for r in rows if (ts := _source_time(r["quote_at"])) and start <= ts <= ref_now]
+            except (OSError, ValueError):
+                pass
         if ref_now < due_dt:
             remaining_pending.append(p)
             continue
-        # Drop stale confirmations older than 24h
-        if ref_now - due_dt > timedelta(hours=24):
-            continue
-        etf_rows = fetch_etf_capital_snapshot(list(p.get("etf_codes") or []), rules, now=ref_now, fetcher=etf_fetcher)
-        breadth = fetch_market_breadth(rules, fetcher=breadth_fetcher)
-        if not etf_rows and breadth is None:
-            # Retry on next cycle if market data temporarily failed
-            remaining_pending.append(p)
-            continue
+        # Late cycles cannot reconstruct observations. Record the gap instead of silently
+        # consuming the pending event or using an unrelated day's snapshot as confirmation.
+        etf_rows = []
+        breadth = None
+        inside_window = ref_now <= due_dt + timedelta(minutes=5)
+        if inside_window:
+            try:
+                etf_rows = fetch_etf_capital_snapshot(list(p.get("etf_codes") or []), rules, now=ref_now, fetcher=etf_fetcher)
+            except (OSError, ValueError):
+                pass
+            breadth = fetch_market_breadth(rules, fetcher=breadth_fetcher)
+            if not etf_rows and breadth is None and ref_now < due_dt + timedelta(minutes=5):
+                remaining_pending.append(p)
+                continue
         c_title, c_md = render_capital_confirmation_card(p, etf_rows, breadth=breadth, now=ref_now)
         events_out.append(
             {

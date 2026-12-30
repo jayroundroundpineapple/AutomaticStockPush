@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from functools import lru_cache
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import fcntl
@@ -16,6 +17,7 @@ import uuid
 from typing import Any
 from urllib.parse import quote
 
+from src.read_models import receipts
 from src.notifier import card_blocks, configured_targets, fragments, query_pushplus_receipt, send_fragment
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +118,11 @@ def preview_only(args):
     return bool(args.dry_run or args.no_save_state or getattr(args, "ignore_seen", False))
 
 
+@lru_cache(maxsize=512)
+def _status_text(parts):
+    return " ".join(f"{ch}/{s}={n}" for (ch, s), n in Counter(parts).items())
+
+
 class DeliveryQueue:
     def __init__(self, state_dir, market, local_config=None):
         if market not in MARKETS:
@@ -164,11 +171,11 @@ class DeliveryQueue:
             files = [self.path(batch)] if batch else sorted(self.dir.glob("*.json"))
             if batch and not files[0].exists():
                 raise ValueError("批次不存在")
+            targets = None
             for path in files:
                 record = read_json(path, {})
                 if batch and channel and not any(p["channel"] == channel for p in record["parts"]):
                     raise ValueError("该批次没有登记此渠道")
-                targets = configured_targets("intraday", self.local)
                 for part in record["parts"]:
                     name, status = part["channel"], part["status"]
                     if channel and name != channel:
@@ -203,6 +210,8 @@ class DeliveryQueue:
                     if part.get("next_attempt", "") > now_utc() and not retry_failed:
                         result["retry"] += 1
                         continue
+                    if targets is None:
+                        targets = configured_targets("intraday", self.local)
                     if name not in targets:
                         if status != "unconfigured":
                             part["status"] = "unconfigured"
@@ -254,10 +263,8 @@ class DeliveryQueue:
             save_json(path, record)
 
     def summary(self):
-        for path in sorted(self.dir.glob("*.json")):
-            record = read_json(path, {})
-            counts = Counter((p["channel"], p["status"]) for p in record["parts"])
-            print(record["batch"], " ".join(f"{ch}/{s}={n}" for (ch, s), n in counts.items()))
+        for batch, parts in receipts(self.dir):
+            print(batch, _status_text(parts))
 
 
 def main(argv=None):

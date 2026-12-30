@@ -29,7 +29,7 @@ echo "💡 浏览器会自动打开工作台页面；不用时直接关闭本窗
 echo ""
 
 set +e
-"$PYTHON_BIN" -m src.admin
+"$PYTHON_BIN" -m src.admin "$@"
 EXIT_CODE=$?
 set -e
 

@@ -101,6 +101,7 @@ def evaluate_earnings_entries(
         upcoming.append(
             {
                 "kind": "EARNINGS",
+                "symbol": tk,
                 "date": dt_str,
                 "days_left": days_left,
                 "label": f"`{tk}` 财报（{hour_cn}，{eps_txt}）",
