@@ -77,6 +77,21 @@ class CacheCompatibility(unittest.TestCase):
             self.assertEqual(dca.verified_price_series(rows, []), good)
         self.assertEqual(dca.verified_price_series([*good, ["2026-12-25", 80, unknown]], []), [])
 
+    def test_legacy_only_cache_returns_missing_coverage_without_using_prices(self):
+        old = {"CN1": [["2026-12-22", 100], ["2026-12-23", 40]]}
+        state = {"CN1": {"alerted_level": 1}}
+        with self.fixture(old, [[]]), patch.object(dca, "evaluate_etf_dca") as calculate:
+            result = dca.evaluate_dca_report("weekly", force=True, now=NOW, market="cn", prior_state=state)
+        calculate.assert_not_called()
+        self.assertEqual(result["metrics_list"], [])
+        self.assertEqual(result["missing_tickers"], ["CN1"])
+        self.assertEqual(result["updated_cache"], old)
+        self.assertEqual(result["updated_state"], state)
+        self.assertFalse(result["should_push"])
+        self.assertIn("暂停触发", result["markdown"])
+        with self.fixture({"unselected": old["CN1"]}, [[]]):
+            self.assertIsNone(dca.evaluate_dca_report("trigger", now=NOW, market="cn"))
+
     def test_unverified_live_or_future_row_never_marks_cached_close_fresh(self):
         bars = [[(NOW.date() - timedelta(days=i)).isoformat(), 100, META] for i in range(70, -1, -1)]
         bad = [bars[-1][0], 12, dict(META, source="unknown")]
