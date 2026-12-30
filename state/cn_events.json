@@ -7076,6 +7076,46 @@
       "supersedes": 0
     }
   ],
+  "0eec94a813d11093e22dcdc2": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0b1c7f43481f8ff13ebe564a",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "山大电力",
+        "actor_tier": "cn_notice",
+        "company": "山大电力",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山大电力:关于收到中标通知书的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 15:57:03 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/301609/AN202612301833383163.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383163",
+        "source_label": "上市公司公告",
+        "summary": "山大电力:关于收到中标通知书的公告",
+        "ticker": "301609",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0f101cf465dcc2b6217904c5": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -13751,6 +13791,46 @@
         "source_label": "上市公司公告",
         "summary": "中炬高新:中炬高新关于以集中竞价交易方式回购股份的进展公告",
         "ticker": "600872",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1d5d8b05e461a47ed4e494de": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "f72c0f87830128755308d768",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "冠中转债",
+        "actor_tier": "cn_notice",
+        "company": "冠中转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冠中生态:关于日常经营重大合同的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:04:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123207/AN202612301833383499.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383499",
+        "source_label": "上市公司公告",
+        "summary": "冠中生态:关于日常经营重大合同的进展公告",
+        "ticker": "123207",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -40274,6 +40354,46 @@
       "supersedes": 0
     }
   ],
+  "5069e8fb9a70bc07e0507077": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "da42912aaaa84eac3c34a204",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "冠中生态",
+        "actor_tier": "cn_notice",
+        "company": "冠中生态",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冠中生态:关于中标项目签订合同的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:04:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300948/AN202612301833383497.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383497",
+        "source_label": "上市公司公告",
+        "summary": "冠中生态:关于中标项目签订合同的进展公告",
+        "ticker": "300948",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5079cba60f4bd8adffccbde5": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -42526,6 +42646,46 @@
         "source_label": "上市公司公告",
         "summary": "派特尔:独立董事专门会议关于2024年股权激励计划限制性股票首次授予部分第二个解除限售期及预留授予部分第一个解除限售期解除限售条件未成就暨回购注销部分限制性股票事项的核查意见",
         "ticker": "920871",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "555585f1e43f8f82c66c5dac": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "82f078e677feeffed66e15f0",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "友讯达",
+        "actor_tier": "cn_notice",
+        "company": "友讯达",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "友讯达:关于收到中标通知书的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 15:57:03 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300514/AN202612301833383161.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383161",
+        "source_label": "上市公司公告",
+        "summary": "友讯达:关于收到中标通知书的公告",
+        "ticker": "300514",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -45654,6 +45814,46 @@
       "supersedes": 0
     }
   ],
+  "5bcb3065315d6a9dd21c9920": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e6bc9e8e4c92e1b4aedf54bc",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST嘉应",
+        "actor_tier": "cn_notice",
+        "company": "ST嘉应",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST嘉应:关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 15:52:52 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002198/AN202612301833382887.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833382887",
+        "source_label": "上市公司公告",
+        "summary": "ST嘉应:关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告",
+        "ticker": "002198",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5bd4abaadde28233432d7746": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -45959,6 +46159,46 @@
         "summary": "机构专席主导。买方前五合计 2.04 亿元，卖方前五合计 1.72 亿元（买前三：国新证券股份有限公司北京净买6,699 万元；国泰海通证券股份有限公司净买5,085 万元；深股通专用净卖5,588 万元）。上榜日涨跌 +9.98%。上榜原因：日振幅值达到15%的前5只证券。",
         "ticker": "000525",
         "value_usd": 55876198.24
+      },
+      "supersedes": 0
+    }
+  ],
+  "5c26fa1683f4962e65c209f2": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "a80dc7054748630e020c9c9d",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "冠中生态",
+        "actor_tier": "cn_notice",
+        "company": "冠中生态",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冠中生态:关于日常经营重大合同的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:04:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300948/AN202612301833383499.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383499",
+        "source_label": "上市公司公告",
+        "summary": "冠中生态:关于日常经营重大合同的进展公告",
+        "ticker": "300948",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -61181,6 +61421,46 @@
         "source_label": "上市公司公告",
         "summary": "远东股份:关于子公司中标项目的提示性公告",
         "ticker": "600869",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7afc0273f478e13230466ea6": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T08:11:17+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "cece3dd2c918bbdd58665f36",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "冠中转债",
+        "actor_tier": "cn_notice",
+        "company": "冠中转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "冠中生态:关于中标项目签订合同的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:04:06 北京时间",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/123207/AN202612301833383497.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833383497",
+        "source_label": "上市公司公告",
+        "summary": "冠中生态:关于中标项目签订合同的进展公告",
+        "ticker": "123207",
         "value_usd": 0.0
       },
       "supersedes": 0
