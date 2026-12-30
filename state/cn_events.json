@@ -6998,6 +6998,46 @@
       "supersedes": 0
     }
   ],
+  "0ea0e05beed2d5116c326cb1": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "14d2800540ab486ca2834085",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "金海高科",
+        "actor_tier": "cn_notice",
+        "company": "金海高科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金海高科:金海高科关于子公司签署日常经营重大合同的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:21:29 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603311/AN202612301833388337.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388337",
+        "source_label": "上市公司公告",
+        "summary": "金海高科:金海高科关于子公司签署日常经营重大合同的公告",
+        "ticker": "603311",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0eabe9a3e8c849a632c1d29e": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -14200,6 +14240,47 @@
       "supersedes": 0
     }
   ],
+  "1e465ac87d3714bc6b5ec9f1": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:50359bdaa61af19c1e735640",
+      "fast_at": "2026-12-30T10:07:02+00:00",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c8b107ec08080167c738b04e",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST洲际",
+        "actor_tier": "cn_notice",
+        "company": "ST洲际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST洲际:洲际油气股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:43:58 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600759/AN202612301833391945.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833391945",
+        "source_label": "上市公司公告",
+        "summary": "ST洲际:洲际油气股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告",
+        "ticker": "600759",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1e6521cc0a494d5ffad159f7": [
     {
       "daily": "cn:daily:2026-12-02",
@@ -14865,6 +14946,46 @@
         "summary": "机构专席主导。买方前五合计 6.74 亿元，卖方前五合计 7.85 亿元（买前三：深股通专用净卖5,653 万元；开源证券股份有限公司西安净卖114 万元；国泰海通证券股份有限公司净卖126 万元）。上榜日涨跌 +4.32%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "002131",
         "value_usd": 56527598.75
+      },
+      "supersedes": 0
+    }
+  ],
+  "1f3901dd7df7108ff74d304a": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "12e6e2313c819b6b21edadab",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "佳驰科技",
+        "actor_tier": "cn_notice",
+        "company": "佳驰科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "佳驰科技:关于以集中竞价交易方式回购公司股份的回购报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:10:43 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688708/AN202612301833387828.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833387828",
+        "source_label": "上市公司公告",
+        "summary": "佳驰科技:关于以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "688708",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -15816,6 +15937,46 @@
         "source_label": "上市公司公告",
         "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第二次风险提示公告",
         "ticker": "600537",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "21832ebeafc8b00dbf519dd8": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "751a7c08f85d6cd3d319934b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "东湖高新",
+        "actor_tier": "cn_notice",
+        "company": "东湖高新",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "东湖高新:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:39:37 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600133/AN202612301833391388.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833391388",
+        "source_label": "上市公司公告",
+        "summary": "东湖高新:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "600133",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -18441,6 +18602,46 @@
         "summary": "机构专席主导。买方前五合计 3.91 亿元，卖方前五合计 4.06 亿元（买前三：深股通专用净卖3,669 万元；机构专用净买196 万元；国泰海通证券股份有限公司净买5,887 万元）。上榜日涨跌 +9.99%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002708",
         "value_usd": 36690170.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2629d3527c1da72b32e2aa5a": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "40f56b202e7aadbdedee6359",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利源",
+        "actor_tier": "cn_notice",
+        "company": "*ST利源",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:43:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002501/AN202612301833391927.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833391927",
+        "source_label": "上市公司公告",
+        "summary": "*ST利源:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+        "ticker": "002501",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -28109,6 +28310,46 @@
         "source_label": "上市公司公告",
         "summary": "正川股份:关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "603976",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "369020735aa5376b493d4371": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8d0a17ba552ce68427db0d82",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "广合科技",
+        "actor_tier": "cn_notice",
+        "company": "广合科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广合科技:关于2024年股票期权与限制性股票激励计划部分限制性股票回购注销完成的公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:58:40 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/001389/AN202612301833392582.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833392582",
+        "source_label": "上市公司公告",
+        "summary": "广合科技:关于2024年股票期权与限制性股票激励计划部分限制性股票回购注销完成的公告",
+        "ticker": "001389",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -38751,6 +38992,46 @@
       "supersedes": 0
     }
   ],
+  "4d7d9a3440857cd1597c1024": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "c8db521bfcc1747b6a11ad91",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "技源集团",
+        "actor_tier": "cn_notice",
+        "company": "技源集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "技源集团:技源集团股份有限公司关于以集中竞价交易方式回购股份的预案",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:01:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603262/AN202612301833392830.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833392830",
+        "source_label": "上市公司公告",
+        "summary": "技源集团:技源集团股份有限公司关于以集中竞价交易方式回购股份的预案",
+        "ticker": "603262",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4d7df3c22efce42cc29a3dd2": [
     {
       "daily": "cn:daily:2026-12-10",
@@ -42608,6 +42889,46 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
         "ticker": "603213",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "54e27fdbfb7639d6d063dfc4": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "46fddcbbc654618c57781520",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST华西",
+        "actor_tier": "cn_notice",
+        "company": "*ST华西",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST华西:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:24:05 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002630/AN202612301833388570.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388570",
+        "source_label": "上市公司公告",
+        "summary": "*ST华西:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示公告",
+        "ticker": "002630",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -55132,6 +55453,47 @@
       "supersedes": 0
     }
   ],
+  "6eaab3cf8a6ae7681806fcc7": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:a2ab34506cbba68724912824",
+      "fast_at": "2026-12-30T10:07:05+00:00",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "44f436b0cf5056eb35c42c16",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST嘉必优",
+        "actor_tier": "cn_notice",
+        "company": "ST嘉必优",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST嘉必优:嘉必优生物技术(武汉)股份有限公司关于公司股票被实施其他风险警示的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:10:43 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688089/AN202612301833387829.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833387829",
+        "source_label": "上市公司公告",
+        "summary": "ST嘉必优:嘉必优生物技术(武汉)股份有限公司关于公司股票被实施其他风险警示的进展公告",
+        "ticker": "688089",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6eb0ec8ef96e8add43556eea": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -56904,6 +57266,46 @@
       "supersedes": 0
     }
   ],
+  "72fba6600e96cb7addd09c13": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cac6c7c50b5a86d941fa74ac",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "ST金顶",
+        "actor_tier": "cn_notice",
+        "company": "ST金顶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST金顶:四川金顶(集团)股份有限公司简式权益变动报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:37:19 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600678/AN202612301833390842.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833390842",
+        "source_label": "上市公司公告",
+        "summary": "ST金顶:四川金顶(集团)股份有限公司简式权益变动报告书",
+        "ticker": "600678",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7313d9d3221b42b5763df720": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -57171,6 +57573,46 @@
         "summary": "机构专席主导。买方前五合计 1.45 亿元，卖方前五合计 2.13 亿元（买前三：深股通专用净卖3,400 万元；国泰海通证券股份有限公司净买3,007 万元；华鑫证券有限责任公司上海净买2,668 万元）。上榜日涨跌 +20.00%。上榜原因：日涨幅达到15%的前5只证券。",
         "ticker": "301261",
         "value_usd": 33999514.69
+      },
+      "supersedes": 0
+    }
+  ],
+  "733f86a17c68271000153c70": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "6fd2d318db632adf125d3ab7",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST动力",
+        "actor_tier": "cn_notice",
+        "company": "*ST动力",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST动力:关于公司股票存在可能因股价低于面值被终止上市的第六次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 16:56:08 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300152/AN202612301833386107.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833386107",
+        "source_label": "上市公司公告",
+        "summary": "*ST动力:关于公司股票存在可能因股价低于面值被终止上市的第六次风险提示公告",
+        "ticker": "300152",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -64760,6 +65202,46 @@
       "supersedes": 0
     }
   ],
+  "82668638971bd09d9a788ba2": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2b5ba8340115c54a0f4cd307",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "杭齿前进",
+        "actor_tier": "cn_notice",
+        "company": "杭齿前进",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "杭齿前进:浙江天册律师事务所关于杭州前进齿轮箱集团股份有限公司2024年限制性股票激励计划第二个解除限售期解除限售条件成就、回购价格调整及回购注销部分限制性股票的法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:22:50 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601177/AN202612301833388448.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388448",
+        "source_label": "上市公司公告",
+        "summary": "杭齿前进:浙江天册律师事务所关于杭州前进齿轮箱集团股份有限公司2024年限制性股票激励计划第二个解除限售期解除限售条件成就、回购价格调整及回购注销部分限制性股票的法律意见书",
+        "ticker": "601177",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "82792fabfcea144f31711b55": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -65681,6 +66163,47 @@
       "supersedes": 0
     }
   ],
+  "841390670daa7c5aad06691f": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:06ec67c79adc19d060bc4bb9",
+      "fast_at": "2026-12-30T10:07:03+00:00",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b163b5d71ac9571fd3b7fbd7",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST通葡",
+        "actor_tier": "cn_notice",
+        "company": "ST通葡",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST通葡:通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:17:09 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600365/AN202612301833388071.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388071",
+        "source_label": "上市公司公告",
+        "summary": "ST通葡:通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+        "ticker": "600365",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8461fc4d9dceba0334ef4715": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -66451,6 +66974,46 @@
         "source_label": "上市公司公告",
         "summary": "力生制药:董事会薪酬与考核委员会关于回购注销部分限制性股票的意见",
         "ticker": "002393",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "86ceb65430e7934528bbb15c": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cd961f90228867f7c497cd1f",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "侨银股份",
+        "actor_tier": "cn_notice",
+        "company": "侨银股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "侨银股份:关于近期收到两份中标通知书的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:03:17 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002973/AN202612301833386616.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833386616",
+        "source_label": "上市公司公告",
+        "summary": "侨银股份:关于近期收到两份中标通知书的公告",
+        "ticker": "002973",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -71911,6 +72474,47 @@
       "supersedes": 0
     }
   ],
+  "90ac1bc28e78f58774f04353": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:97531bc9cab5c4fa33d764a0",
+      "fast_at": "2026-12-30T10:07:04+00:00",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "85d32b664fe0d7f29cab30a9",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST能特",
+        "actor_tier": "cn_notice",
+        "company": "ST能特",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST能特:关于股票交易被叠加实施其他风险警示相关事项的进展及风险提示公告",
+          "stage": "additional",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:16:13 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002102/AN202612301833388052.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388052",
+        "source_label": "上市公司公告",
+        "summary": "ST能特:关于股票交易被叠加实施其他风险警示相关事项的进展及风险提示公告",
+        "ticker": "002102",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "90ade2dac8e2eb176a6fbf84": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -72474,6 +73078,46 @@
         "summary": "二级市场减持 1,944,169 股，按披露均价估算 1.73 亿元，变动占总股本 0.91%",
         "ticker": "688131",
         "value_usd": 172603712.65379998
+      },
+      "supersedes": 0
+    }
+  ],
+  "91fee299104421c1a8631c7c": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "2a4174fc1a54ad1e4f008238",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "九州一轨",
+        "actor_tier": "cn_notice",
+        "company": "九州一轨",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "九州一轨:北京九州一轨环境科技股份有限公司关于自愿披露收到中标通知书的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:38:38 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688485/AN202612301833391151.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833391151",
+        "source_label": "上市公司公告",
+        "summary": "九州一轨:北京九州一轨环境科技股份有限公司关于自愿披露收到中标通知书的公告",
+        "ticker": "688485",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -74958,6 +75602,47 @@
         "source_label": "上市公司公告",
         "summary": "中际旭创:H股公告(翌日披露报表)",
         "ticker": "300308",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "97b8564a13917c67f8113c36": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:2fb2526c5dc31ec54fa4e4af",
+      "fast_at": "2026-12-30T10:07:01+00:00",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "03daced3ba0a5b013e253176",
+      "signal": {
+        "action_label": "风险公告（立案调查）",
+        "actor": "奥精医疗",
+        "actor_tier": "cn_notice",
+        "company": "奥精医疗",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "奥精医疗:关于立案调查进展暨风险提示公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:17:32 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688613/AN202612301833388082.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388082",
+        "source_label": "上市公司公告",
+        "summary": "奥精医疗:关于立案调查进展暨风险提示公告",
+        "ticker": "688613",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -90724,6 +91409,46 @@
       "supersedes": 0
     }
   ],
+  "bd5add0678e24540b26abb92": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c8d1dd6c3e771d3fb752a045",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第八次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:32:55 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612301833389839.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833389839",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第八次风险提示公告",
+        "ticker": "600537",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bd7c7c8e0bec3d690bfcbb90": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -95890,6 +96615,46 @@
       "supersedes": 0
     }
   ],
+  "cad51a3d385481e0e9e3a936": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "8d149035227f517c6001a94b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "南网科技",
+        "actor_tier": "cn_notice",
+        "company": "南网科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南网科技:关于以集中竞价交易方式回购公司股份的回购报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:39:35 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688248/AN202612301833391389.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833391389",
+        "source_label": "上市公司公告",
+        "summary": "南网科技:关于以集中竞价交易方式回购公司股份的回购报告书",
+        "ticker": "688248",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "caee1472f4ec50ba8ad3187c": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -96999,6 +97764,46 @@
         "summary": "竞价交易增持 293,300 股，均价 ¥12.23，成交额 359 万元，占总股本 0.14%，变动后持 468,000 股",
         "ticker": "002982",
         "value_usd": 3587059.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "cd526197116b42d2e5251776": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7374039deb08497c7717b937",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "视涯科技",
+        "actor_tier": "cn_notice",
+        "company": "视涯科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "视涯科技:视涯科技股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:04:36 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688781/AN202612301833386718.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833386718",
+        "source_label": "上市公司公告",
+        "summary": "视涯科技:视涯科技股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "688781",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -104100,6 +104905,46 @@
       "supersedes": 0
     }
   ],
+  "dc2c0e9f67eb76de6fc62b0c": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "76e157c968690ce16ea3840c",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第十一次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:04:20 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612301833393563.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833393563",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于公司股票存在可能因股价低于1元而终止上市的第十一次风险提示公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "dc3abf77f9825fee8e4dada5": [
     {
       "daily": "cn:daily:2026-12-25",
@@ -105302,6 +106147,46 @@
         "source_label": "上市公司公告",
         "summary": "好上好:关于调整2023年限制性股票激励计划回购价格、回购数量及回购注销部分限制性股票的公告",
         "ticker": "001298",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "de6224c5d562b1afc8ac0c2f": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "156d0a4f29807257c5813430",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "天承科技",
+        "actor_tier": "cn_notice",
+        "company": "天承科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "天承科技:关于实际控制人之一致行动人首次增持公司股份暨增持计划进展的公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:36:42 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688603/AN202612301833390749.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833390749",
+        "source_label": "上市公司公告",
+        "summary": "天承科技:关于实际控制人之一致行动人首次增持公司股份暨增持计划进展的公告",
+        "ticker": "688603",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -109665,6 +110550,46 @@
         "summary": "机构席位净卖出 1.06 亿元。买入 4,599 万元，卖出 1.52 亿元。上榜日涨跌 +20.00%。上榜原因：有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券。",
         "ticker": "688801",
         "value_usd": 105899577.31
+      },
+      "supersedes": 0
+    }
+  ],
+  "e76577378846aaf6326be9d5": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6872df959a117d8e0545e058",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "杭齿前进",
+        "actor_tier": "cn_notice",
+        "company": "杭齿前进",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "杭齿前进:关于回购注销2024年限制性股票激励计划部分已授予但尚未解除限售的限制性股票以及调整回购价格公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:22:54 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601177/AN202612301833388463.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833388463",
+        "source_label": "上市公司公告",
+        "summary": "杭齿前进:关于回购注销2024年限制性股票激励计划部分已授予但尚未解除限售的限制性股票以及调整回购价格公告",
+        "ticker": "601177",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -116567,6 +117492,46 @@
         "summary": "成交金额 3,439 万元，成交价 ¥3.00，折溢价 +0.00%。解读：机构专用席位平/溢价承接非机构筹码，属于偏积极的承接信号。",
         "ticker": "601916",
         "value_usd": 34394400.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f75b12e143fe07d7694de23b": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T10:06:59+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a488ff2c96f80565d62d93fe",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "先导基电",
+        "actor_tier": "cn_notice",
+        "company": "先导基电",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "先导基电:上海先导基电科技股份有限公司关于回购注销2026年限制性股票激励计划部分限制性股票通知债权人的公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 17:13:56 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600641/AN202612301833387963.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833387963",
+        "source_label": "上市公司公告",
+        "summary": "先导基电:上海先导基电科技股份有限公司关于回购注销2026年限制性股票激励计划部分限制性股票通知债权人的公告",
+        "ticker": "600641",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
