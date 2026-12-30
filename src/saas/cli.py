@@ -196,10 +196,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     load_local_env()
-    from src.saas.release import run_cloud, use_pinned_cloud
-    if use_pinned_cloud(args, argv):
-        return run_cloud("cli", args)
-
     store = SqliteSaasStore(args.db) if args.db else open_saas_store()
 
     if args.cmd == "gen-codes":
