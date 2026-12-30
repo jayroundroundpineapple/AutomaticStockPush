@@ -791,6 +791,10 @@ def main(argv: list[str] | None = None) -> int:
         print("[SaaS-Runner] 未配置 SAAS_SECRET_KEY，跳过多用户 SaaS 分发。")
         return 0
 
+    from src.saas.release import run_cloud, use_pinned_cloud
+    if use_pinned_cloud(args, argv):
+        return run_cloud("runner", args)
+
     store = open_saas_store(db_path=args.db)
     day_str = _batch_day(args.market, args.mode)
     batch_id = f"{args.market}:{args.mode}:{day_str}"
