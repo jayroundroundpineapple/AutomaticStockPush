@@ -1,0 +1,40 @@
+name: release-channel-check
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d826587ec119c9846a538e89182b715e770fc0ae
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm one personal PushPlus acceptance
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          python -B - <<'PY'
+          import os
+          from src.notifier import PUSHPLUS_ENDPOINT, Target, send_fragment
+          token = os.environ["PUSHPLUS_TOKEN"].strip()
+          if not token:
+              raise SystemExit("missing personal channel")
+          receipt = send_fragment(
+              Target("pushplus", PUSHPLUS_ENDPOINT, token),
+              "AutoPush｜通知通道验证",
+              "这是一条由管理员发起的真实通道验证消息。无需操作，不涉及行情、交易信号或账户变更。",
+              "manual",
+          )
+          print("PushPlus", receipt.status, "has_reference", bool(receipt.reference))
+          if receipt.status != "accepted":
+              raise SystemExit(1)
+          PY
