@@ -202,6 +202,32 @@ class SaasStoreTests(unittest.TestCase):
         self.assertEqual(new_headers[0].get("apikey"), "sb_secret_abc123")
         self.assertNotIn("authorization", new_headers[0])
 
+    def test_supabase_retries_only_transient_reads_once(self):
+        import ssl
+        from urllib.error import HTTPError, URLError
+
+        cloud = SupabaseSaasStore("https://example.invalid", "fixture", secret_key=TEST_KEY)
+        with patch("src.saas.store.time.sleep") as delay:
+            for method, resource in (("GET", "users"), ("POST", "rpc/autopush_stats"), ("POST", "rpc/autopush_page")):
+                failures = [URLError(ConnectionResetError()), _FakeHttpResponse('{"ok":true}')]
+                with patch("urllib.request.urlopen", side_effect=failures) as call:
+                    self.assertTrue(cloud._request(method, resource)["ok"])
+                    self.assertEqual(call.call_count, 2)
+            self.assertEqual(delay.call_count, 3)
+            for method, resource, error, expected in (
+                ("GET", "users", URLError(TimeoutError()), 2),
+                ("GET", "users", URLError(ssl.SSLCertVerificationError()), 1),
+                ("GET", "users", HTTPError("https://example.invalid", 401, "", {}, BytesIO(b"{}")), 1),
+                ("POST", "rpc/autopush_redeem", URLError(TimeoutError()), 1),
+                ("POST", "dispatch_manifests", ConnectionResetError(), 1),
+                ("PATCH", "users", TimeoutError(), 1),
+                ("DELETE", "users", TimeoutError(), 1),
+            ):
+                with patch("urllib.request.urlopen", side_effect=error) as call:
+                    with self.assertRaises(RuntimeError):
+                        cloud._request(method, resource)
+                    self.assertEqual(call.call_count, expected, (method, resource))
+
     def test_supabase_redeem_is_one_transaction_and_fails_closed(self):
         supa = SupabaseSaasStore("https://example.invalid", "fixture", secret_key=TEST_KEY)
         with patch.object(supa, "_request", side_effect=RuntimeError("offline failure")) as request:

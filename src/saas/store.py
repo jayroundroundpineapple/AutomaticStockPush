@@ -14,7 +14,9 @@ import re
 from pathlib import Path
 import secrets
 import sqlite3
+import ssl
 import threading
+import time
 from typing import Any
 import urllib.error
 import urllib.parse
@@ -1072,6 +1074,20 @@ class SupabaseSaasStore(Entitlements):
                     bucket.pop(key, None)
             write_json(path, data)
 
+    def _read_response(self, request, retry_read: bool) -> bytes:
+        # Only a read may be replayed if the connection drops after the request.
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout, context=get_ssl_context()) as response:
+                return response.read()
+        except urllib.error.HTTPError:
+            raise
+        except OSError as exc:
+            if not retry_read or isinstance(getattr(exc, "reason", exc), ssl.SSLCertVerificationError):
+                raise
+        time.sleep(0.25)
+        with urllib.request.urlopen(request, timeout=self.timeout, context=get_ssl_context()) as response:
+            return response.read()
+
     def _request(
         self,
         method: str,
@@ -1097,9 +1113,9 @@ class SupabaseSaasStore(Entitlements):
             headers["Content-Type"] = "application/json"
             data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        retry_read = method == "GET" or (method == "POST" and table in {"rpc/autopush_page", "rpc/autopush_stats"})
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout, context=get_ssl_context()) as resp:
-                raw = resp.read().decode("utf-8", errors="replace").strip()
+            raw = self._read_response(req, retry_read).decode("utf-8", errors="replace").strip()
             return json.loads(raw) if raw else []
         except urllib.error.HTTPError as exc:
             try:
