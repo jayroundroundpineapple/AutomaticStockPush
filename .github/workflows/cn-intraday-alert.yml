@@ -59,27 +59,22 @@ jobs:
           AUTOPUSH_REPORT_BASE_URL: ${{ vars.AUTOPUSH_REPORT_BASE_URL || (github.event.repository.private == false && format('https://github.com/{0}/blob/{1}/reports', github.repository, github.ref_name)) || '' }}
         run: |
           bash scripts/run-monitor.sh cn intraday
-      - name: SaaS 多用户 A 股盘中快讯分发（过渡期兜底）
-        if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.preview)"
+      - name: 手动运行 SaaS  A 股盘中快讯分发
+        if: "!cancelled() && github.event_name == 'workflow_dispatch' && !inputs.preview"
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
           SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
-          OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           CN_LLM_PROMPT: ${{ secrets.CN_LLM_PROMPT }}
-          # 主节点（本机/服务器 --daemon）轮询间隔 60-90 秒，心跳超过该值即视为失联。
-          # 45 分钟默认值对盘中太松（等于连续 30 轮没跑才告警），这里收紧到 15 分钟。
-          STALE_MINUTES: ${{ vars.AUTOPUSH_STALE_MINUTES || 15 }}
         run: |
           if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
             exit 0
           fi
-          echo "主节点心跳超时阈值：${STALE_MINUTES} 分钟"
-          python -m src.saas.runner --market cn --mode intraday --role fallback --stale-minutes "$STALE_MINUTES"
-          python -m src.saas.runner --market policy --mode policy --role fallback --stale-minutes "$STALE_MINUTES"
+          python -m src.saas.runner --market cn --mode intraday --role cloud
+          python -m src.saas.runner --market policy --mode policy --role cloud
       - name: 本市场投递回执
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.preview)
         run: python -m src.delivery cn >> "$GITHUB_STEP_SUMMARY"

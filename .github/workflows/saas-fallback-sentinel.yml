@@ -1,78 +1,71 @@
 name: saas-fallback-sentinel
 
+# Jobs use actual start time, not the intended cron minute. The schedule and
+# successful or failed personal scans may wake the same slot; the DB gates it.
 on:
   schedule:
-    # GitHub 对定时任务只做尽力而为调度，实测公开仓库的低频 cron 丢触发率很高
-    # （cn-intraday 两天应有 72 轮，实际只落地 3 轮）。日报是付费用户的核心承诺，
-    # 因此每个批次给出多个冗余时间点：第一轮发完会写 heartbeat，后续轮次检测到
-    # batch_id 已完成即 skip，不会重复推送（幂等由 should_fallback_takeover 保证）。
-    #
-    # ⚠️ 新增 cron 必须同步加进下方 run 块的 case 映射，否则会落到默认 market/mode。
-    #
-    # 美股日报：北京时间 09:45 起，每 30 分钟重试，共 4 次（跨到 11:15）
-    - cron: "45 1 * * 2-6"
-    - cron: "15,45 2 * * 2-6"
-    - cron: "15 3 * * 2-6"
-    # A 股日报：北京时间 17:45 起，每 30 分钟重试，共 4 次（跨到 19:15）
-    - cron: "45 9 * * 1-5"
-    - cron: "15,45 10 * * 1-5"
-    - cron: "15 11 * * 1-5"
-    # A 股周报：周五 18:10 起，18:40 重试一次（收盘后复盘，9.9/19.9 都发）
-    - cron: "10 10 * * 5"
-    - cron: "40 10 * * 5"
-    # 定投体温计：周一 15:50 起，每 30 分钟重试，共 3 次（跨到 16:50）
-    - cron: "50 7 * * 1"
-    - cron: "20,50 8 * * 1"
-    # 指数回撤触发提醒：美股收盘后 08:30（周二～周六）+ A 股收盘后 15:35（周二～周五）
-    # 每档含一次 30 分钟后补跑，dispatcher 按"用户当日已投递"去重，所以补跑不会重复弹。
-    - cron: "30 0 * * 2-6"
-    - cron: "0 1 * * 2-6"
-    - cron: "35 7 * * 2-5"
-    - cron: "5 8 * * 2-5"
+    - cron: "*/5 * * * 1-5"
+    - cron: "*/5 0-4 * * 6"
+  workflow_run:
+    workflows: [cn-intraday-alert, intraday-alert, cn-daily-digest, daily-digest, dca-monitor]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       market:
-        description: "兜底检查的市场"
+        description: "auto 按交易日历调度，指定市场则单独运行"
         type: choice
-        options: [us, cn, dca]
-        default: us
+        options: [auto, us, cn, dca, policy]
+        default: auto
       mode:
-        description: "模式"
+        description: "指定市场时生效"
         type: choice
-        options: [daily, intraday, weekly, trigger]
+        options: [daily, intraday, weekly, trigger, brief, policy]
         default: daily
+      session:
+        description: "指数简报或定投触发的市场"
+        type: choice
+        options: [auto, us, cn]
+        default: auto
+      slot:
+        description: "盘前或盘后简报"
+        type: choice
+        options: [auto, pre_open, post_close]
+        default: auto
       dry_run:
-        description: "演练模式（不实际发送）"
+        description: "只预演，不写入生产状态或通知"
         type: boolean
         default: true
 
 permissions:
   contents: read
 
+concurrency:
+  group: autopush-saas-clock-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sentinel:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run) ||
+      (github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)))
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
-        with:
-          path: state/saas_us_cluster.json
-          key: saas-us-cluster-${{ github.run_id }}
-          restore-keys: |
-            saas-us-cluster-
-      - name: 执行 SaaS 多用户早晚报哨兵检查与幂等补发
+      - name: 云端调度与投递
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SAAS_SECRET_KEY: ${{ secrets.SAAS_SECRET_KEY }}
           SAAS_RENEW_URL: ${{ vars.SAAS_RENEW_URL }}
-          OPS_ALERT_WEBHOOK: ${{ secrets.FAST_WEBHOOK_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -81,34 +74,24 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          SCHEDULE: ${{ github.event.schedule }}
-          INPUT_MARKET: ${{ inputs.market }}
-          INPUT_MODE: ${{ inputs.mode }}
-          INPUT_DRY: ${{ inputs.dry_run }}
+          MARKET: ${{ inputs.market || 'auto' }}
+          MODE: ${{ inputs.mode }}
+          SESSION: ${{ inputs.session }}
+          SLOT: ${{ inputs.slot }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
-          if [ -z "$SAAS_SECRET_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
-            echo "未配置 Supabase / SAAS_SECRET_KEY，哨兵暂不激活。"
-            exit 0
+          set -euo pipefail
+          if [[ "$MARKET" == auto ]]; then
+            args=()
+            if [[ "$PREVIEW" == true ]]; then args+=(--preview); fi
+            exec python -m src.saas.cloud "${args[@]}"
           fi
-          SESSION=()
-          MARKET="${INPUT_MARKET:-us}"
-          MODE="${INPUT_MODE:-daily}"
-          # 按 schedule 表达式精确映射；新增 cron 时必须在此登记，否则会落到上面的默认值。
-          case "$SCHEDULE" in
-            "45 1 * * 2-6"|"15,45 2 * * 2-6"|"15 3 * * 2-6")
-              MARKET=us; MODE=daily;;
-            "45 9 * * 1-5"|"15,45 10 * * 1-5"|"15 11 * * 1-5")
-              MARKET=cn; MODE=daily;;
-            "10 10 * * 5"|"40 10 * * 5")
-              MARKET=cn; MODE=weekly;;
-            "50 7 * * 1"|"20,50 8 * * 1")
-              MARKET=dca; MODE=weekly;;
-            "30 0 * * 2-6"|"0 1 * * 2-6") MARKET=dca; MODE=trigger; SESSION=(--session us);;
-            "35 7 * * 2-5"|"5 8 * * 2-5") MARKET=dca; MODE=trigger; SESSION=(--session cn);;
+          case "$MARKET/$MODE" in
+            us/daily|cn/daily|cn/weekly|cn/intraday|us/intraday|dca/weekly|dca/trigger|dca/brief|policy/policy) ;;
+            *) echo "::error::市场与模式不匹配"; exit 2 ;;
           esac
-          echo "EVENT=${{ github.event_name }} SCHEDULE=[$SCHEDULE] -> MARKET=$MARKET MODE=$MODE"
-          EXTRA=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$INPUT_DRY" = "true" ]; then
-            EXTRA="--dry-run"
-          fi
-          python -m src.saas.runner --market "$MARKET" --mode "$MODE" --role fallback "${SESSION[@]}" $EXTRA
+          args=(--market "$MARKET" --mode "$MODE" --role cloud)
+          if [[ "$SESSION" == us || "$SESSION" == cn ]]; then args+=(--session "$SESSION"); fi
+          if [[ "$SLOT" == pre_open || "$SLOT" == post_close ]]; then args+=(--slot "$SLOT"); fi
+          if [[ "$PREVIEW" == true ]]; then args+=(--dry-run); fi
+          exec python -m src.saas.runner "${args[@]}"

@@ -328,7 +328,7 @@
     $("heartbeatsList").innerHTML = hbs.length
       ? hbs.map((h) => `
           <div class="hb-item">
-            <span><strong>${esc(h.market.toUpperCase())}</strong> · ${esc(h.batch_id || h.runner_role)}</span>
+            <span><strong>${esc(h.market.toUpperCase())}</strong> · ${esc(h.runner_role === "cloud" ? "云端" : h.runner_role)} · ${esc(h.status)} · ${esc(h.batch_id || "")}</span>
             <span class="muted">${esc(fmtDate(h.updated_at))}</span>
           </div>
         `).join("")
