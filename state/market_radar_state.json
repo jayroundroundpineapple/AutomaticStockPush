@@ -527,6 +527,54 @@
       "ticker": "MU",
       "time": "2026-12-30 05:00 CST",
       "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "action": "回撤 -22.97%（L2）",
+      "company": "特斯拉",
+      "day": "2026-12-29",
+      "direction": "DOWN",
+      "kind": "drawdown",
+      "score": 86,
+      "summary": "较 52 周高点 **$498.83** 回撤 **`-22.97%`**，触发第 2 档回撤阈值（≥20.0%）；现价 $384.24（日涨跌 -0.41%）；行情时间 2026-12-30 05:00 CST",
+      "ticker": "TSLA",
+      "time": "2026-12-30 15:57 CST",
+      "url": "https://finance.yahoo.com/quote/TSLA"
+    },
+    {
+      "action": "收盘下跌 -4.54%",
+      "company": "美光科技",
+      "day": "2026-12-29",
+      "direction": "DOWN",
+      "kind": "intraday",
+      "score": 86,
+      "summary": "最新价 **$712.35**（昨收 $746.26，收盘涨跌幅 **`-4.54%`**，触发 ±4.0% 阈值；行情时间 2026-12-30 05:00 CST）",
+      "ticker": "MU",
+      "time": "2026-12-30 15:57 CST",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "action": "5日下跌 -10.96%",
+      "company": "美光科技",
+      "day": "2026-12-29",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$712.35**，近 5 个交易日累计 **`-10.96%`**，触发 ±10.0% 阈值；行情时间 2026-12-30 05:00 CST",
+      "ticker": "MU",
+      "time": "2026-12-30 15:57 CST",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "action": "ARK 等比例调仓 · 减持 ANT",
+      "company": "Anthropic · AI大模型",
+      "day": "2026-12-30",
+      "direction": "DOWN",
+      "kind": "ant_ark",
+      "score": 86,
+      "summary": "ARK 持仓快照 2026-12-28 至 2026-12-29：合计**减持 -5,325 股**（按快照价格估算约 **$820,902**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）；但属 ARKK 全组合约 -0.34% 等比例减仓的一部分，非针对单只标的的定向信号",
+      "ticker": "ANT",
+      "time": "2026-12-30 15:57 CST",
+      "url": "https://arkfunds.io/"
     }
   ],
   "drawdown": {
@@ -571,8 +619,8 @@
       "updated_at": "2026-12-16 05:00 CST"
     },
     "TSLA": {
-      "level": 1,
-      "threshold": 15.0,
+      "level": 2,
+      "threshold": 20.0,
       "updated_at": "2026-12-30 05:00 CST"
     },
     "TSM": {
@@ -587,13 +635,11 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2026-12-30 12:13 CST",
+  "last_run": "2026-12-30 15:57 CST",
   "notified": {
     "day": "2026-12-30",
     "keys": [
-      "TSLA:intraday:DOWN",
-      "MU:intraday:DOWN",
-      "MU:5d:DOWN"
+      "ANT:ark:SELL:2026-12-28:2026-12-29"
     ]
   }
 }
