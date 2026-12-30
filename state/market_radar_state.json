@@ -575,6 +575,54 @@
       "ticker": "ANT",
       "time": "2026-12-30 15:57 CST",
       "url": "https://arkfunds.io/"
+    },
+    {
+      "action": "盘中下跌 -3.01%",
+      "company": "英伟达",
+      "day": "2026-12-30",
+      "direction": "DOWN",
+      "kind": "intraday",
+      "score": 90,
+      "summary": "最新价 **$135.89**（昨收 $140.11，日内涨跌幅 **`-3.01%`**，触发 ±3.0% 阈值；行情时间 2026-12-31 04:05 CST）",
+      "ticker": "NVDA",
+      "time": "2026-12-31 04:05 CST",
+      "url": "https://finance.yahoo.com/quote/NVDA"
+    },
+    {
+      "action": "回撤 -30.17%（L3）",
+      "company": "台积电",
+      "day": "2026-12-30",
+      "direction": "DOWN",
+      "kind": "drawdown",
+      "score": 86,
+      "summary": "较 52 周高点 **$487.47** 回撤 **`-30.17%`**，触发第 3 档回撤阈值（≥30.0%）；现价 $340.40（日涨跌 -0.64%）；行情时间 2026-12-31 04:05 CST",
+      "ticker": "TSM",
+      "time": "2026-12-31 04:05 CST",
+      "url": "https://finance.yahoo.com/quote/TSM"
+    },
+    {
+      "action": "5日下跌 -10.00%",
+      "company": "美光科技",
+      "day": "2026-12-30",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$696.53**，近 5 个交易日累计 **`-10.00%`**，触发 ±10.0% 阈值；行情时间 2026-12-31 04:05 CST",
+      "ticker": "MU",
+      "time": "2026-12-31 04:05 CST",
+      "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "action": "回撤 -12.56%（L3）",
+      "company": "纳指100 ETF",
+      "day": "2026-12-30",
+      "direction": "DOWN",
+      "kind": "drawdown",
+      "score": 86,
+      "summary": "较 52 周高点 **$762.86** 回撤 **`-12.56%`**，触发第 3 档回撤阈值（≥12.0%）；现价 $667.07（日涨跌 -1.13%）；行情时间 2026-12-31 04:05 CST",
+      "ticker": "QQQ",
+      "time": "2026-12-31 04:05 CST",
+      "url": "https://finance.yahoo.com/quote/QQQ"
     }
   ],
   "drawdown": {
@@ -609,9 +657,9 @@
       "updated_at": "2026-12-16 05:00 CST"
     },
     "QQQ": {
-      "level": 2,
-      "threshold": 8.0,
-      "updated_at": "2026-12-25 02:00 CST"
+      "level": 3,
+      "threshold": 12.0,
+      "updated_at": "2026-12-31 04:05 CST"
     },
     "SMH": {
       "level": 4,
@@ -624,9 +672,9 @@
       "updated_at": "2026-12-30 05:00 CST"
     },
     "TSM": {
-      "level": 2,
-      "threshold": 20.0,
-      "updated_at": "2026-12-19 05:05 CST"
+      "level": 3,
+      "threshold": 30.0,
+      "updated_at": "2026-12-31 04:05 CST"
     },
     "VOO": {
       "level": 1,
@@ -635,11 +683,15 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2026-12-30 19:55 CST",
+  "last_run": "2026-12-31 04:05 CST",
   "notified": {
     "day": "2026-12-30",
     "keys": [
-      "ANT:ark:SELL:2026-12-28:2026-12-29"
+      "ANT:ark:SELL:2026-12-28:2026-12-29",
+      "NVDA:intraday:DOWN",
+      "TSM:drawdown:L3",
+      "MU:5d:DOWN",
+      "QQQ:drawdown:L3"
     ]
   }
 }
