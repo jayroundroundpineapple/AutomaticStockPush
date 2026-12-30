@@ -49,15 +49,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-30T20:06:49+00:00",
           "id": "96e4a956c80c47cbba5d60413e046e76",
+          "reference": "",
           "started_at": "2026-12-30T20:06:47+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🔴 [5日下跌 -10.00% · 阈值监控 · 5日涨跌] MU（美光科技 · DRAM/HBM存储）\n  - 👤 主体：行情阈值雷达（腾讯美股行情）\n  - 📅 时间：数据截至 2026-12-30\n  - 📦 变动详情：【资料更新】最新价 $696.53，近 5 个交易日累计 -10.00%，触发 ±10.0% 阈值；行情时间 2026-12-31 04:05 CST · 查看原文 https://finance.yahoo.com/quote/MU",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜美光科技 5日下跌 -10.00%"
     }
   ]
