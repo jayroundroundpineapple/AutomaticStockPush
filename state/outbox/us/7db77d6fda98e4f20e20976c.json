@@ -47,11 +47,17 @@
       "title": "美股｜英伟达 盘中下跌 -3.01%"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "id": "f71cd580cb434adc8f5a8d349c85359f",
+          "started_at": "2026-12-30T20:06:24+00:00",
+          "status": "sending"
+        }
+      ],
       "body": "- 🔴 [盘中下跌 -3.01% · 阈值监控 · 日内涨跌] NVDA（英伟达 · AI算力芯片）\n  - 👤 主体：行情阈值雷达（腾讯美股行情）\n  - 📅 时间：数据截至 2026-12-30\n  - 📦 变动详情：最新价 $135.89（昨收 $140.11，日内涨跌幅 -3.01%，触发 ±3.0% 阈值；行情时间 2026-12-31 04:05 CST） · 查看原文 https://finance.yahoo.com/quote/NVDA",
       "channel": "bark",
       "part": 1,
-      "status": "pending",
+      "status": "sending",
       "title": "美股｜英伟达 盘中下跌 -3.01%"
     }
   ]
