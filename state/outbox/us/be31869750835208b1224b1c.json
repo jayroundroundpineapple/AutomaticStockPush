@@ -50,15 +50,18 @@
     {
       "attempts": [
         {
+          "code": "400",
+          "finished_at": "2026-12-30T01:49:19+00:00",
           "id": "1c1415b31be2403f815f4af1ef2b6175",
+          "reference": "",
           "started_at": "2026-12-30T01:49:17+00:00",
-          "status": "sending"
+          "status": "failed"
         }
       ],
       "body": "- 🟢 [买入 · SEC Form 4 公告] BBTX（Bambusa Therapeutics, Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：买入日 2026-12-29（具体时刻未披露）｜SEC 申报日 2026-12-29｜EDGAR 受理 2026-12-29 16:54:52 EST\n  - 📦 变动详情：买入 73,902 股 @ $14.81（金额 $1,094,489，持仓变动 +1.2%，交易后持 6,019,884 股，非计划主动买入） · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000123191926001797/0001231919-26-001797-index.htm\n\n- 🟢 [买入 · SEC Form 4 公告] BBTX（Bambusa Therapeutics, Inc.）\n  - 👤 主体：RA Capital Management\n  - 📅 时间：买入日 2026-12-24（具体时刻未披露）｜SEC 申报日 2026-12-29｜EDGAR 受理 2026-12-29 16:54:52 EST\n  - 📦 变动详情：买入 12,195 股 @ $14.88（金额 $181,462，持仓变动 +0.2%，交易后持 5,945,982 股，非计划主动买入） · 查看原文 https://www.sec.gov/Archives/edgar/data/1346824/000123191926001797/0001231919-26-001797-index.htm",
       "channel": "bark",
       "part": 1,
-      "status": "sending",
+      "status": "failed",
       "title": "美股｜Bambusa Therapeutics, Inc. 买入 · 2 项"
     }
   ]
