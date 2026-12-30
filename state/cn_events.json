@@ -7563,6 +7563,46 @@
       "supersedes": 0
     }
   ],
+  "0fcb95425d341253ef9e737a": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a939df79156d4d77220bcc2a",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "*ST国中",
+        "actor_tier": "cn_notice",
+        "company": "*ST国中",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST国中:关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:42:50 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600187/AN202612301833400672.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400672",
+        "source_label": "上市公司公告",
+        "summary": "*ST国中:关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+        "ticker": "600187",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0ff662966f7275385e96b1ca": [
     {
       "daily": "cn:daily:2026-12-25",
@@ -8485,6 +8525,46 @@
         "summary": "机构席位净卖出 1.55 亿元。买入 8,275 万元，卖出 2.37 亿元。上榜日涨跌 +10.01%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002407",
         "value_usd": 154719819.31
+      },
+      "supersedes": 0
+    }
+  ],
+  "1291aabd57fd40f5be1f0bdb": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "d0c4407784d503ce77b18179",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "中际旭创",
+        "actor_tier": "cn_notice",
+        "company": "中际旭创",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "中际旭创:关于特定股东及其一致行动人部分股票进行质押交易、解除质押及延期购回的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 20:21:48 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300308/AN202612301833402400.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833402400",
+        "source_label": "上市公司公告",
+        "summary": "中际旭创:关于特定股东及其一致行动人部分股票进行质押交易、解除质押及延期购回的公告",
+        "ticker": "300308",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -17927,6 +18007,48 @@
       "supersedes": 0
     }
   ],
+  "259240ee4872f0ce6a3a1714": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "2a46d29e8ee033c8b1a6c491",
+      "signal": {
+        "action_label": "风险公告（退市风险） · 发行人股票事项（关联转债）",
+        "actor": "三房转债",
+        "actor_tier": "cn_notice",
+        "company": "三房转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "issuer_code": "600370",
+          "notice_title": "*ST三房:江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+          "related_bond": "110092",
+          "stage": "new",
+          "subject": "issuer_equity"
+        },
+        "filing_at": "2026-12-30 19:42:41 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/110092/AN202612301833400638.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400638:related:110092",
+        "source_label": "上市公司公告",
+        "summary": "*ST三房:江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+        "ticker": "110092",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "25944271346f95c689016b3f": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -21778,6 +21900,47 @@
         "summary": "北向席位主导。买方前五合计 3.91 亿元，卖方前五合计 2.44 亿元（买前三：深股通专用净买9,394 万元；国泰海通证券股份有限公司净买8,740 万元；国新证券股份有限公司北京净买7,556 万元）。上榜日涨跌 +10.00%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "002432",
         "value_usd": 93939490.29
+      },
+      "supersedes": 0
+    }
+  ],
+  "2a62a7576bf0436febe476db": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:c864178c6baf23995ca8f38d",
+      "fast_at": "2026-12-30T12:34:06+00:00",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "d6f93249530e623e42b2a2fe",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST金花",
+        "actor_tier": "cn_notice",
+        "company": "ST金花",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST金花:金花企业(集团)股份有限公司关于公司股票被实施其他风险警示事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:43:38 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600080/AN202612301833400713.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400713",
+        "source_label": "上市公司公告",
+        "summary": "ST金花:金花企业(集团)股份有限公司关于公司股票被实施其他风险警示事项的进展公告",
+        "ticker": "600080",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -53769,6 +53932,46 @@
       "supersedes": 0
     }
   ],
+  "6ab22eb2baa4672b16660470": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "5d2c11233a56facfc2f9dfff",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST利达",
+        "actor_tier": "cn_notice",
+        "company": "*ST利达",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST利达:柯利达关于公司股票可能被终止上市的风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:46:19 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603828/AN202612301833400872.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400872",
+        "source_label": "上市公司公告",
+        "summary": "*ST利达:柯利达关于公司股票可能被终止上市的风险提示公告",
+        "ticker": "603828",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6ab5ba68fcc25b8654097f54": [
     {
       "daily": "cn:daily:2026-12-16",
@@ -82396,6 +82599,46 @@
       "supersedes": 0
     }
   ],
+  "a5f8c550a919cd6ed88ff86b": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "f8f5a04ea3828a8bb083dbc3",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "*ST三房",
+        "actor_tier": "cn_notice",
+        "company": "*ST三房",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST三房:江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:42:41 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600370/AN202612301833400638.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400638",
+        "source_label": "上市公司公告",
+        "summary": "*ST三房:江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+        "ticker": "600370",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a684619ef87c08895f5cc35b": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -91384,6 +91627,46 @@
       "supersedes": 0
     }
   ],
+  "bb1dd39165c682edcea6d485": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "31054d1a032d67e9e6dcd534",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "深南电路",
+        "actor_tier": "cn_notice",
+        "company": "深南电路",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "深南电路:北京市嘉源律师事务所关于深南电路股份有限公司A股限制性股票激励计划(第二期)回购注销部分限制性股票的法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 20:15:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002916/AN202612301833402159.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833402159",
+        "source_label": "上市公司公告",
+        "summary": "深南电路:北京市嘉源律师事务所关于深南电路股份有限公司A股限制性股票激励计划(第二期)回购注销部分限制性股票的法律意见书",
+        "ticker": "002916",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bb4407d94f8d28d2f10a5de6": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -93275,6 +93558,46 @@
       "supersedes": 0
     }
   ],
+  "c1dbb13bba5656918fd5e373": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bc10fe4cea527ecd07520521",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "汇通集团",
+        "actor_tier": "cn_notice",
+        "company": "汇通集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "汇通集团:北京德恒律师事务所关于汇通建设集团股份有限公司2025年限制性股票激励计划实施回购注销部分限制性股票的法律意见",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:30:15 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603176/AN202612301833400214.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400214",
+        "source_label": "上市公司公告",
+        "summary": "汇通集团:北京德恒律师事务所关于汇通建设集团股份有限公司2025年限制性股票激励计划实施回购注销部分限制性股票的法律意见",
+        "ticker": "603176",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c1ef6da71295655a1d52d334": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -93402,6 +93725,46 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 13.33% → 17.00%（+3.67pct）｜集中竞价｜疑似产业资本｜资金来源 自有资金｜目的 财务投资｜同一控制下内部转让，非市场化增持",
         "ticker": "002667",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c2443cc250ad9982c4bf736a": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e25c2bc18548979a45920ae8",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "ST海王",
+        "actor_tier": "cn_notice",
+        "company": "ST海王",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST海王:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 20:26:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000078/AN202612301833402727.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833402727",
+        "source_label": "上市公司公告",
+        "summary": "ST海王:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "000078",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -93878,6 +94241,48 @@
         "source_label": "上市公司公告",
         "summary": "镇洋发展:浙江镇洋发展股份有限公司关于公司提出主动终止上市申请的公告",
         "ticker": "113681",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c3ae654fb183551afe647aac": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d839a79f8e5b8f75ca391652",
+      "signal": {
+        "action_label": "公司事项（回购注销） · 发行人股票事项（关联转债）",
+        "actor": "汇通转债",
+        "actor_tier": "cn_notice",
+        "company": "汇通转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "issuer_code": "603176",
+          "notice_title": "汇通集团:汇通集团关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "related_bond": "113665",
+          "stage": "plan",
+          "subject": "issuer_equity"
+        },
+        "filing_at": "2026-12-30 19:30:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/113665/AN202612301833400213.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400213:related:113665",
+        "source_label": "上市公司公告",
+        "summary": "汇通集团:汇通集团关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "113665",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -96505,6 +96910,46 @@
         "summary": "竞价交易增持 84,000 股，均价 ¥14.53，成交额 122 万元，占总股本 0.05%，变动后持 44,272,000 股",
         "ticker": "300922",
         "value_usd": 1220520.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c97be42efc3dd90585c06a62": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a422515bda6fdd2d25538fc3",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "行云科技",
+        "actor_tier": "cn_notice",
+        "company": "行云科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "行云科技:北京国枫律师事务所关于行云科技股份有限公司签署重大合同的法律意见书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:50:38 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300209/AN202612301833400985.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400985",
+        "source_label": "上市公司公告",
+        "summary": "行云科技:北京国枫律师事务所关于行云科技股份有限公司签署重大合同的法律意见书",
+        "ticker": "300209",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -101431,6 +101876,46 @@
       "supersedes": 0
     }
   ],
+  "d275a321457861f0262160c5": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "81f9be13674beebfdbaeb5f2",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "方大特钢",
+        "actor_tier": "cn_notice",
+        "company": "方大特钢",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "方大特钢:方大特钢关于联合体中标肯尼亚探矿权的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:51:11 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600507/AN202612301833401104.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833401104",
+        "source_label": "上市公司公告",
+        "summary": "方大特钢:方大特钢关于联合体中标肯尼亚探矿权的公告",
+        "ticker": "600507",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d2861f17493c5728fe12e351": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -102345,6 +102830,46 @@
         "source_label": "上市公司公告",
         "summary": "ST云网:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
         "ticker": "002306",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "d4b0c712354ab9d51cd760e1": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bed8ad152a78b8c89bf60795",
+      "signal": {
+        "action_label": "公司事项（增持计划）",
+        "actor": "凌钢股份",
+        "actor_tier": "cn_notice",
+        "company": "凌钢股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凌钢股份:凌源钢铁股份有限公司关于控股股东增持股份计划实施完毕暨增持计划实施结果的公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:27:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600231/AN202612301833400170.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400170",
+        "source_label": "上市公司公告",
+        "summary": "凌钢股份:凌源钢铁股份有限公司关于控股股东增持股份计划实施完毕暨增持计划实施结果的公告",
+        "ticker": "600231",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -112340,6 +112865,46 @@
       "supersedes": 0
     }
   ],
+  "ea46b2cbaa823c665350e3fc": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f9043c648d2491a794d57604",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "汇通集团",
+        "actor_tier": "cn_notice",
+        "company": "汇通集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "汇通集团:汇通集团关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:30:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603176/AN202612301833400213.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400213",
+        "source_label": "上市公司公告",
+        "summary": "汇通集团:汇通集团关于2025年限制性股票激励计划部分限制性股票回购注销实施公告",
+        "ticker": "603176",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ea55d45c884064e6d8600faf": [
     {
       "daily": "cn:daily:2026-12-03",
@@ -118555,6 +119120,46 @@
         "summary": "机构+北向共振买。买方前五合计 2.38 亿元，卖方前五合计 1.34 亿元（买前三：深股通专用净买6,367 万元；机构专用净买3,925 万元；机构专用净买3,603 万元）。上榜日涨跌 +19.99%。上榜原因：日涨幅达到15%的前5只证券。",
         "ticker": "300984",
         "value_usd": 63666400.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f7dc3e9e9e8e414bae79dc34": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T12:34:04+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9380374cca94186236d0503b",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "海南矿业",
+        "actor_tier": "cn_notice",
+        "company": "海南矿业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "海南矿业:海南矿业股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:32:09 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601969/AN202612301833400301.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833400301",
+        "source_label": "上市公司公告",
+        "summary": "海南矿业:海南矿业股份有限公司关于以集中竞价交易方式回购股份方案的公告",
+        "ticker": "601969",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
