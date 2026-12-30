@@ -3021,6 +3021,46 @@
       "supersedes": 0
     }
   ],
+  "07a5ebe22651e9d11bdd6bc5": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "71c08962767dfc381e8569c9",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "荣盛发展",
+        "actor_tier": "cn_notice",
+        "company": "荣盛发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:10:08 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002146/AN202612301833399285.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833399285",
+        "source_label": "上市公司公告",
+        "summary": "荣盛发展:关于公司股票存在可能因股价低于面值被终止上市的第九次风险提示公告",
+        "ticker": "002146",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "07da69ad105b0a69ebfed1d4": [
     {
       "daily": "cn:daily:2026-12-15",
@@ -8526,6 +8566,46 @@
         "source_label": "上市公司公告",
         "summary": "南凌科技:关于签署日常经营重大合同的公告",
         "ticker": "300921",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "12a2481d5bf6fadea7a079ca": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "bb8ea24e0b0196ee4a504772",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新化股份",
+        "actor_tier": "cn_notice",
+        "company": "新化股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新化股份:北京大成(上海)律师事务所关于浙江新化化工股份有限公司2025年限制性股票激励计划部分限制性股票回购注销实施事项之法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:39:14 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603867/AN202612301833395034.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833395034",
+        "source_label": "上市公司公告",
+        "summary": "新化股份:北京大成(上海)律师事务所关于浙江新化化工股份有限公司2025年限制性股票激励计划部分限制性股票回购注销实施事项之法律意见书",
+        "ticker": "603867",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -18686,6 +18766,46 @@
       "supersedes": 0
     }
   ],
+  "263aeb5d42367220ac97a253": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "372ab32947d858597073bee7",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST西王",
+        "actor_tier": "cn_notice",
+        "company": "ST西王",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST西王:关于公司股票交易可能被实施退市风险警示的进展公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:01:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000639/AN202612301833396644.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396644",
+        "source_label": "上市公司公告",
+        "summary": "ST西王:关于公司股票交易可能被实施退市风险警示的进展公告",
+        "ticker": "000639",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "26542f9279f3b52d0c1e22a5": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -24365,6 +24485,46 @@
         "summary": "机构+北向共振买。买方前五合计 4.48 亿元，卖方前五合计 4.64 亿元（买前三：深股通专用净买1.24 亿元；国信证券股份有限公司浙江净买4,092 万元；机构专用净买2,932 万元）。上榜日涨跌 +8.15%。上榜原因：日换手率达到20%的前5只证券。",
         "ticker": "002086",
         "value_usd": 123863401.28
+      },
+      "supersedes": 0
+    }
+  ],
+  "2f090a8d5d58198ccd197e70": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cffd290321ad01c1e21a3405",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST赛为",
+        "actor_tier": "cn_notice",
+        "company": "*ST赛为",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST赛为:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示暨可能因市值终止上市的第二次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:21:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/300044/AN202612301833394334.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833394334",
+        "source_label": "上市公司公告",
+        "summary": "*ST赛为:关于公司股票存在可能因股价低于面值被终止上市的第三次风险提示暨可能因市值终止上市的第二次风险提示公告",
+        "ticker": "300044",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -32194,6 +32354,46 @@
       "supersedes": 0
     }
   ],
+  "3f3311284d306491c4dc2779": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "63105af03b0ec484c4bd9a76",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "围海股份",
+        "actor_tier": "cn_notice",
+        "company": "围海股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "围海股份:关于签订重大合同的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:16:05 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002586/AN202612301833399518.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833399518",
+        "source_label": "上市公司公告",
+        "summary": "围海股份:关于签订重大合同的公告",
+        "ticker": "002586",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "3f668aec906e3e1c1ddda7c8": [
     {
       "daily": "cn:daily:2026-12-12",
@@ -38992,6 +39192,46 @@
       "supersedes": 0
     }
   ],
+  "4d705504ab6c46af7e04f2fd": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9adb361d81e135bd89c964a5",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST中基",
+        "actor_tier": "cn_notice",
+        "company": "*ST中基",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST中基:国泰海通证券股份有限公司关于中基健康产业详式权益变动报告书之财务顾问核查意见",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:59:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000972/AN202612301833396523.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396523",
+        "source_label": "上市公司公告",
+        "summary": "*ST中基:国泰海通证券股份有限公司关于中基健康产业详式权益变动报告书之财务顾问核查意见",
+        "ticker": "000972",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4d7d9a3440857cd1597c1024": [
     {
       "daily": "",
@@ -44827,6 +45067,46 @@
         "source_label": "上市公司公告",
         "summary": "ST百利:关于签订重大合同暨关联交易的公告",
         "ticker": "603959",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "58beb960a0b36903cf22447f": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "fb3616c0e2ac9c8c4f320f03",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "金螳螂",
+        "actor_tier": "cn_notice",
+        "company": "金螳螂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "金螳螂:关于2026年12月工程项目中标的自愿性披露公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:16:07 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/002081/AN202612301833394079.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833394079",
+        "source_label": "上市公司公告",
+        "summary": "金螳螂:关于2026年12月工程项目中标的自愿性披露公告",
+        "ticker": "002081",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -52053,6 +52333,46 @@
       "supersedes": 0
     }
   ],
+  "6870bb53d0beb51ac44bb1eb": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "761c652808e0d798346391e2",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST发展",
+        "actor_tier": "cn_notice",
+        "company": "*ST发展",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST发展:关于公司股票交易异常波动暨存在可能因股价低于面值被终止上市的第七次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:48:58 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000838/AN202612301833396130.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396130",
+        "source_label": "上市公司公告",
+        "summary": "*ST发展:关于公司股票交易异常波动暨存在可能因股价低于面值被终止上市的第七次风险提示公告",
+        "ticker": "000838",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6872409804536272114a78ec": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -56084,6 +56404,47 @@
       "supersedes": 1
     }
   ],
+  "6febf28d5a8fb8d26a638ccf": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "cn:intraday:0eb3e2f58ab2737d6fc964c5",
+      "fast_at": "2026-12-30T11:24:16+00:00",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "44b1a7762a355aec97710394",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST喜临门",
+        "actor_tier": "cn_notice",
+        "company": "ST喜临门",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST喜临门:喜临门健康睡眠科技股份公司关于公司股票被实施其他风险警示相关事项的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:15:46 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603008/AN202612301833394014.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833394014",
+        "source_label": "上市公司公告",
+        "summary": "ST喜临门:喜临门健康睡眠科技股份公司关于公司股票被实施其他风险警示相关事项的进展公告",
+        "ticker": "603008",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6ffb4ec02897d632181e5dd8": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -57340,6 +57701,46 @@
         "source_label": "上市公司公告",
         "summary": "阳光诺和:关于以集中竞价交易方式回购公司股份方案的公告",
         "ticker": "688621",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "73242822c401d20bdd59ef16": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5e51d78e258ea7f6e172a1db",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "赛力斯",
+        "actor_tier": "cn_notice",
+        "company": "赛力斯",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "赛力斯:关于回购注销公司2024年员工持股计划部分股份通知债权人的公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:00:12 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/601127/AN202612301833396486.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396486",
+        "source_label": "上市公司公告",
+        "summary": "赛力斯:关于回购注销公司2024年员工持股计划部分股份通知债权人的公告",
+        "ticker": "601127",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -62184,6 +62585,46 @@
         "source_label": "上市公司公告",
         "summary": "华盛锂电:江苏华盛锂电材料股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
         "ticker": "688353",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7bb086c89a3df3003b8aa08f": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "cbe4796f4fd2239b8f1c3599",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "申华控股",
+        "actor_tier": "cn_notice",
+        "company": "申华控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "申华控股:申华控股关于控股股东增持计划进展的自愿性披露公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:35:19 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600653/AN202612301833394934.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833394934",
+        "source_label": "上市公司公告",
+        "summary": "申华控股:申华控股关于控股股东增持计划进展的自愿性披露公告",
+        "ticker": "600653",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -70725,6 +71166,61 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 8.00% → 0.00%（-8.00pct）｜协议转让｜疑似产业资本｜资金来源 自有资金",
         "ticker": "603231",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "8e0578c8cbe05fdb6f791574": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "be4fc51140ba115fc4e81afe",
+      "signal": {
+        "action_label": "权益变动（增持）",
+        "actor": "新疆生产建设兵团第六师国有资产经营有限责任公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST中基",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST中基:简式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "新疆生产建设兵团第六师国有资产经营有限责任公司",
+            "holder_kind": "国资",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": null,
+            "ratio_from": null,
+            "ratio_to": null
+          },
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:01:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000972/AN202612301833396665.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612301833396665",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 比例未披露｜疑似国资｜资金来源 自有资金",
+        "ticker": "000972",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -84590,6 +85086,101 @@
       "supersedes": 1
     }
   ],
+  "ac3c3119d713bc400c61bcb0": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "d0a47f98c9079f98a782b88c",
+      "signal": {
+        "action_label": "权益变动（同一控制下内部转让）",
+        "actor": "新疆新业国有资产经营（集团）有限责任公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST中基",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST中基:详式权益变动报告书",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "募集资金",
+            "holder": "新疆新业国有资产经营（集团）有限责任公司",
+            "holder_kind": "国资",
+            "intent": "内部调整",
+            "is_internal": true,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 17.91,
+            "ratio_from": 0.0,
+            "ratio_to": 17.91
+          },
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:01:11 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000972/AN202612301833396655.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612301833396655",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 17.91%（+17.91pct）｜疑似国资｜资金来源 募集资金｜目的 内部调整｜同一控制下内部转让，非市场化增持",
+        "ticker": "000972",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ac473fde520a1233f57d290d": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "e95440437f4d3e09ae132360",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "福星股份",
+        "actor_tier": "cn_notice",
+        "company": "福星股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "福星股份:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:59:11 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000926/AN202612301833396552.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396552",
+        "source_label": "上市公司公告",
+        "summary": "福星股份:关于公司股票存在可能因股价低于面值被终止上市的第二次风险提示公告",
+        "ticker": "000926",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ac65f40fe78bc6ef54339009": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -90419,6 +91010,46 @@
       "supersedes": 0
     }
   ],
+  "ba82827a62b94f95c2373d2d": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "697db9ca431594407bbee751",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "新化股份",
+        "actor_tier": "cn_notice",
+        "company": "新化股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "新化股份:新化股份股权激励计划部分限制性股票回购注销实施公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:39:11 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603867/AN202612301833395027.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833395027",
+        "source_label": "上市公司公告",
+        "summary": "新化股份:新化股份股权激励计划部分限制性股票回购注销实施公告",
+        "ticker": "603867",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ba99f888df27d862bd42a981": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -91917,6 +92548,46 @@
         "summary": "营业部主导。买方前五合计 2.75 亿元，卖方前五合计 2.53 亿元（买前三：开源证券股份有限公司西安净买131 万元；国泰海通证券股份有限公司净买4,093 万元；华鑫证券有限责任公司上海净买794 万元）。上榜日涨跌 +10.03%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "000795",
         "value_usd": 34082523.87
+      },
+      "supersedes": 0
+    }
+  ],
+  "bf1d54b03b7105a2bf62e3cf": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "62e1bdf84c4a01dde5c96790",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "南网储能",
+        "actor_tier": "cn_notice",
+        "company": "南网储能",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "南网储能:南方电网储能股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:10:04 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600995/AN202612301833393798.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833393798",
+        "source_label": "上市公司公告",
+        "summary": "南网储能:南方电网储能股份有限公司关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "600995",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -109475,6 +110146,46 @@
       "supersedes": 0
     }
   ],
+  "e54c7fb827ddb2f6ee351067": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "56bf01aed3f6f505aad5f0da",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "众泰汽车",
+        "actor_tier": "cn_notice",
+        "company": "众泰汽车",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "众泰汽车:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 19:01:10 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000980/AN202612301833396662.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396662",
+        "source_label": "上市公司公告",
+        "summary": "众泰汽车:关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+        "ticker": "000980",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e565b92487e0aec9fb7da333": [
     {
       "daily": "cn:daily:2026-12-24",
@@ -114682,6 +115393,46 @@
       "supersedes": 0
     }
   ],
+  "f09982171b0d1754c3161b57": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9087541462a2e6be7a14783a",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "豫园股份",
+        "actor_tier": "cn_notice",
+        "company": "豫园股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "豫园股份:上海豫园旅游商城(集团)股份有限公司关于以集中竞价交易方式回购公司A股股份方案的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:08:15 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600655/AN202612301833393707.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833393707",
+        "source_label": "上市公司公告",
+        "summary": "豫园股份:上海豫园旅游商城(集团)股份有限公司关于以集中竞价交易方式回购公司A股股份方案的公告",
+        "ticker": "600655",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f0bc3528384c20dfd382cf1d": [
     {
       "daily": "cn:daily:2026-12-22",
@@ -116718,6 +117469,46 @@
         "summary": "北向席位主导。买方前五合计 1.80 亿元，卖方前五合计 7,827 万元（买前三：沪股通专用净买4,432 万元；平安证券股份有限公司浙江净买3,915 万元；国泰海通证券股份有限公司净买3,819 万元）。上榜日涨跌 +10.04%。上榜原因：非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券。",
         "ticker": "603122",
         "value_usd": 30358703.340000004
+      },
+      "supersedes": 0
+    }
+  ],
+  "f5591ca14889c0d06cf3d060": [
+    {
+      "daily": "",
+      "day": "2026-12-30",
+      "fast": "",
+      "first_seen": "2026-12-30T11:24:15+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d1f29abecd3927188b580a0d",
+      "signal": {
+        "action_label": "公司事项（集中竞价交易方式回购）",
+        "actor": "云南铜业",
+        "actor_tier": "cn_notice",
+        "company": "云南铜业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "云南铜业:关于以集中竞价交易方式回购股份的回购报告书",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-30 18:56:09 北京时间",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/000878/AN202612301833396439.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612301833396439",
+        "source_label": "上市公司公告",
+        "summary": "云南铜业:关于以集中竞价交易方式回购股份的回购报告书",
+        "ticker": "000878",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
