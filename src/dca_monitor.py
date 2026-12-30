@@ -653,9 +653,10 @@ def evaluate_dca_report(
     updated_state = dict(dca_state)
 
     missing: list[str] = []
-    for etf_cfg in cfg.get("etfs", []):
-        if market.lower() != "all" and etf_cfg["market"].lower() != market.lower():
-            continue
+    selected_etfs = [etf for etf in cfg.get("etfs", [])
+                     if market.lower() == "all" or etf["market"].lower() == market.lower()]
+    expected_tickers = [etf["ticker"] for etf in selected_etfs]
+    for etf_cfg in selected_etfs:
         tk = etf_cfg["ticker"]
         src = str(etf_cfg.get("source") or "tiingo")
         existing = _source_rows(prices_cache.get(tk, []), updated_sources.get(tk, []))
@@ -751,7 +752,10 @@ def evaluate_dca_report(
         metrics.weekly_changes = [f"{e['date']} · {'；'.join(e['reasons'])}" for e in history]
         metrics_list.append(metrics)
 
-    if not metrics_list and updated_cache == prices_cache and updated_sources == source_cache:
+    # A selected historical cache is still a completed coverage check. Report a
+    # paused run even when none of its rows can authenticate a calculation.
+    if (not metrics_list and not any(updated_cache.get(tk) for tk in expected_tickers)
+            and updated_cache == prices_cache and updated_sources == source_cache):
         return None
 
     cn_metrics = [m for m in metrics_list if m.market == "CN"]
@@ -763,12 +767,8 @@ def evaluate_dca_report(
     cn_md = render_dca_markdown(cn_metrics, mode=mode) if cn_metrics else ""
     us_md = render_dca_markdown(us_metrics, mode=mode) if us_metrics else ""
     if missing:
-        md += "\n覆盖不足：" + "、".join(missing) + " 无可计算的收盘历史。"
+        md += "\n覆盖不足：" + "、".join(missing) + " 无足够的已核实收盘价，暂停触发。"
 
-    expected_tickers = [
-        etf["ticker"] for etf in cfg.get("etfs", [])
-        if market.lower() == "all" or etf["market"].lower() == market.lower()
-    ]
     return {
         "now": ref_now,
         "expected_tickers": expected_tickers,
