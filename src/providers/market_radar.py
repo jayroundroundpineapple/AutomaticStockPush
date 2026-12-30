@@ -26,12 +26,13 @@ import urllib.request
 from src.analyzer import SmartSignal
 from src.etf_tracker import detect_ark_rebalance, rebalance_note, rebalance_role
 from src.http_utils import get_ssl_context
+from src.market_sessions import latest_close_day, quote_is_current
 from src.providers.price_anomaly import (
     DEFAULT_MAX_QUOTE_AGE_MINUTES,
     DEFAULT_UA,
     SESSION_OPEN,
     fetch_us_quotes_tencent,
-    market_session,
+    market_session, parse_quote_at, yahoo_previous_close,
 )
 
 CST = timezone(timedelta(hours=8))
@@ -107,10 +108,11 @@ def parse_yahoo_chart(payload: Any, symbol: str) -> dict[str, Any] | None:
             return None
         meta_out = {
             "price": _finite(meta.get("regularMarketPrice")),
-            "previous_close": _finite(meta.get("chartPreviousClose")) or _finite(meta.get("previousClose")),
+            "previous_close": yahoo_previous_close(result, _finite(meta.get("regularMarketTime"))),
             "regular_market_time": _finite(meta.get("regularMarketTime")),
             "fifty_two_week_high": _finite(meta.get("fiftyTwoWeekHigh")),
             "currency": str(meta.get("currency") or "USD"),
+            "provider": "Yahoo Finance",
             "exchange_timezone": tz_name,
         }
         return {"symbol": symbol, "meta": meta_out, "bars": bars}
@@ -186,7 +188,7 @@ def fetch_tiingo_us_history(symbol: str, token: str, timeout: int = 20) -> dict[
     for row in rows if isinstance(rows, list) else []:
         date = str(row.get("date") or "")[:10]
         close = _finite(row.get("adjClose")) or _finite(row.get("close"))
-        high = _finite(row.get("high"))
+        high = _finite(row.get("adjHigh")) if _finite(row.get("adjClose")) else _finite(row.get("high"))
         volume = _finite(row.get("volume"))
         if date and close and close > 0:
             bars.append({"date": date, "close": close, "high": high if high else close,
@@ -207,15 +209,12 @@ def apply_live_quote(history: dict[str, Any], quote: dict[str, Any]) -> None:
     meta = history.setdefault("meta", {})
     if meta.get("price") is None:
         meta["price"] = price
+        meta["provider"] = quote.get("provider") or "腾讯行情"
     if meta.get("previous_close") is None and prev_close is not None and prev_close > 0:
         meta["previous_close"] = prev_close
-    raw_time = str(quote.get("quote_at") or "").strip()
-    if meta.get("regular_market_time") is None and raw_time:
-        try:
-            dt = datetime.strptime(raw_time, "%Y-%m-%d %H:%M CST").replace(tzinfo=CST)
-            meta["regular_market_time"] = dt.timestamp()
-        except ValueError:
-            pass
+    stamp = parse_quote_at(quote.get("source_at") or quote.get("quote_at"))
+    if meta.get("regular_market_time") is None and stamp:
+        meta["regular_market_time"] = stamp.timestamp()
 
 
 def _sma(values: list[float], days: int) -> float | None:
@@ -255,23 +254,21 @@ def compute_metrics(symbol: str, history: dict[str, Any], now: datetime | None =
     prev_close = _finite(meta.get("previous_close"))
     market_time = _finite(meta.get("regular_market_time"))
     quote_day_et = ""
-    if market_time and market_time > 0:
+    if market_time and 0 < market_time < 5e9:
         quote_day_et = datetime.fromtimestamp(market_time, US_EASTERN).date().isoformat()
         as_of = datetime.fromtimestamp(market_time, CST).strftime("%Y-%m-%d %H:%M CST")
     else:
-        as_of = ref_now.strftime("%Y-%m-%d %H:%M CST")
-    last_bar_day = bars[-1]["date"]
-    if quote_day_et and quote_day_et == last_bar_day:
-        history_bars = bars[:-1]
-    else:
-        history_bars = bars
+        as_of = ""
+    history_bars = [b for b in bars if b["date"] < quote_day_et] if quote_day_et else bars
     if prev_close is None or prev_close <= 0:
-        prev_close = history_bars[-1]["close"] if history_bars else (closes[-2] if len(closes) >= 2 else closes[-1])
+        stamp = datetime.fromtimestamp(market_time, US_EASTERN) if quote_day_et else None
+        expected = latest_close_day("US", stamp.replace(hour=0, minute=0, second=0, microsecond=0)) if stamp else ""
+        prev_close = next((float(b["close"]) for b in reversed(history_bars) if b["date"] == expected), None)
     history_closes = [float(b["close"]) for b in history_bars]
-    change_pct = (price - prev_close) / prev_close * 100.0 if prev_close > 0 else 0.0
+    change_pct = (price - prev_close) / prev_close * 100.0 if prev_close and prev_close > 0 else None
     change_5d = ((price / history_closes[-5] - 1.0) * 100.0) if len(history_closes) >= 5 else None
     change_20d = ((price / history_closes[-20] - 1.0) * 100.0) if len(history_closes) >= 20 else None
-    highs = [float(b.get("high") or b["close"]) for b in bars] + [price]
+    highs = [float(b.get("high") or b["close"]) for b in bars if not quote_day_et or b["date"] <= quote_day_et] + [price]
     high_52w = max(highs)
     meta_high = _finite(meta.get("fifty_two_week_high"))
     if meta_high and meta_high > 0:
@@ -285,15 +282,14 @@ def compute_metrics(symbol: str, history: dict[str, Any], now: datetime | None =
     if len(completed_volumes) >= 21:
         avg20 = sum(completed_volumes[-21:-1]) / 20
         volume_ratio = completed_volumes[-1] / avg20 if avg20 > 0 else None
-    quote_ts = None
-    if market_time and market_time > 0:
-        quote_ts = datetime.fromtimestamp(market_time, CST)
+    quote_ts = datetime.fromtimestamp(market_time, CST) if quote_day_et else None
     age_minutes = (ref_now - quote_ts).total_seconds() / 60.0 if quote_ts else None
     return {
         "symbol": symbol.upper(),
+        "provider": meta.get("provider") or "来源未记录",
         "price": round(price, 2),
-        "prev_close": round(prev_close, 2),
-        "change_pct": round(change_pct, 2),
+        "prev_close": _round(prev_close),
+        "change_pct": _round(change_pct),
         "change_5d_pct": _round(change_5d),
         "change_20d_pct": _round(change_20d),
         "high_52w": round(high_52w, 2),
@@ -305,6 +301,7 @@ def compute_metrics(symbol: str, history: dict[str, Any], now: datetime | None =
         "volume_ratio": _round(volume_ratio, 2),
         "currency": str(meta.get("currency") or "USD"),
         "as_of": as_of,
+        "source_at": quote_ts.isoformat() if quote_ts else "",
         "quote_day": quote_day_et,
         "as_of_cst_day": quote_ts.date().isoformat() if quote_ts else ref_now.date().isoformat(),
         "age_minutes": round(age_minutes, 1) if age_minutes is not None else None,
@@ -384,32 +381,34 @@ def _price_signal(
         level = int((metrics.get("_drawdown_level") or {}).get("index") or 0)
         threshold = float((metrics.get("_drawdown_level") or {}).get("threshold") or 0.0)
         action = f"回撤 {dd:.2f}%（L{level}）"
+        daily_move = f"日涨跌 {chg:+.2f}%" if metrics.get("change_pct") is not None else "日涨跌待核验"
         summary = (
             f"较 52 周高点 **{ccy}{float(metrics.get('high_52w') or 0):.2f}** 回撤 **`{dd:.2f}%`**，"
-            f"触发第 {level} 档回撤阈值（≥{threshold:.1f}%）；现价 {ccy}{price:.2f}（日涨跌 {chg:+.2f}%）；"
+            f"触发第 {level} 档回撤阈值（≥{threshold:.1f}%）；现价 {ccy}{price:.2f}（{daily_move}）；"
             f"行情时间 {metrics.get('as_of', '')}"
         )
         label = "阈值监控 · 高点回撤"
-    signal_type = "RISK" if (chg < 0 and kind != "drawdown") or kind == "drawdown" else "OPPORTUNITY"
+    signal_type = "RISK" if direction == "DOWN" else "OPPORTUNITY"
+    event_day = str(metrics.get("quote_day") or now_cst.astimezone(US_EASTERN).date().isoformat())
     return SmartSignal(
         signal_type=signal_type,
         source="MARKET_RADAR",
         ticker=symbol,
         company=name,
-        actor="行情阈值雷达（Yahoo Finance）",
+        actor=f"行情阈值雷达（{metrics.get('provider') or '来源未记录'}）",
         actor_tier="market_radar",
         summary=summary,
-        event_date=now_cst.date().isoformat(),
-        filing_date=now_cst.date().isoformat(),
+        event_date=event_day,
+        filing_date=event_day,
         action_label=action,
         source_label=label,
         value_usd=0.0,
         delta_pct=chg if kind != "5d" else float(metrics.get("change_5d_pct") or 0.0),
         is_watchlist=True,
         sec_url=str(metrics.get("url") or ""),
-        source_id=(f"radar:us:{symbol}:{now_cst.date().isoformat()}:drawdown:L{level}"
+        source_id=(f"radar:us:{symbol}:{event_day}:drawdown:L{level}"
                    if kind == "drawdown" else
-                   f"radar:us:{symbol}:{now_cst.date().isoformat()}:{kind}:{direction}"),
+                   f"radar:us:{symbol}:{event_day}:{kind}:{direction}"),
         score=score,
         evidence={"kind": kind, "metrics": {k: v for k, v in metrics.items() if not k.startswith("_")}},
     )
@@ -458,7 +457,7 @@ def evaluate_radar_signals(
     """
     state = state if isinstance(state, dict) else {}
     now_cst = (now or datetime.now(CST)).astimezone(CST)
-    day = day or now_cst.date().isoformat()
+    day = now_cst.astimezone(US_EASTERN).date().isoformat()
     universe = cfg.get("universe") or {}
     groups = cfg.get("groups") or {}
     symbols = snapshot.get("symbols") or {}
@@ -469,6 +468,10 @@ def evaluate_radar_signals(
     if closed and not allow_closed:
         print("[MarketRadar] 当前非美股交易时段，跳过价格阈值判定", file=sys.stderr)
         return [], state
+    if session == "calendar_unknown":
+        return [], state
+    if closed:
+        day = latest_close_day("US", now_cst)
     max_age = float(cfg.get("max_quote_age_minutes", DEFAULT_MAX_QUOTE_AGE_MINUTES))
     recorded = _notified_keys(state, day)
     signals: list[SmartSignal] = []
@@ -488,10 +491,12 @@ def evaluate_radar_signals(
         metrics = symbols.get(sym)
         if not isinstance(metrics, dict):
             continue
-        if not closed:
-            age = metrics.get("age_minutes")
-            if age is None or age > max_age:
-                continue
+        stamp = parse_quote_at(metrics.get("source_at") or metrics.get("as_of"))
+        age = _finite(metrics.get("age_minutes"))
+        if (metrics.get("quote_day") and metrics["quote_day"] != day
+                or age is not None and (age < 0 or not closed and age > max_age)
+                or not quote_is_current("US", stamp, now_cst, max_age, closing=closed)):
+            continue
         group_cfg = groups.get(str((meta_cfg or {}).get("group") or "tech")) or groups.get("tech") or {}
         name = str((meta_cfg or {}).get("name") or sym)
 
@@ -734,6 +739,14 @@ def collect_market_radar_signals(
         if metrics is None:
             coverage.append(f"{sym} 行情未取得")
             continue
+        stamp = parse_quote_at(metrics.get("source_at") or metrics.get("as_of"))
+        session = market_session("US", now_cst)
+        closed = session != SESSION_OPEN
+        valid = quote_is_current("US", stamp, now_cst, float(cfg.get("max_quote_age_minutes", DEFAULT_MAX_QUOTE_AGE_MINUTES)),
+                                 closing=closed) and metrics.get("prev_close") is not None
+        metrics["coverage"] = "ok" if valid else "partial"
+        if not valid:
+            coverage.append(f"{sym} " + ("交易日历待核验" if session == "calendar_unknown" else "时间或昨收待核验"))
         symbols[sym] = metrics
 
     last_session_day = max((str(m.get("quote_day") or "") for m in symbols.values()), default="")
@@ -755,7 +768,7 @@ def collect_market_radar_signals(
         etf_deltas, cfg, state=state, day=day, now=now_cst, silent=baseline, rebalance=etf_rebalance,
     )
     signals.extend(ant_signals)
-    if baseline:
+    if baseline and any(m.get("coverage") == "ok" for m in symbols.values()):
         state["initialized"] = day
     ant_section = {
         "ticker": ticker,

@@ -155,6 +155,11 @@
               <tbody id="codesTableBody"></tbody>
             </table>
           </div>
+          <div class="btn-row end" aria-label="分页">
+            <button id="codesPrev" class="btn btn-secondary btn-sm" type="button">上一页</button>
+            <span id="codesPage" class="muted" role="status"></span>
+            <button id="codesNext" class="btn btn-secondary btn-sm" type="button">下一页</button>
+          </div>
         </article>
       </div>
 
@@ -183,6 +188,11 @@
               </thead>
               <tbody id="usersTableBody"></tbody>
             </table>
+          </div>
+          <div class="btn-row end" aria-label="分页">
+            <button id="usersPrev" class="btn btn-secondary btn-sm" type="button">上一页</button>
+            <span id="usersPage" class="muted" role="status"></span>
+            <button id="usersNext" class="btn btn-secondary btn-sm" type="button">下一页</button>
           </div>
         </article>
       </div>
@@ -269,9 +279,15 @@
         </div>
         <div class="btn-row">
           <button id="btnAdminPingPush" type="button" class="btn btn-secondary btn-sm">测试连通推送</button>
-          <button id="btnAdminSimUs" type="button" class="btn btn-secondary btn-sm">模拟美股盘中异动</button>
-          <button id="btnAdminSimCn" type="button" class="btn btn-secondary btn-sm">模拟A股盘中异动</button>
+          <button id="btnAdminSimUs" type="button" class="btn btn-secondary btn-sm">发送美股样例</button>
+          <button id="btnAdminSimCn" type="button" class="btn btn-secondary btn-sm">发送 A 股样例</button>
         </div>
+        <div class="inline-form">
+          <select id="routeMarket" aria-label="预览市场"><option value="us">美股</option><option value="cn">A 股</option></select>
+          <input id="routeTicker" placeholder="证券代码" aria-label="预览证券代码">
+          <button type="button" id="btnRoutePreview" class="btn btn-secondary btn-sm">预览真实路由</button>
+        </div>
+        <p id="routeResult" class="muted" role="status"></p>
       </section>
 
       <!-- Section 3: Index Drawdown DCA, Policy Wire & Volatility Entitlements -->
@@ -325,9 +341,10 @@
               <option value="us">美股 US</option>
               <option value="cn">A股 CN</option>
             </select>
-            <input id="drawerStockInput" type="text" placeholder="代码，如 NVDA 或 600519">
-            <button id="btnDrawerAddStock" type="button" class="btn btn-secondary btn-sm">添加</button>
+            <input id="drawerStockInput" type="text" placeholder="证券代码或名称">
+            <button id="btnDrawerAddStock" type="button" class="btn btn-secondary btn-sm">查询证券</button>
           </div>
+          <div id="stockMatches" class="wl-list" role="status"></div>
           <div id="drawerWatchlistRows" class="wl-list"></div>
           <div class="btn-row end">
             <button id="btnSaveUserWatchlist" type="button" class="btn btn-primary btn-sm">保存自选配置</button>

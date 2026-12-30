@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
+import hashlib
 from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 import time
 from typing import Any
@@ -30,11 +33,20 @@ from src.providers.price_anomaly import US_EASTERN, collect_price_anomaly_signal
 from src.providers.sec_8k import collect_8k_signals  # noqa: E402
 from src.providers.vix import collect_vix_signals  # noqa: E402
 from src.providers.volatility import collect_vix_vxn_snapshots  # noqa: E402
+from src.saas.dispatch_journal import Journal
+from src.saas.digest_scope import filings_complete, pool, public_bundle, subscriber_notes
+from src.saas.scan_coverage import record_scan
 from src.saas.dispatcher import dispatch_to_subscribers, merge_config_with_subscribers  # noqa: E402
 from src.saas.store import SqliteSaasStore, SupabaseSaasStore, _parse_iso, _utc_now, load_local_env, open_saas_store  # noqa: E402
 from src.sec_client import SecClient  # noqa: E402
 
 CST = timezone(timedelta(hours=8))
+
+
+def _batch_day(market: str, mode: str, now: datetime | None = None) -> str:
+    """Keep one deduplication key across Beijing midnight in a US session."""
+    zone = US_EASTERN if (market, mode) == ("us", "intraday") else CST
+    return (now or datetime.now(zone)).astimezone(zone).date().isoformat()
 
 
 def _load_json(path: Path, default: Any) -> Any:
@@ -53,32 +65,32 @@ def _save_json(path: Path, data: Any) -> None:
     tmp.replace(path)
 
 
+def delivery_status(stats):
+    if stats.get("unknown_parts"):
+        return "unknown"
+    if stats.get("exhausted_parts"):
+        return "failed"
+    if stats.get("failed_parts") or stats.get("pending_parts"):
+        return "partial"
+    if stats.get("cancelled_parts"):
+        return "cancelled"
+    return "ok"
+
+
 def _active_intraday_window_start(market: str, ref_now: datetime) -> datetime | None:
     """Return current session's opening timestamp in UTC if market's daemon is active right now, else None."""
     mkt = str(market or "").strip().lower()
-    if mkt == "cn":
-        cst = ref_now.astimezone(CST)
-        if cst.weekday() >= 5:
-            return None
-        mins = cst.hour * 60 + cst.minute
-        if 9 * 60 + 30 <= mins <= 11 * 60 + 30:
-            return cst.replace(hour=9, minute=30, second=0, microsecond=0).astimezone(timezone.utc)
-        if 13 * 60 <= mins <= 15 * 60:
-            return cst.replace(hour=13, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
-        return None
-    if mkt == "us":
-        et = ref_now.astimezone(US_EASTERN)
-        if et.weekday() >= 5:
-            return None
-        mins = et.hour * 60 + et.minute
-        if 9 * 60 + 30 <= mins <= 16 * 60:
-            return et.replace(hour=9, minute=30, second=0, microsecond=0).astimezone(timezone.utc)
-        return None
+    if mkt in {"us","cn"}:
+        from src.market_sessions import ZONES, session_intervals
+        day=ref_now.astimezone(ZONES[mkt.upper()]).date()
+        return next((a.astimezone(timezone.utc) for a,b in session_intervals(mkt,day) if a<=ref_now<=b),None)
     if mkt == "policy":
         cst = ref_now.astimezone(CST)
         if cst.weekday() >= 5:
             return None
         mins = cst.hour * 60 + cst.minute
+        if 18 * 60 <= mins <= 21 * 60 + 30:
+            return cst.replace(hour=18, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
         if 9 * 60 <= mins <= 15 * 60 + 30:
             return cst.replace(hour=9, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
         return None
@@ -96,7 +108,9 @@ def should_fallback_takeover(
 ) -> tuple[str, str]:
     """Decide sentinel action: returns (action, reason) where action in {'run', 'skip', 'alert_only'}."""
     ref_now = _utc_now(now)
-    if mode in {"daily", "weekly"} and runner_role:
+    if mode in {"daily", "weekly", "trigger"} and runner_role:
+        if mode=="trigger" and Journal(store).previous("completed",batch_id)[1]:
+            return "skip", f"定投批次 {batch_id} 已完成"
         self_hb = store.get_heartbeat(runner_role, market)
         if self_hb is not None and str(self_hb.get("batch_id") or "") == batch_id and str(self_hb.get("status") or "") == "ok":
             return "skip", f"兜底节点（{runner_role}）已完成批次 {batch_id}，哨兵静默跳过"
@@ -106,7 +120,7 @@ def should_fallback_takeover(
         # No primary server deployed yet -> serverless mode, Actions runs directly
         return "run", "未检测到主服务器心跳（无服务器过渡模式），由 Actions 直接执行分发"
 
-    if mode in {"daily", "weekly"}:
+    if mode in {"daily", "weekly", "trigger"}:
         if str(hb.get("batch_id") or "") == batch_id and str(hb.get("status") or "") == "ok":
             return "skip", f"主服务器已完成批次 {batch_id}，哨兵静默跳过"
         return "run", f"主服务器未完成当日批次 {batch_id}（最近心跳: {hb.get('batch_id')} @ {hb.get('updated_at')}），哨兵接管补发"
@@ -124,6 +138,8 @@ def should_fallback_takeover(
     window_start = _active_intraday_window_start(market, ref_now)
     if window_start is None:
         return "skip", "当前非交易时段，主节点静默休眠，哨兵跳过不告警"
+    if market == "policy" and ref_now.astimezone(CST).hour >= 18:
+        return "run", "夜间政策窗口主节点心跳过期，接管本时点采集"
     if ref_now - window_start <= timedelta(minutes=stale_minutes):
         return "skip", f"刚进入交易时段（<{stale_minutes} 分钟），等待主服务器首轮心跳"
 
@@ -160,6 +176,8 @@ def _collect_market_payload(
     notice_pages: int | None = None,
     save_state: bool = True,
     cn_seen_state: set[str] | None = None,
+    scan_evidence=None,
+    session="",
 ) -> tuple[str, list[SmartSignal], str, bool, dict[str, Any] | None, str]:
     """Run one single shared market scan covering default pool + union of all active subscribers.
 
@@ -170,26 +188,37 @@ def _collect_market_payload(
     for exact-once per-user idempotency, avoiding cross-interference with single-user Git state.
     """
     today_cn = datetime.now(CST).strftime("%m-%d")
+    evidence = scan_evidence if scan_evidence is not None else {}
+    quote_evidence = evidence.setdefault("quotes", {})
+
+    if market in {"us", "cn"}:
+        # A single snapshot determines the scan scope. Delivery reloads live
+        # entitlements after collection and again at each fragment boundary.
+        active = store.list_active_users()
+        watches = [w for u in active for w in u.watchlists if w.get("market") == market]
+        watched = sorted({str(w["symbol"]).strip().upper() for w in watches})
+        urgent = {str(w["symbol"]).strip().upper() for w in watches if w.get("urgent")}
+        path = "watchlist.json" if market == "us" else "cn_watchlist.json"
+        base_cfg = _load_json(ROOT_DIR / "config" / path, {})
+        if market == "us":
+            base_cfg.setdefault("watchlist", {}).setdefault("spotlight_tickers", ["NVDA", "MU", "SPCX"])
+        cfg = merge_config_with_subscribers(base_cfg, store, market, watches=watches)
+
+        def add_prices(bundle, quick=False):
+            symbols = sorted(urgent) if quick else watched
+            if symbols:
+                prices = collect_price_anomaly_signals(market, symbols, cfg=cfg, coverage=quote_evidence)
+                evidence["price_hits"] = [s.ticker.upper() for s in prices]
+                merge_provider_signals(bundle, [s for s in prices if s.ticker.upper() in urgent])
 
     if market == "us":
-        base_cfg = _load_json(ROOT_DIR / "config" / "watchlist.json", {})
-        cfg = merge_config_with_subscribers(base_cfg, store, "us")
         if mode == "intraday" and price_only:
-            urgent_us = sorted(
-                {
-                    str(w.get("symbol") or "").strip().upper()
-                    for u in store.list_active_users()
-                    for w in u.watchlists
-                    if w.get("market") == "us" and int(w.get("urgent") or 0) == 1
-                }
-            )
             bundle = AnalysisBundle(
                 generated_at=datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S CST"),
                 lookback_window=datetime.now(CST).strftime("%Y-%m-%d"),
             )
-            if urgent_us:
-                merge_provider_signals(bundle, collect_price_anomaly_signals("us", urgent_us, cfg=cfg))
-            body = render_fast_alert_markdown(bundle, min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
+            add_prices(bundle, quick=True)
+            body = render_fast_alert_markdown(public_bundle(bundle, "us", base_cfg, cfg, mode), min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
             title = f"⚡ {today_cn} 美股聪明钱异动快讯"
             all_sigs = list(bundle.watchlist_signals)
             return title, all_sigs, body, bool(all_sigs), None, ""
@@ -273,22 +302,15 @@ def _collect_market_payload(
             )
             # 规则版给所有人（确定性、零成本、精简高信噪比）；AI 版只给开通 ai_analysis 的用户。
             # 无任何用户开通时整轮不调 LLM，避免拿不到收益的 token 消耗。
-            body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=False, compact_digest=True)
-            if enable_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
-                alt_body, _ = summarize_with_fallback(bundle, mode="daily", enable_llm=True, compact_digest=True)
+            shared = public_bundle(bundle, "us", base_cfg, cfg, mode)
+            evidence["spotlight_profiles"] = bundle.spotlight_profiles
+            body, _ = summarize_with_fallback(shared, mode="daily", enable_llm=False, compact_digest=True)
+            if enable_llm and any(u.ai_analysis_enabled for u in active):
+                alt_body, _ = summarize_with_fallback(shared, mode="daily", enable_llm=True, compact_digest=True)
             title = _title_from_body(body, f"📊 {today_cn} 美股聪明钱早报｜核心池汇总")
         else:
-            urgent_us = sorted(
-                {
-                    str(w.get("symbol") or "").strip().upper()
-                    for u in store.list_active_users()
-                    for w in u.watchlists
-                    if w.get("market") == "us" and int(w.get("urgent") or 0) == 1
-                }
-            )
-            if urgent_us:
-                merge_provider_signals(bundle, collect_price_anomaly_signals("us", urgent_us, cfg=cfg))
-            body = render_fast_alert_markdown(bundle, min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
+            add_prices(bundle)
+            body = render_fast_alert_markdown(public_bundle(bundle, "us", base_cfg, cfg, mode), min_score=int(cfg.get("fast_channel", {}).get("min_score", 85)))
             title = f"⚡ {today_cn} 美股聪明钱异动快讯"
 
         all_sigs = (
@@ -298,35 +320,19 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.elite_13f_alerts
         )
+        evidence["filings"] = filings_complete(bundle.coverage_notes, getattr(client, "efts_coverage", []),
+                                               datetime.now(US_EASTERN).date().isoformat())
         return title, all_sigs, body, True, None, alt_body
 
     if market == "cn":
-        base_cfg = _load_json(ROOT_DIR / "config" / "cn_watchlist.json", {})
-        cfg = merge_config_with_subscribers(base_cfg, store, "cn")
         if notice_pages is not None:
             cfg.setdefault("thresholds", {})["max_notice_pages"] = int(notice_pages)
         if mode == "weekly":
             # 周报：把一周的龙虎榜/大宗/增减持/风险公告聚合成复盘，确定性渲染、不调 LLM
             from src.cn_weekly import build_cn_weekly
 
-            watch_symbols = sorted(
-                {
-                    str(w.get("symbol") or "").strip()
-                    for u in store.list_active_users()
-                    for w in u.watchlists
-                    if w.get("market") == "cn"
-                }
-            )
-            digest = build_cn_weekly(cfg=cfg, watch_symbols=watch_symbols)
+            digest = build_cn_weekly(cfg=base_cfg, watch_symbols=watched)
             return digest.title, digest.signals, digest.markdown, True, None, ""
-        urgent_cn = sorted(
-            {
-                str(w.get("symbol") or "").strip()
-                for u in store.list_active_users()
-                for w in u.watchlists
-                if w.get("market") == "cn" and int(w.get("urgent") or 0) == 1
-            }
-        )
         if price_only:
             # 轻量轮询：只打一次批量行情接口，不扫公告，供 60-90 秒级的价格异动使用
             bundle = CnAnalysisBundle(
@@ -334,8 +340,7 @@ def _collect_market_payload(
                 lookback_window=datetime.now(CST).strftime("%Y-%m-%d"),
                 core_stocks=list((cfg.get("watchlist") or {}).get("core_stocks") or []),
             )
-            if urgent_cn:
-                merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
+            add_prices(bundle, quick=True)
             use_llm = False
         else:
             client = CnMarketClient(endpoints=cfg.get("endpoints"))
@@ -346,32 +351,25 @@ def _collect_market_payload(
                 cn_seen_state.clear()
                 cn_seen_state.update(next_seen_cn)
             if mode == "intraday":
-                if urgent_cn:
-                    merge_provider_signals(bundle, collect_price_anomaly_signals("cn", urgent_cn, cfg=cfg))
+                add_prices(bundle)
             else:
-                all_cn = sorted(
-                    {
-                        str(w.get("symbol") or "").strip()
-                        for u in store.list_active_users()
-                        for w in u.watchlists
-                        if w.get("market") == "cn"
-                    }
-                )
+                all_cn = sorted(pool(base_cfg, "cn").union(watched))
                 if all_cn:
                     merge_provider_signals(
                         bundle,
-                        collect_price_anomaly_signals("cn", all_cn, cfg=cfg, allow_closed=True),
+                        collect_price_anomaly_signals("cn", all_cn, cfg=cfg, allow_closed=True, coverage=quote_evidence),
                     )
             use_llm = enable_llm and not (mode == "intraday" and cfg.get("fast_channel", {}).get("skip_llm_in_intraday", False))
+        shared = public_bundle(bundle, "cn", base_cfg, cfg, mode)
         alt_body = ""
         if mode == "daily":
             # 默认发规则版（确定性、零成本、精简高信噪比）；AI 深度解读是付费加购项，只有开通的用户拿 alt_body
-            body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=False, deep=True, compact_digest=True)
-            if use_llm and any(u.ai_analysis_enabled for u in store.list_active_users()):
-                alt_body, _ = summarize_cn_with_fallback(bundle, mode="daily", enable_llm=True, deep=True, compact_digest=True)
+            body, _ = summarize_cn_with_fallback(shared, mode="daily", enable_llm=False, deep=True, compact_digest=True)
+            if use_llm and any(u.ai_analysis_enabled for u in active):
+                alt_body, _ = summarize_cn_with_fallback(shared, mode="daily", enable_llm=True, deep=True, compact_digest=True)
             title = _title_from_body(body, f"📊 {today_cn} A股聪明钱晚报｜核心池汇总")
         else:
-            body, _ = summarize_cn_with_fallback(bundle, mode=mode, enable_llm=use_llm)
+            body, _ = summarize_cn_with_fallback(shared, mode=mode, enable_llm=use_llm)
             title = f"⚡ {today_cn} A股异动快讯"
         all_sigs = (
             bundle.watchlist_signals
@@ -380,19 +378,29 @@ def _collect_market_payload(
             + bundle.non_watchlist_consensus
             + bundle.market_news
         )
+        notice_status=bundle.coverage.get("公告","")
+        evidence["filings"] = notice_status.startswith("已扫描") and "待补采" not in notice_status
         return title, all_sigs, body, True, None, alt_body
 
     # DCA weekly / trigger report evaluates live market closes first, falling back to latest archive on failure
     dca_mode = "weekly" if mode == "weekly" else "trigger"
-    # SaaS 端不持久化 dca_state，trigger 模式按"当前档位≥1 即触发"评估，再由 dispatcher 按天去重。
-    evaluated = evaluate_dca_report(mode=dca_mode, ignore_state=(dca_mode == "trigger"))
+    session=session or ("us" if datetime.now(CST).hour < 12 else "cn")
+    revision, prior = Journal(store).previous("dca-trigger",session) if dca_mode=="trigger" else (0,{})
+    evaluated=evaluate_dca_report(mode=dca_mode,market=session if dca_mode=="trigger" else "all",prior_state=prior)
+    if evaluated is not None and dca_mode=="trigger" and "updated_state" in evaluated:
+        evidence["dca"]=(session,revision,evaluated["updated_state"])
     if evaluated is not None:
+        metrics = evaluated.get("metrics_list", [])
+        expected = set(evaluated.get("expected_tickers", []))
+        fresh = {m.ticker for m in metrics if not getattr(m, "freshness", "")}
+        if expected - fresh or evaluated.get("missing_tickers") or any(getattr(m,"freshness","") for m in metrics):
+            evidence["data_gap"] = True
         mark = "🌡️" if dca_mode == "weekly" else "🚨"
         dca_payload = {
             "metrics": list(evaluated.get("metrics_list") or []),
             "day": today_cn,
             # 早上跑只发美股、收盘后跑只发 A 股，避免同一份数据一天内推两次
-            "session": "us" if datetime.now(CST).hour < 12 else "cn",
+            "session": session,
             "markdown": str(evaluated.get("markdown") or ""),
             "cn_should_push": bool(evaluated.get("cn_should_push", evaluated.get("should_push"))),
             "cn_title": f"{mark} {today_cn} {evaluated.get('cn_title') or evaluated['title']}",
@@ -409,10 +417,11 @@ def _collect_market_payload(
             dca_payload,
             "",
         )
+    evidence["data_gap"] = True
     if dca_mode == "weekly":
         dca_path = ROOT_DIR / "reports" / "dca_latest.md"
         if dca_path.exists():
-            return f"🌡️ {today_cn} 美股&A股宽基定投体温计", [], dca_path.read_text(encoding="utf-8"), True, None, ""
+            return f"🌡️ {today_cn} 指数历史归档（本次数据缺失）", [], "本次未获得可验证数据。以下为历史归档：\n\n"+dca_path.read_text(encoding="utf-8"), True, None, ""
     return f"🌡️ {today_cn} 指数监控", [], "", False, None, ""
 
 
@@ -424,7 +433,32 @@ def _run_policy_once(
     day_str = datetime.now(CST).strftime("%Y-%m-%d")
     rules_path = ROOT_DIR / "config" / "policy_rules.json"
     state_path = ROOT_DIR / "state" / "policy_state.json"
-    events = run_policy_cycle(rules_path=rules_path, state_path=state_path, save_state=not dry_run)
+    coverage={}
+    journal=Journal(store)
+    version,checkpoint=journal.previous("policy","collector")
+    previous=checkpoint.get("scanner", _load_json(state_path,{}))
+    with TemporaryDirectory() as tmp:
+        draft=Path(tmp)/"scanner.json"
+        _save_json(draft,previous)
+        current=run_policy_cycle(rules_path=rules_path,state_path=draft,save_state=True,coverage=coverage)
+        next_state=_load_json(draft,previous)
+    outbox={ev["event_key"]:ev for ev in [*checkpoint.get("events",[]),*current]}
+    events=list(outbox.values())
+    if not dry_run:
+        if not journal.save_checkpoint("policy","collector",version,{"scanner":next_state,"events":events}):
+            return 1
+        version+=1
+    if not dry_run:
+        now=datetime.now(CST)
+        complete=set()
+        for name,info in coverage.items():
+            if info.get("status")=="ok" and info.get("oldest_at") and info.get("as_of"):
+                oldest=_parse_iso(info["oldest_at"])
+                latest=_parse_iso(info["as_of"])
+                if oldest<=now-timedelta(minutes=30) and now-timedelta(minutes=30)<=latest<=now+timedelta(minutes=2):
+                    complete.add(name)
+        record_scan(store,"policy",now,complete,["policy"] if current else [])
+    delivery="ok"
     if not events:
         print(f"[SaaS-Policy] role={role} 无新顶层政策或待确认资金信号")
     for ev in events:
@@ -439,19 +473,23 @@ def _run_policy_once(
             public_body=str(ev["markdown"]),
             dry_run=dry_run,
         )
+        if delivery_status(stats)!="ok":
+            delivery=delivery_status(stats)
         print(f"[SaaS-Policy] role={role} stage={ev['stage']} batch={ev_batch} stats={stats}")
     if not dry_run:
-        store.record_heartbeat(role, "policy", f"policy:wire:{day_str}", status="ok")
-    return len(events)
+        if delivery=="ok" and events:
+            journal.save_checkpoint("policy","collector",version,{"scanner":next_state,"events":[]})
+        store.record_heartbeat(role, "policy", f"policy:wire:{day_str}", status=delivery)
+    return int(delivery!="ok")
 
 
 def _in_policy_trading_window(now: datetime | None = None) -> bool:
-    """Return True during A-share weekday policy window: Mon-Fri 09:00-15:30 CST."""
+    """Return True during A-share weekday policy window: Mon-Fri 09:00-15:30 and 18:00-21:30 CST."""
     cst = (now or datetime.now(CST)).astimezone(CST)
     if cst.weekday() >= 5:
         return False
     mins = cst.hour * 60 + cst.minute
-    return 9 * 60 <= mins <= 15 * 60 + 30
+    return 9 * 60 <= mins <= 15 * 60 + 30 or 18 * 60 <= mins <= 21 * 60 + 30
 
 
 def _maybe_quiet_receipt(
@@ -468,13 +506,13 @@ def _maybe_quiet_receipt(
         return
     batch = receipt_batch_id(kind)
     hb = store.get_heartbeat(role, f"{market}:receipt")
-    if hb and str(hb.get("batch_id") or "") == batch:
+    if hb and hb.get("status")=="ok" and str(hb.get("batch_id") or "") == batch:
         return
     try:
         stats = dispatch_quiet_receipts(store, kind, dry_run=dry_run)
         print(f"[SaaS-Receipt] {kind} 收盘无事回执 stats={stats}", flush=True)
         if not dry_run:
-            store.record_heartbeat(role, f"{market}:receipt", batch, status="ok")
+            store.record_heartbeat(role, f"{market}:receipt", batch, status=delivery_status(stats))
     except Exception as exc:  # noqa: BLE001
         print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
@@ -501,7 +539,7 @@ def _maybe_cn_weekly(
     _, week_end = week_range(now)
     batch = f"cn:weekly:{week_end.isoformat()}"
     hb = store.get_heartbeat(role, "cn:weekly")
-    if hb and str(hb.get("batch_id") or "") == batch:
+    if hb and hb.get("status")=="ok" and str(hb.get("batch_id") or "") == batch:
         return
     try:
         title, signals, body, should_send, _, _ = _collect_market_payload("cn", "weekly", store)
@@ -519,7 +557,7 @@ def _maybe_cn_weekly(
         )
         print(f"[SaaS-Weekly] {batch} stats={stats}", flush=True)
         if not dry_run:
-            store.record_heartbeat(role, "cn:weekly", batch, status="ok")
+            store.record_heartbeat(role, "cn:weekly", batch, status=delivery_status(stats))
     except Exception as exc:  # noqa: BLE001
         print(f"[SaaS-Weekly] 周报异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
@@ -545,42 +583,32 @@ def _maybe_policy_receipt(
             continue
         batch = receipt_batch_id(kind)
         hb = store.get_heartbeat(role, f"policy:{kind}")
-        if hb and str(hb.get("batch_id") or "") == batch:
+        if hb and hb.get("status")=="ok" and str(hb.get("batch_id") or "") == batch:
             continue
         try:
             stats = dispatch_quiet_receipts(store, kind, dry_run=dry_run)
             print(f"[SaaS-Receipt] {kind} 政策线无事回执 stats={stats}", flush=True)
             if not dry_run:
-                store.record_heartbeat(role, f"policy:{kind}", batch, status="ok")
+                store.record_heartbeat(role, f"policy:{kind}", batch, status=delivery_status(stats))
         except Exception as exc:  # noqa: BLE001
             print(f"[SaaS-Receipt] {kind} 回执异常: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
-_BRIEF_SCHEDULE = (
-    ("cn", "pre_open", "Asia/Shanghai", 9 * 60 + 15, 9 * 60 + 30),
-    ("cn", "post_close", "Asia/Shanghai", 15 * 60 + 30, 15 * 60 + 45),
-    ("us", "pre_open", "America/New_York", 9 * 60 + 15, 9 * 60 + 30),
-    ("us", "post_close", "America/New_York", 16 * 60 + 30, 16 * 60 + 45),
-)
-
-
 def _due_index_brief_slots(now: datetime | None = None) -> list[tuple[str, str, str]]:
-    """Return scheduled ``(session, slot, local_day)`` entries currently in their 15m dispatch window."""
-    from zoneinfo import ZoneInfo
+    """Choose the exchange's open-minus-15 or close-plus-30 minute window."""
+    from src.market_sessions import ZONES, session_intervals
 
-    from src.market_sessions import is_trading_day
-
-    ref = now or datetime.now(CST)
+    ref=now or datetime.now(CST)
     if ref.tzinfo is None:
-        ref = ref.replace(tzinfo=CST)
-    due: list[tuple[str, str, str]] = []
-    for session, slot, tz_name, start_m, end_m in _BRIEF_SCHEDULE:
-        local_dt = ref.astimezone(ZoneInfo(tz_name))
-        if not is_trading_day(session, local_dt):
-            continue
-        mins = local_dt.hour * 60 + local_dt.minute
-        if start_m <= mins < end_m:
-            due.append((session, slot, local_dt.strftime("%Y-%m-%d")))
+        ref=ref.replace(tzinfo=CST)
+    due=[]
+    for market in ("cn","us"):
+        day=ref.astimezone(ZONES[market.upper()]).date()
+        spans=session_intervals(market,day)
+        if spans:
+            starts={"pre_open":spans[0][0]-timedelta(minutes=15),"post_close":spans[-1][1]+timedelta(minutes=30)}
+            due.extend((market,slot,day.isoformat()) for slot,start in starts.items()
+                       if start<=ref<start+timedelta(minutes=15))
     return due
 
 
@@ -630,7 +658,7 @@ def _run_index_brief_once(
     local_day = ref.astimezone(ZoneInfo(tz_name)).strftime("%Y-%m-%d")
     batch_id = f"dca:brief:{session}:{slot}:{local_day}"
 
-    evaluated = evaluate_dca_report(mode="weekly", ignore_state=True, now=ref)
+    evaluated = evaluate_dca_report(mode="weekly", market=session, prior_state={}, now=ref)
     metrics = list(evaluated.get("metrics_list") or []) if evaluated is not None else []
 
     vol_snaps: dict[str, dict[str, Any]] | None = None
@@ -660,9 +688,9 @@ def _run_index_brief_once(
         volatility_snapshots=vol_snaps,
     )
     print(f"[SaaS-Brief] role={role} session={session} slot={slot} batch={batch_id} stats={stats}", flush=True)
-    if not dry_run and (stats.get("sent", 0) > 0 or stats.get("failed", 0) == 0):
-        store.record_heartbeat(role, f"dca:brief:{session}:{slot}", batch_id, status="ok")
-    return 0
+    if not dry_run:
+        store.record_heartbeat(role, f"dca:brief:{session}:{slot}", batch_id, status=delivery_status(stats))
+    return int(delivery_status(stats)!="ok")
 
 
 def _run_index_brief_daemon(
@@ -742,9 +770,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--trading-hours-only",
         action="store_true",
-        help="When --daemon is set, only poll during Mon-Fri 09:00-15:30 CST (sleeps quietly off-hours)",
+        help="When --daemon is set, only poll during Mon-Fri 09:00-15:30 and 18:00-21:30 CST (sleeps quietly off-hours)",
     )
-    parser.add_argument("--db", default=None, help="Optional local SQLite path when Supabase is not configured")
+    parser.add_argument("--db", default=None, help="Explicit local SQLite path")
     parser.add_argument(
         "--price-only",
         action="store_true",
@@ -764,11 +792,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     store = open_saas_store(db_path=args.db)
-    day_str = datetime.now(CST).strftime("%Y-%m-%d")
+    day_str = _batch_day(args.market, args.mode)
     batch_id = f"{args.market}:{args.mode}:{day_str}"
     if args.market == "dca" and args.mode == "trigger":
         # 早盘（美股收盘后）与午后（A股收盘后）是两条独立批次，便于分别去重
-        batch_id = f"dca:trigger:{'us' if datetime.now(CST).hour < 12 else 'cn'}:{day_str}"
+        session=args.session or ("us" if datetime.now(CST).hour < 12 else "cn")
+        batch_id = f"dca:trigger:{session}:{day_str}"
 
     # 无事回执（"今天没有信号"）走独立批次，先于心跳/兜底判断处理，避免被 intraday 语义误伤。
     if args.mode == "receipt":
@@ -781,8 +810,8 @@ def main(argv: list[str] | None = None) -> int:
         stats = dispatch_quiet_receipts(store, kind, dry_run=args.dry_run)
         print(f"[SaaS-Receipt] role={args.role} kind={kind} stats={stats}", flush=True)
         if not args.dry_run:
-            store.record_heartbeat(args.role, f"{args.market}:receipt", receipt_batch_id(kind), status="ok")
-        return 0
+            store.record_heartbeat(args.role, f"{args.market}:receipt", receipt_batch_id(kind), status=delivery_status(stats))
+        return int(delivery_status(stats)!="ok")
 
     if args.market == "policy":
         if args.role == "fallback":
@@ -797,7 +826,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         if args.daemon:
             interval = max(30, int(args.interval))
-            window_note = "（仅工作日 09:00-15:30 CST 轮询）" if args.trading_hours_only else "（7×24 全天轮询）"
+            window_note = "（仅工作日 09:00-15:30、18:00-21:30 CST 轮询）" if args.trading_hours_only else "（7×24 全天轮询）"
             print(f"[SaaS-Policy] 常驻监听已启动：间隔 {interval}s {window_note}，按 Ctrl+C 退出", flush=True)
             try:
                 while True:
@@ -813,8 +842,7 @@ def main(argv: list[str] | None = None) -> int:
                     time.sleep(interval)
             except KeyboardInterrupt:
                 return 0
-        _run_policy_once(store, role=args.role, dry_run=args.dry_run)
-        return 0
+        return _run_policy_once(store, role=args.role, dry_run=args.dry_run)
 
     if args.role == "fallback":
         action, reason = should_fallback_takeover(
@@ -892,33 +920,62 @@ def _run_thirteen_f_cycle(
     mapper = CusipMapper(cusip_cache, api_key=api_key)
 
     profile = build_thirteen_f_profile(cfg, tcfg, client, table_cache=table_cache, mapper=mapper)
-    if mapper.dirty:
-        save_json(str(cusip_path), mapper.cache)
-    save_json(str(table_path), table_cache)
+    if not args.dry_run:
+        if mapper.dirty:
+            save_json(str(cusip_path), mapper.cache)
+        save_json(str(table_path), table_cache)
 
     if not profile.period:
         print("[SaaS-13F] 本次没有取到 13F-HR，跳过（可能处于披露空窗期）。")
         return 0
 
     period_batch = f"us:13f:{profile.period}"
-    if not args.dry_run and not args.force:
-        completed_before = any(
-            str(h.get("market") or "") == "us:13f"
-            and str(h.get("batch_id") or "") == period_batch
-            and str(h.get("status") or "") == "ok"
-            for h in store.get_all_heartbeats()
-        )
-        if completed_before:
-            print(f"[SaaS-13F] 报告期 {profile.period} 已完整推送（status=ok），跳过。")
+    journal=Journal(store)
+    version, ledger=journal.previous("13f",profile.period)
+    released=ledger.get("released", {})
+    def deliver_wave(wave, version):
+        result=dispatch_to_subscribers(store=store, market="us", mode="13f", batch_id=wave["id"],
+                         base_title=wave["title"], public_body=wave["body"], alt_body=wave["alt"],
+                         signals=[SmartSignal(**item) for item in wave["signals"]], dry_run=args.dry_run)
+        status=delivery_status(result)
+        print(f"[SaaS-13F] batch={wave['id']} coverage={wave['coverage']} delivery={status} stats={result}")
+        if args.dry_run:
             return 0
-
+        if status in {"ok", "cancelled"}:
+            updated = {c: sorted(set(released.get(c, ())) | set(items)) for c,items in wave["versions"].items()}
+            updated = {**released, **updated}
+            if journal.save_checkpoint("13f",profile.period,version,{"released":updated, "last_wave":{"id":wave["id"], "delivery":status}}):
+                written=_load_json(pushed_path,{})
+                written[profile.period]=sorted(updated)
+                _save_json(pushed_path,written)
+                store.record_heartbeat(args.role,"us:13f",period_batch,status=wave["coverage"] if status=="ok" else status)
+        else:
+            store.record_heartbeat(args.role,"us:13f",period_batch,status=status)
+        return int(status!="ok")
+    if ledger.get("pending"):
+        return deliver_wave(ledger["pending"],version)
     fresh_set = set(
         profile.fresh_ciks
         or [f.cik for f in profile.funds if f.period == profile.period and not f.stale and not f.error]
     )
     total_funds = max(1, int(profile.stats.get("funds_total", 0)) or len(profile.funds))
-    already_pushed = {str(c) for c in (pushed_state.get(profile.period) or []) if str(c)}
-    new_ciks = sorted(fresh_set - already_pushed)
+    versions={f.cik:(f.filing_versions or [f.url or f.filed or f.period]) for f in profile.funds if f.cik in fresh_set}
+    # Import the old CIK marker as an acknowledged baseline; historical cards stay quiet.
+    if not version and not pushed_state.get(profile.period):
+        old_heartbeat = any(h.get("market") == "us:13f" and h.get("batch_id") == period_batch
+                            for h in store.get_all_heartbeats())
+        if old_heartbeat or journal.legacy_period_sent(period_batch):
+            print(f"[SaaS-13F] {profile.period} 已有旧投递记录，缺少机构清单。请从原节点恢复 state/sec_13f_pushed.json 后核对。", file=sys.stderr)
+            return 1
+    if not version and isinstance(pushed_state.get(profile.period), list):
+        released={c:versions.get(c,["legacy"]) for c in pushed_state[profile.period]}
+        if released and not args.dry_run:
+            if not journal.save_checkpoint("13f",profile.period,0,{"released":released}):
+                return 1
+            version=1
+    already_pushed=set(released)
+    new_ciks = sorted(c for c in fresh_set if c not in released or (
+        "legacy" not in released[c] and set(versions[c]) - set(released[c])))
     if not new_ciks and not args.force:
         print(
             f"[SaaS-13F] 报告期 {profile.period} 本轮无新增交表机构（已推 {len(already_pushed)}/{total_funds}），跳过。"
@@ -936,7 +993,7 @@ def _run_thirteen_f_cycle(
             return 0
 
     complete_ratio = len(fresh_set) / total_funds
-    is_complete = complete_ratio >= min_complete_ratio
+    is_complete = len(fresh_set)>=total_funds
     is_partial = not is_complete
     is_incremental = bool(already_pushed) and not args.force
     only_ciks = set(new_ciks) if is_incremental else None
@@ -969,28 +1026,26 @@ def _run_thirteen_f_cycle(
         if is_partial:
             title += "（首轮）"
 
-    wave_batch = period_batch if args.force else f"{period_batch}:w{len(fresh_set)}"
-    signals_to_send = build_signals(profile, only_ciks=only_ciks) if only_ciks is not None else profile.signals
-
-    stats = dispatch_to_subscribers(
-        store=store,
-        market="us",
-        mode="13f",
-        batch_id=wave_batch,
-        base_title=title,
-        signals=signals_to_send,
-        public_body=body,
-        dry_run=args.dry_run,
-        alt_body=alt_body,
-        force=args.force,
-    )
-    hb_status = "ok" if is_complete else f"partial:{len(fresh_set)}/{total_funds}"
-    print(f"[SaaS-13F] role={args.role} period={profile.period} status={hb_status} wave={wave_batch} stats={stats}", flush=True)
+    revisions=[c for c in new_ciks if c in already_pushed]
+    changes = {c: sorted(versions[c]) for c in (sorted(fresh_set) if args.force else new_ciks)}
+    fingerprint = hashlib.sha256(json.dumps(changes, sort_keys=True).encode()).hexdigest()[:24]
+    wave_batch = f"{period_batch}:w{len(fresh_set)}:r{fingerprint}"
+    if args.force:
+        # A manual resend is a distinct persisted wave. Retries reuse this ID.
+        from uuid import uuid4
+        wave_batch += ":manual:" + uuid4().hex
+    if revisions:
+        title=f"{title}｜修订申报 {len(revisions)} 家"
+    coverage="ok" if is_complete else f"partial:{len(fresh_set)}/{total_funds}"
+    signals=build_signals(profile,only_ciks=only_ciks) if only_ciks is not None else profile.signals
+    wave={"id":wave_batch,"title":title,"body":body,"alt":alt_body,"versions":changes,
+          "coverage":coverage,"threshold_met":complete_ratio>=min_complete_ratio,
+          "signals":[asdict(sig) for sig in signals]}
     if not args.dry_run:
-        pushed_state[profile.period] = sorted(already_pushed | fresh_set)
-        _save_json(pushed_path, pushed_state)
-        store.record_heartbeat(args.role, "us:13f", period_batch, status=hb_status)
-    return 0
+        if not journal.save_checkpoint("13f",profile.period,version,{"released":released,"pending":wave}):
+            return 1
+        version+=1
+    return deliver_wave(wave,version)
 
 
 def _run_market_cycle(
@@ -1005,6 +1060,7 @@ def _run_market_cycle(
     arg_price_only = bool(getattr(args, "price_only", False))
     eff_price_only = arg_price_only or price_only
     hb_market = f"{args.market}:price" if arg_price_only else args.market
+    evidence={}
     title, signals, public_body, should_send, dca_payload, alt_body = _collect_market_payload(
         market=args.market,
         mode=args.mode,
@@ -1014,28 +1070,38 @@ def _run_market_cycle(
         price_only=eff_price_only,
         notice_pages=notice_pages,
         save_state=not args.dry_run,
-        cn_seen_state=cn_seen_state,
+        cn_seen_state=cn_seen_state,scan_evidence=evidence,session=getattr(args,"session",""),
     )
-    if not should_send:
-        print(f"[SaaS-Runner] role={args.role} batch={batch_id} 无触发信号，静默跳过。")
-        if not args.dry_run:
-            store.record_heartbeat(args.role, hb_market, batch_id, status="ok")
-        return 0
-
+    now=datetime.now(CST)
+    if args.mode=="intraday" and not args.dry_run:
+        sources={"quote:"+symbol for symbol,info in evidence.get("quotes",{}).items() if info.get("status")=="ok"}
+        if evidence.get("filings"):
+            sources.add("filings")
+        record_scan(store,args.market,now,sources,{s.ticker.upper() for s in signals} | set(evidence.get("price_hits", [])))
+    def save_dca():
+        if not args.dry_run and "dca" in evidence:
+            session,revision,state=evidence["dca"]
+            journal=Journal(store)
+            if not journal.save_checkpoint("dca-trigger",session,revision,state):
+                _,other=journal.previous("dca-trigger",session)
+                if other!=state:
+                    raise RuntimeError("DCA checkpoint changed concurrently")
     vol_snaps: dict[str, dict[str, Any]] | None = None
-    watchlist_analyses: dict[int, str] | None = None
+    watchlist_analyses = None
     if args.market in {"us", "cn"} and args.mode == "daily":
         from src.ai_brief import generate_watchlist_analyses
 
         active_users = store.list_active_users()
         if args.market == "us" and any(u.plan == "pro_19_9" and u.vol_monitor_enabled for u in active_users):
             vol_snaps = collect_vix_vxn_snapshots()
-        watchlist_analyses = generate_watchlist_analyses(
+        analyses = generate_watchlist_analyses(
             args.market,
             active_users,
             signals,
             enable_llm=not args.no_llm,
         )
+        watchlist_analyses = subscriber_notes(args.market, active_users, signals, analyses,
+                                             evidence.get("spotlight_profiles", []), not args.no_llm)
 
     stats = dispatch_to_subscribers(
         store=store,
@@ -1050,18 +1116,26 @@ def _run_market_cycle(
         volatility_snapshots=vol_snaps,
         alt_body=alt_body,
         watchlist_analyses=watchlist_analyses,
+        resume_only=not should_send,
     )
     print(f"[SaaS-Runner] role={args.role} batch={batch_id} stats={stats}", flush=True)
 
+    status=delivery_status(stats)
     if not args.dry_run:
-        store.record_heartbeat(args.role, hb_market, batch_id, status="ok")
-        if args.role == "fallback" and store.get_heartbeat("primary", args.market) is not None:
+        if status in {"ok", "cancelled"}:
+            save_dca()
+            if evidence.get("data_gap"):
+                status="coverage_gap"
+            if args.mode=="trigger" and status in {"ok", "cancelled"}:
+                Journal(store).save_checkpoint("completed",batch_id,0,{"status":"ok"})
+        store.record_heartbeat(args.role, hb_market, batch_id, status=status)
+        if status=="ok" and args.role == "fallback" and store.get_heartbeat("primary", args.market) is not None:
             _notify_ops(
                 f"🚨 哨兵已接管补发 ({args.market.upper()} {args.mode})",
                 f"批次 `{batch_id}` 已由 GitHub Actions 哨兵完成兜底补发，统计：`{stats}`",
                 dry_run=args.dry_run,
             )
-    return 0
+    return int(status!="ok")
 
 
 def _run_intraday_daemon(
@@ -1086,7 +1160,7 @@ def _run_intraday_daemon(
     cn_intraday_seen: set[str] = set()
     while True:
         try:
-            current_day = datetime.now(CST).strftime("%Y-%m-%d")
+            current_day = _batch_day(args.market, "intraday")
             if current_day != watermark_day:
                 watermark_day = current_day
                 cn_intraday_seen.clear()

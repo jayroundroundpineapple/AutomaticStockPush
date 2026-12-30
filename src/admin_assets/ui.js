@@ -41,6 +41,11 @@ function stamp(value) {
   return value ? new Date(value).toLocaleString("zh-CN", {hour12: false}) : "";
 }
 function render() {
+  const pref = model.preferences;
+  $("start").value = pref.quiet_hours?.start || "";
+  $("end").value = pref.quiet_hours?.end || "";
+  $("gap").value = pref.group_minutes ?? 15;
+  previewRoute();
   const filter = $("filter").value.trim().toUpperCase();
   const proxy = new Set(model.proxies);
   $("spotHd").hidden = market !== "us";
@@ -70,15 +75,25 @@ function render() {
   }
   $("proxies").textContent = model.proxies.length ? "独立的指数代理名单：" + model.proxies.join("、") : "";
   $("rebase").hidden = !model.conflict;
-  $("publish").disabled = !model.dirty || model.conflict;
+  $("publish").disabled = model.offline || !model.dirty || model.conflict;
+  $("search").disabled = $("refreshDirectory").disabled = $("refresh").disabled = model.offline;
   $("discard").disabled = !model.dirty && !model.conflict;
   $("version").textContent = [
-    model.branch + " · 配置 " + model.version.slice(0,12),
+    (model.offline ? "离线试用 · 仅本机草稿" : model.branch) + " · 配置 " + model.version.slice(0,12),
     model.scanned_at ? model.scan_location + "最近扫描 " + stamp(model.scanned_at) : "当前版本待扫描",
     model.conflict ? "远端配置已变化" : model.dirty ? "草稿待发布" : "",
   ].filter(Boolean).join("\n");
   $("history").replaceChildren(...model.history.map(line => element("li", line.replaceAll("\t", " · "))));
 }
+function previewRoute() {
+  const start = $("start").value, end = $("end").value;
+  $("route").textContent = (start && end ? start + "–" + end + " 只登记，暂缓快讯" : "未设完整静默区间") +
+    " · 同组 " + $("gap").value + " 分钟内合并，修订除外。独立市场雷达另按其规则触发。";
+}
+for (const id of ["start","end","gap"]) $(id).oninput = previewRoute;
+$("preferences").onclick = () => run(() => edit("preferences", {
+  start:$("start").value, end:$("end").value, gap:$("gap").valueAsNumber
+}));
 function clearQuery() {
   options = [];
   $("candidates").replaceChildren();

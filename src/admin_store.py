@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
 
+from src.watchlist_config import routing_settings
 from src.admin_directory import directory, find
 from src.watchlist_config import (
     MARKETS, apply_memberships, config_version, digest, memberships, normalize, write_json,
@@ -25,13 +27,14 @@ def git(root, *args, optional=False):
 
 
 class Store:
-    def __init__(self, root, branch):
+    def __init__(self, root, branch, *, offline=False):
         self.root = Path(root).resolve()
         git(self.root, "check-ref-format", "--branch", branch)
         self.branch = branch
-        self.ref = f"refs/remotes/origin/{branch}"
+        self.offline = offline
+        self.ref = "HEAD" if offline else f"refs/remotes/origin/{branch}"
         git_dir = Path(git(self.root, "rev-parse", "--absolute-git-dir"))
-        self.cache = git_dir / "autopush-admin" / digest(branch)[:12]
+        self.cache = git_dir / "autopush-admin" / digest(("offline/" if offline else "") + branch)[:12]
         self.cache.mkdir(parents=True, exist_ok=True, mode=0o700)
 
     @staticmethod
@@ -39,6 +42,8 @@ class Store:
         return f"config/{MARKETS[market]}"
 
     def config(self, market, rev=None):
+        if self.offline and not rev:
+            return json.loads((self.root / self.path(market)).read_text())
         raw = git(self.root, "show", f"{rev or self.ref}:{self.path(market)}", optional=not rev)
         if not raw and not rev:
             return json.loads((self.root / self.path(market)).read_text())
@@ -54,15 +59,25 @@ class Store:
         return {"base": config_version(cfg), "original": memberships(cfg, market), "rows": memberships(cfg, market)}
 
     def lookup(self, market, force=False):
+        if self.offline:
+            raise ValueError("离线试用已关闭证券目录联网查询")
         agent = os.environ.get("SEC_USER_AGENT") or self.config("us")["sec_user_agent"]
         return directory(self.cache, market, agent, force)
+
+    @staticmethod
+    def preferences(draft, cfg):
+        return draft.get("preferences", routing_settings(cfg))
+
+    @staticmethod
+    def changed(draft):
+        return draft["original"] != draft["rows"] or draft.get("preferences") != draft.get("prior_settings")
 
     def state(self, market):
         cfg = self.config(market)
         draft = self.draft(market, cfg)
         version = config_version(cfg)
         name = f"state/watchlist-scan-{market}.json"
-        raw = git(self.root, "show", f"{self.ref}:{name}", optional=True)
+        raw = "" if self.offline else git(self.root, "show", f"{self.ref}:{name}", optional=True)
         markers = [{**json.loads(raw), "location":"远端"}] if raw else []
         if (self.root / name).exists():
             markers.append({**json.loads((self.root / name).read_text()), "location":"本机"})
@@ -79,11 +94,13 @@ class Store:
                 if match and row["exchange"] in ("", match["exchange"]):
                     row.update(match)
         return {"rows": view_rows, "revision": digest(draft), "version": version,
-                "conflict": draft["base"] != version, "dirty": draft["original"] != draft["rows"],
+                "conflict": draft["base"] != version, "dirty": self.changed(draft), "preferences": self.preferences(draft, cfg),
                 "scanned_at": marker.get("scanned_at"), "scan_location": marker.get("location"), "history": logs.splitlines(),
-                "proxies": wp.get("qqq_proxy_components", []), "branch": self.branch}
+                "proxies": wp.get("qqq_proxy_components", []), "branch": self.branch, "offline": self.offline}
 
     def refresh(self):
+        if self.offline:
+            raise ValueError("离线试用已关闭远端刷新与发布")
         git(self.root, "fetch", "--no-tags", "origin", f"refs/heads/{self.branch}:{self.ref}")
 
     def preview(self, market, terms, force=False):
@@ -112,6 +129,17 @@ class Store:
             return
         if action == "rebase":
             self.rebase(draft, cfg, market)
+        elif action == "preferences":
+            start, end, gap = req.get("start"), req.get("end"), req.get("gap")
+            if type(gap) is not int or not 0 <= gap <= 1440:
+                raise ValueError("合并间隔应为 0–1440 分钟")
+            quiet = None
+            if start or end:
+                if not all(re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", t or "") for t in (start, end)) or start == end:
+                    raise ValueError("请同时设置不同的静默起止时间，或全部留空")
+                quiet = {"zone": "Asia/Shanghai", "start": start, "end": end}
+            draft.setdefault("prior_settings", cfg["watchlist"].get("alert_preferences", {}))
+            draft["preferences"] = {"group_minutes": gap, "quiet_hours": quiet}
         elif action == "restore":
             parent = git(self.root, "log", "-1", "--format=%H", "--fixed-strings", "--grep=管理自选池", self.ref,
                          "--", self.path(market), optional=True)
@@ -119,6 +147,8 @@ class Store:
                 raise ValueError("尚无后台发布记录可恢复")
             previous = self.config(market, parent + "^")
             draft["rows"] = memberships(previous, market)
+            draft["prior_settings"] = cfg["watchlist"].get("alert_preferences", {})
+            draft["preferences"] = previous["watchlist"].get("alert_preferences", {})
         elif action == "add":
             picks = req.get("picks")
             if not isinstance(picks, list) or not 1 <= len(picks) <= 150:
@@ -158,6 +188,11 @@ class Store:
 
     @staticmethod
     def rebase(draft, cfg, market):
+        if "preferences" in draft:
+            settings = cfg["watchlist"].get("alert_preferences", {})
+            if settings not in (draft["prior_settings"], draft["preferences"]):
+                raise ValueError("远端提醒时段已更新，请核对后重新设置")
+            draft["prior_settings"] = settings
         remote = {e["symbol"]: e for e in memberships(cfg, market)}
         before = {e["symbol"]: e for e in draft["original"]}
         mine = {e["symbol"]: e for e in draft["rows"]}
@@ -177,14 +212,20 @@ class Store:
         head = git(self.root, "rev-parse", self.ref)
         cfg = self.config(market, head)
         entries = memberships(cfg, market)
-        if draft["rows"] == draft["original"]:
+        if not self.changed(draft):
             raise ValueError("草稿没有变更")
         if config_version(cfg) != draft["base"]:
             # A lost response after a successful push can safely be retried.
-            if sorted(entries, key=lambda r: r["symbol"]) == sorted(draft["rows"], key=lambda r: r["symbol"]):
+            same_rows = sorted(entries, key=lambda r: r["symbol"]) == sorted(draft["rows"], key=lambda r: r["symbol"])
+            if same_rows and ("preferences" not in draft or draft["preferences"] == cfg["watchlist"].get("alert_preferences", {})):
                 return
             raise ValueError("远端名单已更新。刷新状态后点击合并远端，草稿已保留。")
         new_cfg = apply_memberships(cfg, market, draft["rows"])
+        if "preferences" in draft:
+            if draft["preferences"]:
+                new_cfg["watchlist"]["alert_preferences"] = draft["preferences"]
+            else:
+                new_cfg["watchlist"].pop("alert_preferences", None)
         with tempfile.TemporaryDirectory() as tmp:
             wt = Path(tmp) / "publish"
             git(self.root, "worktree", "add", "--detach", str(wt), head)

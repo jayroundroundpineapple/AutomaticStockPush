@@ -10,7 +10,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
-import re
 import secrets
 import sys
 import tempfile
@@ -24,17 +23,22 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from src.admin_directory import directory, find
+from src.watchlist_config import normalize
+from src.saas.cli import sample_intraday_signal
 from src.notifier import PUSHPLUS_ENDPOINT, Target, fragments, send_fragment  # noqa: E402
 from src.saas.crypto import mask_secret  # noqa: E402
 from src.saas.dispatcher import DISCLAIMER_LINE, build_user_message  # noqa: E402
 from src.saas.store import (  # noqa: E402
     DCA_INDEX_CATALOG,
     PLAN_LIMITS,
+    OperatorSchemaMissing,
     SqliteSaasStore,
     Subscriber,
     SupabaseSaasStore,
     _utc_now,
     _validate_channel,
+    _validate_watchlist_quota,
     load_local_env,
     open_saas_store,
 )
@@ -127,21 +131,6 @@ def _build_target(channel_type: str, channel_target: str) -> Target:
     return Target(ctype, target)
 
 
-def _format_manual_candidate(market: str, query: str) -> list[dict[str, str]]:
-    raw = str(query or "").strip().upper()
-    if not raw:
-        return []
-    if market == "cn":
-        if re.fullmatch(r"\d{6}", raw):
-            ex = "SSE" if raw.startswith(("5", "6")) else ("SZSE" if raw.startswith(("0", "3")) else "BSE")
-            return [{"market": "cn", "symbol": raw, "name": raw, "exchange": ex, "kind": "手动输入"}]
-        return []
-    norm = raw.replace(".", "-")
-    if re.fullmatch(r"[A-Z][A-Z0-9-]{0,11}", norm):
-        return [{"market": "us", "symbol": norm, "name": norm, "exchange": "US", "kind": "手动输入"}]
-    return []
-
-
 class PortalApp:
     """Testable SaaS portal application core backed by SqliteSaasStore or SupabaseSaasStore."""
 
@@ -169,6 +158,44 @@ class PortalApp:
         self.limiter = SlidingRateLimiter()
         self._dir_lock = threading.Lock()
         self._dir_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+
+    def _directory(self, market: str) -> dict:
+        if market not in {"us", "cn"}:
+            raise PortalError(400, "仅支持美股和 A 股")
+        with self._dir_lock:
+            cached = self._dir_cache.get(market)
+            if cached and time.monotonic() - cached[0] < 60:
+                return cached[1]
+            try:
+                data = directory(self.cache_dir, market, self.sec_user_agent)
+            except (ValueError, OSError) as exc:
+                raise PortalError(503, "证券目录暂时不可用，稍后重试") from exc
+            self._dir_cache[market] = (time.monotonic(), data)
+            return data
+
+    def _verify_watchlist(self, user: Subscriber, items: list) -> list:
+        if not all(isinstance(item, dict) for item in items):
+            raise ValueError("每项自选必须包含市场和证券代码")
+        clean = _validate_watchlist_quota(user.plan, items)
+        previous = {(w["market"], w["symbol"]): w for w in user.watchlists}
+        for item in clean:
+            key = item["market"], item["symbol"]
+            prev = previous.get(key)
+            try:
+                data = self._directory(key[0])
+            except PortalError:
+                if prev is None:
+                    raise
+                item.update(name=prev["name"], verified=prev.get("verified", 0))
+                continue
+            exact = [r for r in find(data["rows"], key[1]) if normalize(r["symbol"]) == normalize(key[1])]
+            if len(exact) != 1:
+                if prev is None:
+                    raise ValueError("证券目录无法唯一匹配，请按名称或代码搜索后选择")
+                item.update(name=prev["name"], verified=0)
+            else:
+                item.update(name=exact[0]["name"], verified=1)
+        return clean
 
     def _require_rate(self, client_ip: str, bucket: str, limit: int, window_sec: float = 60.0) -> None:
         if not self.limiter.allow(f"{bucket}:{client_ip}", limit=limit, window_sec=window_sec):
@@ -220,7 +247,7 @@ class PortalApp:
         candidates = (
             [("us", "latest.md", "📊 欢迎订阅 · 最新一期美股聪明钱早报"), ("cn", "cn_latest.md", "📊 欢迎订阅 · 最新一期A股聪明钱晚报")]
             if us_full
-            else [("cn", "cn_latest.md", "📊 欢迎订阅 · 最新一期A股聪明钱晚报"), ("us", "latest.md", "📊 欢迎订阅 · 最新一期美股精选预览")]
+            else [("cn", "cn_latest.md", "📊 欢迎订阅 · 最新一期A股聪明钱晚报")]
         )
         sent_markets: list[str] = []
         any_failed = False
@@ -231,17 +258,10 @@ class PortalApp:
             raw_md = report_path.read_text(encoding="utf-8").strip()
             if not raw_md:
                 continue
-            built = build_user_message(
-                user=user,
-                market=market,
-                mode="daily",
-                base_title=base_title,
-                signals=[],
-                public_body=raw_md,
-            )
-            if not built:
-                continue
-            title, body = built
+            title = base_title
+            body = "本期为公共归档。个人自选覆盖与命中情况待当期扫描核实。\n\n" + raw_md
+            if DISCLAIMER_LINE not in body:
+                body += "\n\n" + DISCLAIMER_LINE
             # Keep onboarding push crisp: send first fragment only so we never flood a new user's chat
             frags = list(fragments(target.channel, title, body))
             if not frags:
@@ -257,9 +277,8 @@ class PortalApp:
             title = "✅ 欢迎订阅 AutoPush · 通道已激活"
             body = "\n".join(
                 [
-                    f"- **订阅码**：`{user.sub_code}`",
                     f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
-                    "- **推送节奏**：每个交易日美股早报（09:17 CST）、A股晚报（17:30 CST），以及自选盘中异动提醒。",
+                    "暂无可供补发的公共归档。后续将按已开通的市场和权益推送。",
                     "",
                     DISCLAIMER_LINE,
                 ]
@@ -295,7 +314,28 @@ class PortalApp:
             self._require_admin(auth_header)
 
             if path == "/api/admin/overview":
-                return 200, self.store.admin_overview(limit_codes=80, limit_users=120)
+                return 200, self.store.admin_overview(limit_codes=50, limit_users=50)
+
+            if path == "/api/admin/list":
+                kind = str(payload.get("kind", ""))
+                state = str(payload.get("state", "all"))
+                if kind not in {"codes", "users"} or state not in {"all", "used", "unused"}:
+                    raise PortalError(400, "无效列表或状态")
+                try:
+                    page, size = int(payload.get("page", 1)), int(payload.get("page_size", 50))
+                except (ValueError, TypeError) as exc:
+                    raise PortalError(400, "页码和每页数量必须为整数") from exc
+                if not 1 <= size <= 100 or not 1 <= page <= 21474836:
+                    raise PortalError(400, "无效分页参数")
+                return 200, self.store.admin_page(kind, str(payload.get("search") or "").strip()[:200], state, page, size)
+
+            if path == "/api/admin/directory":
+                market, term = str(payload.get("market") or ""), str(payload.get("query") or "").strip()
+                if not term:
+                    return 200, {"rows": []}
+                data = self._directory(market)
+                return 200, {"rows": find(data["rows"], term), "updated": data.get("updated"),
+                             "warning": data.get("warning", "")}
 
             if path == "/api/admin/market-radar":
                 return 200, self._market_radar_payload()
@@ -341,12 +381,17 @@ class PortalApp:
                 code = str(payload.get("code") or "").strip()
                 sub_code = str(payload.get("sub_code") or "").strip() or None
                 note = str(payload.get("note") or "").strip() or None
+                if payload.get("operation") == "renew" and not sub_code:
+                    raise PortalError(400, "续期需要原订阅码")
+                if payload.get("operation") == "new" and sub_code:
+                    raise PortalError(400, "新开户不能指定原订阅码")
                 try:
-                    updated = self.store.redeem_code(code, sub_code=sub_code, note=note)
+                    updated, previous_expiry = self.store.redeem_details(code, sub_code=sub_code, note=note)
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {
-                    "message": f"已替客户激活订阅码：{updated.sub_code}",
+                    "message": "已为原账户续期" if sub_code else "新订阅已开通",
+                    "previous_expires_at": previous_expiry,
                     "subscriber": _serialize_subscriber(self.store, updated),
                 }
 
@@ -398,7 +443,7 @@ class PortalApp:
                 if not isinstance(items, list):
                     raise PortalError(400, "items 必须是数组")
                 try:
-                    updated = self.store.set_watchlist(user.sub_code, items)
+                    updated = self.store.set_watchlist(user.sub_code, self._verify_watchlist(user, items))
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {
@@ -408,36 +453,51 @@ class PortalApp:
 
             if path == "/api/admin/user-entitlements":
                 user = self._require_user(payload.get("sub_code"))
-                updated = user
-                msgs: list[str] = []
+                msgs = []
                 try:
+                    updated = self.store.set_entitlements(user.sub_code, payload)
                     if "dca_targets" in payload:
-                        picked = payload.get("dca_targets")
-                        if not isinstance(picked, list):
-                            raise ValueError("dca_targets 必须是数组")
-                        updated = self.store.set_dca_targets(updated.sub_code, [str(x) for x in picked])
-                        picked_n = len(updated.dca_selected())
-                        msgs.append(f"指数回撤提醒已选 {picked_n} 项" if picked_n else "已关闭全部指数回撤提醒")
-                        if getattr(self.store, "_note_schema_ready", None) is False:
-                            msgs.append("云端缺 dca_targets 列，本次先存本机兜底，请按顶部横幅执行建列 SQL")
-                    if "us_dca_enabled" in payload:
-                        updated = self.store.set_us_dca_enabled(updated.sub_code, bool(payload.get("us_dca_enabled")))
-                        msgs.append("已开启美股指数回撤提醒" if updated.us_dca_enabled else "已关闭美股指数回撤提醒")
-                    if "vol_monitor_enabled" in payload:
-                        updated = self.store.set_vol_monitor_enabled(updated.sub_code, bool(payload.get("vol_monitor_enabled")))
-                        msgs.append("已开启 VIX & VXN 波动率监测" if updated.vol_monitor_enabled else "已关闭 VIX & VXN 波动率监测")
-                    if "policy_alert_enabled" in payload:
-                        updated = self.store.set_policy_alert_enabled(updated.sub_code, bool(payload.get("policy_alert_enabled")))
-                        msgs.append("已开启政策速报与资金确认" if updated.policy_alert_enabled else "已关闭政策速报与资金确认")
-                    if "ai_analysis_enabled" in payload:
-                        updated = self.store.set_ai_analysis_enabled(updated.sub_code, bool(payload.get("ai_analysis_enabled")))
-                        msgs.append("已开启 AI 深度解读（付费加购）" if updated.ai_analysis_enabled else "已关闭 AI 深度解读")
+                        count = len(updated.dca_selected())
+                        msgs.append(f"指数回撤提醒已选 {count} 项" if count else "已关闭全部指数回撤提醒")
+                    for flag, label in (("us_dca_enabled", "美股指数回撤提醒"), ("vol_monitor_enabled", "VIX & VXN 波动率监测"),
+                                        ("policy_alert_enabled", "政策速报与资金确认"), ("ai_analysis_enabled", "AI 深度解读")):
+                        if flag in payload:
+                            msgs.append(("已开启" if getattr(updated, flag) else "已关闭") + label)
+                    if getattr(self.store, "_note_schema_ready", None) is False:
+                        msgs.append("云端缺列，本次先存本机兜底，请核对数据库版本")
                 except ValueError as exc:
                     raise PortalError(400, str(exc)) from exc
                 return 200, {
                     "message": "；".join(msgs) or "权益已更新",
                     "subscriber": _serialize_subscriber(self.store, updated, include_deliveries=False),
                 }
+
+            if path == "/api/admin/user-route-preview":
+                user = self._require_user(payload.get("sub_code"))
+                market = str(payload.get("market") or "").strip().lower()
+                ticker = normalize(str(payload.get("ticker") or ""))
+                if market not in {"us", "cn"} or not ticker:
+                    raise PortalError(400, "请选择市场并输入证券代码")
+                reasons = []
+                if not user.is_active():
+                    reasons.append("订阅已暂停或到期")
+                if not user.channel_type or not user.channel_target:
+                    reasons.append("未绑定接收通道")
+                if user.plan != "pro_19_9":
+                    reasons.append("当前套餐未包含盘中预警")
+                watch = next((w for w in user.watchlists if w["market"] == market
+                              and normalize(w["symbol"]) == ticker), None)
+                if not watch:
+                    reasons.append("该市场的自选名单没有此代码")
+                elif not watch.get("urgent"):
+                    reasons.append("未开启该证券的盘中预警")
+                sig = sample_intraday_signal(market, ticker)
+                built = build_user_message(user, market, "intraday", "路由预览", [sig], "")
+                if not built and not reasons:
+                    reasons.append("该样例未通过实际投递筛选")
+                return 200, {"eligible": bool(built and not reasons), "reasons": reasons,
+                             "verification": "待核验" if watch and not watch.get("verified") else "",
+                             "channel": user.channel_type}
 
             if path == "/api/admin/user-test-push":
                 user = self._require_user(payload.get("sub_code"))
@@ -447,7 +507,6 @@ class PortalApp:
                 target = _build_target(user.channel_type, user.channel_target)
                 if mode == "intraday":
                     from dataclasses import replace
-                    from src.analyzer import SmartSignal
                     mkt = str(payload.get("market") or "us").strip().lower()
                     if mkt not in {"us", "cn"}:
                         mkt = "us"
@@ -455,28 +514,10 @@ class PortalApp:
                     if not ticker:
                         urgent_syms = [str(w["symbol"]) for w in user.watchlists if w.get("market") == mkt]
                         ticker = urgent_syms[0] if urgent_syms else ("NVDA" if mkt == "us" else "600519")
-                    chg = float(payload.get("change_pct") or 5.6)
-                    ccy = "$" if mkt == "us" else "¥"
-                    ref_p = 142.50 if mkt == "us" else 1520.00
-                    prev_p = round(ref_p / (1.0 + chg / 100.0), 2)
-                    sig = SmartSignal(
-                        signal_type="OPPORTUNITY" if chg >= 0 else "RISK",
-                        source="PRICE_ANOMALY" if mkt == "us" else "CN_PRICE_ANOMALY",
-                        ticker=ticker,
-                        company=f"{ticker}（模拟测试）",
-                        actor="盘中行情雷达（模拟测试）",
-                        actor_tier="price_anomaly",
-                        summary=f"[模拟测试] 最新价 **{ccy}{ref_p:.2f}**（模拟昨收 {ccy}{prev_p:.2f}，涨跌幅 **`{chg:+.2f}%`**）",
-                        event_date="模拟测试",
-                        filing_date="模拟测试",
-                        action_label=f"[模拟]{'盘中急涨' if chg >= 0 else '盘中急跌'} {chg:+.2f}%",
-                        source_label="盘中价格异动",
-                        delta_pct=chg,
-                        is_watchlist=True,
-                        sec_url=f"https://finance.yahoo.com/quote/{ticker}" if mkt == "us" else f"https://quote.eastmoney.com/sh{ticker}.html",
-                        source_id=f"sim:{mkt}:{ticker}",
-                        score=90,
-                    )
+                    try:
+                        sig = sample_intraday_signal(mkt, ticker, float(payload.get("change_pct", 5.6)))
+                    except (TypeError, ValueError) as exc:
+                        raise PortalError(400, "模拟涨跌幅参数无效") from exc
                     sim_wl = list(user.watchlists) + [{"market": mkt, "symbol": ticker, "urgent": 1}]
                     sim_user = replace(user, plan="pro_19_9", watchlists=sim_wl)
                     built = build_user_message(sim_user, mkt, "intraday", f"⚡ [模拟] {ticker}", [sig], "")
@@ -486,9 +527,7 @@ class PortalApp:
                     limits = PLAN_LIMITS.get(user.plan, PLAN_LIMITS["basic_9_9"])
                     title = "✅ AutoPush 通道连通性测试"
                     body = "\n".join([
-                        f"- **客户备注**：{user.note or '未备注'}",
-                        f"- **订阅码**：`{user.sub_code}`",
-                        f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
+                            f"- **当前套餐**：{limits['label']}（剩余 **{user.days_remaining()}** 天）",
                         f"- **接收通道**：`{target.channel}`",
                         "",
                         DISCLAIMER_LINE,
@@ -584,8 +623,10 @@ def make_handler(app: PortalApp, allowed_hosts: set[str] | None = None):
                 self._reply(code, data)
             except PortalError as exc:
                 self._reply(exc.status, {"error": exc.message})
+            except OperatorSchemaMissing as exc:
+                self._reply(503, {"error": str(exc)})
             except Exception as exc:  # noqa: BLE001
-                print(f"[SaaS-Portal] Internal error on {route}: {exc}", file=sys.stderr)
+                print(f"[SaaS-Portal] Internal error ({type(exc).__name__})", file=sys.stderr)
                 self._reply(500, {"error": "服务器处理请求失败，请检查日志或数据库连接"})
 
         def log_message(self, format: str, *args: Any) -> None:
@@ -613,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AutoPush 站长管理后台（发卡、订阅管理、通道与自选配置、测试推送）")
     parser.add_argument("--host", default=os.getenv("SAAS_PORTAL_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8787")))
-    parser.add_argument("--db", default=None, help="本地 SQLite 数据库路径（未配置 Supabase 时生效）")
+    parser.add_argument("--db", default=None, help="显式指定本地 SQLite 数据库路径")
     parser.add_argument("--admin-token", default=None, help="站长管理口令（默认读取 SAAS_ADMIN_TOKEN 或随机生成）")
     parser.add_argument("--no-browser", action="store_true", help="启动时不自动打开浏览器")
     args = parser.parse_args(argv)

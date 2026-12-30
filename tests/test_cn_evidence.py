@@ -34,7 +34,7 @@ class CnEvidenceTest(TestCase):
         cfg = {"watchlist": {"core_stocks": [common]}}
         bundle, _, _ = run_cn_analysis(client, cfg, set(), {})
         facts = {s.source_id: s.evidence for s in bundle.watchlist_signals}
-        self.assertEqual([facts[f"notice:{i}"]["stage"] for i in range(3)], ["plan", "progress", "disclosure"])
+        self.assertEqual([facts[f"notice:{i}"]["stage"] for i in range(3)], ["plan", "progress", "possible"])
         by_source = {s.source: s.evidence for s in bundle.watchlist_signals}
         self.assertEqual(by_source["CN_HOLDER"]["stage"], "reported_change")
         self.assertEqual(by_source["CN_HOLDER"]["direction"], "减持")

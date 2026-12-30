@@ -67,11 +67,18 @@ def fast_alert_enabled(cfg, ticker):
     return True
 
 
-def record_scan(root, market, cfg):
+def routing_settings(cfg):
+    return {**cfg.get("fast_channel", {}), **cfg.get("watchlist", {}).get("alert_preferences", {})}
+
+
+def record_scan(root, market, cfg, *, mode="", quotes=None, sources=None, notes=None):
     if market not in MARKETS:
         raise ValueError("未知市场")
     path = Path(root) / "state" / f"watchlist-scan-{market}.json"
-    write_json(path, {"version": config_version(cfg), "scanned_at": now_utc()})
+    marker = {"version": config_version(cfg), "scanned_at": now_utc()}
+    if mode:
+        marker.update(mode=mode, quotes=quotes or {}, sources=sources or {}, notes=notes or [])
+    write_json(path, marker)
 
 
 def memberships(cfg, market):

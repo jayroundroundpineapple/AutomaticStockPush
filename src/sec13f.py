@@ -143,6 +143,7 @@ class FundDiff:
     note: str = ""
     error: str = ""
     stale: bool = False
+    filing_versions: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -1232,6 +1233,11 @@ def build_thirteen_f_profile(
             continue
         period, filed, accession = latest
         url = client.build_human_index_url(cik, accession)
+        amendments = sorted({a for form, _, a in periods.get(period,[]) if form=="13F-HR/A" and a})
+        if amendments:
+            links = "、".join(f"[{a}]({client.build_human_index_url(cik,a)})" for a in amendments)
+            note += f"；修订原文 {links}，持仓对比仍以原始完整申报为准"
+
         try:
             cur, cur_opts, cur_total = _cached_table(client, table_cache, cik, accession)
         except Exception as exc:  # noqa: BLE001
@@ -1254,7 +1260,7 @@ def build_thirteen_f_profile(
         staged.append(
             {
                 "cik": cik, "name": name, "layer": layer, "period": period, "filed": filed,
-                "url": url, "cur": cur, "cur_opts": cur_opts, "cur_total": cur_total,
+                "filing_versions": [accession, *amendments], "url": url, "cur": cur, "cur_opts": cur_opts, "cur_total": cur_total,
                 "prev": prev, "prev_total": prev_total, "prev_period": prev_period, "note": note,
             }
         )
@@ -1285,6 +1291,8 @@ def build_thirteen_f_profile(
             )
         )
 
+    for fund,item in zip(parsed,staged):
+        fund.filing_versions=item.get("filing_versions",[])
     profile.funds = parsed
     profile.period = max(periods_seen) if periods_seen else ""
     prevs = [f.prev_period for f in parsed if f.prev_period]

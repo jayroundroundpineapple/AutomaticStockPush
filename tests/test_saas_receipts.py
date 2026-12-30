@@ -74,7 +74,7 @@ class QuietReceiptTests(unittest.TestCase):
         self.assertFalse(in_policy_receipt_window(datetime(2026, 12, 3, 15, 10, tzinfo=CST)))
         self.assertFalse(in_policy_receipt_window(datetime(2026, 12, 5, 15, 45, tzinfo=CST)))  # Saturday
 
-    def test_content_says_it_scanned_and_found_nothing(self):
+    def test_content_asserts_quiet_only_with_verified_evidence(self):
         t0 = datetime(2026, 12, 3, 15, 10, tzinfo=CST)
         with tempfile.TemporaryDirectory() as tmp:
             store = _store(tmp)
@@ -82,8 +82,8 @@ class QuietReceiptTests(unittest.TestCase):
             title, body = build_quiet_receipt(user, "close_cn", now=t0)
             self.assertIn("A股收盘回执", title)
             self.assertIn("600312", body)
-            self.assertIn("今天没有需要提醒你的信号", body)
-            self.assertIn("无事回执", body)
+            self.assertIn("目前无法确认", body)
+            self.assertIn("扫描覆盖待核验", title)
 
             # 美股自选只有 NVDA → 美股回执命中该自选，A 股回执不含它
             us_title, us_body = build_quiet_receipt(user, "close_us", now=t0)
@@ -91,9 +91,9 @@ class QuietReceiptTests(unittest.TestCase):
             self.assertIn("NVDA", us_body)
             self.assertNotIn("600312", us_body)
 
-            p_title, p_body = build_quiet_receipt(user, "policy_day", now=t0)
+            p_title, p_body = build_quiet_receipt(user, "policy_day", now=t0,evidence="quiet")
             self.assertIn("日间无一级政策", p_title)
-            self.assertIn("没有需要提醒你的政策", p_body)
+            self.assertIn("没有匹配到提醒条件", p_body)
 
             no_watch = _pro_user(store, t0, watchlists=[])
             self.assertIsNone(build_quiet_receipt(no_watch, "close_cn", now=t0))
@@ -169,7 +169,7 @@ class QuietReceiptTests(unittest.TestCase):
                 stats = dispatch_quiet_receipts(store, "policy_night", now=t0)
                 self.assertEqual(stats["sent_parts"], 1)
                 self.assertEqual(len(sent), 1)
-                self.assertIn("今晚无重大政策", sent[0])
+                self.assertIn("扫描覆盖待核验", sent[0])
 
                 # 重复触发（22:10 重试）不得再发
                 again = dispatch_quiet_receipts(store, "policy_night", now=t0.replace(minute=50))
@@ -177,7 +177,7 @@ class QuietReceiptTests(unittest.TestCase):
 
             title, body = build_quiet_receipt(morning_policy, "policy_night", now=t0)
             self.assertIn("18:00–21:30", body)
-            self.assertIn("今晚没有值得打扰你的政策", body)
+            self.assertIn("目前无法确认", body)
 
     def test_no_channel_counts(self):
         t0 = datetime(2026, 12, 3, 15, 10, tzinfo=CST)

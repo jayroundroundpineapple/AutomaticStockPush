@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 from src.analyzer import SmartSignal
 from src.http_utils import get_ssl_context
+from src.market_sessions import ZONES, current_session, latest_close_day, quote_is_current
 
 CST = timezone(timedelta(hours=8))
 US_EASTERN = ZoneInfo("America/New_York")
@@ -34,29 +35,7 @@ DEFAULT_MAX_QUOTE_AGE_MINUTES = 10
 
 
 def market_session(market: str, now: datetime | None = None) -> str:
-    """Return SESSION_OPEN only when the exchange is in continuous trading.
-
-    A-share: Mon-Fri 09:30-11:30 and 13:00-15:00 CST.
-    US: Mon-Fri 09:30-16:00 ET (DST handled by zoneinfo).
-    Everything else (pre-open, lunch break, after close, weekends) is SESSION_CLOSED,
-    so post-close runs can never emit an "intraday move" alert.
-    """
-    mkt = str(market or "").strip().lower()
-    if mkt == "cn":
-        ref = (now or datetime.now(CST)).astimezone(CST)
-        if ref.weekday() >= 5:
-            return SESSION_CLOSED
-        mins = ref.hour * 60 + ref.minute
-        if CN_MORNING[0] <= mins <= CN_MORNING[1] or CN_AFTERNOON[0] <= mins <= CN_AFTERNOON[1]:
-            return SESSION_OPEN
-        return SESSION_CLOSED
-    if mkt == "us":
-        ref = (now or datetime.now(CST)).astimezone(US_EASTERN)
-        if ref.weekday() >= 5:
-            return SESSION_CLOSED
-        mins = ref.hour * 60 + ref.minute
-        return SESSION_OPEN if US_TRADING[0] <= mins <= US_TRADING[1] else SESSION_CLOSED
-    return SESSION_CLOSED
+    return current_session(market, now or datetime.now(CST))
 
 
 def market_is_open(market: str, now: datetime | None = None) -> bool:
@@ -66,6 +45,12 @@ def market_is_open(market: str, now: datetime | None = None) -> bool:
 def parse_quote_at(value: Any) -> datetime | None:
     """Parse the provider quote timestamp ('2026-12-03 16:15 CST'). Returns None if unknown."""
     raw = str(value or "").strip()
+    if raw[10:11] == "T":
+        try:
+            dt = datetime.fromisoformat(raw)
+            return dt.astimezone(CST) if dt.tzinfo else None
+        except ValueError:
+            return None
     for fmt in ("%Y-%m-%d %H:%M CST", "%Y-%m-%d %H:%M"):
         try:
             return datetime.strptime(raw, fmt).replace(tzinfo=CST)
@@ -76,7 +61,7 @@ def parse_quote_at(value: Any) -> datetime | None:
 
 def quote_age_minutes(quote: dict[str, Any], now: datetime | None = None) -> float | None:
     """Age of the quote in minutes, or None when the timestamp cannot be parsed."""
-    ts = parse_quote_at(quote.get("quote_at"))
+    ts = parse_quote_at(quote.get("source_at") or quote.get("quote_at"))
     if ts is None:
         return None
     ref = (now or datetime.now(CST)).astimezone(CST)
@@ -89,6 +74,26 @@ def _finite_float(val: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return num if math.isfinite(num) else None
+
+
+def yahoo_previous_close(result: dict[str, Any], quote_time: float | None) -> float | None:
+    """Yahoo chartPreviousClose is the range anchor, including on multi-day charts."""
+    if quote_time is None or not 0 < quote_time < 5e9:
+        return None
+    stamp = datetime.fromtimestamp(quote_time, US_EASTERN)
+    expected = latest_close_day("US", stamp.replace(hour=0, minute=0, second=0, microsecond=0))
+    if not expected:
+        return None
+    explicit = _finite_float((result.get("meta") or {}).get("previousClose"))
+    if explicit is not None and explicit > 0:
+        return explicit
+    values = ((result.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+    for ts, value in zip(result.get("timestamp") or [], values):
+        ts = _finite_float(ts)
+        price = _finite_float(value)
+        if ts and 0 < ts < 5e9 and datetime.fromtimestamp(ts, US_EASTERN).date().isoformat() == expected and price and price > 0:
+            return price
+    return None
 
 
 def fetch_us_quote(symbol: str, timeout: int = 10) -> dict[str, Any] | None:
@@ -110,19 +115,17 @@ def fetch_us_quote(symbol: str, timeout: int = 10) -> dict[str, Any] | None:
         return None
     meta = results[0].get("meta") or {}
     price = _finite_float(meta.get("regularMarketPrice"))
-    prev_close = _finite_float(meta.get("chartPreviousClose")) or _finite_float(meta.get("previousClose"))
+    prev_close = yahoo_previous_close(results[0], _finite_float(meta.get("regularMarketTime")))
     if not price or not prev_close or prev_close <= 0:
         return None
     change_pct = (price - prev_close) / prev_close * 100.0
     ts = _finite_float(meta.get("regularMarketTime"))
     if ts and 0 < ts < 5e9:
         dt_cst = datetime.fromtimestamp(ts, CST)
-        quote_day = dt_cst.date().isoformat()
+        quote_day = dt_cst.astimezone(US_EASTERN).date().isoformat()
         quote_at = dt_cst.strftime("%Y-%m-%d %H:%M CST")
     else:
-        now_cst = datetime.now(CST)
-        quote_day = now_cst.date().isoformat()
-        quote_at = now_cst.strftime("%Y-%m-%d %H:%M CST")
+        return None
     return {
         "symbol": sym,
         "name": str(meta.get("shortName") or meta.get("longName") or sym).strip(),
@@ -132,6 +135,7 @@ def fetch_us_quote(symbol: str, timeout: int = 10) -> dict[str, Any] | None:
         "volume": _finite_float(meta.get("regularMarketVolume")),
         "quote_day": quote_day,
         "quote_at": quote_at,
+        "source_at": dt_cst.isoformat(),
         "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(sym)}",
         "provider": "Yahoo Finance",
     }
@@ -183,11 +187,11 @@ def fetch_us_quotes_tencent(symbols: list[str], timeout: int = 12) -> dict[str, 
         try:
             dt_et = datetime.strptime(raw_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=US_EASTERN)
             dt_cst = dt_et.astimezone(CST)
-            quote_day = dt_cst.date().isoformat()
+            quote_day = dt_cst.astimezone(US_EASTERN).date().isoformat()
             quote_day_et = dt_et.date().isoformat()
             quote_at = dt_cst.strftime("%Y-%m-%d %H:%M CST")
         except ValueError:
-            pass
+            continue
         out[canon] = {
             "symbol": canon,
             "name": str(cells[1] or canon).strip(),
@@ -197,6 +201,7 @@ def fetch_us_quotes_tencent(symbols: list[str], timeout: int = 12) -> dict[str, 
             "volume": _finite_float(cells[6]),
             "quote_day": quote_day,
             "quote_day_et": quote_day_et,
+            "source_at": dt_cst.isoformat(),
             "quote_at": quote_at,
             "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(canon)}",
             "provider": "腾讯美股行情",
@@ -251,9 +256,7 @@ def fetch_cn_quotes(codes: list[str], timeout: int = 12) -> dict[str, dict[str, 
             quote_day = dt.date().isoformat()
             quote_at = dt.strftime("%Y-%m-%d %H:%M CST")
         except ValueError:
-            now_cst = datetime.now(CST)
-            quote_day = now_cst.date().isoformat()
-            quote_at = now_cst.strftime("%Y-%m-%d %H:%M CST")
+            continue
         prefix = _cn_tencent_code(code)[:2]
         out[code] = {
             "symbol": code,
@@ -263,10 +266,21 @@ def fetch_cn_quotes(codes: list[str], timeout: int = 12) -> dict[str, dict[str, 
             "change_pct": round(change_pct, 2),
             "quote_day": quote_day,
             "quote_at": quote_at,
+            "source_at": dt.replace(tzinfo=CST).isoformat(),
             "url": f"https://quote.eastmoney.com/{prefix}{code}.html",
             "provider": "腾讯行情",
         }
     return out
+
+
+def _coherent_price(quote):
+    price = _finite_float(quote.get("price"))
+    prior = _finite_float(quote.get("prev_close"))
+    change = _finite_float(quote.get("change_pct"))
+    # Displayed figures on the public feeds may already have been rounded.
+    # Reject contradictory directions or differences above 0.1 percentage point.
+    return bool(price and price > 0 and prior and prior > 0 and change is not None
+                and (price - prior) * change >= 0 and abs((price / prior - 1) * 100 - change) <= 0.1)
 
 
 def evaluate_price_anomaly(
@@ -289,29 +303,18 @@ def evaluate_price_anomaly(
     chg = _finite_float(quote.get("change_pct"))
     price = _finite_float(quote.get("price"))
     prev_close = _finite_float(quote.get("prev_close"))
-    if chg is None or price is None or prev_close is None or prev_close <= 0:
+    if not _coherent_price(quote):
         return None
     if abs(chg) < threshold_pct:
         return None
-    if max_quote_age_minutes is not None:
-        age = quote_age_minutes(quote, now)
-        if age is None:
-            print(
-                f"[PriceAnomaly:{mkt.upper()}] {quote.get('symbol')} 行情时间无法解析，视为过期丢弃",
-                file=sys.stderr,
-            )
-            return None
-        if age > max_quote_age_minutes:
-            print(
-                f"[PriceAnomaly:{mkt.upper()}] {quote.get('symbol')} 行情已过期 {age:.0f} 分钟"
-                f"（阈值 {max_quote_age_minutes:.0f}），丢弃",
-                file=sys.stderr,
-            )
-            return None
-
+    stamp = parse_quote_at(quote.get("source_at") or quote.get("quote_at"))
+    if not quote_is_current(mkt, stamp, now or datetime.now(CST),
+                            DEFAULT_MAX_QUOTE_AGE_MINUTES if max_quote_age_minutes is None else max_quote_age_minutes,
+                            closing=closed_session):
+        return None
     sym = str(quote.get("symbol") or "").strip().upper()
     name = str(quote.get("name") or sym).strip()
-    quote_day = str(quote.get("quote_day") or datetime.now(CST).date().isoformat())
+    quote_day = stamp.astimezone(ZONES[mkt.upper()]).date().isoformat()
     quote_at = str(quote.get("quote_at") or quote_day)
     provider = str(quote.get("provider") or "行情雷达")
     direction = "UP" if chg > 0 else "DOWN"
@@ -358,6 +361,7 @@ def collect_price_anomaly_signals(
     cn_fetcher: Callable[[list[str]], dict[str, dict[str, Any]]] = fetch_cn_quotes,
     now: datetime | None = None,
     allow_closed: bool = False,
+    coverage: dict[str, Any] | None = None,
 ) -> list[SmartSignal]:
     """Scan watchlist symbols for price anomalies; returns objective SmartSignal list.
 
@@ -373,7 +377,16 @@ def collect_price_anomaly_signals(
     p_cfg = (cfg or {}).get("price_anomaly_config") or {}
     if not p_cfg.get("enabled", True):
         return []
-    session = market_session(mkt, now)
+    ref = now or datetime.now(CST)
+    if coverage is not None:
+        coverage.update({str(s).strip().upper(): {"status": "partial", "as_of": None} for s in symbols})
+    session = market_session(mkt, ref)
+    if session == "calendar_unknown":
+        if coverage is not None:
+            for row in coverage.values():
+                row["reason"] = "交易日历待核验"
+        print(f"[PriceAnomaly:{mkt}] 交易日历待核验，请导入完整年度交易日历", file=sys.stderr)
+        return []
     closed = session != SESSION_OPEN
     if closed and not allow_closed:
         print(
@@ -386,59 +399,47 @@ def collect_price_anomaly_signals(
     max_age: float | None = None if closed else float(
         p_cfg.get("max_quote_age_minutes", DEFAULT_MAX_QUOTE_AGE_MINUTES)
     )
-    today = (now or datetime.now(CST)).astimezone(CST).date().isoformat()
+    def verified(sym: str, quote: dict[str, Any] | None) -> bool:
+        stamp = parse_quote_at((quote or {}).get("source_at") or (quote or {}).get("quote_at"))
+        valid = bool(quote and _coherent_price(quote)
+                     and str(quote.get("symbol") or "").upper().replace(".", "-") == sym.replace(".", "-")
+                     and quote_is_current(mkt, stamp, ref, max_age or 0.0, closing=closed))
+        if coverage is not None:
+            coverage[sym] = {"status": "ok" if valid else "partial", "as_of": stamp.isoformat() if stamp else None}
+        return valid
+
     clean_syms = list(dict.fromkeys(str(s).strip().upper() for s in symbols if str(s).strip()))
     if not clean_syms:
         return []
 
     signals: list[SmartSignal] = []
-    if mkt == "us":
-        base_th = float(p_cfg.get("us_threshold_pct", 4.0))
-        strong_th = float(p_cfg.get("us_strong_threshold_pct", 7.0))
-        batch_quotes = fetch_us_quotes_tencent(clean_syms[:30]) if us_fetcher is None else {}
-        fallback_fetcher = fetch_us_quote if us_fetcher is None else us_fetcher
-        for sym in clean_syms[:30]:
-            quote = batch_quotes.get(sym) or fallback_fetcher(sym)
-            if not quote:
-                continue
-            if closed and str(quote.get("quote_day") or "") != today:
-                continue
-            sig = evaluate_price_anomaly(
-                "us",
-                quote,
-                threshold_pct=base_th,
-                strong_threshold_pct=strong_th,
-                now=now,
-                closed_session=closed,
-                max_quote_age_minutes=max_age,
-            )
-            if sig is not None:
-                signals.append(sig)
+    if mkt not in {"us", "cn"}:
         return signals
-
-    if mkt == "cn":
-        base_th = float(p_cfg.get("cn_threshold_pct", 4.0))
-        cm20_th = float(p_cfg.get("cn_20cm_threshold_pct", 6.0))
-        strong_th = float(p_cfg.get("cn_strong_threshold_pct", 7.0))
-        quotes = cn_fetcher(clean_syms[:60])
-        for sym in clean_syms[:60]:
+    size = 30 if mkt == "us" else 60
+    base = float(p_cfg.get(f"{mkt}_threshold_pct", 4.0))
+    strong = float(p_cfg.get(f"{mkt}_strong_threshold_pct", 7.0))
+    for offset in range(0, len(clean_syms), size):
+        batch = clean_syms[offset:offset + size]
+        try:
+            if mkt == "cn":
+                quotes = cn_fetcher(batch)
+            else:
+                quotes = {} if us_fetcher else fetch_us_quotes_tencent(batch)
+        except (ValueError, OSError):
+            quotes = {}
+        for sym in batch:
             quote = quotes.get(sym)
-            if not quote:
+            if mkt == "us" and not verified(sym, quote):
+                try:
+                    quote = (us_fetcher or fetch_us_quote)(sym)
+                except (ValueError, OSError):
+                    quote = None
+            if not verified(sym, quote):
                 continue
-            if closed and str(quote.get("quote_day") or "") != today:
-                continue
-            th = cm20_th if sym.startswith(("30", "68")) else base_th
-            sig = evaluate_price_anomaly(
-                "cn",
-                quote,
-                threshold_pct=th,
-                strong_threshold_pct=max(strong_th, th + 2.0),
-                now=now,
-                closed_session=closed,
-                max_quote_age_minutes=max_age,
-            )
+            threshold = float(p_cfg.get("cn_20cm_threshold_pct", 6.0)) if mkt == "cn" and sym.startswith(("30", "68")) else base
+            sig = evaluate_price_anomaly(mkt, quote, threshold_pct=threshold,
+                                         strong_threshold_pct=max(strong, threshold + 2) if mkt == "cn" else strong,
+                                         now=ref, closed_session=closed, max_quote_age_minutes=max_age)
             if sig is not None:
                 signals.append(sig)
-        return signals
-
-    return []
+    return signals

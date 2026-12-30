@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass
 
 from src.analyzer import SmartSignal
+from src.ai_evidence import grounded, public_text
 from src.cn_analyzer import CnAnalysisBundle, CnEtfFlow, _fmt_cny
 
 
@@ -195,9 +196,9 @@ def model_prompt(cases: list[Case]) -> str:
         "个别公司公告与实际买卖分开解释。理由和观察各限60个中文字，不写任何数字、时间、链接。"
     )
     return (
-        guidance
+        public_text(guidance)
         + '\n只输出JSON数组，每个id恰好一条，格式 [{"id":1,"impact":"中性","reason":"你的因果解释","watch":"一个观察点"}]。\n'
-        + json.dumps(data, ensure_ascii=False)
+        + public_text(json.dumps(data, ensure_ascii=False))
     )
 
 
@@ -223,6 +224,8 @@ def parse_analysis(raw: str, cases: list[Case]) -> dict[int, tuple[str, str, str
         for sentence in fields:
             if not isinstance(sentence, str) or not 4 <= len(sentence.strip()) <= 100:
                 raise ValueError("理由或观察不完整")
+            if not grounded(sentence, [c.action, c.when]):
+                raise ValueError("解释超出本条记录的证据")
             if re.search(r"[\d\n\r<>\[\]`]|https?://|建议.{0,4}(买入|卖出|加仓|减仓)|必然(上涨|下跌)|目标价", sentence):
                 raise ValueError("解读含新增数字、指令或不安全格式")
         reason = fields[0]
@@ -235,7 +238,7 @@ def parse_analysis(raw: str, cases: list[Case]) -> dict[int, tuple[str, str, str
             restricted += [r"(?:已|已经)(?:获批|批准|退市|定罪|受罚|完成增持|完成减持)"]
         if c.source == "CN_LHB" and "多日累计" in c.when:
             restricted += [r"(?:当日|当天|今日)(?:机构|席位|资金)*(?:净买|净卖)"]
-        for clause in re.split(r"[，。；！？]", reason):
+        for clause in re.split(r"[，。；！？]", "。".join(fields)):
             for expression in restricted:
                 for match in re.finditer(expression, clause):
                     if not re.search(r"不|未|难|无法|不能|是否", clause[:match.start()]):
@@ -256,4 +259,4 @@ def render_intro(cases: list[Case], notes: dict[int, tuple[str, str, str]], prov
                        else ("对股价" + impact if c.source == "CN_ETF" else impact))
         lines.extend(["", f"- **{scope} · {c.company} {c.ticker}｜{c.direction} · {impact_text}**",
                       f"  - {c.action}", f"  - 为什么：{reason}", f"  - 观察：{watch}", f"  - 时间：{c.when}。"])
-    return "\n".join(lines)
+    return public_text("\n".join(lines))

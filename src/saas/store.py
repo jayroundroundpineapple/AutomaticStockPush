@@ -5,10 +5,12 @@ from __future__ import annotations
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from functools import wraps
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import sqlite3
@@ -19,6 +21,7 @@ import urllib.parse
 import urllib.request
 
 from src.http_utils import get_ssl_context
+from src.saas.dispatch_journal import Journal, SQLITE_DDL
 from src.saas.crypto import decrypt_secret, encrypt_secret, resolve_secret_key
 
 SUPPORTED_CHANNELS: frozenset[str] = frozenset({"feishu", "wecom", "bark", "pushplus"})
@@ -117,6 +120,7 @@ CREATE TABLE IF NOT EXISTS user_watchlists (
     name       TEXT NOT NULL DEFAULT '',
     urgent     INTEGER NOT NULL DEFAULT 0 CHECK (urgent IN (0, 1)),
     spotlight  INTEGER NOT NULL DEFAULT 0 CHECK (spotlight IN (0, 1)),
+    verified   INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0, 1)),
     created_at TEXT NOT NULL,
     UNIQUE (user_id, market, symbol)
 );
@@ -247,6 +251,7 @@ def _validate_watchlist_quota(plan: str, items: list[dict[str, Any]]) -> list[di
                 "name": str(raw.get("name") or symbol).strip(),
                 "urgent": urgent,
                 "spotlight": spotlight,
+                "verified": int(bool(raw.get("verified"))),
             }
         )
 
@@ -279,22 +284,115 @@ def _extend_expiry(current_expires: str | None, days: int, now: datetime) -> str
     return _iso(base + timedelta(days=days))
 
 
-class SqliteSaasStore:
+def reuse_sqlite(operation):
+    """One connection per worker and delivery. No transaction spans a network call."""
+    @wraps(operation)
+    def execute(store, *args, **kwargs):
+        if not isinstance(store, SqliteSaasStore) or getattr(store._worker, "conn", None):
+            return operation(store, *args, **kwargs)
+        conn = store._open()
+        store._worker.conn = conn
+        try:
+            return operation(store, *args, **kwargs)
+        finally:
+            del store._worker.conn
+            conn.close()
+    return execute
+
+
+def invalidate_revoked_plans(operation):
+    """Inspect open plans before a regrant and after a revocation, including paused accounts."""
+    from inspect import signature
+    params = signature(operation)
+
+    @wraps(operation)
+    def execute(store, *args, **kwargs):
+        bound = params.bind(store, *args, **kwargs)
+        code = bound.arguments.get("sub_code")
+        if not code:
+            # A brand-new subscriber has no prior delivery plans.
+            return operation(store, *args, **kwargs)
+        now = _utc_now(bound.arguments.get("now"))
+        before = store.get_user_by_sub_code(code)
+        journal = Journal(store)
+        if before:
+            journal.revoke_invalidated(before, now)
+        value = operation(store, *args, **kwargs)
+        after = value[0] if isinstance(value, tuple) else value
+        if after:
+            journal.revoke_invalidated(after, now)
+        return value
+    return execute
+
+
+class Entitlements:
+    """Both backends use identical rules and apply a form as a single update."""
+    FLAGS = ("us_dca_enabled", "vol_monitor_enabled", "policy_alert_enabled", "ai_analysis_enabled")
+
+    @classmethod
+    def _validated_settings(cls, plan, changes):
+        flags = {}
+        for name in cls.FLAGS:
+            if name in changes:
+                value = changes[name]
+                if value not in (0, 1, True, False):
+                    raise ValueError("开关必须为布尔值")
+                flags[name] = int(value)
+        if plan != "pro_19_9":
+            if flags.get("us_dca_enabled"):
+                raise ValueError("美股指数回撤加仓提醒仅限 19.9 元专业版开启")
+            if flags.get("vol_monitor_enabled"):
+                raise ValueError("VIX & VXN 波动率监测提醒仅限 19.9 元专业版开启")
+        if "dca_targets" in changes:
+            if not isinstance(changes["dca_targets"], list):
+                raise ValueError("dca_targets 必须是数组")
+            targets = [str(k).strip() for k in changes["dca_targets"]]
+            if any(k not in DCA_TARGET_KEYS for k in targets):
+                raise ValueError("存在未知的指数代码")
+            allowed = [k for k in targets if k in allowed_dca_keys(plan)]
+            flags["dca_targets"] = serialize_dca_targets(allowed)
+            flags["us_dca_enabled"] = int(any(DCA_TARGET_KEYS[k]["market"] == "US" for k in allowed))
+        if not flags:
+            raise ValueError("未指定有效权益")
+        return flags
+
+    def set_us_dca_enabled(self, sub_code, enabled, now=None):
+        return self.set_entitlements(sub_code, {"us_dca_enabled": enabled}, now)
+
+    def set_vol_monitor_enabled(self, sub_code, enabled, now=None):
+        return self.set_entitlements(sub_code, {"vol_monitor_enabled": enabled}, now)
+
+    def set_policy_alert_enabled(self, sub_code, enabled, now=None):
+        return self.set_entitlements(sub_code, {"policy_alert_enabled": enabled}, now)
+
+    def set_ai_analysis_enabled(self, sub_code, enabled, now=None):
+        return self.set_entitlements(sub_code, {"ai_analysis_enabled": enabled}, now)
+
+    def set_dca_targets(self, sub_code, targets, now=None):
+        return self.set_entitlements(sub_code, {"dca_targets": targets}, now)
+
+
+class SqliteSaasStore(Entitlements):
     """SQLite-backed SaaS store with WAL mode, strict quotas, encrypted credentials, and atomic delivery locks."""
 
     def __init__(self, db_path: str | Path, secret_key: str | None = None) -> None:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.secret_key = resolve_secret_key(secret_key)
+        self._worker = threading.local()
         self._init_schema()
+
+    def _open(self):
+        conn = sqlite3.connect(self.db_path, timeout=15.0, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON;")
+        return conn
 
     @contextmanager
     def _session(self, immediate: bool = False) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.db_path, timeout=15.0, isolation_level=None)
-        conn.row_factory = sqlite3.Row
+        owned = getattr(self._worker, "conn", None)
+        conn = owned or self._open()
         try:
-            conn.execute("PRAGMA foreign_keys = ON;")
-            conn.execute("PRAGMA busy_timeout = 15000;")
             conn.execute("BEGIN IMMEDIATE" if immediate else "BEGIN")
             yield conn
             conn.execute("COMMIT")
@@ -305,7 +403,8 @@ class SqliteSaasStore:
                 pass
             raise
         finally:
-            conn.close()
+            if owned is None:
+                conn.close()
 
     def _init_schema(self) -> None:
         conn = sqlite3.connect(self.db_path, timeout=15.0)
@@ -313,6 +412,10 @@ class SqliteSaasStore:
             conn.execute("PRAGMA foreign_keys = ON;")
             conn.execute("PRAGMA journal_mode = WAL;")
             conn.executescript(_SQLITE_DDL)
+            conn.executescript(SQLITE_DDL)
+            conn.execute("BEGIN IMMEDIATE")
+            if "verified" not in {r[1] for r in conn.execute("PRAGMA table_info(user_watchlists)")}:
+                conn.execute("ALTER TABLE user_watchlists ADD COLUMN verified INTEGER NOT NULL DEFAULT 0")
             for tbl in ("users", "redeem_codes"):
                 cols = {r[1] for r in conn.execute(f"PRAGMA table_info({tbl})").fetchall()}
                 if "note" not in cols:
@@ -331,9 +434,9 @@ class SqliteSaasStore:
         finally:
             conn.close()
 
-    def _hydrate_user(self, conn: sqlite3.Connection, row: sqlite3.Row) -> Subscriber:
-        wrows = conn.execute(
-            "SELECT market, symbol, name, urgent, spotlight FROM user_watchlists WHERE user_id = ? ORDER BY market, symbol",
+    def _hydrate_user(self, conn: sqlite3.Connection, row: sqlite3.Row, watchlist=None) -> Subscriber:
+        wrows = watchlist if watchlist is not None else conn.execute(
+            "SELECT market, symbol, name, urgent, spotlight, verified FROM user_watchlists WHERE user_id = ? ORDER BY market, symbol",
             (row["id"],),
         ).fetchall()
         raw_enc = row["channel_target_enc"] or ""
@@ -347,7 +450,7 @@ class SqliteSaasStore:
             channel_type=str(row["channel_type"] or ""),
             channel_target=target,
             status=str(row["status"]),
-            watchlists=[dict(w) for w in wrows],
+            watchlists=[{**dict(w), "verified": bool(w["verified"])} for w in wrows],
             note=str(row["note"] or "") if "note" in keys else "",
             us_dca_enabled=bool(int(row["us_dca_enabled"] or 0)) if "us_dca_enabled" in keys else False,
             vol_monitor_enabled=bool(int(row["vol_monitor_enabled"] or 0)) if "vol_monitor_enabled" in keys else False,
@@ -406,74 +509,17 @@ class SqliteSaasStore:
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
-    def set_us_dca_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        ts = _iso(_utc_now(now))
-        flag = 1 if enabled else 0
+    @invalidate_revoked_plans
+    def set_entitlements(self, sub_code, changes, now=None):
         with self._session(immediate=True) as conn:
             row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
             if not row:
                 raise ValueError("订阅码不存在")
-            if flag and str(row["plan"]) != "pro_19_9":
-                raise ValueError("美股指数回撤加仓提醒仅限 19.9 元专业版开启")
-            conn.execute("UPDATE users SET us_dca_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
-            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-            return self._hydrate_user(conn, updated)
-
-    def set_dca_targets(self, sub_code: str, targets: list[str], now: datetime | None = None) -> Subscriber:
-        """按指数勾选「回撤加仓提醒」；US 标的仅 19.9 可选，同时同步老的 us_dca_enabled 开关。"""
-        raw = serialize_dca_targets(targets)
-        ts = _iso(_utc_now(now))
-        with self._session(immediate=True) as conn:
-            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
-            if not row:
-                raise ValueError("订阅码不存在")
-            plan = str(row["plan"])
-            chosen = resolve_dca_targets(raw, plan, bool(int(row["us_dca_enabled"] or 0)))
-            if plan != "pro_19_9" and any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen):
-                raise ValueError("QQQ / VOO 指数回撤提醒仅限 19.9 元专业版勾选")
-            has_us = any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen)
-            conn.execute(
-                "UPDATE users SET dca_targets = ?, us_dca_enabled = ?, updated_at = ? WHERE id = ?",
-                (raw, 1 if has_us else 0, ts, row["id"]),
-            )
-            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-            return self._hydrate_user(conn, updated)
-
-    def set_vol_monitor_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        ts = _iso(_utc_now(now))
-        flag = 1 if enabled else 0
-        with self._session(immediate=True) as conn:
-            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
-            if not row:
-                raise ValueError("订阅码不存在")
-            if flag and str(row["plan"]) != "pro_19_9":
-                raise ValueError("VIX & VXN 波动率监测提醒仅限 19.9 元专业版开启")
-            conn.execute("UPDATE users SET vol_monitor_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
-            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-            return self._hydrate_user(conn, updated)
-
-    def set_policy_alert_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        ts = _iso(_utc_now(now))
-        flag = 1 if enabled else 0
-        with self._session(immediate=True) as conn:
-            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
-            if not row:
-                raise ValueError("订阅码不存在")
-            conn.execute("UPDATE users SET policy_alert_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
-            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-            return self._hydrate_user(conn, updated)
-
-    def set_ai_analysis_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        """AI 深度解读是付费加购项，与档位解耦：9.9 也可单独开通。"""
-        ts = _iso(_utc_now(now))
-        flag = 1 if enabled else 0
-        with self._session(immediate=True) as conn:
-            row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
-            if not row:
-                raise ValueError("订阅码不存在")
-            conn.execute("UPDATE users SET ai_analysis_enabled = ?, updated_at = ? WHERE id = ?", (flag, ts, row["id"]))
-            updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-            return self._hydrate_user(conn, updated)
+            values = self._validated_settings(row["plan"], changes)
+            columns = ", ".join(f"{k} = ?" for k in values)
+            conn.execute(f"UPDATE users SET {columns}, updated_at = ? WHERE id = ?",
+                         (*values.values(), _iso(_utc_now(now)), row["id"]))
+            return self._hydrate_user(conn, conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone())
 
     def redeem_code(
         self,
@@ -482,6 +528,16 @@ class SqliteSaasStore:
         note: str | None = None,
         now: datetime | None = None,
     ) -> Subscriber:
+        return self.redeem_details(code, sub_code, note, now)[0]
+
+    @invalidate_revoked_plans
+    def redeem_details(
+        self,
+        code: str,
+        sub_code: str | None = None,
+        note: str | None = None,
+        now: datetime | None = None,
+    ) -> tuple[Subscriber, str | None]:
         clean_code = str(code or "").strip().upper()
         if not clean_code:
             raise ValueError("卡密不能为空")
@@ -492,7 +548,7 @@ class SqliteSaasStore:
             crow = conn.execute("SELECT * FROM redeem_codes WHERE code = ?", (clean_code,)).fetchone()
             if not crow:
                 raise ValueError("卡密不存在")
-            if crow["used_by"] is not None:
+            if crow["used_by"] is not None or crow["used_at"] is not None:
                 raise ValueError("该卡密已被兑换使用")
 
             plan = str(crow["plan"])
@@ -500,11 +556,13 @@ class SqliteSaasStore:
             code_note = str(crow["note"] or "") if "note" in crow.keys() else ""
             final_note = str(note).strip()[:80] if (note is not None and str(note).strip()) else code_note
 
+            previous_expiry = None
             if sub_code and sub_code.strip():
                 urow = conn.execute("SELECT * FROM users WHERE sub_code = ?", (sub_code.strip().upper(),)).fetchone()
                 if not urow:
                     raise ValueError("指定的订阅码不存在")
-                new_exp = _extend_expiry(str(urow["expires_at"]), days, cur_dt)
+                previous_expiry = str(urow["expires_at"])
+                new_exp = _extend_expiry(previous_expiry, days, cur_dt)
                 final_plan = "pro_19_9" if (plan == "pro_19_9" or urow["plan"] == "pro_19_9") else plan
                 existing_note = str(urow["note"] or "") if "note" in urow.keys() else ""
                 merged_note = existing_note or final_note
@@ -532,13 +590,14 @@ class SqliteSaasStore:
                 (user_id, ts, clean_code),
             )
             urow = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
-            return self._hydrate_user(conn, urow)
+            return self._hydrate_user(conn, urow), previous_expiry
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
         with self._session() as conn:
             row = conn.execute("SELECT * FROM users WHERE sub_code = ?", (str(sub_code or "").strip().upper(),)).fetchone()
             return self._hydrate_user(conn, row) if row else None
 
+    @invalidate_revoked_plans
     def bind_channel(self, sub_code: str, channel_type: str, channel_target: str, now: datetime | None = None) -> Subscriber:
         ctype, target = _validate_channel(channel_type, channel_target)
         enc = encrypt_secret(target, self.secret_key)
@@ -554,6 +613,7 @@ class SqliteSaasStore:
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
             return self._hydrate_user(conn, updated)
 
+    @invalidate_revoked_plans
     def set_user_status(self, sub_code: str, status: str, now: datetime | None = None) -> Subscriber:
         clean_status = str(status or "").strip().lower()
         if clean_status not in {"active", "paused"}:
@@ -590,6 +650,7 @@ class SqliteSaasStore:
                 "deleted_codes": int(del_codes),
             }
 
+    @invalidate_revoked_plans
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         ts = _iso(_utc_now(now))
         with self._session(immediate=True) as conn:
@@ -600,8 +661,8 @@ class SqliteSaasStore:
             conn.execute("DELETE FROM user_watchlists WHERE user_id = ?", (row["id"],))
             for it in cleaned:
                 conn.execute(
-                    "INSERT INTO user_watchlists (user_id, market, symbol, name, urgent, spotlight, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (row["id"], it["market"], it["symbol"], it["name"], it["urgent"], it["spotlight"], ts),
+                    "INSERT INTO user_watchlists (user_id, market, symbol, name, urgent, spotlight, verified, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (row["id"], it["market"], it["symbol"], it["name"], it["urgent"], it["spotlight"], it["verified"], ts),
                 )
             conn.execute("UPDATE users SET updated_at = ? WHERE id = ?", (ts, row["id"]))
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
@@ -614,7 +675,16 @@ class SqliteSaasStore:
                 "SELECT * FROM users WHERE status = 'active' AND expires_at > ? ORDER BY id",
                 (now_iso,),
             ).fetchall()
-            return [self._hydrate_user(conn, r) for r in rows]
+            grouped = {}
+            for item in conn.execute(
+                "SELECT w.user_id, w.market, w.symbol, w.name, w.urgent, w.spotlight, w.verified "
+                "FROM user_watchlists w JOIN users u ON u.id=w.user_id "
+                "WHERE u.status='active' AND u.expires_at > ? ORDER BY w.user_id, w.market, w.symbol",
+                (now_iso,),
+            ):
+                entry = dict(item)
+                grouped.setdefault(entry.pop("user_id"), []).append(entry)
+            return [self._hydrate_user(conn, r, grouped.get(r["id"], [])) for r in rows]
 
     def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
         m = market.strip().lower()
@@ -716,7 +786,9 @@ class SqliteSaasStore:
                     "SELECT user_id, batch_id, market, part_hash, status, code, updated_at FROM delivery_logs ORDER BY updated_at DESC, id DESC LIMIT ?",
                     (lim,),
                 ).fetchall()
-            return [dict(r) for r in rows]
+            legacy = [dict(r) for r in rows]
+        newer = Journal(self).recent(user_id, lim)
+        return sorted(legacy + newer, key=lambda row: row["updated_at"], reverse=True)[:lim]
 
     def has_delivery_since(
         self,
@@ -783,7 +855,7 @@ class SqliteSaasStore:
 
     def list_redeem_codes(self, limit: int = 50, unused_only: bool = False) -> list[dict[str, Any]]:
         lim = max(1, min(int(limit), 500))
-        where = "WHERE rc.used_by IS NULL" if unused_only else ""
+        where = "WHERE rc.used_by IS NULL AND rc.used_at IS NULL" if unused_only else ""
         with self._session() as conn:
             rows = conn.execute(
                 f"""
@@ -805,7 +877,7 @@ class SqliteSaasStore:
                 """
                 SELECT u.id, u.sub_code, u.plan, u.expires_at, u.channel_type,
                        CASE WHEN u.channel_target_enc != '' THEN 1 ELSE 0 END AS channel_configured,
-                       u.status, u.note, u.us_dca_enabled, u.vol_monitor_enabled, u.policy_alert_enabled, u.dca_targets, u.created_at, u.updated_at,
+                       u.status, u.note, u.us_dca_enabled, u.vol_monitor_enabled, u.policy_alert_enabled, u.ai_analysis_enabled, u.dca_targets, u.created_at, u.updated_at,
                        COUNT(w.id) AS watchlist_count,
                        COALESCE(SUM(w.urgent), 0) AS urgent_count
                 FROM users u
@@ -829,6 +901,7 @@ class SqliteSaasStore:
                     "us_dca_enabled": bool(int(r["us_dca_enabled"] or 0)),
                     "vol_monitor_enabled": bool(int(r["vol_monitor_enabled"] or 0)),
                     "policy_alert_enabled": bool(int(r["policy_alert_enabled"] or 0)),
+                    "ai_analysis_enabled": bool(r["ai_analysis_enabled"]),
                     "dca_targets": str(r["dca_targets"] or "") if "dca_targets" in set(r.keys()) else "",
                     "dca_selected": resolve_dca_targets(
                         str(r["dca_targets"] or "") if "dca_targets" in set(r.keys()) else "",
@@ -842,6 +915,39 @@ class SqliteSaasStore:
                 }
                 for r in rows
             ]
+
+    def admin_page(self, kind: str, search: str, state: str, page: int, page_size: int) -> dict[str, Any]:
+        term = search.casefold()
+        if kind == "codes":
+            source = "redeem_codes c LEFT JOIN users u ON u.id=c.used_by"
+            condition = "(instr(lower(c.code), ?) OR instr(lower(c.note), ?) OR instr(lower(coalesce(u.sub_code,'')), ?))"
+            args = [term] * 3
+            if state in {"used", "unused"}:
+                condition += (" AND (c.used_at IS NOT NULL OR c.used_by IS NOT NULL)" if state == "used"
+                              else " AND c.used_at IS NULL AND c.used_by IS NULL")
+            fields = "c.*,u.sub_code AS used_by_sub_code"
+            order = "c.created_at DESC,c.code DESC"
+        else:
+            source = "users u"
+            condition = "(instr(lower(u.sub_code), ?) OR instr(lower(u.note), ?))"
+            args = [term, term]
+            fields = """u.id,u.sub_code,u.plan,u.expires_at,u.channel_type,
+                        u.channel_target_enc != '' AS channel_configured,u.status,u.note,
+                        u.us_dca_enabled,u.vol_monitor_enabled,u.policy_alert_enabled,u.ai_analysis_enabled,u.dca_targets,
+                        u.created_at,u.updated_at,(SELECT COUNT(*) FROM user_watchlists w WHERE w.user_id=u.id) AS watchlist_count,
+                        (SELECT COUNT(*) FROM user_watchlists w WHERE w.user_id=u.id AND w.urgent=1) AS urgent_count"""
+            order = "u.id DESC"
+        with self._session() as conn:
+            total = conn.execute(f"SELECT COUNT(*) FROM {source} WHERE {condition}", args).fetchone()[0]
+            page = min(page, max(1, (total + page_size - 1) // page_size))
+            rows = [dict(r) for r in conn.execute(
+                f"SELECT {fields} FROM {source} WHERE {condition} ORDER BY {order} LIMIT ? OFFSET ?",
+                [*args, page_size, (page - 1) * page_size],
+            )]
+        if kind == "users":
+            for row in rows:
+                row["dca_selected"] = resolve_dca_targets(row["dca_targets"], row["plan"], bool(row["us_dca_enabled"]))
+        return {"rows": rows, "total": total, "page": page, "page_size": page_size}
 
     def admin_overview(self, limit_codes: int = 80, limit_users: int = 120, now: datetime | None = None) -> dict[str, Any]:
         return {
@@ -863,7 +969,7 @@ class SqliteSaasStore:
                 "SELECT COUNT(*) FROM users WHERE status='active' AND plan='pro_19_9' AND expires_at > ?",
                 (now_iso,),
             ).fetchone()[0]
-            unused_codes = conn.execute("SELECT COUNT(*) FROM redeem_codes WHERE used_by IS NULL").fetchone()[0]
+            unused_codes = conn.execute("SELECT COUNT(*) FROM redeem_codes WHERE used_by IS NULL AND used_at IS NULL").fetchone()[0]
             top_syms = conn.execute(
                 """
                 SELECT w.market, w.symbol, COUNT(*) AS cnt
@@ -879,6 +985,7 @@ class SqliteSaasStore:
             hbs = conn.execute("SELECT * FROM heartbeats ORDER BY updated_at DESC").fetchall()
             return {
                 "total_users": int(total_users),
+                "total_codes": conn.execute("SELECT COUNT(*) FROM redeem_codes").fetchone()[0],
                 "active_basic_9_9": int(active_basic),
                 "active_pro_19_9": int(active_pro),
                 "est_mrr_cny": round(int(active_basic) * 9.9 + int(active_pro) * 19.9, 2),
@@ -888,7 +995,11 @@ class SqliteSaasStore:
             }
 
 
-class SupabaseSaasStore:
+class OperatorSchemaMissing(RuntimeError):
+    """An atomic operator RPC has not been installed on this database."""
+
+
+class SupabaseSaasStore(Entitlements):
     """Zero-dependency Supabase PostgREST client implementing the exact same SaaS store interface."""
 
     def __init__(
@@ -937,27 +1048,29 @@ class SupabaseSaasStore:
                         "vol_monitor": dict(data.get("vol_monitor") or {}),
                         "policy_alert": dict(data.get("policy_alert") or {}),
                         "dca_targets": dict(data.get("dca_targets") or {}),
+                        "ai_analysis": dict(data.get("ai_analysis") or {}),
                     }
             except (OSError, ValueError):
                 pass
-            return {"codes": {}, "users": {}, "us_dca": {}, "vol_monitor": {}, "policy_alert": {}, "dca_targets": {}}
+            return {"codes": {}, "users": {}, "us_dca": {}, "vol_monitor": {}, "policy_alert": {}, "dca_targets": {}, "ai_analysis": {}}
 
     def _save_fallback_note(self, kind: str, key: str, note: str) -> None:
+        self._save_fallback_values(key, {kind: note})
+
+    def _save_fallback_values(self, key, values):
+        from src.watchlist_config import write_json
         with self._note_lock:
-            try:
-                data = json.loads(self._notes_fallback_path.read_text(encoding="utf-8"))
-                if not isinstance(data, dict):
-                    data = {}
-            except (OSError, ValueError):
-                data = {}
-            bucket = dict(data.get(kind) or {})
-            if note:
-                bucket[key] = note
-            else:
-                bucket.pop(key, None)
-            data[kind] = bucket
-            self._notes_fallback_path.parent.mkdir(parents=True, exist_ok=True)
-            self._notes_fallback_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            path = self._notes_fallback_path
+            data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+            if not isinstance(data, dict):
+                raise ValueError("旧版兜底文件损坏，已停止写入")
+            for kind, note in values.items():
+                bucket = data.setdefault(kind, {})
+                if note:
+                    bucket[key] = note
+                else:
+                    bucket.pop(key, None)
+            write_json(path, data)
 
     def _request(
         self,
@@ -989,8 +1102,20 @@ class SupabaseSaasStore:
                 raw = resp.read().decode("utf-8", errors="replace").strip()
             return json.loads(raw) if raw else []
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="replace")[:300]
-            raise RuntimeError(f"Supabase {method} {table} failed ({exc.code}): {detail}") from exc
+            try:
+                error = json.loads(exc.read(8192))
+            except (ValueError, UnicodeError):
+                error = {}
+            error = error if isinstance(error, dict) else {}
+            code = str(error.get("code") or "")
+            code = code if re.fullmatch(r"(?:PGRST[0-9]{3}|[0-9A-Z]{5})", code) else "request_failed"
+            # Database details may echo the entire input row. Keep only known schema identifiers.
+            missing = [field for field in ("note", "dca_targets", "us_dca_enabled", "vol_monitor_enabled",
+                       "policy_alert_enabled", "ai_analysis_enabled") if field in str(error.get("message", ""))]
+            detail = " ".join([code, *missing])
+            raise RuntimeError(f"Supabase {method} {table} failed ({exc.code}): {detail}") from None
+        except (urllib.error.URLError, OSError) as exc:
+            raise RuntimeError(f"Supabase {method} {table} unavailable ({type(exc).__name__})") from None
 
     def _build_subscriber(self, row: dict[str, Any], watchlists: list[dict[str, Any]]) -> Subscriber:
         raw_enc = row.get("channel_target_enc") or ""
@@ -1038,7 +1163,7 @@ class SupabaseSaasStore:
             channel_type=str(row.get("channel_type") or ""),
             channel_target=target,
             status=str(row["status"]),
-            watchlists=watchlists,
+            watchlists=[{**w, "verified": bool(w.get("verified"))} for w in watchlists],
             note=note,
             us_dca_enabled=us_dca,
             vol_monitor_enabled=vol_mon,
@@ -1048,35 +1173,39 @@ class SupabaseSaasStore:
         )
 
     def _hydrate(self, row: dict[str, Any]) -> Subscriber:
-        wrows = self._request(
-            "GET",
-            "user_watchlists",
-            query={"user_id": f"eq.{row['id']}", "select": "market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
-        )
-        return self._build_subscriber(row, list(wrows))
+        return self._hydrate_many([row])[0]
+
+    def _id_pages(self, table: str, filters: dict[str, str]):
+        """Bound the scan at its initial high-water ID. Providers may cap even a short page."""
+        last = self._request("GET", table, query={**filters, "select": "id", "order": "id.desc", "limit": "1"})
+        if not last:
+            return
+        ceiling = int(last[0]["id"])
+        cursor = 0
+        while cursor < ceiling:
+            rows = self._request("GET", table, query={
+                **filters, "and": f"(id.gt.{cursor},id.lte.{ceiling})", "order": "id.asc", "limit": "50",
+            })
+            if not rows:
+                break
+            ids = [int(row["id"]) for row in rows]
+            if ids != sorted(set(ids)) or ids[0] <= cursor or ids[-1] > ceiling:
+                raise RuntimeError("云端分页顺序异常，本轮扫描中止")
+            yield rows
+            cursor = ids[-1]
 
     def _hydrate_many(self, rows: list[dict[str, Any]]) -> list[Subscriber]:
         if not rows:
             return []
         ids = ",".join(str(int(r["id"])) for r in rows)
-        wrows = self._request(
-            "GET",
-            "user_watchlists",
-            query={"user_id": f"in.({ids})", "select": "user_id,market,symbol,name,urgent,spotlight", "order": "market.asc,symbol.asc"},
-        )
         by_uid: dict[int, list[dict[str, Any]]] = {}
-        for w in wrows:
-            uid = int(w["user_id"])
-            by_uid.setdefault(uid, []).append(
-                {
-                    "market": w["market"],
-                    "symbol": w["symbol"],
-                    "name": w.get("name", ""),
-                    "urgent": int(w.get("urgent") or 0),
-                    "spotlight": int(w.get("spotlight") or 0),
-                }
-            )
-        return [self._build_subscriber(r, by_uid.get(int(r["id"]), [])) for r in rows]
+        for page in self._id_pages("user_watchlists", {"user_id": f"in.({ids})"}):
+            for row in page:
+                by_uid.setdefault(int(row["user_id"]), []).append({
+                    key: row.get(key) for key in ("market", "symbol", "name", "urgent", "spotlight", "verified")
+                })
+        return [self._build_subscriber(r, sorted(by_uid.get(int(r["id"]), []),
+                    key=lambda w: (w["market"], w["symbol"]))) for r in rows]
 
     def generate_codes(
         self,
@@ -1158,140 +1287,26 @@ class SupabaseSaasStore:
             user.note = clean_note
             return user
 
-    def set_us_dca_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        clean_sub = str(sub_code or "").strip().upper()
-        flag = 1 if enabled else 0
-        user = self.get_user_by_sub_code(clean_sub)
+    @invalidate_revoked_plans
+    def set_entitlements(self, sub_code, changes, now=None):
+        code = str(sub_code or "").strip().upper()
+        user = self.get_user_by_sub_code(code)
         if not user:
             raise ValueError("订阅码不存在")
-        if flag and user.plan != "pro_19_9":
-            raise ValueError("美股指数回撤加仓提醒仅限 19.9 元专业版开启")
-        ts = _iso(_utc_now(now))
+        values = self._validated_settings(user.plan, changes)
         try:
-            rows = self._request(
-                "PATCH",
-                "users",
-                query={"sub_code": f"eq.{clean_sub}"},
-                payload={"us_dca_enabled": flag, "updated_at": ts},
-            )
+            rows = self._request("PATCH", "users", query={"sub_code": f"eq.{code}", "plan": f"eq.{user.plan}"},
+                                 payload={**values, "updated_at": _iso(_utc_now(now))})
             if not rows:
-                raise ValueError("订阅码不存在")
+                raise ValueError("订阅状态已变化，请刷新后重试")
             return self._hydrate(rows[0])
         except RuntimeError as exc:
             if not self._is_missing_note_col(exc):
                 raise
             self._note_schema_ready = False
-            self._save_fallback_note("us_dca", clean_sub, "1" if flag else "")
-            user.us_dca_enabled = bool(flag)
-            return user
-
-    def set_vol_monitor_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        clean_sub = str(sub_code or "").strip().upper()
-        flag = 1 if enabled else 0
-        user = self.get_user_by_sub_code(clean_sub)
-        if not user:
-            raise ValueError("订阅码不存在")
-        if flag and user.plan != "pro_19_9":
-            raise ValueError("VIX & VXN 波动率监测提醒仅限 19.9 元专业版开启")
-        ts = _iso(_utc_now(now))
-        try:
-            rows = self._request(
-                "PATCH",
-                "users",
-                query={"sub_code": f"eq.{clean_sub}"},
-                payload={"vol_monitor_enabled": flag, "updated_at": ts},
-            )
-            if not rows:
-                raise ValueError("订阅码不存在")
-            return self._hydrate(rows[0])
-        except RuntimeError as exc:
-            if not self._is_missing_note_col(exc):
-                raise
-            self._note_schema_ready = False
-            self._save_fallback_note("vol_monitor", clean_sub, "1" if flag else "")
-            user.vol_monitor_enabled = bool(flag)
-            return user
-
-    def set_dca_targets(self, sub_code: str, targets: list[str], now: datetime | None = None) -> Subscriber:
-        """按指数勾选「回撤加仓提醒」；US 标的仅 19.9 可选，同时同步老的 us_dca_enabled 开关。"""
-        clean_sub = str(sub_code or "").strip().upper()
-        raw = serialize_dca_targets(targets)
-        user = self.get_user_by_sub_code(clean_sub)
-        if not user:
-            raise ValueError("订阅码不存在")
-        chosen = resolve_dca_targets(raw, user.plan, user.us_dca_enabled)
-        if user.plan != "pro_19_9" and any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen):
-            raise ValueError("QQQ / VOO 指数回撤提醒仅限 19.9 元专业版勾选")
-        has_us = any(DCA_TARGET_KEYS[k]["market"] == "US" for k in chosen)
-        ts = _iso(_utc_now(now))
-        try:
-            rows = self._request(
-                "PATCH",
-                "users",
-                query={"sub_code": f"eq.{clean_sub}"},
-                payload={"dca_targets": raw, "us_dca_enabled": 1 if has_us else 0, "updated_at": ts},
-            )
-            if not rows:
-                raise ValueError("订阅码不存在")
-            return self._hydrate(rows[0])
-        except RuntimeError as exc:
-            if not self._is_missing_note_col(exc):
-                raise
-            self._note_schema_ready = False
-            self._save_fallback_note("dca_targets", clean_sub, "" if raw == "" else raw)
-            user.dca_targets = raw
-            user.us_dca_enabled = has_us
-            return user
-
-    def set_ai_analysis_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        """AI 深度解读是付费加购项，与档位解耦：9.9 也可单独开通。"""
-        clean_sub = str(sub_code or "").strip().upper()
-        flag = 1 if enabled else 0
-        user = self.get_user_by_sub_code(clean_sub)
-        if not user:
-            raise ValueError("订阅码不存在")
-        ts = _iso(_utc_now(now))
-        try:
-            rows = self._request(
-                "PATCH",
-                "users",
-                query={"sub_code": f"eq.{clean_sub}"},
-                payload={"ai_analysis_enabled": flag, "updated_at": ts},
-            )
-            if not rows:
-                raise ValueError("订阅码不存在")
-            return self._hydrate(rows[0])
-        except RuntimeError as exc:
-            if not self._is_missing_note_col(exc):
-                raise
-            self._note_schema_ready = False
-            self._save_fallback_note("ai_analysis", clean_sub, "1" if flag else "")
-            user.ai_analysis_enabled = bool(flag)
-            return user
-
-    def set_policy_alert_enabled(self, sub_code: str, enabled: bool, now: datetime | None = None) -> Subscriber:
-        clean_sub = str(sub_code or "").strip().upper()
-        flag = 1 if enabled else 0
-        user = self.get_user_by_sub_code(clean_sub)
-        if not user:
-            raise ValueError("订阅码不存在")
-        ts = _iso(_utc_now(now))
-        try:
-            rows = self._request(
-                "PATCH",
-                "users",
-                query={"sub_code": f"eq.{clean_sub}"},
-                payload={"policy_alert_enabled": flag, "updated_at": ts},
-            )
-            if not rows:
-                raise ValueError("订阅码不存在")
-            return self._hydrate(rows[0])
-        except RuntimeError as exc:
-            if not self._is_missing_note_col(exc):
-                raise
-            self._note_schema_ready = False
-            self._save_fallback_note("policy_alert", clean_sub, "1" if flag else "")
-            user.policy_alert_enabled = bool(flag)
+            self._save_fallback_values(code, {k.removesuffix("_enabled"): str(v or "") for k,v in values.items()})
+            for k,v in values.items():
+                setattr(user, k, v if k == "dca_targets" else bool(v))
             return user
 
     def get_user_by_sub_code(self, sub_code: str) -> Subscriber | None:
@@ -1308,104 +1323,43 @@ class SupabaseSaasStore:
         note: str | None = None,
         now: datetime | None = None,
     ) -> Subscriber:
+        return self.redeem_details(code, sub_code, note, now)[0]
+
+    @invalidate_revoked_plans
+    def redeem_details(
+        self,
+        code: str,
+        sub_code: str | None = None,
+        note: str | None = None,
+        now: datetime | None = None,
+    ) -> tuple[Subscriber, str | None]:
         clean_code = str(code or "").strip().upper()
         if not clean_code:
             raise ValueError("卡密不能为空")
-        cur_dt = _utc_now(now)
-        ts = _iso(cur_dt)
-        crows = self._request("GET", "redeem_codes", query={"code": f"eq.{clean_code}", "limit": "1"})
-        if not crows:
-            raise ValueError("卡密不存在")
-        crow = crows[0]
-        if crow.get("used_by") is not None or str(crow.get("used_at") or "").startswith("CLAIM:"):
-            raise ValueError("该卡密已被兑换使用")
+        result = self._operator_rpc("autopush_redeem", {
+            "p_code": clean_code, "p_sub": str(sub_code or "").strip().upper(),
+            "p_new_sub": _make_token("AP", 2), "p_note": str(note or "").strip()[:80],
+            "p_now": _iso(_utc_now(now)),
+        })
+        if result.get("error"):
+            raise ValueError(result["error"])
+        return self._hydrate(result["subscriber"]), result.get("previous_expires_at")
 
-        plan, days = str(crow["plan"]), int(crow["days"])
-        code_note = str(crow.get("note") or "")
-        if not code_note and "note" not in crow:
-            code_note = self._load_fallback_notes()["codes"].get(clean_code, "")
-        final_note = str(note).strip()[:80] if (note is not None and str(note).strip()) else code_note
+    def import_fallback(self, entries: list[dict]) -> dict:
+        return self._operator_rpc("autopush_import_fallback", {"p_entries": entries})
 
-        existing: Subscriber | None = None
-        if sub_code and sub_code.strip():
-            existing = self.get_user_by_sub_code(sub_code)
-            if not existing:
-                raise ValueError("指定的订阅码不存在")
-
-        claim_tok = f"CLAIM:{secrets.token_hex(8)}"
-        claimed = self._request(
-            "PATCH",
-            "redeem_codes",
-            query={"code": f"eq.{clean_code}", "used_by": "is.null", "used_at": "is.null"},
-            payload={"used_at": claim_tok},
-        )
-        if not claimed:
-            raise ValueError("该卡密已被兑换使用")
-
+    def _operator_rpc(self, name: str, payload: dict[str, Any]) -> dict[str, Any]:
         try:
-            if existing is not None:
-                new_exp = _extend_expiry(existing.expires_at, days, cur_dt)
-                final_plan = "pro_19_9" if (plan == "pro_19_9" or existing.plan == "pro_19_9") else plan
-                merged_note = existing.note or final_note
-                patch_payload: dict[str, Any] = {"plan": final_plan, "expires_at": new_exp, "status": "active", "updated_at": ts}
-                if merged_note:
-                    patch_payload["note"] = merged_note
-                try:
-                    updated = self._request("PATCH", "users", query={"id": f"eq.{existing.id}"}, payload=patch_payload)
-                except RuntimeError as exc:
-                    if not self._is_missing_note_col(exc):
-                        raise
-                    self._note_schema_ready = False
-                    patch_payload.pop("note", None)
-                    updated = self._request("PATCH", "users", query={"id": f"eq.{existing.id}"}, payload=patch_payload)
-                    if merged_note:
-                        self._save_fallback_note("users", existing.sub_code, merged_note)
-                user_row = updated[0]
-            else:
-                new_exp = _extend_expiry(None, days, cur_dt)
-                new_sub = _make_token("AP", 2)
-                create_payload: dict[str, Any] = {
-                    "sub_code": new_sub,
-                    "plan": plan,
-                    "expires_at": new_exp,
-                    "status": "active",
-                    "note": final_note,
-                    "created_at": ts,
-                    "updated_at": ts,
-                }
-                try:
-                    created = self._request("POST", "users", payload=create_payload)
-                except RuntimeError as exc:
-                    if not self._is_missing_note_col(exc):
-                        raise
-                    self._note_schema_ready = False
-                    create_payload.pop("note", None)
-                    created = self._request("POST", "users", payload=create_payload)
-                    if final_note:
-                        self._save_fallback_note("users", new_sub, final_note)
-                user_row = created[0]
-
-            self._request(
-                "PATCH",
-                "redeem_codes",
-                query={"code": f"eq.{clean_code}", "used_at": f"eq.{claim_tok}"},
-                payload={"used_by": user_row["id"], "used_at": ts},
-                prefer="return=minimal",
-            )
-            return self._hydrate(user_row)
-        except Exception:
-            try:
-                self._request(
-                    "PATCH",
-                    "redeem_codes",
-                    query={"code": f"eq.{clean_code}", "used_at": f"eq.{claim_tok}"},
-                    payload={"used_at": None},
-                    prefer="return=minimal",
-                )
-            except Exception:  # noqa: BLE001
-                pass
+            result = self._request("POST", "rpc/" + name, payload=payload)
+        except RuntimeError as exc:
+            if "PGRST202" in str(exc) or "(404)" in str(exc):
+                raise OperatorSchemaMissing("云端数据库尚未安装运营迁移，请先执行 src/saas/schema.sql") from None
             raise
+        if not isinstance(result, dict):
+            raise RuntimeError("云端运营接口响应异常")
+        return result
 
+    @invalidate_revoked_plans
     def bind_channel(self, sub_code: str, channel_type: str, channel_target: str, now: datetime | None = None) -> Subscriber:
         ctype, target = _validate_channel(channel_type, channel_target)
         enc = encrypt_secret(target, self.secret_key)
@@ -1420,6 +1374,7 @@ class SupabaseSaasStore:
             raise ValueError("订阅码不存在")
         return self._hydrate(rows[0])
 
+    @invalidate_revoked_plans
     def set_user_status(self, sub_code: str, status: str, now: datetime | None = None) -> Subscriber:
         clean_status = str(status or "").strip().lower()
         if clean_status not in {"active", "paused"}:
@@ -1458,43 +1413,23 @@ class SupabaseSaasStore:
             "deleted_codes": len(used_codes),
         }
 
+    @invalidate_revoked_plans
     def set_watchlist(self, sub_code: str, items: list[dict[str, Any]], now: datetime | None = None) -> Subscriber:
         user = self.get_user_by_sub_code(sub_code)
         if not user:
             raise ValueError("订阅码不存在")
         cleaned = _validate_watchlist_quota(user.plan, items)
         ts = _iso(_utc_now(now))
-        prev_payload = [
-            {
-                "user_id": user.id,
-                "market": str(w["market"]),
-                "symbol": str(w["symbol"]),
-                "name": str(w.get("name") or w["symbol"]),
-                "urgent": int(w.get("urgent") or 0),
-                "spotlight": int(w.get("spotlight") or 0),
-                "created_at": ts,
-            }
-            for w in user.watchlists
-        ]
-        self._request("DELETE", "user_watchlists", query={"user_id": f"eq.{user.id}"}, prefer="return=minimal")
-        try:
-            if cleaned:
-                payload = [{"user_id": user.id, **it, "created_at": ts} for it in cleaned]
-                self._request("POST", "user_watchlists", payload=payload, prefer="return=minimal")
-        except Exception:
-            if prev_payload:
-                try:
-                    self._request("POST", "user_watchlists", payload=prev_payload, prefer="return=minimal")
-                except Exception:  # noqa: BLE001
-                    pass
-            raise
-        rows = self._request("PATCH", "users", query={"id": f"eq.{user.id}"}, payload={"updated_at": ts})
-        return self._hydrate(rows[0])
+        result = self._operator_rpc("autopush_watchlist", {"p_id":user.id, "p_plan":user.plan,
+                                    "p_items":cleaned, "p_now":ts})
+        if result.get("error"):
+            raise ValueError(result["error"])
+        return self._hydrate(result["subscriber"])
 
     def list_active_users(self, now: datetime | None = None) -> list[Subscriber]:
         now_iso = _iso(_utc_now(now))
-        rows = self._request("GET", "users", query={"status": "eq.active", "expires_at": f"gt.{now_iso}", "order": "id.asc"})
-        return self._hydrate_many(rows)
+        filters = {"status": "eq.active", "expires_at": f"gt.{now_iso}"}
+        return [user for page in self._id_pages("users", filters) for user in self._hydrate_many(page)]
 
     def merged_watchlist_symbols(self, market: str, now: datetime | None = None) -> set[str]:
         m = market.strip().lower()
@@ -1605,7 +1540,9 @@ class SupabaseSaasStore:
         }
         if user_id is not None:
             query["user_id"] = f"eq.{user_id}"
-        return list(self._request("GET", "delivery_logs", query=query))
+        legacy = list(self._request("GET", "delivery_logs", query=query))
+        newer = Journal(self).recent(user_id, lim)
+        return sorted(legacy + newer, key=lambda row: row["updated_at"], reverse=True)[:lim]
 
     def has_delivery_since(
         self,
@@ -1659,205 +1596,30 @@ class SupabaseSaasStore:
         return list(self._request("GET", "heartbeats", query={"order": "updated_at.desc"}))
 
     def list_redeem_codes(self, limit: int = 50, unused_only: bool = False) -> list[dict[str, Any]]:
-        lim = max(1, min(int(limit), 500))
-        query: dict[str, str] = {
-            "select": "*",
-            "order": "created_at.desc,code.desc",
-            "limit": str(lim),
-        }
-        if unused_only:
-            query["used_by"] = "is.null"
-        rows = list(self._request("GET", "redeem_codes", query=query))
-        used_ids = sorted({int(r["used_by"]) for r in rows if r.get("used_by") is not None})
-        sub_map: dict[int, str] = {}
-        if used_ids:
-            urows = self._request(
-                "GET",
-                "users",
-                query={"id": f"in.({','.join(str(i) for i in used_ids)})", "select": "id,sub_code"},
-            )
-            sub_map = {int(u["id"]): str(u["sub_code"]) for u in urows}
-        fb_codes = self._load_fallback_notes()["codes"]
-        for r in rows:
-            uid = r.get("used_by")
-            r["used_by_sub_code"] = sub_map.get(int(uid)) if uid is not None else None
-            if "note" in r:
-                r["note"] = str(r.get("note") or "")
-            else:
-                r["note"] = fb_codes.get(str(r["code"]), "")
-        return rows
+        size = max(1, min(int(limit), 500))
+        return self.admin_page("codes", "", "unused" if unused_only else "all", 1, size)["rows"]
 
     def list_users(self, limit: int = 100) -> list[dict[str, Any]]:
-        lim = max(1, min(int(limit), 500))
-        urows = list(
-            self._request(
-                "GET",
-                "users",
-                query={"select": "*", "order": "id.desc", "limit": str(lim)},
-            )
-        )
-        counts: dict[int, tuple[int, int]] = {}
-        if urows:
-            ids = ",".join(str(int(u["id"])) for u in urows)
-            wrows = self._request(
-                "GET",
-                "user_watchlists",
-                query={"user_id": f"in.({ids})", "select": "user_id,urgent"},
-            )
-            for w in wrows:
-                uid = int(w["user_id"])
-                total, urg = counts.get(uid, (0, 0))
-                counts[uid] = (total + 1, urg + (1 if int(w.get("urgent") or 0) == 1 else 0))
-        fb_users = self._load_fallback_notes()["users"]
-        return [
-            {
-                "id": int(u["id"]),
-                "sub_code": str(u["sub_code"]),
-                "plan": str(u["plan"]),
-                "expires_at": str(u["expires_at"]),
-                "channel_type": str(u.get("channel_type") or ""),
-                "channel_configured": bool(u.get("channel_target_enc")),
-                "status": str(u["status"]),
-                "note": str(u.get("note") or "") if "note" in u else fb_users.get(str(u["sub_code"]), ""),
-                "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
-                "urgent_count": counts.get(int(u["id"]), (0, 0))[1],
-                "created_at": str(u["created_at"]),
-                "updated_at": str(u["updated_at"]),
-            }
-            for u in urows
-        ]
+        return self.admin_page("users", "", "all", 1, max(1, min(int(limit), 500)))["rows"]
+
+    def admin_page(self, kind: str, search: str, state: str, page: int, page_size: int) -> dict[str, Any]:
+        result = self._operator_rpc("autopush_page", {"p_kind": kind, "p_search": search, "p_state": state,
+                                                     "p_page": page, "p_size": page_size})
+        for row in result["rows"]:
+            if kind == "users":
+                row["dca_selected"] = resolve_dca_targets(row["dca_targets"], row["plan"], bool(row["us_dca_enabled"]))
+        return result
 
     def admin_overview(self, limit_codes: int = 80, limit_users: int = 120, now: datetime | None = None) -> dict[str, Any]:
-        """Fetch users, codes, watchlists, and heartbeats in 1 parallel round-trip instead of 8 serial calls."""
-        ref_now = _utc_now(now)
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            fut_users = pool.submit(
-                self._request,
-                "GET",
-                "users",
-                {"select": "*", "order": "id.desc", "limit": str(max(limit_users, 200))},
-            )
-            fut_codes = pool.submit(
-                self._request,
-                "GET",
-                "redeem_codes",
-                {"select": "*", "order": "created_at.desc,code.desc", "limit": str(max(limit_codes, 200))},
-            )
-            fut_watch = pool.submit(
-                self._request,
-                "GET",
-                "user_watchlists",
-                {"select": "user_id,market,symbol,urgent"},
-            )
-            fut_hbs = pool.submit(self.get_all_heartbeats)
-            urows = list(fut_users.result())
-            crows = list(fut_codes.result())
-            wrows = list(fut_watch.result())
-            hbs = list(fut_hbs.result())
-
-        fb = self._load_fallback_notes()
-        schema_ready = True
-        if (urows and ("note" not in urows[0] or "us_dca_enabled" not in urows[0] or "vol_monitor_enabled" not in urows[0] or "policy_alert_enabled" not in urows[0] or "dca_targets" not in urows[0])) or (crows and "note" not in crows[0]):
-            schema_ready = False
-        elif self._note_schema_ready is False:
-            schema_ready = False
-
-        sub_by_id = {int(u["id"]): str(u.get("sub_code") or "") for u in urows}
-        active_ids: set[int] = set()
-        active_basic = 0
-        active_pro = 0
-        for u in urows:
-            if u.get("status") == "active" and _parse_iso(str(u["expires_at"])) > ref_now:
-                active_ids.add(int(u["id"]))
-                if u.get("plan") == "basic_9_9":
-                    active_basic += 1
-                elif u.get("plan") == "pro_19_9":
-                    active_pro += 1
-
-        counts: dict[int, tuple[int, int]] = {}
-        freq: dict[tuple[str, str], int] = {}
-        for w in wrows:
-            uid = int(w.get("user_id") or 0)
-            total, urg = counts.get(uid, (0, 0))
-            counts[uid] = (total + 1, urg + (1 if int(w.get("urgent") or 0) == 1 else 0))
-            if uid in active_ids or (uid == 0 and active_ids):
-                key = (str(w["market"]), str(w["symbol"]))
-                freq[key] = freq.get(key, 0) + 1
-
-        top_watched = [
-            {"market": m, "symbol": sym, "cnt": cnt}
-            for (m, sym), cnt in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0][1]))[:10]
-        ]
-        unused_codes = sum(1 for r in crows if r.get("used_by") is None)
-        codes_out = []
-        for r in crows[:limit_codes]:
-            uid = r.get("used_by")
-            item = dict(r)
-            item["used_by_sub_code"] = sub_by_id.get(int(uid)) if uid is not None else None
-            item["note"] = str(r.get("note") or "") if "note" in r else fb["codes"].get(str(r.get("code") or ""), "")
-            codes_out.append(item)
-
-        users_out = [
-            {
-                "id": int(u["id"]),
-                "sub_code": str(u.get("sub_code") or ""),
-                "plan": str(u.get("plan") or ""),
-                "expires_at": str(u.get("expires_at") or ""),
-                "channel_type": str(u.get("channel_type") or ""),
-                "channel_configured": bool(u.get("channel_target_enc")),
-                "status": str(u.get("status") or ""),
-                "note": str(u.get("note") or "") if "note" in u else fb["users"].get(str(u.get("sub_code") or ""), ""),
-                "us_dca_enabled": (
-                    bool(int(u.get("us_dca_enabled") or 0))
-                    if "us_dca_enabled" in u
-                    else bool(fb["us_dca"].get(str(u.get("sub_code") or ""), False))
-                ),
-                "vol_monitor_enabled": (
-                    bool(int(u.get("vol_monitor_enabled") or 0))
-                    if "vol_monitor_enabled" in u
-                    else bool(fb["vol_monitor"].get(str(u.get("sub_code") or ""), False))
-                ),
-                "policy_alert_enabled": (
-                    bool(int(u.get("policy_alert_enabled") or 0))
-                    if "policy_alert_enabled" in u
-                    else bool(fb["policy_alert"].get(str(u.get("sub_code") or ""), False))
-                ),
-                "dca_targets": (
-                    str(u.get("dca_targets") or "")
-                    if "dca_targets" in u
-                    else str(fb["dca_targets"].get(str(u.get("sub_code") or ""), ""))
-                ),
-                "dca_selected": resolve_dca_targets(
-                    str(u.get("dca_targets") or "")
-                    if "dca_targets" in u
-                    else str(fb["dca_targets"].get(str(u.get("sub_code") or ""), "")),
-                    str(u.get("plan") or ""),
-                    bool(int(u.get("us_dca_enabled") or 0)) if "us_dca_enabled" in u else False,
-                ),
-                "watchlist_count": counts.get(int(u["id"]), (0, 0))[0],
-                "urgent_count": counts.get(int(u["id"]), (0, 0))[1],
-                "created_at": str(u.get("created_at") or ""),
-                "updated_at": str(u.get("updated_at") or ""),
-            }
-            for u in urows[:limit_users]
-        ]
-        return {
-            "stats": {
-                "total_users": len(urows),
-                "active_basic_9_9": active_basic,
-                "active_pro_19_9": active_pro,
-                "est_mrr_cny": round(active_basic * 9.9 + active_pro * 19.9, 2),
-                "unused_redeem_codes": unused_codes,
-                "top_watched": top_watched,
-                "heartbeats": hbs,
-            },
-            "codes": codes_out,
-            "users": users_out,
-            "note_schema_ready": schema_ready,
-        }
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            stats = pool.submit(self.stats_summary, now)
+            codes = pool.submit(self.admin_page, "codes", "", "all", 1, limit_codes)
+            users = pool.submit(self.admin_page, "users", "", "all", 1, limit_users)
+            return {"stats": stats.result(), "codes": codes.result()["rows"], "users": users.result()["rows"],
+                    "note_schema_ready": True}
 
     def stats_summary(self, now: datetime | None = None) -> dict[str, Any]:
-        return self.admin_overview(limit_codes=1, limit_users=1, now=now)["stats"]
+        return self._operator_rpc("autopush_stats", {"p_now": _iso(_utc_now(now))})
 
 
 def load_local_env(root_dir: Path | None = None) -> None:
@@ -1883,10 +1645,12 @@ def open_saas_store(
     db_path: str | Path | None = None,
     secret_key: str | None = None,
 ) -> SqliteSaasStore | SupabaseSaasStore:
-    """Auto-select Supabase when SUPABASE_URL + SUPABASE_SERVICE_KEY are set; otherwise local SQLite."""
+    """An explicit local path takes precedence over cloud environment configuration."""
+    if db_path is not None:
+        return SqliteSaasStore(db_path, secret_key=secret_key)
     supa_url = os.getenv("SUPABASE_URL", "").strip()
     supa_key = os.getenv("SUPABASE_SERVICE_KEY", "").strip()
     if supa_url and supa_key:
         return SupabaseSaasStore(supa_url, supa_key, secret_key=secret_key)
     default_path = Path(__file__).resolve().parents[2] / "state" / "saas_local.db"
-    return SqliteSaasStore(db_path or default_path, secret_key=secret_key)
+    return SqliteSaasStore(default_path, secret_key=secret_key)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import gzip
 import hmac
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -13,14 +14,19 @@ from urllib.parse import urlsplit
 import webbrowser
 
 from src.admin_store import Store
-from src.watchlist_config import MARKETS
+from src.delivery import exclusive
+from src.watchlist_config import MARKETS, digest
+from src.workbench import Workbench
 
 
-def serve(store, port, open_browser=True):
+def serve(store, port, open_browser=True, research_dir=None):
+    research_dir = research_dir or Path.home() / ".autopush" / "research" / digest(str(store.root))[:16]
+    workbench = Workbench(store.root, research_dir)
     token = secrets.token_urlsafe(32)
     lock = threading.RLock()
     assets = Path(__file__).with_name("admin_assets")
-    files = {"/": ("index.html", "text/html"), "/ui.js": ("ui.js", "text/javascript"),
+    files = {"/": ("workbench.html", "text/html"), "/watchlist": ("index.html", "text/html"),
+             "/workbench.css": ("workbench.css", "text/css"), "/workbench.js": ("workbench.js", "text/javascript"), "/ui.js": ("ui.js", "text/javascript"),
              "/ui.css": ("ui.css", "text/css")}
 
     class Handler(BaseHTTPRequestHandler):
@@ -29,6 +35,9 @@ def serve(store, port, open_browser=True):
             self.send_response(code)
             self.send_header("Content-Type", content + "; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
+            if len(body) > 8192 and "gzip" in self.headers.get("Accept-Encoding", ""):
+                body = gzip.compress(body, compresslevel=1)
+                self.send_header("Content-Encoding", "gzip")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -62,14 +71,17 @@ def serve(store, port, open_browser=True):
                 return self.reply(415, {"error": "请求格式错误"})
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 65536:
+                if not 0 < length <= (2**21 if self.path == "/api/research" else 65536):
                     return self.reply(413, {"error": "请求过大或为空"})
                 req = json.loads(self.rfile.read(length))
                 if not isinstance(req, dict) or req.get("market") not in MARKETS:
                     raise ValueError("无效市场")
                 market = req["market"]
                 with lock:
-                    if self.path == "/api/preview":
+                    if self.path == "/api/research":
+                        with exclusive(workbench.journal.path):
+                            data = workbench.handle(req)
+                    elif self.path == "/api/preview":
                         data = store.preview(market, req.get("terms"), force=req.get("force") is True)
                     elif self.path in ("/api/state", "/api/refresh", "/api/edit"):
                         if self.path == "/api/edit":
@@ -96,7 +108,7 @@ def serve(store, port, open_browser=True):
         with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
             host = f"127.0.0.1:{server.server_address[1]}"
             url = f"http://{host}/#{token}"
-            print(f"自选池管理页（本机）\n{url}", flush=True)
+            print(f"投资研究与自选股工作台（本机）\n{url}", flush=True)
             if open_browser:
                 webbrowser.open(url)
             try:
@@ -110,8 +122,10 @@ def main():
     parser.add_argument("--branch", default="main", help="GitHub Actions 所在分支")
     parser.add_argument("--port", type=int, default=0, help="本机端口，默认自动分配")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--offline", action="store_true", help="只读本机配置，草稿单独存放，禁用目录联网、远端刷新与发布")
+    parser.add_argument("--research-dir", type=Path, help="个人研究档案目录，默认按本机工作目录隔离")
     args = parser.parse_args()
-    serve(Store(Path(__file__).resolve().parents[1], args.branch), args.port, not args.no_browser)
+    serve(Store(Path(__file__).resolve().parents[1], args.branch, offline=args.offline), args.port, not args.no_browser, args.research_dir)
 
 
 if __name__ == "__main__":

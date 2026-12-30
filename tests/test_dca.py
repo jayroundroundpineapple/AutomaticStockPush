@@ -124,12 +124,14 @@ class DcaMonitorTests(unittest.TestCase):
         base = [100.0] * 210
         m_below, st_b = evaluate_etf_dca(VOO_CFG, _make_series(base + [99.0]), {})
         self.assertEqual(m_below.ma200_cross, "CROSSED_BELOW")
-        self.assertTrue(m_below.triggered_new_level)
+        self.assertFalse(m_below.triggered_new_level)
+        self.assertTrue(m_below.trend_changed)
         self.assertIn("跌破 MA200", " ".join(m_below.trigger_reasons))
 
         m_above, _ = evaluate_etf_dca(VOO_CFG, _make_series(base + [99.0, 100.5]), st_b)
         self.assertEqual(m_above.ma200_cross, "CROSSED_ABOVE")
-        self.assertTrue(m_above.triggered_new_level)
+        self.assertFalse(m_above.triggered_new_level)
+        self.assertTrue(m_above.trend_changed)
 
     def test_trigger_anchor_3m_for_ashare(self):
         # Simulate A-share index peaked 150 bars ago at 200.0, now consolidating around 100.0 -> 96.0 (-4% off 3m high, -52% off ATH)

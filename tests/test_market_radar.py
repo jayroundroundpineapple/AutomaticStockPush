@@ -138,7 +138,8 @@ class RadarSignalTests(unittest.TestCase):
         # Same day second scan: deduplicated by notified state.
         again, _ = evaluate_radar_signals(snap, cfg, state, day="2026-12-16", now=session_now())
         self.assertEqual(again, [])
-        # Next CST day re-arms.
+        # A new exchange session requires a fresh quote from that same session.
+        snap["symbols"]["NVDA"].update(as_of="2026-12-17 22:55 CST", quote_day="2026-12-17")
         next_day, _ = evaluate_radar_signals(snap, cfg, state, day="2026-12-17", now=session_now(day=17))
         self.assertEqual(len(next_day), 1)
 
@@ -148,13 +149,18 @@ class RadarSignalTests(unittest.TestCase):
         closed_now = session_now(hour=10)  # 10:00 CST -> US market closed
         signals, _ = evaluate_radar_signals(snap, cfg, {}, day="2026-12-16", now=closed_now)
         self.assertEqual(signals, [])
+        self.assertEqual(evaluate_radar_signals(snap, cfg, {}, now=closed_now, allow_closed=True)[0], [])
+        snap["symbols"]["NVDA"].update(as_of="2026-12-16 05:00 CST", quote_day="2026-12-15")
         signals, _ = evaluate_radar_signals(snap, cfg, {}, day="2026-12-16", now=closed_now, allow_closed=True)
         self.assertEqual(len(signals), 1)
         self.assertIn("收盘上涨", signals[0].action_label)
 
     def test_stale_quote_dropped_during_session(self) -> None:
         cfg = radar_cfg()
-        snap = snapshot_for({"NVDA": self._metrics(age_minutes=45.0)})
+        for attrs in [{"age_minutes":45.0},{"quote_day":"2026-12-15"}]:
+            snap = snapshot_for({"NVDA": self._metrics(**attrs)})
+            self.assertEqual(evaluate_radar_signals(snap, cfg, {}, now=session_now())[0], [])
+        snap = snapshot_for({"NVDA": self._metrics(age_minutes=45.0, as_of="2026-12-16 22:15 CST")})
         signals, _ = evaluate_radar_signals(snap, cfg, {}, day="2026-12-16", now=session_now())
         self.assertEqual(signals, [])
 
@@ -172,7 +178,8 @@ class RadarSignalTests(unittest.TestCase):
 
         def run(dd: float, day: str, state: dict):
             snap = snapshot_for({"NVDA": self._metrics(change_pct=0.5, change_5d_pct=1.0, drawdown_pct=dd)})
-            return evaluate_radar_signals(snap, cfg, state, day=day, now=session_now())
+            snap["symbols"]["NVDA"].update(as_of=f"{day} 22:55 CST", quote_day=day)
+            return evaluate_radar_signals(snap, cfg, state, day=day, now=session_now(day=int(day[-2:])))
 
         sigs, state = run(-12.0, "2026-12-16", {})
         self.assertEqual(len(sigs), 1)
@@ -189,12 +196,12 @@ class RadarSignalTests(unittest.TestCase):
         self.assertEqual(state["drawdown"]["NVDA"]["level"], 2)
 
         # Recover below 13 -> reset, no alert.
-        sigs, state = run(-12.5, "2026-12-19", state)
+        sigs, state = run(-12.5, "2026-12-21", state)
         self.assertEqual(sigs, [])
         self.assertEqual(state["drawdown"]["NVDA"]["level"], 1)
 
         # Breaching L2 again re-alerts.
-        sigs, state = run(-15.5, "2026-12-20", state)
+        sigs, state = run(-15.5, "2026-12-22", state)
         self.assertEqual(len(sigs), 1)
         self.assertIn("drawdown:L2", sigs[0].source_id)
 

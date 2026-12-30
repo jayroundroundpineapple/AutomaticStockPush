@@ -81,6 +81,19 @@ class StoreTests(unittest.TestCase):
     def edit(self, action, **values):
         self.store.edit("us", dict(action=action, revision=self.store.state("us")["revision"], **values))
 
+    def test_offline_draft_cannot_be_published_or_refresh_catalog(self):
+        offline = Store(self.work, "main", offline=True)
+        self.assertNotEqual(offline.cache, self.store.cache)
+        offline.edit("us", dict(action="preferences", start="22:30", end="05:30", gap=45,
+                                revision=offline.state("us")["revision"]))
+        self.assertTrue(offline.state("us")["dirty"])
+        self.assertFalse(self.store.state("us")["dirty"])
+        with self.assertRaisesRegex(ValueError, "离线"):
+            offline.edit("us", dict(action="publish", revision=offline.state("us")["revision"]))
+        with self.assertRaisesRegex(ValueError, "离线"):
+            offline.preview("us", ["NVDA"])
+        self.assertTrue(offline.state("us")["dirty"])
+
     def test_publish_scope_pause_restore_and_receipt(self):
         head = run(self.work, "rev-parse", "HEAD")
         (self.work / "unrelated").write_text("work in progress")

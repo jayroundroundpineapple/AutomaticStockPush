@@ -19,7 +19,11 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from src.notifier import fragments, send_fragment
-from src.saas.dispatcher import _expiry_footer, _part_hash, build_target_for_user
+from src.saas.dispatcher import _expiry_footer, build_target_for_user, _pace, target_identity, with_store_quota
+from src.saas.dispatch_journal import Journal
+from src.saas.dispatcher import live_authorizer, inactive_recipients
+from src.saas.delivery_scope import captured_scope, symbol_set
+from src.saas.scan_coverage import windows, read_evidence, quality
 from src.saas.store import SqliteSaasStore, SupabaseSaasStore, Subscriber, _iso, _utc_now
 
 CST = timezone(timedelta(hours=8))
@@ -54,19 +58,11 @@ def _market_symbols(user: Subscriber, market: str, urgent_only: bool = False) ->
 
 def session_close_cst(market: str, now: datetime | None = None) -> datetime | None:
     """最近一次（<= now）收盘时间，统一换算成 CST。周末自动回退到上一个交易日。"""
-    ref = (now or datetime.now(CST)).astimezone(CST)
-    if market == "cn":
-        cand = ref.replace(hour=15, minute=0, second=0, microsecond=0)
-        while cand.weekday() >= 5 or cand > ref:
-            cand -= timedelta(days=1)
-        return cand
-    if market == "us":
-        et = ref.astimezone(US_EASTERN)
-        cand_et = et.replace(hour=16, minute=0, second=0, microsecond=0)
-        while cand_et.weekday() >= 5 or cand_et > et:
-            cand_et -= timedelta(days=1)
-        return cand_et.astimezone(CST)
-    return None
+    ref = now or datetime.now(CST)
+    if market not in {"us","cn"}:
+        return None
+    spans = windows("close_"+market,ref)
+    return spans[-1][1].astimezone(CST) if spans else None
 
 
 def in_receipt_window(market: str, now: datetime | None = None) -> bool:
@@ -112,6 +108,7 @@ def build_quiet_receipt(
     kind: str,
     now: datetime | None = None,
     renew_url: str = "",
+    evidence: str = "gap",
 ) -> tuple[str, str] | None:
     """Build the (title, body) of a quiet receipt; None when this user is out of scope."""
     spec = KINDS.get(kind)
@@ -122,93 +119,32 @@ def build_quiet_receipt(
     day = ref.strftime("%m-%d")
     date_full = ref.strftime("%Y-%m-%d")
 
-    if kind in POLICY_KINDS:
-        if not bool(user.policy_alert_enabled):
-            return None
-        if kind == "policy_day":
-            title = f"🏛️ {day} 政策线回执｜日间无一级政策"
-            lines = [
-                f"# 🏛️ 政策线回执（{date_full} 日间）",
-                "",
-                f"- **监听时段**：{date_full} 09:30–15:30，东方财富 + 新浪财经双源持续监听",
-                "- **日间结论**：没有出现**一级政策**（重要会议、部委发文）或资金确认信号，"
-                "**没有需要提醒你的政策**。",
-                "- **下一个窗口**：今晚 18:00–21:30 继续监听，出现重大政策立即快讯。",
-                "",
-                "> 这条是「无事回执」：政策线在正常跑，只是日间没有值得打扰你的政策。",
-            ]
-        else:
-            title = f"🏛️ {day} 政策线回执｜今晚无重大政策"
-            lines = [
-                f"# 🏛️ 政策线回执（{date_full} 夜间）",
-                "",
-                f"- **监听时段**：{date_full} 18:00–21:30，东方财富 + 新浪财经双源持续监听",
-                "- **今晚结论**：没有出现**重大政策**（会议通稿、部委发文、央地新政）或资金确认信号，"
-                "**没有需要提醒你的政策**。",
-                "- **下一个窗口**：明日 09:30 继续监听。",
-                "",
-                "> 这条是「无事回执」：政策线在正常跑，只是今晚没有值得打扰你的政策，可以安心休息。",
-            ]
+    if not user.is_active(now=ref):
+        return None
+    symbols = _market_symbols(user,market)
+    if kind in POLICY_KINDS and not user.policy_alert_enabled or kind not in POLICY_KINDS and not symbols:
+        return None
+    label=spec["label"]
+    spans=windows(kind,ref)
+    times="、".join(f"{a:%m-%d %H:%M}–{b:%H:%M %Z}" for a,b in spans)
+    if evidence=="quiet":
+        result={"policy_day":"日间无一级政策","policy_night":"今晚无重大政策",
+                "close_cn":"自选无异动","close_us":"自选无触发"}[kind]
+        conclusion="登记的各采集时点均有范围内来源记录，没有匹配到提醒条件。"
+    elif evidence in {"failed","hit"}:
+        result="发现命中，投递待核对"
+        conclusion="本时段存在匹配记录。尚未确认收齐提醒，请核对投递记录。"
     else:
-        syms = _market_symbols(user, market)
-        if not user.is_active(now=ref):
-            return None
-        urgent = _market_symbols(user, market, urgent_only=True)
-        if kind == "close_cn":
-            if not syms:
-                return None
-            title = f"✅ {day} A股收盘回执｜自选无异动"
-            lines = [
-                f"# ✅ A股收盘回执（{date_full}）",
-                "",
-                f"- **自选扫描**：{'、'.join(f'`{s}`' for s in syms)}（共 {len(syms)} 只）",
-                "- **覆盖时段**：09:30–15:00 全时段（行情轮询 + 公告全量扫描）",
-            ]
-            if urgent:
-                lines.append(f"- **盘中急跌提醒**：{'、'.join(f'`{s}`' for s in urgent)} 已开启，今日未触发")
-            lines += [
-                "- **今日结论**：没有达到提醒阈值的公告或异动，**今天没有需要提醒你的信号**。",
-                "",
-                "> 这条是「无事回执」：系统正常在跑，只是没有值得打扰你的事。"
-                "下一个交易日 09:30 继续盯盘，17:30 照常发每日汇总。",
-            ]
-        else:  # close_us
-            if not syms:
-                return None
-            title = f"✅ {day} 美股收盘回执｜自选无触发"
-            lines = [
-                f"# ✅ 美股收盘回执（{date_full}）",
-                "",
-                "- **覆盖时段**：昨夜 22:30 – 今晨 05:00（美东 09:30–16:00 全时段）",
-                f"- **自选扫描**：{'、'.join(f'`{s}`' for s in syms)}（共 {len(syms)} 只）",
-            ]
-            if urgent:
-                lines.append(f"- **盘中急跌提醒**：{'、'.join(f'`{s}`' for s in urgent)} 已开启，隔夜未触发")
-            lines += [
-                "- **今日结论**：无新增 8-K / 13F 触发项，自选未出现急跌或异常放量，"
-                "**今天没有触发提醒**。",
-                "",
-                "> 这条是「无事回执」：美股盘中持续轮询，今天没有值得打扰你的异动。"
-                "每日汇总照常在北京时间 09:17 发送。",
-            ]
-
+        result="扫描覆盖待核验"
+        conclusion="部分时点或来源缺少完整记录，目前无法确认该时段是否有信号。"
+    title=f"{day} {label}｜{result}"
+    lines=[f"# {label}（{date_full}）", "", f"- **观察时段**：{times}",
+           f"- **监测范围**：{'、'.join(symbols) if kind not in POLICY_KINDS else '东方财富、新浪财经'}",
+           f"- **核对结果**：{conclusion}"]
     footer = _expiry_footer(user, renew_url, now=ref)
     if footer:
         lines += ["", footer]
     return title, "\n".join(lines)
-
-
-def _already_notified(
-    store: SqliteSaasStore | SupabaseSaasStore,
-    user: Subscriber,
-    kind: str,
-    since_iso: str,
-) -> bool:
-    """本时段是否已经收到过真实消息（回执自身不计入）。"""
-    market = KINDS[kind]["market"]
-    if kind in POLICY_KINDS:
-        return store.has_delivery_since(user.id, market, since_iso, batch_like="policy:*")
-    return store.has_delivery_since(user.id, market, since_iso, batch_not_like="*:receipt*")
 
 
 def dispatch_quiet_receipts(
@@ -229,21 +165,28 @@ def dispatch_quiet_receipts(
     cst_now = ref_now.astimezone(CST)
     day = cst_now.strftime("%Y-%m-%d")
     batch_id = f"{spec['prefix']}:{day}"
-    # 政策回执只反映「本窗口内」有没有政策，不能用当天 0 点当起点，否则早间政策会吞掉晚间回执
-    since_iso = _iso(policy_window_start(kind, cst_now) if kind in POLICY_KINDS else cst_now.replace(hour=0, minute=0, second=0, microsecond=0))
+    spans, observations = read_evidence(store, kind, ref_now)
+    in_window = bool(spans and spans[-1][1] <= ref_now <= spans[-1][1] + timedelta(hours=2))
+    since_iso = _iso(spans[0][0].astimezone(timezone.utc)) if spans else ""
+    end_iso = _iso(ref_now)
+    journal = Journal(store)
     renew = renew_url or os.getenv("SAAS_RENEW_URL", "").strip()
-
-    totals = {
-        "active_users": 0,
-        "sent_parts": 0,
-        "skipped_quiet": 0,
-        "skipped_locked": 0,
-        "failed_parts": 0,
-        "no_channel": 0,
-    }
-    for user in store.list_active_users(now=ref_now):
-        totals["active_users"] += 1
+    active = store.list_active_users(now=ref_now)
+    users = active if dry_run else [*active, *inactive_recipients(store, market, "receipt", active)]
+    totals = dict(active_users=len(active), sent_parts=0, skipped_quiet=0, skipped_locked=0,
+                  failed_parts=0, unknown_parts=0, pending_parts=0, cancelled_parts=0, no_channel=0)
+    for user in users:
         target = build_target_for_user(user)
+        destination = target_identity(target) if target else None
+        if not dry_run:
+            for row in journal.rows("dispatch_manifests", dict(user_id=user.id, market=market, mode="receipt", unfinished=1)):
+                key = dict(user_id=user.id, market=market, batch_id=row["batch_id"])
+                result = journal.send(key, "receipt", ref_now, destination, None, audit_only=True,
+                                      authorize=live_authorizer(store,user,destination),clock=lambda:_utc_now(now))
+                totals["cancelled_parts"] += result["cancelled_parts"]
+                totals["unknown_parts"] += result["unknown_parts"]
+        if not in_window or not user.is_active(ref_now):
+            continue
         if target is None:
             totals["no_channel"] += 1
             continue
@@ -255,30 +198,39 @@ def dispatch_quiet_receipts(
             # 没有该市场自选，日报已经覆盖「今天没事」，不必再补一条回执
             totals["skipped_quiet"] += 1
             continue
-        if _already_notified(store, user, kind, since_iso):
+        evidence=quality(kind,user,observations)
+        history=journal.session_deliveries(user.id,market,since_iso,end_iso)
+        relevant=[statuses for batch,statuses in history
+                  if ":receipt" not in batch and (kind in POLICY_KINDS) == batch.startswith("policy:")]
+        if any(statuses-{"accepted"} for statuses in relevant):
+            evidence="failed"
+        elif any("accepted" in statuses for statuses in relevant):
             totals["skipped_quiet"] += 1
             continue
 
-        built = build_quiet_receipt(user, kind, now=ref_now, renew_url=renew)
+        built = build_quiet_receipt(user, kind, now=ref_now, renew_url=renew,evidence=evidence)
         if built is None:
             totals["skipped_quiet"] += 1
             continue
         title, body = built
-        for frag_title, frag_body in fragments(target.channel, title, body):
-            phash = _part_hash(frag_title, frag_body)
-            if dry_run:
-                totals["sent_parts"] += 1
-                continue
-            if not store.claim_delivery_lock(user.id, batch_id, market, phash, now=ref_now):
-                totals["skipped_locked"] += 1
-                continue
-            receipt = send_fragment(target, frag_title, frag_body, market)
-            status = receipt.status if receipt.status in {"accepted", "retry", "failed"} else "failed"
-            store.update_delivery_status(user.id, batch_id, market, phash, status, receipt.code, now=ref_now)
-            if status == "accepted":
-                totals["sent_parts"] += 1
-            else:
-                totals["failed_parts"] += 1
+        parts=fragments(target.channel,title,body)
+        if dry_run:
+            totals["sent_parts"]+=len(parts)
+            continue
+        key=dict(user_id=user.id,market=market,batch_id=batch_id)
+        totals["skipped_locked"]+=journal.register(key,"receipt",ref_now,[("report",None)],lambda _: parts,
+                                                 target_identity(target),journal.legacy(key),
+                scope=lambda _: captured_scope(user, market, "receipt", target_identity(target), ref_now,
+                                               policy=kind in POLICY_KINDS,
+                                               symbols=() if kind in POLICY_KINDS else symbol_set(user,market)))
+        def send(title,body,verify):
+            with_store_quota(store, _pace, target)
+            verify()
+            return send_fragment(target,title,body,market)
+        progress=journal.send(key,"receipt",ref_now,target_identity(target),send,
+                              authorize=live_authorizer(store,user,target_identity(target)),clock=lambda:_utc_now(now))
+        for name,value in progress.items():
+            totals[name]=totals.get(name,0)+value
     return totals
 
 

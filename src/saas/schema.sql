@@ -75,3 +75,162 @@ CREATE TABLE IF NOT EXISTS heartbeats (
 CREATE INDEX IF NOT EXISTS idx_users_status_expires ON users (status, expires_at);
 CREATE INDEX IF NOT EXISTS idx_watchlists_user ON user_watchlists (user_id);
 CREATE INDEX IF NOT EXISTS idx_delivery_batch ON delivery_logs (batch_id, market);
+
+-- Upgrade existing databases before deploying the corresponding application.
+-- This additive migration is safe to repeat. Prior application versions can use the same tables.
+BEGIN;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS us_dca_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS vol_monitor_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS policy_alert_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_analysis_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS dca_targets TEXT NOT NULL DEFAULT '';
+ALTER TABLE redeem_codes ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
+ALTER TABLE user_watchlists ADD COLUMN IF NOT EXISTS verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1));
+
+CREATE OR REPLACE FUNCTION autopush_redeem(p_code text,p_sub text,p_new_sub text,p_note text,p_now text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path = public, pg_temp AS $$
+DECLARE c redeem_codes%ROWTYPE; u users%ROWTYPE; expiry timestamptz; previous_expiry text;
+BEGIN
+  SELECT * INTO c FROM redeem_codes WHERE code = p_code FOR UPDATE;
+  IF NOT FOUND THEN RETURN jsonb_build_object('error','卡密不存在'); END IF;
+  IF c.used_at IS NOT NULL OR c.used_by IS NOT NULL THEN RETURN jsonb_build_object('error','该卡密已被兑换使用'); END IF;
+  IF p_sub <> '' THEN
+    SELECT * INTO u FROM users WHERE sub_code=p_sub FOR UPDATE;
+    IF NOT FOUND THEN RETURN jsonb_build_object('error','指定的订阅码不存在'); END IF;
+    previous_expiry := u.expires_at;
+    expiry := greatest(u.expires_at::timestamptz,p_now::timestamptz) + c.days * interval '24 hours';
+    UPDATE users SET expires_at=to_char(expiry AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS') || '+00:00',
+       plan=CASE WHEN u.plan='pro_19_9' THEN u.plan ELSE c.plan END,status='active',
+       note=coalesce(nullif(u.note,''),nullif(p_note,''),c.note),updated_at=p_now
+       WHERE id=u.id RETURNING * INTO u;
+  ELSE
+    expiry := p_now::timestamptz + c.days * interval '24 hours';
+    INSERT INTO users(sub_code,plan,expires_at,note,created_at,updated_at)
+      VALUES(p_new_sub,c.plan,to_char(expiry AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS') || '+00:00',
+      coalesce(nullif(p_note,''),c.note),p_now,p_now) RETURNING * INTO u;
+  END IF;
+  UPDATE redeem_codes SET used_by=u.id,used_at=p_now WHERE code=c.code;
+  RETURN jsonb_build_object('subscriber',to_jsonb(u),'previous_expires_at',previous_expiry);
+END $$;
+
+CREATE OR REPLACE FUNCTION autopush_watchlist(p_id integer,p_plan text,p_items jsonb,p_now text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path = public, pg_temp AS $$
+DECLARE u users%ROWTYPE;
+BEGIN
+  SELECT * INTO u FROM users WHERE id=p_id FOR UPDATE;
+  IF NOT FOUND OR u.plan <> p_plan THEN RETURN jsonb_build_object('error','客户套餐已变化，请刷新再保存'); END IF;
+  DELETE FROM user_watchlists WHERE user_id=p_id;
+  INSERT INTO user_watchlists(user_id,market,symbol,name,urgent,spotlight,verified,created_at)
+    SELECT p_id,w.market,w.symbol,w.name,w.urgent,w.spotlight,w.verified,p_now
+    FROM jsonb_to_recordset(p_items) AS w(market text,symbol text,name text,urgent integer,spotlight integer,verified integer);
+  UPDATE users SET updated_at=p_now WHERE id=p_id RETURNING * INTO u;
+  RETURN jsonb_build_object('subscriber',to_jsonb(u));
+END $$;
+
+CREATE OR REPLACE FUNCTION autopush_page(p_kind text,p_search text,p_state text,p_page integer,p_size integer)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = public, pg_temp AS $$
+WITH matching AS (
+  SELECT to_jsonb(c) || jsonb_build_object('used_by_sub_code',u.sub_code) AS item,c.created_at AS stamp,c.code AS sort_code,0 AS uid
+    FROM redeem_codes c LEFT JOIN users u ON u.id=c.used_by
+    WHERE p_kind='codes' AND (p_state='all' OR ((c.used_at IS NOT NULL OR c.used_by IS NOT NULL)=(p_state='used')))
+      AND (strpos(lower(c.code),lower(p_search))>0 OR strpos(lower(c.note),lower(p_search))>0
+           OR strpos(lower(u.sub_code),lower(p_search))>0)
+  UNION ALL
+  SELECT (to_jsonb(u)-'channel_target_enc') || jsonb_build_object('channel_configured',u.channel_target_enc<>''),
+         '', '', u.id FROM users u WHERE p_kind='users' AND
+         (strpos(lower(u.sub_code),lower(p_search))>0 OR strpos(lower(u.note),lower(p_search))>0)
+), counts AS (
+  SELECT count(*) AS total, greatest(1,least(p_page,ceil(count(*)::numeric/greatest(p_size,1))::int)) AS page FROM matching
+), sliced AS (
+  SELECT * FROM matching ORDER BY uid DESC,stamp DESC,sort_code DESC
+    LIMIT greatest(p_size,1) OFFSET (SELECT (page-1)*greatest(p_size,1) FROM counts)
+)
+SELECT jsonb_build_object('total',total,'page',page,'page_size',p_size,'rows',coalesce(
+  (SELECT jsonb_agg(CASE WHEN p_kind='users' THEN s.item || (
+     SELECT jsonb_build_object('watchlist_count',count(*),'urgent_count',count(*) FILTER (WHERE urgent=1))
+     FROM user_watchlists WHERE user_id=s.uid) ELSE s.item END
+     ORDER BY s.uid DESC,s.stamp DESC,s.sort_code DESC) FROM sliced s),'[]'::jsonb)) FROM counts
+$$;
+
+CREATE OR REPLACE FUNCTION autopush_stats(p_now text) RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER
+SET search_path = public, pg_temp AS $$
+WITH active AS (SELECT id, plan FROM users WHERE status='active' AND expires_at::timestamptz>p_now::timestamptz),
+n AS (SELECT count(*) FILTER (WHERE plan='basic_9_9') AS basic,count(*) FILTER (WHERE plan='pro_19_9') AS pro FROM active),
+top_symbols AS (SELECT w.market,w.symbol,count(*) AS cnt FROM user_watchlists w JOIN active a ON a.id=w.user_id
+  GROUP BY w.market,w.symbol ORDER BY cnt DESC,w.symbol,w.market LIMIT 10)
+SELECT jsonb_build_object('total_users',(SELECT count(*) FROM users),'total_codes',(SELECT count(*) FROM redeem_codes),
+  'active_basic_9_9',basic,'active_pro_19_9',pro,'est_mrr_cny',basic*9.9+pro*19.9,
+  'unused_redeem_codes',(SELECT count(*) FROM redeem_codes WHERE used_by IS NULL AND used_at IS NULL),
+  'top_watched',coalesce((SELECT jsonb_agg(t ORDER BY t.cnt DESC,t.symbol,t.market) FROM top_symbols t),'[]'::jsonb),
+  'heartbeats',coalesce((SELECT jsonb_agg(h ORDER BY h.updated_at DESC) FROM heartbeats h),'[]'::jsonb)) FROM n
+$$;
+
+REVOKE ALL ON FUNCTION autopush_redeem(text,text,text,text,text), autopush_watchlist(integer,text,jsonb,text),
+   autopush_page(text,text,text,integer,integer), autopush_stats(text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION autopush_redeem(text,text,text,text,text), autopush_watchlist(integer,text,jsonb,text),
+   autopush_page(text,text,text,integer,integer), autopush_stats(text) TO service_role;
+CREATE TABLE IF NOT EXISTS dispatch_manifests (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    market TEXT NOT NULL, batch_id TEXT NOT NULL, mode TEXT NOT NULL,
+    version INTEGER NOT NULL, unfinished INTEGER NOT NULL, document TEXT NOT NULL,
+    created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, market, batch_id)
+);
+CREATE INDEX IF NOT EXISTS idx_dispatch_open_user ON dispatch_manifests(user_id) WHERE unfinished=1;
+CREATE INDEX IF NOT EXISTS idx_dispatch_pending ON dispatch_manifests(user_id, market, mode, unfinished);
+CREATE TABLE IF NOT EXISTS dispatch_checkpoints (
+    scope TEXT NOT NULL, slot TEXT NOT NULL, version INTEGER NOT NULL, document TEXT NOT NULL,
+    PRIMARY KEY (scope, slot)
+);
+ALTER TABLE dispatch_manifests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dispatch_checkpoints ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON dispatch_manifests,dispatch_checkpoints FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE,DELETE ON dispatch_manifests,dispatch_checkpoints TO service_role;
+-- The station and runners use the service role for all customer and credential records.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_watchlists ENABLE ROW LEVEL SECURITY;
+ALTER TABLE redeem_codes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE delivery_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE heartbeats ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON users,user_watchlists,redeem_codes,delivery_logs,heartbeats FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE,DELETE ON users,user_watchlists,redeem_codes,delivery_logs,heartbeats TO service_role;
+
+-- A completed field import remains consumed even if the operator later clears its value.
+CREATE TABLE IF NOT EXISTS saas_fallback_imports (entry_id text PRIMARY KEY);
+ALTER TABLE saas_fallback_imports ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON saas_fallback_imports FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT ON saas_fallback_imports TO service_role;
+CREATE OR REPLACE FUNCTION autopush_import_fallback(p_entries jsonb)
+RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path = public, pg_temp AS $$
+DECLARE item record; tab text; col text; key_col text; current_value text; marker text;
+        applied integer := 0; preserved integer := 0; missing integer := 0; checked integer := 0;
+BEGIN
+  FOR item IN SELECT * FROM jsonb_to_recordset(p_entries) AS e(bucket text,key text,value text) LOOP
+    tab := CASE WHEN item.bucket='codes' THEN 'redeem_codes' ELSE 'users' END;
+    key_col := CASE WHEN item.bucket='codes' THEN 'code' ELSE 'sub_code' END;
+    col := CASE item.bucket WHEN 'users' THEN 'note' WHEN 'codes' THEN 'note'
+      WHEN 'us_dca' THEN 'us_dca_enabled' WHEN 'vol_monitor' THEN 'vol_monitor_enabled'
+      WHEN 'policy_alert' THEN 'policy_alert_enabled' WHEN 'ai_analysis' THEN 'ai_analysis_enabled'
+      WHEN 'dca_targets' THEN 'dca_targets' ELSE NULL END;
+    IF col IS NULL THEN RAISE EXCEPTION 'Unknown fallback field'; END IF;
+    EXECUTE format('SELECT %I::text FROM %I WHERE %I=$1 FOR UPDATE',col,tab,key_col)
+       INTO current_value USING item.key;
+    IF current_value IS NULL THEN missing := missing + 1; CONTINUE; END IF;
+    marker := md5(item.bucket || '/' || item.key);
+    INSERT INTO saas_fallback_imports(entry_id) VALUES(marker) ON CONFLICT DO NOTHING;
+    IF NOT FOUND THEN checked := checked + 1; CONTINUE; END IF;
+    IF col IN ('note','dca_targets') AND current_value='' AND item.value<>'' THEN
+      EXECUTE format('UPDATE %I SET %I=$1 WHERE %I=$2',tab,col,key_col) USING item.value,item.key;
+    ELSIF col NOT IN ('note','dca_targets') AND current_value='0' AND item.value='1' THEN
+      EXECUTE format('UPDATE %I SET %I=1 WHERE %I=$1',tab,col,key_col) USING item.key;
+    ELSE
+      preserved := preserved + 1; CONTINUE;
+    END IF;
+    applied := applied + 1;
+  END LOOP;
+  RETURN jsonb_build_object('applied',applied,'preserved',preserved,'missing',missing,'already_checked',checked);
+END $$;
+REVOKE ALL ON FUNCTION autopush_import_fallback(jsonb) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION autopush_import_fallback(jsonb) TO service_role;
+COMMIT;

@@ -91,6 +91,7 @@ def scan(args) -> int:
 
     etf_deltas: list[EtfHoldingDelta] = []
     ark_trades: list[dict[str, Any]] = []
+    quote_coverage = {}
     coverage = []
     curr_etf_date = etf_prev_date
     curr_etf_snap = etf_prev_snap
@@ -142,7 +143,7 @@ def scan(args) -> int:
 
     if args.mode == "intraday":
         core_tickers = list(cfg.get("watchlist", {}).get("core_tickers", []))
-        price_signals = collect_price_anomaly_signals("us", core_tickers, cfg=cfg)
+        price_signals = collect_price_anomaly_signals("us", core_tickers, cfg=cfg, coverage=quote_coverage)
         merge_provider_signals(bundle, price_signals)
 
     # Threshold radar: NVDA / tech basket / QQQ / VOO / SMH + ANT (Anthropic via ARK holdings).
@@ -222,7 +223,7 @@ def scan(args) -> int:
             )
     if backfill:
         save_json(migrated, {"first_daily": market_day("us")})
-    record_scan(ROOT_DIR, "us", cfg)
+    record_scan(ROOT_DIR, "us", cfg, mode=args.mode, quotes=quote_coverage, notes=bundle.coverage_notes)
     return 0 if args.prepare_only else queue.drain()
 
 

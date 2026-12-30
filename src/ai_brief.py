@@ -12,6 +12,7 @@ from src.analyzer import AnalysisBundle, SmartSignal
 from src.cn_analyzer import CnAnalysisBundle
 from src.etf_tracker import rebalance_ticker_summary
 from src.event_time import describe_time
+from src.ai_evidence import grounded, call_with_public_facts, public_text, safe_prose, scoped_claim, ticker_facts
 
 
 _QUANTITY_KEY_HINTS = (
@@ -205,7 +206,7 @@ def validate_ai_text(
     clean = str(text or "").strip()
     if not clean or len(clean) > max_len:
         return False
-    if has_compliance_violation(clean):
+    if not safe_prose(clean) or has_compliance_violation(clean):
         return False
     for tm in _TIME_RE.findall(clean):
         if not allowed_times or tm not in allowed_times:
@@ -583,7 +584,7 @@ def build_brief_prompt(fact_pack: dict[str, Any], guidance: str = "") -> str:
         if market == "CN"
         else "你是专业买方投研信息整理编辑。基于下面已核实的美股 SEC 披露/内部人集群/ETF 聚合 JSON 事实包，撰写当日买方速览。"
     )
-    lead = guidance.strip() or default_guidance
+    lead = public_text(guidance.strip()) or default_guidance
     return (
         lead
         + "\n请严格输出一个 JSON 对象，不要包含 Markdown 代码块或多余解释，格式如下：\n"
@@ -596,7 +597,7 @@ def build_brief_prompt(fact_pack: dict[str, Any], guidance: str = "") -> str:
         + "3) 不得出现买入/卖出指令、目标价、止损价或收益承诺，多空分歧标的可提示「多空信号并存、需跟踪后续披露」；\n"
         + "4) watchlist_briefs 的 ticker 必须原样取自下方 JSON 的 tickers/ark_summary/etf_flows；\n"
         + "5) 若 rebalance_notes 或某标的的 ark_rebalance 显示某基金为「全组合约 X% 等比例加仓/减仓」，必须把相关个股写成「该基金全组合等比例调仓的一部分」，严禁解读为对该标的的定向看多/看空；只有被标注为「例外」的标的才可单独描述为该基金的差异化动作（并写明偏离幅度或倍数）。\n\n"
-        + json.dumps(fact_pack, ensure_ascii=False)
+        + public_text(json.dumps(fact_pack, ensure_ascii=False))
     )
 
 
@@ -639,7 +640,7 @@ def validate_brief_sections(
     result: dict[str, Any] = {}
 
     theme_raw = str(parsed.get("market_theme") or "").strip()
-    if theme_raw and validate_ai_text(theme_raw, allowed_nums, allowed_times, max_len=140):
+    if theme_raw and validate_ai_text(theme_raw, allowed_nums, allowed_times, max_len=140) and scoped_claim(theme_raw, fact_pack):
         result["market_theme"] = theme_raw
         used_ai["market_theme"] = True
     else:
@@ -647,7 +648,8 @@ def validate_brief_sections(
 
     raw_cross = parsed.get("cross_signals")
     valid_cross = (
-        validate_ai_bullets([str(x) for x in raw_cross], allowed_nums, allowed_times, max_len=130)[:4]
+        [x for x in validate_ai_bullets([str(x) for x in raw_cross], allowed_nums, allowed_times, max_len=130)
+         if scoped_claim(x, fact_pack)][:4]
         if isinstance(raw_cross, list)
         else []
     )
@@ -667,9 +669,11 @@ def validate_brief_sections(
             sm = str(entry.get("summary") or "").strip()
             if not tk or not sm:
                 continue
-            if known_tickers and tk.upper() not in known_tickers:
+            if tk.upper() not in known_tickers:
                 continue
-            if validate_ai_text(sm, allowed_nums, allowed_times, max_len=150):
+            facts = ticker_facts(fact_pack, tk)
+            if (validate_ai_text(sm, json_allowed_numbers(facts), json_allowed_times(facts), max_len=150)
+                    and grounded(sm, facts) and scoped_claim(sm, fact_pack)):
                 valid_briefs.append({"ticker": tk, "summary": sm})
             if len(valid_briefs) >= 8:
                 break
@@ -681,6 +685,10 @@ def validate_brief_sections(
 
     if not any(used_ai.values()):
         return None, used_ai
+    names = {"market_theme": "本窗口主线", "cross_signals": "信号交叉", "watchlist_briefs": "标的归纳"}
+    missing = [name for key, name in names.items() if not used_ai[key]]
+    if missing:
+        result["_fallback_note"] = "以下部分沿用规则数据：" + "、".join(missing) + "。"
     return result, used_ai
 
 
@@ -711,7 +719,7 @@ def generate_structured_brief_sections(
         if not key_str:
             continue
         try:
-            sections, _ = validate_brief_sections(fn(prompt, key_str), fact_pack, rule_sections)
+            sections, _ = validate_brief_sections(call_with_public_facts(fn, prompt, key_str), fact_pack, rule_sections)
             if sections is not None:
                 return sections, eng_name
         except Exception:  # noqa: BLE001
@@ -750,8 +758,10 @@ def render_brief_markdown(
             if tk and sm:
                 lines.append(f"- **`{tk}`**：{sm}")
         lines.append("")
+    if sections.get("_fallback_note"):
+        lines.append(sections["_fallback_note"])
     lines.append(disc)
-    return "\n".join(lines)
+    return public_text("\n".join(lines))
 
 
 def _norm_watch_symbol(market: str, sym: str) -> str:
@@ -902,7 +912,7 @@ def generate_watchlist_analyses(
         use_ai = bool(enable_llm and getattr(user, "ai_analysis_enabled", False) and (g_key or d_key))
         sig_key = (
             use_ai,
-            tuple((s.ticker, s.source, s.action_label, s.event_date, round(float(s.value_usd or 0), 2)) for s in matched[:20]),
+            json.dumps(pack, ensure_ascii=False, sort_keys=True),
         )
         if sig_key in cache_by_sig:
             out[int(uid)] = cache_by_sig[sig_key]
@@ -914,10 +924,8 @@ def generate_watchlist_analyses(
                 "你是买方投研编辑。针对用户自选股命中的公开披露事实，为每只股票写一句简明中性分析（不超过95字）。\n"
                 '只输出 JSON：{"items": [{"ticker": "代码", "verdict": "偏多/偏谨慎/多空分歧/中性", "analysis": "要点含日期或时段、金额与后续观察点"}]}\n'
                 "约束：1) 写明发生日期或区间（如有小时分钟可注明），禁止编造数字/时刻；2) 禁止买卖建议、目标价、收益承诺。\n\n"
-                + json.dumps(pack, ensure_ascii=False)
+                + public_text(json.dumps(pack, ensure_ascii=False))
             )
-            allowed_nums = json_allowed_numbers(pack)
-            allowed_times = json_allowed_times(pack)
             known_tks = {tk_p["ticker"].upper(): tk_p for tk_p in pack["tickers"]}
             rule_by_tk = {r["ticker"].upper(): r for r in rule_items}
 
@@ -928,7 +936,7 @@ def generate_watchlist_analyses(
                 if not key_str:
                     continue
                 try:
-                    raw = (fn(prompt, key_str) or "").strip()
+                    raw = call_with_public_facts(fn, prompt, key_str).strip()
                     parsed = _extract_json_object(raw)
                     if not parsed or not isinstance(parsed.get("items"), list):
                         continue
@@ -942,9 +950,11 @@ def generate_watchlist_analyses(
                         vd = str(entry.get("verdict") or "").strip()
                         if tk_u not in known_tks or not an:
                             continue
-                        if vd not in {"偏多", "偏谨慎", "多空分歧", "中性", "中性跟踪"}:
+                        if vd not in {rule_by_tk[tk_u]["verdict"], "中性", "中性跟踪"}:
                             vd = rule_by_tk[tk_u]["verdict"]
-                        if validate_ai_text(an, allowed_nums, allowed_times, max_len=140):
+                        facts = known_tks[tk_u]
+                        if (validate_ai_text(an, json_allowed_numbers(facts), json_allowed_times(facts), max_len=140)
+                                and grounded(an, facts) and scoped_claim(an, pack)):
                             ai_by_tk[tk_u] = {
                                 "ticker": known_tks[tk_u]["ticker"],
                                 "company": known_tks[tk_u]["company"],
@@ -961,6 +971,7 @@ def generate_watchlist_analyses(
 
         if not rendered:
             rendered = render_watchlist_analysis(rule_items, engine_label="买方定性")
+        rendered = public_text(rendered)
         cache_by_sig[sig_key] = rendered
         out[int(uid)] = rendered
     return out

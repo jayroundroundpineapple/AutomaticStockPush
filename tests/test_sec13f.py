@@ -664,7 +664,7 @@ class WaveFreshnessAndMapperTests(unittest.TestCase):
                 with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2"})):
                     _run_thirteen_f_cycle(store, args, "us:13f:2026-11-12")
                 self.assertEqual(len(dispatched), 1)
-                self.assertEqual(dispatched[0][0], "us:13f:2026-09-30:w2")
+                self.assertRegex(dispatched[0][0], r"^us:13f:2026-09-30:w2:r[0-9a-f]{24}$")
                 self.assertIn("2/3", dispatched[0][1])
                 hb = store.get_heartbeat("primary", "us:13f")
                 self.assertEqual(hb["status"], "partial:2/3")
@@ -678,7 +678,7 @@ class WaveFreshnessAndMapperTests(unittest.TestCase):
                 with patch("src.saas.runner.SecClient", return_value=make_client({"1", "2", "3"})):
                     _run_thirteen_f_cycle(store, args, "us:13f:2026-11-14")
                 self.assertEqual(len(dispatched), 2)
-                self.assertEqual(dispatched[1][0], "us:13f:2026-09-30:w3")
+                self.assertRegex(dispatched[1][0], r"^us:13f:2026-09-30:w3:r[0-9a-f]{24}$")
                 self.assertIn("增补", dispatched[1][1])
                 self.assertIn("Berkshire", dispatched[1][2])
                 self.assertNotIn("Fund 1", dispatched[1][2])
