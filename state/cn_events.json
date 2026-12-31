@@ -3218,6 +3218,46 @@
       "supersedes": 0
     }
   ],
+  "086e81d499756bb3bdace84d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "4c511751472df0270e26cef9",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST中路",
+        "actor_tier": "cn_notice",
+        "company": "ST中路",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST中路:关于公司股票被实施其他风险警示及可能被实施退市风险警示相关事项的进展暨风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:48:57 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600818/AN202612311833519567.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519567",
+        "source_label": "上市公司公告",
+        "summary": "ST中路:关于公司股票被实施其他风险警示及可能被实施退市风险警示相关事项的进展暨风险提示公告",
+        "ticker": "600818",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "08745d29814f6865267d97a1": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -7761,6 +7801,46 @@
         "source_label": "上市公司公告",
         "summary": "华菱钢铁:关于持股5%以上股东持股变动触及1%整数倍暨后续增持计划公告",
         "ticker": "000932",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "100fb4d8f2f3284b4d821bdf": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "df04616963700ba04276dd29",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "华立股份",
+        "actor_tier": "cn_notice",
+        "company": "华立股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华立股份:关于以集中竞价交易方式回购公司股份比例达到1%暨股份回购进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:33:09 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603038/AN202612311833519067.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519067",
+        "source_label": "上市公司公告",
+        "summary": "华立股份:关于以集中竞价交易方式回购公司股份比例达到1%暨股份回购进展公告",
+        "ticker": "603038",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13113,6 +13193,46 @@
         "summary": "成交金额 3,695 万元，成交价 ¥1001.55，折溢价 +0.00%。解读：席位间正常协议换手且折溢价温和，单凭此笔难以判断明确单边方向。",
         "ticker": "688256",
         "value_usd": 36945200.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1af9a08226b5e864c5763777": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d9457d3e7e606a27c8936313",
+      "signal": {
+        "action_label": "公司事项（重大合同）",
+        "actor": "开普云",
+        "actor_tier": "cn_notice",
+        "company": "开普云",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "开普云:关于全资子公司签订重大合同的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:53:33 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688228/AN202612311833514761.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833514761",
+        "source_label": "上市公司公告",
+        "summary": "开普云:关于全资子公司签订重大合同的公告",
+        "ticker": "688228",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -33751,6 +33871,46 @@
       "supersedes": 0
     }
   ],
+  "3fef52eca1e13f05d436060d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d10351892b3e4b7342ed186a",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "雅戈尔",
+        "actor_tier": "cn_notice",
+        "company": "雅戈尔",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "雅戈尔:雅戈尔时尚股份有限公司关于2026年限制性股票激励计划回购注销部分限制性股票的公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:10:16 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600177/AN202612311833515984.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833515984",
+        "source_label": "上市公司公告",
+        "summary": "雅戈尔:雅戈尔时尚股份有限公司关于2026年限制性股票激励计划回购注销部分限制性股票的公告",
+        "ticker": "600177",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4019d31a25b82eeba9b55ae6": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -40637,6 +40797,47 @@
       "supersedes": 0
     }
   ],
+  "4dd3ca2df97c15acfa4dd0d5": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:8300b86daf8108de4d904ea5",
+      "fast_at": "2026-12-31T09:59:18+00:00",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "9fd817eee2867b952801533c",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST瀚川",
+        "actor_tier": "cn_notice",
+        "company": "ST瀚川",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST瀚川:关于公司股票被实施其他风险警示的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:28:11 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688022/AN202612311833518645.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833518645",
+        "source_label": "上市公司公告",
+        "summary": "ST瀚川:关于公司股票被实施其他风险警示的进展公告",
+        "ticker": "688022",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4dd6e394e2aa9cc57bf8c1ca": [
     {
       "daily": "cn:daily:2026-12-23",
@@ -47437,6 +47638,46 @@
       "supersedes": 0
     }
   ],
+  "5ace11a9d26bb66f09a96b3a": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3475f69ab6fc1adb962dfbe9",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "雅戈尔",
+        "actor_tier": "cn_notice",
+        "company": "雅戈尔",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "雅戈尔:雅戈尔时尚股份有限公司关于回购注销部分限制性股票通知债权人的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:10:20 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600177/AN202612311833515981.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833515981",
+        "source_label": "上市公司公告",
+        "summary": "雅戈尔:雅戈尔时尚股份有限公司关于回购注销部分限制性股票通知债权人的公告",
+        "ticker": "600177",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "5adba6959b6b3ea8a6e2093e": [
     {
       "daily": "cn:daily:2026-12-23",
@@ -47549,6 +47790,46 @@
         "summary": "机构+北向共振买。买方前五合计 12.86 亿元，卖方前五合计 8.76 亿元（买前三：华泰证券股份有限公司天津净买2.36 亿元；深股通专用净买150 万元；深股通专用净买1.84 亿元）。上榜日涨跌 +10.00%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "002432",
         "value_usd": 185231751.32000002
+      },
+      "supersedes": 0
+    }
+  ],
+  "5b372ffb480c33fa5dc329c0": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "704edc639251bf9c6572dca9",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "昭衍新药",
+        "actor_tier": "cn_notice",
+        "company": "昭衍新药",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "昭衍新药:昭衍新药董事会薪酬与考核委员会关于公司2026年A股限制性股票激励计划部分限制性股票回购注销事项的核查意见",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:18:36 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603127/AN202612311833516774.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833516774",
+        "source_label": "上市公司公告",
+        "summary": "昭衍新药:昭衍新药董事会薪酬与考核委员会关于公司2026年A股限制性股票激励计划部分限制性股票回购注销事项的核查意见",
+        "ticker": "603127",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -51114,6 +51395,46 @@
       "supersedes": 0
     }
   ],
+  "633ffc7bf23f436f6bef2bd2": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0a9978a70472c632c66a93f3",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "昭衍新药",
+        "actor_tier": "cn_notice",
+        "company": "昭衍新药",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "昭衍新药:北京市天元律师事务所关于北京昭衍新药研究中心股份有限公司回购注销2026年A股限制性股票激励计划部分限制性股票相关事项的法律意见",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:18:36 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603127/AN202612311833516776.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833516776",
+        "source_label": "上市公司公告",
+        "summary": "昭衍新药:北京市天元律师事务所关于北京昭衍新药研究中心股份有限公司回购注销2026年A股限制性股票激励计划部分限制性股票相关事项的法律意见",
+        "ticker": "603127",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "634622bfba0700853fd0b900": [
     {
       "daily": "cn:daily:2026-12-17",
@@ -52748,6 +53069,46 @@
       "supersedes": 0
     }
   ],
+  "660bad73677c29634afcdd29": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4c399e44e0eb1f7df2c5d15d",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "翱捷科技",
+        "actor_tier": "cn_notice",
+        "company": "翱捷科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "翱捷科技:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:40:11 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688220/AN202612311833519299.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519299",
+        "source_label": "上市公司公告",
+        "summary": "翱捷科技:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688220",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "660c03c713d9f912c27bfbbc": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -52826,6 +53187,46 @@
         "summary": "二级市场增持 137,603,504 股，未给出成交均价，金额待核实，变动占总股本 4.16%",
         "ticker": "688126",
         "value_usd": 0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6680dc4b72bbfa962332b256": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "989d0d9b2f7c92437a1dd73d",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华翔股份",
+        "actor_tier": "cn_notice",
+        "company": "华翔股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华翔股份:北京市康达律师事务所关于山西华翔集团股份有限公司2024年限制性股票激励计划预留授予部分第一期解锁条件成就及回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:25:57 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603112/AN202612311833518371.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833518371",
+        "source_label": "上市公司公告",
+        "summary": "华翔股份:北京市康达律师事务所关于山西华翔集团股份有限公司2024年限制性股票激励计划预留授予部分第一期解锁条件成就及回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "603112",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -55721,6 +56122,46 @@
       "supersedes": 0
     }
   ],
+  "6b4b0d521ece47cb25a7c94b": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "0416dd21ee57295ac971a333",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "栖霞建设",
+        "actor_tier": "cn_notice",
+        "company": "栖霞建设",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "栖霞建设:栖霞建设关于公司股票存在可能因股价低于1元而终止上市的首次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:31:19 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600533/AN202612311833518977.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833518977",
+        "source_label": "上市公司公告",
+        "summary": "栖霞建设:栖霞建设关于公司股票存在可能因股价低于1元而终止上市的首次风险提示公告",
+        "ticker": "600533",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "6b593b8b675b10396169d590": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -58072,6 +58513,46 @@
         "source_label": "上市公司公告",
         "summary": "*ST正平:正平股份关于实际控制人之一被留置的公告",
         "ticker": "603843",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6f37c21f2f99e0ec8ae50178": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "4cf0c71eccfbde660759fe1c",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "华海清科",
+        "actor_tier": "cn_notice",
+        "company": "华海清科",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华海清科:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:16:51 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688120/AN202612311833516729.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833516729",
+        "source_label": "上市公司公告",
+        "summary": "华海清科:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688120",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -69180,6 +69661,46 @@
       "supersedes": 0
     }
   ],
+  "853c7fae6229bedd0365e340": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "246bf1e71eb29f300a9ccd18",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "凌钢股份",
+        "actor_tier": "cn_notice",
+        "company": "凌钢股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "凌钢股份:凌源钢铁股份有限公司关于控股股东、董事、高管首次增持公司股份暨增持计划进展的公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:39:13 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600231/AN202612311833519280.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519280",
+        "source_label": "上市公司公告",
+        "summary": "凌钢股份:凌源钢铁股份有限公司关于控股股东、董事、高管首次增持公司股份暨增持计划进展的公告",
+        "ticker": "600231",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "854de321da55e5a34a95998f": [
     {
       "daily": "",
@@ -76648,6 +77169,46 @@
         "source_label": "上市公司公告",
         "summary": "力生制药:关于回购注销部分激励对象已获授但尚未解除限售的限制性股票的公告",
         "ticker": "002393",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "926345ea13b76d51e1826a68": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "1b8e769841fce67fc087d2b7",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "亚泰集团",
+        "actor_tier": "cn_notice",
+        "company": "亚泰集团",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "亚泰集团:吉林亚泰(集团)股份有限公司关于股东首次增持股份暨增持计划进展的公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:54:01 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600881/AN202612311833514768.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833514768",
+        "source_label": "上市公司公告",
+        "summary": "亚泰集团:吉林亚泰(集团)股份有限公司关于股东首次增持股份暨增持计划进展的公告",
+        "ticker": "600881",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -94346,6 +94907,47 @@
       "supersedes": 0
     }
   ],
+  "badce95bb52f8bc3fc9a36e0": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:484369cd7a507bbe5819c609",
+      "fast_at": "2026-12-31T09:59:17+00:00",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "864610658061ee95b6f0084b",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "ST信通",
+        "actor_tier": "cn_notice",
+        "company": "ST信通",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST信通:亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告",
+          "stage": "continuing",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:39:25 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600289/AN202612311833519285.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519285",
+        "source_label": "上市公司公告",
+        "summary": "ST信通:亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告",
+        "ticker": "600289",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "bb17eec08a96f5c056846b5d": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -96193,6 +96795,46 @@
       "supersedes": 0
     }
   ],
+  "c03b5b561adeb2b0ebdb69ca": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "a288b111378e0a057c4c51a8",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "格灵深瞳",
+        "actor_tier": "cn_notice",
+        "company": "格灵深瞳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "格灵深瞳:格灵深瞳关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:03:26 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688207/AN202612311833515314.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833515314",
+        "source_label": "上市公司公告",
+        "summary": "格灵深瞳:格灵深瞳关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688207",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c052c3f6bbee7c3ad8b20739": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -96734,6 +97376,46 @@
         "source_label": "上市公司公告",
         "summary": "*ST瑞茂:关于公司股票存在可能因股价低于1元而终止上市的第十一次风险提示公告",
         "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c2ac91a8816cad2c547667e7": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "009032d0461dcb7c7eff4376",
+      "signal": {
+        "action_label": "公司事项（回购注销）",
+        "actor": "华翔股份",
+        "actor_tier": "cn_notice",
+        "company": "华翔股份",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华翔股份:北京市康达律师事务所关于山西华翔集团股份有限公司2024年限制性股票激励计划首次授予部分第二期解锁条件成就及回购注销部分限制性股票相关事项的法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:25:57 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603112/AN202612311833518368.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833518368",
+        "source_label": "上市公司公告",
+        "summary": "华翔股份:北京市康达律师事务所关于山西华翔集团股份有限公司2024年限制性股票激励计划首次授予部分第二期解锁条件成就及回购注销部分限制性股票相关事项的法律意见书",
+        "ticker": "603112",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -102184,6 +102866,46 @@
         "summary": "竞价交易增持 43,000 股，均价 ¥18.26，成交额 79 万元，占总股本 0.01%，变动后持 341,800 股，同窗期内已有 3 位董监高买入",
         "ticker": "300685",
         "value_usd": 785180.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "cd9dfbc265a4dcf37e3f1872": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T09:59:16+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "4dfb0e01b6e0aa1ccc1c0d82",
+      "signal": {
+        "action_label": "风险公告（退市风险）",
+        "actor": "ST中路B",
+        "actor_tier": "cn_notice",
+        "company": "ST中路B",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "ST中路:关于公司股票被实施其他风险警示及可能被实施退市风险警示相关事项的进展暨风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:48:57 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 96,
+        "sec_url": "https://data.eastmoney.com/notices/detail/900915/AN202612311833519567.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833519567",
+        "source_label": "上市公司公告",
+        "summary": "ST中路:关于公司股票被实施其他风险警示及可能被实施退市风险警示相关事项的进展暨风险提示公告",
+        "ticker": "900915",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
