@@ -7688,6 +7688,46 @@
       "supersedes": 0
     }
   ],
+  "0fb24adc43dc96ca099da17e": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "634b126a02e733736eebfb4f",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "寒武纪",
+        "actor_tier": "cn_notice",
+        "company": "寒武纪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "寒武纪:董事会薪酬与考核委员会关于2023年限制性股票激励计划首次授予部分第二个归属期归属名单的核查意见",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:47 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688256/AN202612311833522321.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522321",
+        "source_label": "上市公司公告",
+        "summary": "寒武纪:董事会薪酬与考核委员会关于2023年限制性股票激励计划首次授予部分第二个归属期归属名单的核查意见",
+        "ticker": "688256",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "0fb8df5e8984f3de144838a0": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -9731,6 +9771,46 @@
       "supersedes": 0
     }
   ],
+  "13e311acc9d8de354f285163": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "69e0d5056c3f1c0cbe617765",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "绿地控股",
+        "actor_tier": "cn_notice",
+        "company": "绿地控股",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "绿地控股:绿地控股关于公司股票存在可能因股价低于1元被终止上市的第二次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:09:25 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600606/AN202612311833521038.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521038",
+        "source_label": "上市公司公告",
+        "summary": "绿地控股:绿地控股关于公司股票存在可能因股价低于1元被终止上市的第二次风险提示公告",
+        "ticker": "600606",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "13fa3d5ed8ca909efbd54622": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -11770,6 +11850,89 @@
         "source_label": "上市公司公告",
         "summary": "久日新材:天津久日新材料股份有限公司关于以集中竞价交易方式回购公司股份的进展公告",
         "ticker": "688199",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "18006174d9acecdaf16bff8c": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "5d3de463bacae7dca1ae24c5",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "寒武纪",
+        "actor_tier": "cn_notice",
+        "company": "寒武纪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "寒武纪:关于作废部分限制性股票的公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:47 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688256/AN202612311833522322.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522322",
+        "source_label": "上市公司公告",
+        "summary": "寒武纪:关于作废部分限制性股票的公告",
+        "ticker": "688256",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "1801cb09d2df2e7366b2f936": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:f4cdc70e3233c9f1242e0400",
+      "fast_at": "2026-12-31T11:42:24+00:00",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "2d6ac78590d88b1f739281d9",
+      "signal": {
+        "action_label": "风险公告（其他风险警示） · 发行人股票事项（关联转债）",
+        "actor": "闻泰转债",
+        "actor_tier": "cn_notice",
+        "company": "闻泰转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "issuer_code": "600745",
+          "notice_title": "*ST闻泰:关于公司股票被实施其他风险警示的进展公告",
+          "related_bond": "110081",
+          "stage": "new",
+          "subject": "issuer_equity"
+        },
+        "filing_at": "2026-12-31 18:10:21 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/110081/AN202612311833521057.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521057:related:110081",
+        "source_label": "上市公司公告",
+        "summary": "*ST闻泰:关于公司股票被实施其他风险警示的进展公告",
+        "ticker": "110081",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -25408,6 +25571,46 @@
         "source_label": "上市公司公告",
         "summary": "安徽建工:安徽建工关于项目中标的公告",
         "ticker": "600502",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2f68877e0abee76275961de3": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "751a1be117c8ca19a74c9961",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST东珠",
+        "actor_tier": "cn_notice",
+        "company": "*ST东珠",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST东珠:东珠生态环保股份有限公司股票终止上市暨摘牌的公告",
+          "stage": "risk_disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:18 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603359/AN202612311833522281.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522281",
+        "source_label": "上市公司公告",
+        "summary": "*ST东珠:东珠生态环保股份有限公司股票终止上市暨摘牌的公告",
+        "ticker": "603359",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -42254,6 +42457,46 @@
       "supersedes": 0
     }
   ],
+  "50bd0fcd9ae335ba8827ffd0": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9ae89b5246d2fccf9a02c65f",
+      "signal": {
+        "action_label": "公司事项（权益变动报告书）",
+        "actor": "*ST尔雅",
+        "actor_tier": "cn_notice",
+        "company": "*ST尔雅",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST尔雅:湖北美尔雅股份有限公司关于控股股东所持公司部分股份被司法裁定划转、权益变动触及5%(整数倍)刻度暨披露简式权益变动报告书的提示性公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:22:27 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600107/AN202612311833521631.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521631",
+        "source_label": "上市公司公告",
+        "summary": "*ST尔雅:湖北美尔雅股份有限公司关于控股股东所持公司部分股份被司法裁定划转、权益变动触及5%(整数倍)刻度暨披露简式权益变动报告书的提示性公告",
+        "ticker": "600107",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "510b9dd38093c53a1814eabb": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -47951,6 +48194,46 @@
         "summary": "机构席位净卖出 3.94 亿元。买入 3.22 亿元，卖出 7.16 亿元。上榜日涨跌 +5.02%。 席位结构：机构专席主导（买前三：深股通专用净卖2.11 亿元；华泰证券股份有限公司上海净买2.66 亿元；国泰海通证券股份有限公司净买1.50 亿元）。上榜原因：日振幅值达到15%的前5只证券。",
         "ticker": "002281",
         "value_usd": 393754087.98
+      },
+      "supersedes": 0
+    }
+  ],
+  "5b9312bc0b17b7aea8eb41d3": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "799290348fffad5f4a1a9226",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST亿晶",
+        "actor_tier": "cn_notice",
+        "company": "*ST亿晶",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+          "stage": "possible",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:35:26 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600537/AN202612311833521982.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521982",
+        "source_label": "上市公司公告",
+        "summary": "*ST亿晶:亿晶光电科技股份有限公司关于公司股票存在可能因股价低于1元而终止上市的第九次风险提示公告",
+        "ticker": "600537",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -82748,6 +83031,62 @@
       "supersedes": 0
     }
   ],
+  "9e881fe41f8f00b69766f322": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:83532f0505dbf52fe44d72e0",
+      "fast_at": "2026-12-31T11:42:22+00:00",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7a6b2006409bc9549ffa999e",
+      "signal": {
+        "action_label": "举牌（持股至 6.94%）",
+        "actor": "湖北辰璟企业管理有限公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST尔雅",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST尔雅:湖北盖章原件美尔雅股份有限公司简式权益变动报告书(辰璟公司)(增加)(司法裁定)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "湖北辰璟企业管理有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": 6.94,
+            "ratio_from": 0.0,
+            "ratio_to": 6.94
+          },
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:22:28 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600107/AN202612311833521632.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612311833521632",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 6.94%（+6.94pct）｜疑似产业资本",
+        "ticker": "600107",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "9e96c7f92a3c874c139561f3": [
     {
       "daily": "cn:daily:2026-12-09",
@@ -86510,6 +86849,46 @@
         "summary": "机构+北向共振买。买方前五合计 7.08 亿元，卖方前五合计 4.33 亿元（买前三：深股通专用净买1.65 亿元；机构专用净买8,810 万元；机构专用净买3,811 万元）。上榜日涨跌 +9.99%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
         "ticker": "000837",
         "value_usd": 164572113.59
+      },
+      "supersedes": 0
+    }
+  ],
+  "a80599b72fead175fc313266": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "a1b792c1df1147d39f25c30d",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "寒武纪",
+        "actor_tier": "cn_notice",
+        "company": "寒武纪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "寒武纪:第三届董事会第十二次会议决议公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:49 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688256/AN202612311833522319.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522319",
+        "source_label": "上市公司公告",
+        "summary": "寒武纪:第三届董事会第十二次会议决议公告",
+        "ticker": "688256",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -102746,6 +103125,62 @@
       "supersedes": 0
     }
   ],
+  "cd47cad288cf034ca03f1ebb": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:8840459216387e599131ea10",
+      "fast_at": "2026-12-31T11:42:23+00:00",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b19750bc75b518f0efa8a180",
+      "signal": {
+        "action_label": "举牌（持股至 5.96%）",
+        "actor": "上海拓牌私募基金管理有限公司（代表其管理的“拓牌兴丰 6号私募证券投资基金”）",
+        "actor_tier": "cn_stake",
+        "company": "梦百合",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "梦百合:简式权益变动报告书(上海拓牌私募基金管理有限公司)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": 5.0,
+            "direction": "增持",
+            "forward_plan": "",
+            "fund_source": "自有资金",
+            "holder": "上海拓牌私募基金管理有限公司（代表其管理的“拓牌兴丰 6号私募证券投资基金”）",
+            "holder_kind": "私募/资管",
+            "intent": "财务投资",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "协议转让",
+            "ratio_delta": 5.96,
+            "ratio_from": 0.0,
+            "ratio_to": 5.9588
+          },
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:12:25 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 92,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603313/AN202612311833521122.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612311833521122",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 0.00% → 5.96%（+5.96pct）｜协议转让｜疑似私募/资管｜资金来源 自有资金｜目的 财务投资",
+        "ticker": "603313",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "cd526197116b42d2e5251776": [
     {
       "daily": "cn:daily:2026-12-31",
@@ -104742,6 +105177,46 @@
         "summary": "北向席位主导。买方前五合计 14.70 亿元，卖方前五合计 11.16 亿元（买前三：沪股通专用净买5.86 亿元；国泰海通证券股份有限公司净买3.32 亿元；东方证券股份有限公司杭州净买2.57 亿元）。上榜日涨跌 +10.00%。上榜原因：非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券。",
         "ticker": "603186",
         "value_usd": 370843765.4799999
+      },
+      "supersedes": 0
+    }
+  ],
+  "d0e48159a5f467f085e86e57": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "3b44d38adf30d96f7e6f020d",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "青松建化",
+        "actor_tier": "cn_notice",
+        "company": "青松建化",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "青松建化:青松建化关于持股5%以上股东及其一致行动人权益变动触及1%刻度暨增持计划实施进展的提示性公告(19%刻度)",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:08:11 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600425/AN202612311833521022.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521022",
+        "source_label": "上市公司公告",
+        "summary": "青松建化:青松建化关于持股5%以上股东及其一致行动人权益变动触及1%刻度暨增持计划实施进展的提示性公告(19%刻度)",
+        "ticker": "600425",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -111165,6 +111640,47 @@
       "supersedes": 0
     }
   ],
+  "dd810db11ea54c5e069bc013": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "cn:intraday:a33132b08071053b5103963c",
+      "fast_at": "2026-12-31T11:42:25+00:00",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "d6bad7b33482a2d543471145",
+      "signal": {
+        "action_label": "风险公告（其他风险警示）",
+        "actor": "*ST闻泰",
+        "actor_tier": "cn_notice",
+        "company": "*ST闻泰",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST闻泰:关于公司股票被实施其他风险警示的进展公告",
+          "stage": "new",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:10:21 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600745/AN202612311833521057.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833521057",
+        "source_label": "上市公司公告",
+        "summary": "*ST闻泰:关于公司股票被实施其他风险警示的进展公告",
+        "ticker": "600745",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "dda4e111e4245c4586cbf3b4": [
     {
       "daily": "cn:daily:2026-12-18",
@@ -115933,6 +116449,46 @@
       "supersedes": 0
     }
   ],
+  "e67a4a8332a0ce8b79626618": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "6c44384a737b79296f51a4fd",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "寒武纪",
+        "actor_tier": "cn_notice",
+        "company": "寒武纪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "寒武纪:关于2023年限制性股票激励计划首次授予部分第二个归属期符合归属条件的公告",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:47 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688256/AN202612311833522318.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522318",
+        "source_label": "上市公司公告",
+        "summary": "寒武纪:关于2023年限制性股票激励计划首次授予部分第二个归属期符合归属条件的公告",
+        "ticker": "688256",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e692e1d6d2f799440b2fc334": [
     {
       "daily": "cn:daily:2026-12-08",
@@ -116106,6 +116662,61 @@
         "source_label": "举牌 / 权益变动报告书",
         "summary": "持股 比例未披露｜疑似自然人｜未来12个月 不排除继续增持",
         "ticker": "003027",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e726688c42da8e140976e994": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7f2f152421946597a63d4abf",
+      "signal": {
+        "action_label": "权益变动（大额减持）",
+        "actor": "湖北美尔雅集团有限公司",
+        "actor_tier": "cn_stake",
+        "company": "*ST尔雅",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST尔雅:湖北美尔雅股份有限公司简式权益变动报告书(美尔雅集团)(减少)",
+          "stage": "disclosure",
+          "stake": {
+            "crossed_at": null,
+            "direction": "减持",
+            "forward_plan": "",
+            "fund_source": "",
+            "holder": "湖北美尔雅集团有限公司",
+            "holder_kind": "产业资本",
+            "intent": "未明确",
+            "is_internal": false,
+            "is_passive": false,
+            "method": "",
+            "ratio_delta": -13.45,
+            "ratio_from": 20.39,
+            "ratio_to": 6.94
+          },
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:22:27 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 84,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600107/AN202612311833521630.html",
+        "signal_type": "RISK",
+        "source": "CN_STAKE",
+        "source_id": "notice:AN202612311833521630",
+        "source_label": "举牌 / 权益变动报告书",
+        "summary": "持股 20.39% → 6.94%（-13.45pct）｜疑似产业资本",
+        "ticker": "600107",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -119756,6 +120367,46 @@
         "summary": "二级市场买卖增持 14,300 股，均价 ¥69.86，成交额 100 万元，占总股本 0.0098%，变动后持 44,700 股，同窗期内已有 3 位董监高买入",
         "ticker": "603124",
         "value_usd": 998955.1
+      },
+      "supersedes": 0
+    }
+  ],
+  "eeef234bec201d65f746758d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "watchlist_signals"
+      ],
+      "revision": "e47f8e7a891365fe135977b3",
+      "signal": {
+        "action_label": "自选常规公告",
+        "actor": "寒武纪",
+        "actor_tier": "cn_notice",
+        "company": "寒武纪",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "寒武纪:北京市中伦律师事务所关于中科寒武纪科技股份有限公司2023年限制性股票激励计划首次授予部分第二个归属期归属条件成就暨部分限制性股票作废事项的法律意见书",
+          "stage": "plan",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:45:47 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 50,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688256/AN202612311833522320.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522320",
+        "source_label": "上市公司公告",
+        "summary": "寒武纪:北京市中伦律师事务所关于中科寒武纪科技股份有限公司2023年限制性股票激励计划首次授予部分第二个归属期归属条件成就暨部分限制性股票作废事项的法律意见书",
+        "ticker": "688256",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -124522,6 +125173,46 @@
       "supersedes": 0
     }
   ],
+  "f99ffb426095ccd5923d9a4c": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "83922f76197073af3dffb825",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "*ST瑞茂",
+        "actor_tier": "cn_notice",
+        "company": "*ST瑞茂",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "*ST瑞茂:股票终止上市暨摘牌的公告",
+          "stage": "risk_disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 18:46:51 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600180/AN202612311833522362.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833522362",
+        "source_label": "上市公司公告",
+        "summary": "*ST瑞茂:股票终止上市暨摘牌的公告",
+        "ticker": "600180",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f9a1dcb8cd573566e3fc3de9": [
     {
       "daily": "cn:daily:2026-12-05",
@@ -127485,6 +128176,46 @@
         "source_label": "上市公司公告",
         "summary": "淮北矿业:淮北矿业控股股份有限公司关于控股股东首次增持公司股份暨增持计划进展的公告",
         "ticker": "600985",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ff428f829ecbf5b4a6c12854": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T11:42:21+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "73067555435f4dbaec9eb89f",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "广钢气体",
+        "actor_tier": "cn_notice",
+        "company": "广钢气体",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "广钢气体:关于以集中竞价交易方式回购公司股份比例达到总股本1%暨回购进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 17:58:03 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688548/AN202612311833520423.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833520423",
+        "source_label": "上市公司公告",
+        "summary": "广钢气体:关于以集中竞价交易方式回购公司股份比例达到总股本1%暨回购进展公告",
+        "ticker": "688548",
         "value_usd": 0.0
       },
       "supersedes": 0
