@@ -1,35 +1,43 @@
 {
   "version": "9ea0af5adbda20dd21876bd9c1712db9b626a30eb978ae63ef8c6a48b8e84ce5",
-  "scanned_at": "2026-12-31T15:09:10+00:00",
-  "mode": "intraday",
+  "scanned_at": "2026-12-31T17:27:00+00:00",
+  "mode": "daily",
   "quotes": {
     "600519": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:14:59+08:00"
     },
     "300750": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:14:45+08:00"
     },
     "688981": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:15:00+08:00"
     },
     "688256": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:14:56+08:00"
     },
     "002594": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:14:33+08:00"
     },
     "300308": {
       "status": "partial",
-      "as_of": null
+      "as_of": "2026-12-31T16:14:33+08:00"
     }
   },
   "sources": {
-    "公告": "已扫描 1 页，取得 68 条"
+    "公告": "已扫描 1 页，取得 69 条",
+    "RPT_SHARE_HOLDER_INCREASE": "2026-12-28 至 2027-01-02，3 页，164 条",
+    "RPT_EXECUTIVE_HOLD_DETAILS": "2026-12-28 至 2027-01-01，1 页，73 条",
+    "RPT_BILLBOARD_DAILYDETAILSBUY": "2026-12-28 至 2027-01-01，9 页，1776 条",
+    "RPT_BILLBOARD_DAILYDETAILSSELL": "2026-12-28 至 2027-01-01，9 页，1774 条",
+    "RPT_DAILYBILLBOARD_DETAILSNEW": "2026-12-28 至 2027-01-01，2 页，356 条",
+    "RPT_ORGANIZATION_TRADE_DETAILS": "2026-12-28 至 2027-01-01，3 页，195 条",
+    "RPT_DATA_BLOCKTRADE": "2026-12-28 至 2027-01-01，4 页，319 条",
+    "ETF 行情": "取得 7/7 只"
   },
   "notes": []
 }
