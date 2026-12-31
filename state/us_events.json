@@ -4652,6 +4652,42 @@
       "supersedes": 0
     }
   ],
+  "1dec9e0902ca6be78a2bc05e": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "06afb21fcb6a678c0c8d0406",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Pani Corp., Petros Panagiotis Panagiotidis",
+        "actor_tier": "activist_13d",
+        "company": "TORO CORP.",
+        "delta_pct": 74.7,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1941131/000095015726001394/0000950157-26-001394-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950157-26-001394",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **74.70%**（`26,249,485` 股）",
+        "ticker": "TORO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "1e4ef7ec7c677994755a6435": [
     {
       "daily": "us:daily:2026-12-10",
@@ -5287,6 +5323,42 @@
         "summary": "买入 **2,827 股** @ $22.85（金额 **$64,606**，持仓变动 **+1.9%**，交易后持 `149,764` 股，非计划主动买入）",
         "ticker": "VTVT",
         "value_usd": 64605.7137
+      },
+      "supersedes": 0
+    }
+  ],
+  "21432e83c3ecccbda4679cd3": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cca98e00e2c4eff8531dda17",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Yuao Wu, Mars Wayfinder Limited",
+        "actor_tier": "activist_13d",
+        "company": "Amber International Holding Limited",
+        "delta_pct": 0.8999999999999986,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926141812/0001104659-26-141812-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-141812",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **0.90 个百分点** → 持股 **17.70%**（`82,756,296` 股） ｜ 声明意图: No change....",
+        "ticker": "AMBR",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -21960,6 +22032,42 @@
       "supersedes": 0
     }
   ],
+  "8501fcb3b20960fe4eece225": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "33fef21db987b38954e4d396",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Howard S. Jonas",
+        "actor_tier": "activist_13d",
+        "company": "Genie Energy Ltd.",
+        "delta_pct": 13.7,
+        "event_date": "2026-12-21",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1528356/000121390026134485/0001213900-26-134485-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-134485",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **13.70%**（`3,586,136` 股） ｜ 声明意图: Item 4 is hereby amended and supplemented as follows:\n\nOn December 21, 2026, upon further review, Mr. Jonas determined that the 1,085,645 sh...",
+        "ticker": "GNE",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "8519e54e68a1203deca7aea2": [
     {
       "daily": "us:daily:2026-12-17",
@@ -23317,6 +23425,42 @@
         "summary": "非10b5-1临时卖出 **18,836 股** @ $395.96（套现 **$7,458,397**，占其个人持股 **-17.0%**，剩余 `92,000` 股）",
         "ticker": "AVGO",
         "value_usd": 7458396.739999999
+      },
+      "supersedes": 0
+    }
+  ],
+  "8cc938b14628203c521b9812": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0f2fda31250242b4115a243f",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "MEITAV INVESTMENT HOUSE LTD, MEITAV PROVIDENT FUNDS & PENSION LTD",
+        "actor_tier": "holder_13g",
+        "company": "Brainsway Ltd.",
+        "delta_pct": 9.24,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1505065/000117891326005952/0001178913-26-005952-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001178913-26-005952",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.24%**（`3,726,738` 股）",
+        "ticker": "BWAY",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -29223,6 +29367,42 @@
       "supersedes": 0
     }
   ],
+  "add4e2f78ac83c7f594c8483": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ac35871a9b930326336d40c0",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Wing Fung Alfred Siu, Hei Yue Tina Fong",
+        "actor_tier": "activist_13d",
+        "company": "NewGen Global Ltd",
+        "delta_pct": 3.119999999999999,
+        "event_date": "2026-12-31",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026134254/0001213900-26-134254-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-134254",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **3.12 个百分点** → 持股 **16.74%**（`156,740` 股） ｜ 声明意图: Item 4 of the Statement is hereby amended and supplemented by inserting the following: The information regarding the Exercise of Share Optio...",
+        "ticker": "NIVF",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "ae3bffe8cf438826b2e19680": [
     {
       "daily": "us:daily:2026-12-17",
@@ -32215,6 +32395,42 @@
         "summary": "同区间持股增加，按快照价格估算约 **$609,729**",
         "ticker": "TXG",
         "value_usd": 609728.84
+      },
+      "supersedes": 0
+    }
+  ],
+  "c0d951c0ef5b1c6c0d4a4ce8": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "3224efaf42f4551defdb29c3",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "BROWN BROTHERS HARRIMAN & CO, BROWN BROTHERS HARRIMAN CREDIT PARTNERS, LLC",
+        "actor_tier": "activist_13d",
+        "company": "AMG BBH Asset-Backed Credit Fund, LLC",
+        "delta_pct": 1.6599999999999966,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2097545/000110465926141913/0001104659-26-141913-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-141913",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **1.66 个百分点** → 持股 **74.45%**（`5,370,380` 股）",
+        "ticker": "AMG BBH Asse",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -39807,6 +40023,70 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持仓微调至 **9.99%**（`7,157,421` 股）",
         "ticker": "IBIO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ed5c66141f9754988155b7bc": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "us:intraday:5de6cbf196e852f269893503",
+      "fast_at": "2026-12-31T20:27:19+00:00",
+      "first_seen": "2026-12-31T20:27:19+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "d2a5ba4e7c099d3684e59ead",
+      "signal": {
+        "action_label": "5日下跌 -11.54%",
+        "actor": "行情阈值雷达（腾讯美股行情）",
+        "actor_tier": "market_radar",
+        "company": "美光科技",
+        "delta_pct": -11.54,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 0.1,
+            "as_of": "2027-01-01 04:26 CST",
+            "as_of_cst_day": "2027-01-01",
+            "change_20d_pct": -5.2,
+            "change_5d_pct": -11.54,
+            "change_pct": -2.31,
+            "coverage": "ok",
+            "currency": "USD",
+            "drawdown_pct": -45.65,
+            "high_52w": 1255.0,
+            "ma20": 746.6,
+            "ma200": 815.56,
+            "ma50": 760.8,
+            "prev_close": 698.22,
+            "price": 682.06,
+            "provider": "腾讯美股行情",
+            "quote_day": "2026-12-31",
+            "rsi14": 41.7,
+            "source_at": "2027-01-01T04:26:59+08:00",
+            "symbol": "MU",
+            "url": "https://finance.yahoo.com/quote/MU",
+            "volume_ratio": 0.68
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:MU:2026-12-31:5d:DOWN",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$682.06**，近 5 个交易日累计 **`-11.54%`**，触发 ±10.0% 阈值；行情时间 2027-01-01 04:26 CST",
+        "ticker": "MU",
         "value_usd": 0.0
       },
       "supersedes": 0
