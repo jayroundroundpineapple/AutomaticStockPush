@@ -36433,6 +36433,46 @@
       "supersedes": 0
     }
   ],
+  "451790c645524bb5520b2a51": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T15:09:10+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "eb61482b2eae9fa788146019",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于收到公司终止上市相关事项的监管工作函的公告",
+          "stage": "risk_disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 22:51:14 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612311833532294.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833532294",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于收到公司终止上市相关事项的监管工作函的公告",
+        "ticker": "600567",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "4545ca34e44c04a3339697ca": [
     {
       "daily": "cn:daily:2026-12-22",
@@ -51836,6 +51876,46 @@
         "summary": "机构席位净买入 6,171 万元。买入 2.03 亿元，卖出 1.42 亿元。上榜日涨跌 -10.03%。 席位结构：机构专席主导（买前三：机构专用净买2,673 万元；机构专用净买246 万元；机构专用净买1,433 万元）。上榜原因：连续三个交易日内，跌幅偏离值累计达到20%的证券。",
         "ticker": "000978",
         "value_usd": 61707700.55
+      },
+      "supersedes": 0
+    }
+  ],
+  "634fe9de772b8ed3fa4c7fed": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T15:09:10+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "7f6502633bc4fbff06ac44ec",
+      "signal": {
+        "action_label": "风险公告（终止上市）",
+        "actor": "山鹰国际",
+        "actor_tier": "cn_notice",
+        "company": "山鹰国际",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "山鹰国际:关于收到上海证券交易所终止上市事先告知书的公告",
+          "stage": "risk_disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 22:51:14 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 88,
+        "sec_url": "https://data.eastmoney.com/notices/detail/600567/AN202612311833532295.html",
+        "signal_type": "RISK",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833532295",
+        "source_label": "上市公司公告",
+        "summary": "山鹰国际:关于收到上海证券交易所终止上市事先告知书的公告",
+        "ticker": "600567",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
