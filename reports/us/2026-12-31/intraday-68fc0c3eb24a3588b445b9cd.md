@@ -1,0 +1,4 @@
+- 🟢 **[微调 · SEC 13D 举牌]** **`KYMR`（Kymera Therapeutics, Inc.）**
+  - 👤 **主体**：Baker Bros. Advisors
+  - 📅 **时间**：权益披露触发日 2026-12-28｜SEC 申报日 2026-12-30｜EDGAR 受理 2026-12-30 16:37:02 EST｜逐笔买卖时间未知
+  - 📦 **变动详情**：[`SCHEDULE 13D/A`] 持仓微调至 **13.10%**（`12,992,227` 股） · [查看原文](https://www.sec.gov/Archives/edgar/data/1263508/000110465926141714/0001104659-26-141714-index.htm)

@@ -313,6 +313,42 @@
       "supersedes": 0
     }
   ],
+  "01598f1121a32aa3f1af002a": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "c9e90e60eaf623e140cc2ee6",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "GAMCO INVESTORS, INC. ET AL, GABELLI FUNDS LLC",
+        "actor_tier": "activist_13d",
+        "company": "Biglari Holdings Inc.",
+        "delta_pct": 4.7,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1726173/000080724926000114/0000807249-26-000114-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000807249-26-000114",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **4.70%**（`10,249` 股） ｜ 声明意图: The Reporting Persons file the long form Schedule 13D pursuant to Section 13d-1 of the Securities Exchange Act of 1934 (the \"Act\") even thou...",
+        "ticker": "BH-A",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "01b9ab1f7b13b38d82925af5": [
     {
       "daily": "us:daily:2026-12-19",
@@ -745,6 +781,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **0.80 个百分点** → 降至 **19.70%**（`25,408,967` 股）",
         "ticker": "PLBY",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "03c8ca72d383bbf501eef00e": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "b7fd813b5b3304e2f5af63d8",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 8.696924550388422,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:4",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **3,269 股** @ $152.31（金额 **$497,917**，持仓变动 **+8.7%**，交易后持 `40,857` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 497917.08119999996
       },
       "supersedes": 0
     }
@@ -5725,6 +5798,42 @@
       "supersedes": 0
     }
   ],
+  "241edc6ebe8a9916925747a1": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a7f02c01f4b16d3710a27bdf",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "Bindley Capital Partners I, LLC, William E. Bindley",
+        "actor_tier": "activist_13d",
+        "company": "Guardian Pharmacy Services, Inc.",
+        "delta_pct": -1.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1802255/000119312526515321/0001193125-26-515321-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0001193125-26-515321",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例下降 **1.00 个百分点** → 降至 **25.10%**（`15,836,183` 股）",
+        "ticker": "GRDN",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2596d2c1aec03cb6e32102e3": [
     {
       "daily": "us:daily:2026-12-09",
@@ -8837,6 +8946,42 @@
       "supersedes": 0
     }
   ],
+  "386b494513e642d74e5782d2": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "6870322492a561ba1471ec13",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "Pipitone Edmund Demeo",
+        "actor_tier": "holder_13g",
+        "company": "IM Cannabis Corp.",
+        "delta_pct": -16.7,
+        "event_date": "2026-10-22",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1792030/000216551226000004/0002165512-26-000004-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0002165512-26-000004",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例下降 **16.70 个百分点** → 降至 **3.10%**（`169,000` 股）",
+        "ticker": "IMCC",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "387524eb518290fb65ee9203": [
     {
       "daily": "us:daily:2026-12-10",
@@ -9413,6 +9558,42 @@
         "summary": "持股数减少 **-53,240 股**（约 $8,080,235，当前权重 9.48%）",
         "ticker": "SPCX",
         "value_usd": 8080234.800000001
+      },
+      "supersedes": 0
+    }
+  ],
+  "3c13900d5991f55b9d81d27a": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0cf66af9dac841ee83d562ac",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "ENGINE CAPITAL, L.P., Engine Jet Capital, L.P.",
+        "actor_tier": "activist_13d",
+        "company": "Magnera Corp",
+        "delta_pct": 6.3,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/41719/000092189526003412/0000921895-26-003412-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003412",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.30%**（`2,243,827` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 29, 2026, Engine Capital and certain of its affiliates (collectively, \"Engine\") ...",
+        "ticker": "MAGN",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -13322,6 +13503,43 @@
         "summary": "同区间持股减少，按快照价格估算约 **$3,196,164**",
         "ticker": "CRCL",
         "value_usd": 3196163.98
+      },
+      "supersedes": 0
+    }
+  ],
+  "5777872c250c874a1b0823de": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "d2e8f4ed52e61df7fa2f1c71",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:1",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **4,258 股** @ $151.87（金额 **$646,659**，持仓变动 **+0.0%**，交易后持 `4,258` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 646659.0536
       },
       "supersedes": 0
     }
@@ -17825,6 +18043,78 @@
       "supersedes": 0
     }
   ],
+  "72e285dd50bf9e5d65ad725b": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "5194ff5c12c1e7c97d99359a",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Orca Capital AG",
+        "actor_tier": "holder_13g",
+        "company": "ReTo Eco-Solutions, Inc.",
+        "delta_pct": 9.9,
+        "event_date": "2026-12-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1687277/000149315226058901/0001493152-26-058901-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001493152-26-058901",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例上升 **9.90 个百分点** → 持股 **9.90%**（`413,932` 股）",
+        "ticker": "RETO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7310e6c796d4bcae051bfa92": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "52083424b9a32b9d93641cdd",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Egan Kevin, Kiewiet Lee",
+        "actor_tier": "activist_13d",
+        "company": "SRX Global Inc.",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1471727/000092189526003413/0000921895-26-003413-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003413",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **7.00%**（`1,605,070` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 29, 2026, Mr. Egan submitted a books and records request (the \"Demand Letter\") p...",
+        "ticker": "SRXH",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "739ab52459b882bb069a169e": [
     {
       "daily": "us:daily:2026-12-08",
@@ -18907,6 +19197,43 @@
         "summary": "持股数减少 **-1,564 股**（约 $444,145，当前权重 0.99%）",
         "ticker": "GOOG",
         "value_usd": 444144.72000000003
+      },
+      "supersedes": 0
+    }
+  ],
+  "7c20779568d5d4a6b540dcdc": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "00ec74d7ee847631b8fbd17b",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 39.14497708436974,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:7",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **36,983 股** @ $151.36（金额 **$5,597,813**，持仓变动 **+39.1%**，交易后持 `131,460` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 5597813.449399999
       },
       "supersedes": 0
     }
@@ -24032,6 +24359,43 @@
       "supersedes": 0
     }
   ],
+  "96bd22fd8397d35f18af402e": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "0ff0aaa37a326cfb3fd2494c",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 2.8544989385444453,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:6",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **2,622 股** @ $150.49（金额 **$394,574**，持仓变动 **+2.9%**，交易后持 `94,477` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 394573.7676
+      },
+      "supersedes": 0
+    }
+  ],
   "96d193d6b2b7de1162a46361": [
     {
       "daily": "us:daily:2026-12-02",
@@ -25466,6 +25830,43 @@
         "summary": "[`SCHEDULE 13G/A`] 持股 **100.00%**（`24,016,830` 股）",
         "ticker": "Oaktree Gard",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "9da0fb39dc33c9be8aa62a0a": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9824430c0073ace356b899f2",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 648.9196806012212,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:2",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **27,631 股** @ $152.08（金额 **$4,202,009**，持仓变动 **+648.9%**，交易后持 `31,889` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 4202009.1929
       },
       "supersedes": 0
     }
@@ -30013,6 +30414,43 @@
       "supersedes": 0
     }
   ],
+  "bdd6d49b2f4191e902a7860f": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "ab69c3f386e83e56d45736b0",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 17.871366301859577,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:3",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **5,699 股** @ $152.21（金额 **$867,457**，持仓变动 **+17.9%**，交易后持 `37,588` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 867457.3278
+      },
+      "supersedes": 0
+    }
+  ],
   "bde7bc27cf3af82b883bd892": [
     {
       "daily": "us:daily:2026-12-10",
@@ -30636,6 +31074,42 @@
       "supersedes": 0
     }
   ],
+  "c240da7bf29ad53e9c8a753b": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "97143ef1a5bbbca713a6873b",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "Georges-Olivier Reymond",
+        "actor_tier": "holder_13g",
+        "company": "Pasqal Holding SA",
+        "delta_pct": 10.5,
+        "event_date": "2026-12-22",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2119292/000119312526515394/0001193125-26-515394-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0001193125-26-515394",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **10.50%**（`22,231,152` 股）",
+        "ticker": "PSQL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "c2bb4fc4f972da24c94b1600": [
     {
       "daily": "us:daily:2026-12-16",
@@ -30874,6 +31348,43 @@
         "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **5.10%**（`175,353` 股） ｜ 声明意图: Item 4 is hereby amended to add the following:\n\nOn December 4, 2026, Mr. McDonald delivered a letter to the Issuer's Board of Directors (the...",
         "ticker": "CMCT",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "c3fef7cae6db3d8de4d8737d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:2de9c0d19eac6a7353736f2f",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9df2eff4c0fb2030197d2305",
+      "signal": {
+        "action_label": "买入",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 124.8207161563502,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T23:02:51.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000119312526515534/0001193125-26-515534-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "FORM4",
+        "source_id": "0001193125-26-515534:5",
+        "source_label": "SEC Form 4 公告",
+        "summary": "买入 **50,998 股** @ $152.82（金额 **$7,793,433**，持仓变动 **+124.8%**，交易后持 `91,855` 股，非计划主动买入）",
+        "ticker": "KYMR",
+        "value_usd": 7793432.7632
       },
       "supersedes": 0
     }
@@ -33404,6 +33915,43 @@
       "supersedes": 0
     }
   ],
+  "d2d6c2d6de7e84d4ef7feb9a": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:86c2714c3b19eb610b459084",
+      "fast_at": "2026-12-31T01:00:54+00:00",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9bf0b0ef17f914ff6f926cfa",
+      "signal": {
+        "action_label": "微调",
+        "actor": "Baker Bros. Advisors",
+        "actor_tier": "biotech_specialist",
+        "company": "Kymera Therapeutics, Inc.",
+        "delta_pct": 0.09999999999999964,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "2026-12-30T21:37:02.000Z",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 98,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1263508/000110465926141714/0001104659-26-141714-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-141714",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持仓微调至 **13.10%**（`12,992,227` 股）",
+        "ticker": "KYMR",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "d317fefeaa7f3b5f16d873db": [
     {
       "daily": "us:daily:2026-12-17",
@@ -34415,6 +34963,42 @@
         "summary": "持股数减少 **-30,597 股**（约 $4,063,894，当前权重 3.87%）",
         "ticker": "NVDA",
         "value_usd": 4063893.5399999996
+      },
+      "supersedes": 0
+    }
+  ],
+  "d83234c2a7f83149d61d66fc": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "48dbb71185e67e8a13ba0a8b",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "DEFJ, LLC, CK Life Sciences Int'l., (Holdings) Inc.",
+        "actor_tier": "activist_13d",
+        "company": "TransCode Therapeutics, Inc.",
+        "delta_pct": 82.4,
+        "event_date": "2026-12-29",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1829635/000110465926141674/0001104659-26-141674-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001104659-26-141674",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **82.40%**（`15,416,533` 股） ｜ 声明意图: Item 4 of Schedule 13D is hereby amended by adding the below disclosure following the last paragraph of Item 4:\n\nOn December 29, 2026 (the \"...",
+        "ticker": "RNAZ",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
@@ -35750,6 +36334,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **9.50%**（`100,000` 股）",
         "ticker": "SMTK",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e0cfdf222b8a52bdc154421d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9cfc940b27d0733703cc0b9d",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "MARC J ROWAN, MJR Foundation LLC",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 5.8,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000101143826000767/0001011438-26-000767-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001011438-26-000767",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.80%**（`34,043,816` 股） ｜ 声明意图: Item 4 of the Schedule 13D is hereby amended to add the following:\n\nAs previously disclosed in the original Schedule 13D, on January 1, 2022...",
+        "ticker": "APO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -39707,6 +40327,42 @@
       "supersedes": 0
     }
   ],
+  "f88febe6a68b46bb3c2dd16b": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "28c0c66d85daeef4bc8b87f7",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Lane Bess, Bess Ventures & Advisory, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Blaize Holdings, Inc.",
+        "delta_pct": 12.8,
+        "event_date": "2026-12-24",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1871638/000121390026134120/0001213900-26-134120-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0001213900-26-134120",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **12.80%**（`19,044,511` 股） ｜ 声明意图: The Reporting Persons acquired the securities of the Issuer for investment purposes. Reporting Persons or their affiliates may purchase addi...",
+        "ticker": "BZAI",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "f8b479dd368a2243788d5485": [
     {
       "daily": "us:daily:2026-12-05",
@@ -40358,6 +41014,42 @@
         "summary": "持股数减少 **-12,586 股**（约 $1,551,602，当前权重 1.07%）",
         "ticker": "NVDA",
         "value_usd": 1551602.08
+      },
+      "supersedes": 0
+    }
+  ],
+  "fb297851e9be39f03567da73": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T01:00:54+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "f52b0f6509d3e8bc823829da",
+      "signal": {
+        "action_label": "持股比例上升",
+        "actor": "Fund 1 Investments, LLC",
+        "actor_tier": "activist_13d",
+        "company": "Funko, Inc.",
+        "delta_pct": 0.8000000000000007,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 70,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1704711/000092189526003415/0000921895-26-003415-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000921895-26-003415",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股比例上升 **0.80 个百分点** → 持股 **9.90%**（`5,579,310` 股）",
+        "ticker": "FNKO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
