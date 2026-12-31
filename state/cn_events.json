@@ -1986,6 +1986,46 @@
       "supersedes": 0
     }
   ],
+  "049b9123a7c26c12768b2dc6": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T08:55:07+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "c5bb3cd9423e4d571b66f87f",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "华友钴业",
+        "actor_tier": "cn_notice",
+        "company": "华友钴业",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "华友钴业:华友钴业关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:22:01 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/603799/AN202612311833512371.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833512371",
+        "source_label": "上市公司公告",
+        "summary": "华友钴业:华友钴业关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "603799",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "04bb9081a534f85fbd187dbc": [
     {
       "daily": "cn:daily:2026-12-26",
@@ -89059,6 +89099,46 @@
       "supersedes": 0
     }
   ],
+  "af4d6f49c02070a6dd4ff942": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T08:55:07+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "78f1b8451c8639ac23d0e28b",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "双元科技",
+        "actor_tier": "cn_notice",
+        "company": "双元科技",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "双元科技:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:50:39 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688623/AN202612311833514592.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833514592",
+        "source_label": "上市公司公告",
+        "summary": "双元科技:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688623",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "af54cf1510381056a9096046": [
     {
       "daily": "cn:daily:2026-12-26",
@@ -112475,6 +112555,46 @@
       "supersedes": 0
     }
   ],
+  "e1f28724dd687700c6dd3d96": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T08:55:07+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "7c594429ef388e44eee53ace",
+      "signal": {
+        "action_label": "公司事项（中标）",
+        "actor": "威胜信息",
+        "actor_tier": "cn_notice",
+        "company": "威胜信息",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "威胜信息:关于2026年12月中标合同情况的自愿性披露公告",
+          "stage": "disclosure",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:25:53 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 82,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688100/AN202612311833512586.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833512586",
+        "source_label": "上市公司公告",
+        "summary": "威胜信息:关于2026年12月中标合同情况的自愿性披露公告",
+        "ticker": "688100",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e200a138d681fc7f5c9890ec": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -114809,6 +114929,46 @@
         "source_label": "上市公司公告",
         "summary": "协鑫集成:关于公司、控股股东及实际控制人收到中国证券监督管理委员会立案告知书的公告",
         "ticker": "002506",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "e654fd5c4397f80a6c7ac1d3": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T08:55:07+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "9be005d6bf69910da92be8d6",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "睿创转债",
+        "actor_tier": "cn_notice",
+        "company": "睿创转债",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "睿创微纳:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:41:58 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/118030/AN202612311833514134.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833514134",
+        "source_label": "上市公司公告",
+        "summary": "睿创微纳:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "118030",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -120418,6 +120578,46 @@
         "summary": "竞价交易减持 950,000 股，均价 ¥7.52，成交额 714 万元，占总股本 0.06%，变动后持 9,082,500 股",
         "ticker": "300009",
         "value_usd": 7144000.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "f2a9e98e2275540b9cdf3807": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T08:55:07+00:00",
+      "groups": [
+        "market_news"
+      ],
+      "revision": "815fa8d0a4a20e12ac07269f",
+      "signal": {
+        "action_label": "事项进展（进展）",
+        "actor": "睿创微纳",
+        "actor_tier": "cn_notice",
+        "company": "睿创微纳",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {
+          "notice_title": "睿创微纳:关于以集中竞价交易方式回购公司股份的进展公告",
+          "stage": "progress",
+          "subject": "disclosed_security"
+        },
+        "filing_at": "2026-12-31 16:41:58 北京时间",
+        "filing_date": "2027-01-01",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 55,
+        "sec_url": "https://data.eastmoney.com/notices/detail/688002/AN202612311833514134.html",
+        "signal_type": "WATCHLIST_INFO",
+        "source": "CN_NOTICE",
+        "source_id": "notice:AN202612311833514134",
+        "source_label": "上市公司公告",
+        "summary": "睿创微纳:关于以集中竞价交易方式回购公司股份的进展公告",
+        "ticker": "688002",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
