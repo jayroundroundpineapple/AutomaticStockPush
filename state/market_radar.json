@@ -2,7 +2,7 @@
   "alerts_today": [],
   "ant": {
     "carried_forward": true,
-    "carried_from": "2026-12-31 04:05 CST",
+    "carried_from": "2026-12-31 09:00 CST",
     "changes": [
       {
         "delta_shares": -5325.0,
@@ -128,7 +128,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -3.19,
@@ -152,7 +152,7 @@
       "volume_ratio": 0.48
     },
     "AMD": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": 2.02,
@@ -176,7 +176,7 @@
       "volume_ratio": 0.45
     },
     "AMZN": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": 3.57,
@@ -200,7 +200,7 @@
       "volume_ratio": 0.47
     },
     "AVGO": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": 15.16,
@@ -224,7 +224,7 @@
       "volume_ratio": 0.39
     },
     "GOOGL": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -5.98,
@@ -248,7 +248,7 @@
       "volume_ratio": 0.68
     },
     "META": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": 8.83,
@@ -272,7 +272,7 @@
       "volume_ratio": 0.55
     },
     "MSFT": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -2.8,
@@ -296,7 +296,7 @@
       "volume_ratio": 0.43
     },
     "MU": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -4.56,
@@ -320,7 +320,7 @@
       "volume_ratio": 0.77
     },
     "NVDA": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -12.77,
@@ -344,7 +344,7 @@
       "volume_ratio": 0.52
     },
     "QQQ": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -0.06,
@@ -368,7 +368,7 @@
       "volume_ratio": 0.57
     },
     "SMH": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -6.42,
@@ -392,7 +392,7 @@
       "volume_ratio": 0.47
     },
     "TSLA": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -8.7,
@@ -416,7 +416,7 @@
       "volume_ratio": 0.47
     },
     "TSM": {
-      "age_minutes": 236.3,
+      "age_minutes": 440.0,
       "as_of": "2026-12-31 05:04 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -9.76,
@@ -440,7 +440,7 @@
       "volume_ratio": 0.63
     },
     "VOO": {
-      "age_minutes": 240.6,
+      "age_minutes": 444.3,
       "as_of": "2026-12-31 05:00 CST",
       "as_of_cst_day": "2026-12-31",
       "change_20d_pct": -1.25,
@@ -522,5 +522,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2026-12-31 09:00 CST"
+  "updated_at": "2026-12-31 12:24 CST"
 }

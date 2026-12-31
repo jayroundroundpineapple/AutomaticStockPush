@@ -5834,6 +5834,43 @@
       "supersedes": 0
     }
   ],
+  "2458c52faf22ee7062a69ee5": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "us:intraday:0212599bee4c11bd57f39c09",
+      "fast_at": "2026-12-31T04:24:38+00:00",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "non_watchlist_consensus"
+      ],
+      "revision": "e1fb0dbf0b31e376df455adf",
+      "signal": {
+        "action_label": "多方同步举牌",
+        "actor": "2 家大股东同步（BLACK, LEON D(6.59%)，Socrates Trust(5.02%)）",
+        "actor_tier": "multi_13dg",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 0.0,
+        "event_date": "",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 90,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003401/0000950142-26-003401-index.htm",
+        "signal_type": "CONSENSUS",
+        "source": "SC13_CONSENSUS",
+        "source_id": "0000950142-26-003401:0000950142-26-003402",
+        "source_label": "SEC 13D/13G 多方同步",
+        "summary": "密集披露 5%+ 权益举牌：BLACK, LEON D(6.59%) ； Socrates Trust(5.02%)",
+        "ticker": "APO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "2596d2c1aec03cb6e32102e3": [
     {
       "daily": "us:daily:2026-12-09",
@@ -6763,6 +6800,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **11.20%**（`7,657,716` 股）",
         "ticker": "ABEO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "2b876cdb10178549911c7c15": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "a4b4e3975c151864f9e75de9",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "LDB 2025 LLC",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 0.51,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003403/0000950142-26-003403-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003403",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.51%**（`3,000,000` 股） ｜ 声明意图: On December 30, 2026, the Reporting Person irrevocably granted to an entity controlled by officers of Apollo Global Management, Inc. a proxy...",
+        "ticker": "APO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -13290,6 +13363,42 @@
       "supersedes": 0
     }
   ],
+  "55e971ebcd0db429c1e8460f": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "0516231ba3d78cc0c0f469cb",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "LDB 2014 LLC",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 0.36,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003404/0000950142-26-003404-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003404",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.36%**（`2,147,120` 股） ｜ 声明意图: On December 30, 2026, the Reporting Person irrevocably granted to an entity controlled by officers of Apollo Global Management, Inc. a proxy...",
+        "ticker": "APO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "560e91989d95e94e35a4caaa": [
     {
       "daily": "us:daily:2026-12-02",
@@ -16005,6 +16114,42 @@
         "source_label": "SEC 13G 大股东",
         "summary": "[`SCHEDULE 13G/A`] 持股 **10.05%**（`22,416,745` 股）",
         "ticker": "GNL",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "664cf80c1f1e3e27349d297c": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "003a853e9f4552d135545b74",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "Socrates Trust",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 5.02,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003402/0000950142-26-003402-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003402",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **5.02%**（`29,629,251` 股） ｜ 声明意图: On December 30, 2026, the Reporting Person irrevocably granted to an entity controlled by officers of Apollo Global Management, Inc. a proxy...",
+        "ticker": "APO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -26777,6 +26922,42 @@
       "supersedes": 0
     }
   ],
+  "a5847663e14af71107767f95": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "635500b26ec0efd0dbe418c3",
+      "signal": {
+        "action_label": "持股比例下降",
+        "actor": "SUBIN NEIL S, MILFAM LLC",
+        "actor_tier": "holder_13g",
+        "company": "Optimum Communications, Inc.",
+        "delta_pct": -8.799999999999999,
+        "event_date": "2026-12-28",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1702780/000121390026134190/0001213900-26-134190-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13G",
+        "source_id": "0001213900-26-134190",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股比例下降 **8.80 个百分点** → 降至 **7.60%**（`12,553,607` 股）",
+        "ticker": "OPTU",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "a5b3856fd1da9cc2c2cbf97f": [
     {
       "daily": "us:daily:2026-12-16",
@@ -27926,6 +28107,42 @@
         "source_label": "SEC 13D 举牌",
         "summary": "[`SCHEDULE 13D/A`] 持股 **12.76%**（`61,026,947` 股）",
         "ticker": "PVCT",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ad57049bffa66d580c896b5d": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "5ead51ef3f6c4f6cfea88832",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "LDB C LLC",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 0.51,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003405/0000950142-26-003405-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003405",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.51%**（`3,000,000` 股） ｜ 声明意图: On December 30, 2026, the Reporting Person irrevocably granted to an entity controlled by officers of Apollo Global Management, Inc. a proxy...",
+        "ticker": "APO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -29901,6 +30118,42 @@
         "source_label": "阈值监控 · 5日涨跌",
         "summary": "最新价 **$668.74**，近 5 个交易日累计 **`+5.64%`**，触发 ±5.0% 阈值；行情时间 2026-12-23 04:06 CST",
         "ticker": "VOO",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "ba3a31e0143632eb35185b60": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "abbea60bd34cd826dfd894bc",
+      "signal": {
+        "action_label": "持股披露低于5%",
+        "actor": "LB 2018 GST Trust",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 0.11,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003406/0000950142-26-003406-index.htm",
+        "signal_type": "RISK",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003406",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **0.11%**（`621,754` 股） ｜ 声明意图: On December 30, 2026, the Reporting Person irrevocably granted to an entity controlled by officers of Apollo Global Management, Inc. a proxy...",
+        "ticker": "APO",
         "value_usd": 0.0
       },
       "supersedes": 0
@@ -36518,6 +36771,42 @@
         "summary": "同区间持股增加，按快照价格估算约 **$1,909,212**",
         "ticker": "BEAM",
         "value_usd": 1909211.58
+      },
+      "supersedes": 0
+    }
+  ],
+  "e2cc28ba9c094f10832f206b": [
+    {
+      "daily": "",
+      "day": "2026-12-31",
+      "fast": "",
+      "first_seen": "2026-12-31T04:24:38+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "1118742c1c04f9e083b3e9e7",
+      "signal": {
+        "action_label": "持仓修订/重申",
+        "actor": "BLACK, LEON D",
+        "actor_tier": "activist_13d",
+        "company": "Apollo Global Management, Inc.",
+        "delta_pct": 6.59,
+        "event_date": "2026-12-30",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 62,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003401/0000950142-26-003401-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13D",
+        "source_id": "0000950142-26-003401",
+        "source_label": "SEC 13D 举牌",
+        "summary": "[`SCHEDULE 13D/A`] 持股 **6.59%**（`38,935,228` 股） ｜ 声明意图: As previously disclosed in the original Schedule 13D, on January 1, 2022, in connection with the closing of the Mergers, the Issuer entered ...",
+        "ticker": "APO",
+        "value_usd": 0.0
       },
       "supersedes": 0
     }
