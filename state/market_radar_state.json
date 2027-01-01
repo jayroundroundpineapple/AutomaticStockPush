@@ -647,6 +647,18 @@
       "ticker": "MU",
       "time": "2027-01-01 04:27 CST",
       "url": "https://finance.yahoo.com/quote/MU"
+    },
+    {
+      "action": "ARK 等比例调仓 · 增持 ANT",
+      "company": "Anthropic · AI大模型",
+      "day": "2027-01-01",
+      "direction": "UP",
+      "kind": "ant_ark",
+      "score": 86,
+      "summary": "ARK 持仓快照 2026-12-30 至 2026-12-31：合计**增持 +4,260 股**（按快照价格估算约 **$653,356**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）；但属 ARKK 全组合约 +0.27% 等比例加仓的一部分，非针对单只标的的定向信号",
+      "ticker": "ANT",
+      "time": "2027-01-01 16:25 CST",
+      "url": "https://arkfunds.io/"
     }
   ],
   "drawdown": {
@@ -707,12 +719,11 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2027-01-01 12:41 CST",
+  "last_run": "2027-01-01 16:25 CST",
   "notified": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "keys": [
-      "ANT:ark:SELL:2026-12-29:2026-12-30",
-      "MU:5d:DOWN"
+      "ANT:ark:BUY:2026-12-30:2026-12-31"
     ]
   }
 }
