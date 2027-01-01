@@ -14,6 +14,8 @@
     }
   ],
   "ant": {
+    "carried_forward": true,
+    "carried_from": "2027-01-01 16:25 CST",
     "changes": [
       {
         "delta_shares": 4260.0,
@@ -97,170 +99,7 @@
     "TSM 时间或昨收待核验"
   ],
   "enabled": true,
-  "etf_rebalance": {
-    "ARKG": {
-      "changed": 34,
-      "direction": "SELL",
-      "etf": "ARKG",
-      "exceptions": [
-        {
-          "delta_shares": -36600.0,
-          "direction": "SELL",
-          "multiple": 4.0,
-          "ratio_pct": -1.02,
-          "ticker": "ARCT UQ"
-        }
-      ],
-      "label": "ARKG 全组合约 -0.26% 等比例减仓（33/34 只变动持仓同幅）",
-      "matched": 33,
-      "matched_tickers": [
-        "ABSI",
-        "ADPT",
-        "ALMR",
-        "ANT",
-        "BEAM",
-        "BFLY",
-        "CDNA",
-        "CERS",
-        "CMPS",
-        "CRSP",
-        "FRNM",
-        "GENB",
-        "GH",
-        "IAM",
-        "ILMN",
-        "IONS",
-        "KYMR",
-        "LLY",
-        "MASS",
-        "NRIX",
-        "NTLA",
-        "NTRA",
-        "PACB",
-        "PRME",
-        "QSI",
-        "RXRX",
-        "SCTX",
-        "SDGR",
-        "TEM",
-        "TWST",
-        "TXG",
-        "VCYT",
-        "WGS"
-      ],
-      "ratio_pct": -0.26
-    },
-    "ARKK": {
-      "changed": 39,
-      "direction": "BUY",
-      "etf": "ARKK",
-      "exceptions": [],
-      "label": "ARKK 全组合约 +0.27% 等比例加仓（39/39 只变动持仓同幅）",
-      "matched": 39,
-      "matched_tickers": [
-        "ABSI",
-        "ACHR",
-        "AMD",
-        "AMZN",
-        "ANT",
-        "BEAM",
-        "BLSH",
-        "BMNR",
-        "BWXT",
-        "CBRS",
-        "CERS",
-        "COIN",
-        "CRCL",
-        "CRSP",
-        "CRWV",
-        "GOOG",
-        "HOOD",
-        "KTOS",
-        "META",
-        "NET",
-        "NTLA",
-        "NTRA",
-        "NVDA",
-        "PACB",
-        "PLTR",
-        "RKLB",
-        "RXRX",
-        "SHOP",
-        "SOFI",
-        "SPCX",
-        "TEM",
-        "TSLA",
-        "TSM",
-        "TWST",
-        "TXG",
-        "VCYT",
-        "WGS",
-        "XE",
-        "XYZ"
-      ],
-      "ratio_pct": 0.27
-    },
-    "ARKQ": {
-      "changed": 36,
-      "direction": "SELL",
-      "etf": "ARKQ",
-      "exceptions": [
-        {
-          "delta_shares": -380624.0,
-          "direction": "SELL",
-          "multiple": 36.94,
-          "ratio_pct": -12.27,
-          "ticker": "LUNR"
-        },
-        {
-          "delta_shares": 54359.0,
-          "direction": "BUY",
-          "multiple": 12.91,
-          "ratio_pct": 4.29,
-          "ticker": "RKLB"
-        }
-      ],
-      "label": "ARKQ 全组合约 -0.33% 等比例减仓（34/36 只变动持仓同幅）",
-      "matched": 34,
-      "matched_tickers": [
-        "ACHR",
-        "AMD",
-        "AMZN",
-        "ANT",
-        "AUR",
-        "AVAV",
-        "AVGO",
-        "BIDU",
-        "BWXT",
-        "CAT",
-        "CCJ",
-        "DASH",
-        "DE",
-        "ESLT",
-        "GOOG",
-        "ISRG",
-        "JOBY",
-        "KDK",
-        "KMTUY",
-        "KTOS",
-        "LHX",
-        "NVDA",
-        "OKLO",
-        "PLTR",
-        "PONY",
-        "SNPS",
-        "SPCX",
-        "SYM UQ",
-        "TER",
-        "TRMB",
-        "TSLA",
-        "TSM",
-        "WRD",
-        "XE"
-      ],
-      "ratio_pct": -0.33
-    }
-  },
+  "etf_rebalance": {},
   "generated_day": "2027-01-01",
   "groups": {
     "core": {
@@ -303,7 +142,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.88,
@@ -327,7 +166,7 @@
       "volume_ratio": 0.68
     },
     "AMD": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 1.88,
@@ -351,7 +190,7 @@
       "volume_ratio": 0.55
     },
     "AMZN": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 2.88,
@@ -375,7 +214,7 @@
       "volume_ratio": 0.66
     },
     "AVGO": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 13.66,
@@ -399,7 +238,7 @@
       "volume_ratio": 0.5
     },
     "GOOGL": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.56,
@@ -423,7 +262,7 @@
       "volume_ratio": 0.67
     },
     "META": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 8.79,
@@ -447,7 +286,7 @@
       "volume_ratio": 0.87
     },
     "MSFT": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -4.04,
@@ -471,7 +310,7 @@
       "volume_ratio": 0.59
     },
     "MU": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.49,
@@ -495,7 +334,7 @@
       "volume_ratio": 0.68
     },
     "NVDA": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -11.12,
@@ -519,7 +358,7 @@
       "volume_ratio": 0.62
     },
     "QQQ": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -0.56,
@@ -543,7 +382,7 @@
       "volume_ratio": 0.71
     },
     "SMH": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.35,
@@ -567,7 +406,7 @@
       "volume_ratio": 0.75
     },
     "TSLA": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.15,
@@ -591,7 +430,7 @@
       "volume_ratio": 0.62
     },
     "TSM": {
-      "age_minutes": 680.8,
+      "age_minutes": 970.3,
       "as_of": "2027-01-01 05:04 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.5,
@@ -615,7 +454,7 @@
       "volume_ratio": 0.59
     },
     "VOO": {
-      "age_minutes": 685.5,
+      "age_minutes": 974.9,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -2.08,
@@ -697,5 +536,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2027-01-01 16:25 CST"
+  "updated_at": "2027-01-01 21:14 CST"
 }
