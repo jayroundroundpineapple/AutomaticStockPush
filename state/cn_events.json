@@ -10835,6 +10835,122 @@
       "supersedes": 0
     }
   ],
+  "1476d96890a78a21fbf584c0": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "b8974deb7972fa389be0ab31",
+      "signal": {
+        "action_label": "北向席位净卖出",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_day",
+        "company": "网宿科技",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 290652487.79,
+              "kind": "northbound",
+              "net_cny": -70083800.28,
+              "seat": "深股通专用",
+              "sell_cny": 360736288.07
+            },
+            {
+              "buy_cny": 136549478.0,
+              "kind": "broker",
+              "net_cny": 136177139.0,
+              "seat": "华鑫证券有限责任公司上海金山证券营业部",
+              "sell_cny": 372339.0
+            },
+            {
+              "buy_cny": 130435305.52,
+              "kind": "inst",
+              "net_cny": 68755000.52,
+              "seat": "机构专用",
+              "sell_cny": 61680305.0
+            },
+            {
+              "buy_cny": 110170819.29,
+              "kind": "inst",
+              "net_cny": 29242899.22,
+              "seat": "机构专用",
+              "sell_cny": 80927920.07
+            },
+            {
+              "buy_cny": 105693411.0,
+              "kind": "broker",
+              "net_cny": 105340130.0,
+              "seat": "开源证券股份有限公司西安西大街证券营业部",
+              "sell_cny": 353281.0
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": -70083800.28,
+          "period_kind": "day",
+          "reason": "日涨幅达到15%的前5只证券",
+          "seat_mix": "机构专席主导",
+          "sell_top5": [
+            {
+              "buy_cny": 290652487.79,
+              "kind": "northbound",
+              "net_cny": -70083800.28,
+              "seat": "深股通专用",
+              "sell_cny": 360736288.07
+            },
+            {
+              "buy_cny": 2131.0,
+              "kind": "broker",
+              "net_cny": -139593556.63,
+              "seat": "国泰海通证券股份有限公司兰州东岗东路证券营业部",
+              "sell_cny": 139595687.63
+            },
+            {
+              "buy_cny": 94791099.86,
+              "kind": "inst",
+              "net_cny": -3508689.26,
+              "seat": "机构专用",
+              "sell_cny": 98299789.12
+            },
+            {
+              "buy_cny": 110170819.29,
+              "kind": "inst",
+              "net_cny": 29242899.22,
+              "seat": "机构专用",
+              "sell_cny": 80927920.07
+            },
+            {
+              "buy_cny": 35345227.78,
+              "kind": "inst",
+              "net_cny": -35696217.61,
+              "seat": "机构专用",
+              "sell_cny": 71041445.39
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,300017.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:300017:2026-12-31:日涨幅达到15%的前5只证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构专席主导。买方前五合计 7.74 亿元，卖方前五合计 7.51 亿元（买前三：深股通专用净卖7,008 万元；华鑫证券有限责任公司上海净买1.36 亿元；机构专用净买6,876 万元）。上榜日涨跌 +19.99%。上榜原因：日涨幅达到15%的前5只证券。",
+        "ticker": "300017",
+        "value_usd": 70083800.28
+      },
+      "supersedes": 0
+    }
+  ],
   "14af5601d02292694a8430ba": [
     {
       "daily": "cn:daily:2026-12-22",
@@ -18904,6 +19020,122 @@
         "summary": "平高电气:河南平高电气股份有限公司中标公告",
         "ticker": "600312",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "24b13749c6f4a6f4525b5fd9": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "6dddeaa1c9396b0de2be95b3",
+      "signal": {
+        "action_label": "北向席位净卖出",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_period",
+        "company": "科达利",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 363600710.61,
+              "kind": "northbound",
+              "net_cny": -126449304.99,
+              "seat": "深股通专用",
+              "sell_cny": 490050015.6
+            },
+            {
+              "buy_cny": 186414338.46,
+              "kind": "inst",
+              "net_cny": 7197582.21,
+              "seat": "机构专用",
+              "sell_cny": 179216756.25
+            },
+            {
+              "buy_cny": 138330330.5,
+              "kind": "inst",
+              "net_cny": 5060489.9,
+              "seat": "机构专用",
+              "sell_cny": 133269840.6
+            },
+            {
+              "buy_cny": 113378583.47,
+              "kind": "inst",
+              "net_cny": 14318479.47,
+              "seat": "机构专用",
+              "sell_cny": 99060104.0
+            },
+            {
+              "buy_cny": 94967301.9,
+              "kind": "inst",
+              "net_cny": 94967301.9,
+              "seat": "机构专用",
+              "sell_cny": 0.0
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": -126449304.99,
+          "period_kind": "multi_day",
+          "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+          "seat_mix": "机构专席主导",
+          "sell_top5": [
+            {
+              "buy_cny": 363600710.61,
+              "kind": "northbound",
+              "net_cny": -126449304.99,
+              "seat": "深股通专用",
+              "sell_cny": 490050015.6
+            },
+            {
+              "buy_cny": 186414338.46,
+              "kind": "inst",
+              "net_cny": 7197582.21,
+              "seat": "机构专用",
+              "sell_cny": 179216756.25
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "inst",
+              "net_cny": -147811830.0,
+              "seat": "机构专用",
+              "sell_cny": 147811830.0
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "inst",
+              "net_cny": -137131973.6,
+              "seat": "机构专用",
+              "sell_cny": 137131973.6
+            },
+            {
+              "buy_cny": 138330330.5,
+              "kind": "inst",
+              "net_cny": 5060489.9,
+              "seat": "机构专用",
+              "sell_cny": 133269840.6
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,002850.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:002850:2026-12-31:连续三个交易日内，涨幅偏离值累计达到20%的证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构专席主导。买方前五合计 8.97 亿元，卖方前五合计 10.87 亿元（买前三：深股通专用净卖1.26 亿元；机构专用净买720 万元；机构专用净买506 万元）。上榜日涨跌 +8.75%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
+        "ticker": "002850",
+        "value_usd": 126449304.99
       },
       "supersedes": 0
     }
@@ -44603,6 +44835,122 @@
       "supersedes": 0
     }
   ],
+  "5193669df4834e0f9bac5a48": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "cc29891f431f14d801aba1b0",
+      "signal": {
+        "action_label": "北向席位净卖出",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_period",
+        "company": "锐捷网络",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 524663858.8,
+              "kind": "northbound",
+              "net_cny": -31799963.02,
+              "seat": "深股通专用",
+              "sell_cny": 556463821.82
+            },
+            {
+              "buy_cny": 298411958.07,
+              "kind": "inst",
+              "net_cny": 105079449.82,
+              "seat": "机构专用",
+              "sell_cny": 193332508.25
+            },
+            {
+              "buy_cny": 180992363.69,
+              "kind": "inst",
+              "net_cny": 765187.41,
+              "seat": "机构专用",
+              "sell_cny": 180227176.28
+            },
+            {
+              "buy_cny": 170553352.4,
+              "kind": "inst",
+              "net_cny": 43009898.18,
+              "seat": "机构专用",
+              "sell_cny": 127543454.22
+            },
+            {
+              "buy_cny": 151856026.6,
+              "kind": "inst",
+              "net_cny": 36384638.8,
+              "seat": "机构专用",
+              "sell_cny": 115471387.8
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": -31799963.02,
+          "period_kind": "multi_day",
+          "reason": "连续三个交易日内，涨幅偏离值累计达到30%的证券",
+          "seat_mix": "机构专席主导",
+          "sell_top5": [
+            {
+              "buy_cny": 524663858.8,
+              "kind": "northbound",
+              "net_cny": -31799963.02,
+              "seat": "深股通专用",
+              "sell_cny": 556463821.82
+            },
+            {
+              "buy_cny": 298411958.07,
+              "kind": "inst",
+              "net_cny": 105079449.82,
+              "seat": "机构专用",
+              "sell_cny": 193332508.25
+            },
+            {
+              "buy_cny": 180992363.69,
+              "kind": "inst",
+              "net_cny": 765187.41,
+              "seat": "机构专用",
+              "sell_cny": 180227176.28
+            },
+            {
+              "buy_cny": 170553352.4,
+              "kind": "inst",
+              "net_cny": 43009898.18,
+              "seat": "机构专用",
+              "sell_cny": 127543454.22
+            },
+            {
+              "buy_cny": 151856026.6,
+              "kind": "inst",
+              "net_cny": 36384638.8,
+              "seat": "机构专用",
+              "sell_cny": 115471387.8
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,301165.html",
+        "signal_type": "RISK",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:301165:2026-12-31:连续三个交易日内，涨幅偏离值累计达到30%的证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构专席主导。买方前五合计 13.26 亿元，卖方前五合计 11.73 亿元（买前三：深股通专用净卖3,180 万元；机构专用净买1.05 亿元；机构专用净买77 万元）。上榜日涨跌 +14.90%。上榜原因：连续三个交易日内，涨幅偏离值累计达到30%的证券。",
+        "ticker": "301165",
+        "value_usd": 31799963.02
+      },
+      "supersedes": 0
+    }
+  ],
   "51937cd3ad97ef6a376bbb5d": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -53947,6 +54295,122 @@
       "supersedes": 0
     }
   ],
+  "6352b22c633a1bf4cb61ef25": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "92f009598c018a9ae0a75e39",
+      "signal": {
+        "action_label": "北向席位净买入",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_day",
+        "company": "洛阳钼业",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 724339087.28,
+              "kind": "northbound",
+              "net_cny": 724339087.28,
+              "seat": "沪股通专用",
+              "sell_cny": 0.0
+            },
+            {
+              "buy_cny": 216669224.35,
+              "kind": "inst",
+              "net_cny": 216669224.35,
+              "seat": "机构专用",
+              "sell_cny": 0.0
+            },
+            {
+              "buy_cny": 147198831.02,
+              "kind": "broker",
+              "net_cny": 147198831.02,
+              "seat": "东莞证券股份有限公司苏州聚茂街证券营业部",
+              "sell_cny": 0.0
+            },
+            {
+              "buy_cny": 110223066.0,
+              "kind": "inst",
+              "net_cny": 110223066.0,
+              "seat": "机构专用",
+              "sell_cny": 0.0
+            },
+            {
+              "buy_cny": 110077989.0,
+              "kind": "inst",
+              "net_cny": 110077989.0,
+              "seat": "机构专用",
+              "sell_cny": 0.0
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": 134225769.27999997,
+          "period_kind": "day",
+          "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+          "seat_mix": "机构+北向共振买",
+          "sell_top5": [
+            {
+              "buy_cny": 0.0,
+              "kind": "northbound",
+              "net_cny": -590113318.0,
+              "seat": "沪股通专用",
+              "sell_cny": 590113318.0
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "inst",
+              "net_cny": -158117709.2,
+              "seat": "机构专用",
+              "sell_cny": 158117709.2
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "broker",
+              "net_cny": -101854486.28,
+              "seat": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+              "sell_cny": 101854486.28
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "inst",
+              "net_cny": -83619987.98,
+              "seat": "机构专用",
+              "sell_cny": 83619987.98
+            },
+            {
+              "buy_cny": 0.0,
+              "kind": "broker",
+              "net_cny": -79576729.95,
+              "seat": "中信证券股份有限公司上海分公司",
+              "sell_cny": 79576729.95
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,603993.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:603993:2026-12-31:有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构+北向共振买。买方前五合计 13.09 亿元，卖方前五合计 10.13 亿元（买前三：沪股通专用净买7.24 亿元；机构专用净买2.17 亿元；东莞证券股份有限公司苏州净买1.47 亿元）。上榜日涨跌 +10.03%。上榜原因：有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券。",
+        "ticker": "603993",
+        "value_usd": 134225769.27999997
+      },
+      "supersedes": 0
+    }
+  ],
   "63764126b692a148917636d4": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -58070,6 +58534,122 @@
         "summary": "华远控股:华远控股详式权益变动报告书(北京金融街资本运营集团有限公司)",
         "ticker": "600743",
         "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "6aa1b7d7cfb93cfc6d76a31a": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "9526a930fad65b847add825a",
+      "signal": {
+        "action_label": "北向席位净买入",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_period",
+        "company": "紫光股份",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 1276477950.31,
+              "kind": "northbound",
+              "net_cny": 523159732.54,
+              "seat": "深股通专用",
+              "sell_cny": 753318217.77
+            },
+            {
+              "buy_cny": 365826437.88,
+              "kind": "inst",
+              "net_cny": 212571927.09,
+              "seat": "机构专用",
+              "sell_cny": 153254510.79
+            },
+            {
+              "buy_cny": 225605231.59,
+              "kind": "inst",
+              "net_cny": 32960999.24,
+              "seat": "机构专用",
+              "sell_cny": 192644232.35
+            },
+            {
+              "buy_cny": 222085915.71,
+              "kind": "inst",
+              "net_cny": 67240672.95,
+              "seat": "机构专用",
+              "sell_cny": 154845242.76
+            },
+            {
+              "buy_cny": 209504211.0,
+              "kind": "broker",
+              "net_cny": 137397371.26,
+              "seat": "开源证券股份有限公司西安西大街证券营业部",
+              "sell_cny": 72106839.74
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": 523159732.54,
+          "period_kind": "multi_day",
+          "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+          "seat_mix": "机构+北向共振买",
+          "sell_top5": [
+            {
+              "buy_cny": 1276477950.31,
+              "kind": "northbound",
+              "net_cny": 523159732.54,
+              "seat": "深股通专用",
+              "sell_cny": 753318217.77
+            },
+            {
+              "buy_cny": 225605231.59,
+              "kind": "inst",
+              "net_cny": 32960999.24,
+              "seat": "机构专用",
+              "sell_cny": 192644232.35
+            },
+            {
+              "buy_cny": 222085915.71,
+              "kind": "inst",
+              "net_cny": 67240672.95,
+              "seat": "机构专用",
+              "sell_cny": 154845242.76
+            },
+            {
+              "buy_cny": 365826437.88,
+              "kind": "inst",
+              "net_cny": 212571927.09,
+              "seat": "机构专用",
+              "sell_cny": 153254510.79
+            },
+            {
+              "buy_cny": 182529494.01,
+              "kind": "broker",
+              "net_cny": 55214167.45,
+              "seat": "中国国际金融股份有限公司上海分公司",
+              "sell_cny": 127315326.56
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,000938.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:000938:2026-12-31:连续三个交易日内，涨幅偏离值累计达到20%的证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构+北向共振买。买方前五合计 22.99 亿元，卖方前五合计 13.81 亿元（买前三：深股通专用净买5.23 亿元；机构专用净买2.13 亿元；机构专用净买3,296 万元）。上榜日涨跌 +10.02%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
+        "ticker": "000938",
+        "value_usd": 523159732.54
       },
       "supersedes": 0
     }
@@ -62641,6 +63221,50 @@
       "supersedes": 0
     }
   ],
+  "731374d47c23f1b3f694a539": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "81d84e38c7de902ebed22931",
+      "signal": {
+        "action_label": "董监高减持",
+        "actor": "张超（董事/本人）",
+        "actor_tier": "cn_exec_sell",
+        "company": "青矩技术",
+        "delta_pct": -0.3759,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "avg_price": 9.37,
+          "direction": "减持",
+          "est_value_cny": 6559000.0,
+          "position": "董事",
+          "reason": "大宗交易",
+          "shares": 700000.0,
+          "stage": "reported_change"
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-31",
+        "score": 80,
+        "sec_url": "https://data.eastmoney.com/gdggcg/gddetail/920208.html",
+        "signal_type": "RISK",
+        "source": "CN_EXEC_HOLDER",
+        "source_id": "exec:920208:2026-12-31:张超:减持:大宗交易",
+        "source_label": "董监高增减持",
+        "summary": "大宗交易减持 700,000 股，均价 ¥9.37，成交额 656 万元，占总股本 0.38%，变动后持 6,655,555 股",
+        "ticker": "920208",
+        "value_usd": 6559000.0
+      },
+      "supersedes": 0
+    }
+  ],
   "7313d9d3221b42b5763df720": [
     {
       "daily": "cn:daily:2026-12-11",
@@ -67165,6 +67789,50 @@
         "summary": "二级市场买卖增持 20,000 股，均价 ¥35.08，成交额 70 万元，占总股本 0.02%，变动后持 550,000 股",
         "ticker": "688607",
         "value_usd": 701500.0
+      },
+      "supersedes": 0
+    }
+  ],
+  "7a8f7a501056e44362ca9f50": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "cc0c2b923538b5be4807803d",
+      "signal": {
+        "action_label": "董监高增持",
+        "actor": "徐志刚（董事/本人）",
+        "actor_tier": "cn_exec_buy",
+        "company": "瑞华技术",
+        "delta_pct": 0.1159,
+        "event_date": "2026-12-30",
+        "evidence": {
+          "avg_price": 9.12,
+          "direction": "增持",
+          "est_value_cny": 994463.04,
+          "position": "董事",
+          "reason": "竞价交易",
+          "shares": 109042.0,
+          "stage": "reported_change"
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-30",
+        "score": 85,
+        "sec_url": "https://data.eastmoney.com/gdggcg/gddetail/920099.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_EXEC_HOLDER",
+        "source_id": "exec:920099:2026-12-30:徐志刚:增持:竞价交易",
+        "source_label": "董监高增减持",
+        "summary": "竞价交易增持 109,042 股，均价 ¥9.12，成交额 99 万元，占总股本 0.12%，变动后持 40,340,072 股",
+        "ticker": "920099",
+        "value_usd": 994463.04
       },
       "supersedes": 0
     }
@@ -93111,6 +93779,122 @@
       "supersedes": 0
     }
   ],
+  "b0668282762e345477309642": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "96fdc673a2fe807b610fe0af",
+      "signal": {
+        "action_label": "北向席位净买入",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_day",
+        "company": "同有科技",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 119623121.76,
+              "kind": "northbound",
+              "net_cny": 62145902.37,
+              "seat": "深股通专用",
+              "sell_cny": 57477219.39
+            },
+            {
+              "buy_cny": 81470501.78,
+              "kind": "inst",
+              "net_cny": 54153075.96,
+              "seat": "机构专用",
+              "sell_cny": 27317425.82
+            },
+            {
+              "buy_cny": 39168769.4,
+              "kind": "inst",
+              "net_cny": 17735159.54,
+              "seat": "机构专用",
+              "sell_cny": 21433609.86
+            },
+            {
+              "buy_cny": 32880701.52,
+              "kind": "inst",
+              "net_cny": 306231.52,
+              "seat": "机构专用",
+              "sell_cny": 32574470.0
+            },
+            {
+              "buy_cny": 31106274.0,
+              "kind": "broker",
+              "net_cny": 29242818.85,
+              "seat": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+              "sell_cny": 1863455.15
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": 62145902.37,
+          "period_kind": "day",
+          "reason": "日涨幅达到15%的前5只证券",
+          "seat_mix": "机构+北向共振买",
+          "sell_top5": [
+            {
+              "buy_cny": 119623121.76,
+              "kind": "northbound",
+              "net_cny": 62145902.37,
+              "seat": "深股通专用",
+              "sell_cny": 57477219.39
+            },
+            {
+              "buy_cny": 32880701.52,
+              "kind": "inst",
+              "net_cny": 306231.52,
+              "seat": "机构专用",
+              "sell_cny": 32574470.0
+            },
+            {
+              "buy_cny": 81470501.78,
+              "kind": "inst",
+              "net_cny": 54153075.96,
+              "seat": "机构专用",
+              "sell_cny": 27317425.82
+            },
+            {
+              "buy_cny": 133306.0,
+              "kind": "broker",
+              "net_cny": -21988424.0,
+              "seat": "广发证券股份有限公司佛山季华路证券营业部",
+              "sell_cny": 22121730.0
+            },
+            {
+              "buy_cny": 39168769.4,
+              "kind": "inst",
+              "net_cny": 17735159.54,
+              "seat": "机构专用",
+              "sell_cny": 21433609.86
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,300302.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:300302:2026-12-31:日涨幅达到15%的前5只证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构+北向共振买。买方前五合计 3.04 亿元，卖方前五合计 1.61 亿元（买前三：深股通专用净买6,215 万元；机构专用净买5,415 万元；机构专用净买1,774 万元）。上榜日涨跌 +19.98%。上榜原因：日涨幅达到15%的前5只证券。",
+        "ticker": "300302",
+        "value_usd": 62145902.37
+      },
+      "supersedes": 0
+    }
+  ],
   "b06f7a620a0843fad4006ab9": [
     {
       "daily": "cn:daily:2026-12-29",
@@ -98934,6 +99718,50 @@
       "supersedes": 0
     }
   ],
+  "be03c1bc75851475e2cb7923": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "risk_signals"
+      ],
+      "revision": "42f0d1999c607407d6a01802",
+      "signal": {
+        "action_label": "董监高减持",
+        "actor": "张超（董事/本人）",
+        "actor_tier": "cn_exec_sell",
+        "company": "青矩技术",
+        "delta_pct": -0.3222,
+        "event_date": "2026-12-30",
+        "evidence": {
+          "avg_price": 9.3,
+          "direction": "减持",
+          "est_value_cny": 5580000.0,
+          "position": "董事",
+          "reason": "大宗交易",
+          "shares": 600000.0,
+          "stage": "reported_change"
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-30",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "2026-12-30",
+        "score": 80,
+        "sec_url": "https://data.eastmoney.com/gdggcg/gddetail/920208.html",
+        "signal_type": "RISK",
+        "source": "CN_EXEC_HOLDER",
+        "source_id": "exec:920208:2026-12-30:张超:减持:大宗交易",
+        "source_label": "董监高增减持",
+        "summary": "大宗交易减持 600,000 股，均价 ¥9.30，成交额 558 万元，占总股本 0.32%，变动后持 7,438,055 股",
+        "ticker": "920208",
+        "value_usd": 5580000.0
+      },
+      "supersedes": 0
+    }
+  ],
   "be59b1f7a3918596b2929801": [
     {
       "daily": "",
@@ -102441,6 +103269,122 @@
         "summary": "机构+北向共振买。买方前五合计 7.40 亿元，卖方前五合计 6.71 亿元（买前三：深股通专用净卖8,593 万元；深股通专用净买1.16 亿元；国泰海通证券股份有限公司净买1.08 亿元）。上榜日涨跌 +10.04%。上榜原因：连续三个交易日内，涨幅偏离值累计达到20%的证券。",
         "ticker": "002642",
         "value_usd": 30396118.64
+      },
+      "supersedes": 0
+    }
+  ],
+  "c5f0d58e25faf8e978b60523": [
+    {
+      "daily": "cn:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-01T17:39:14+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "a91398522e3c0e6c9eaf9f4a",
+      "signal": {
+        "action_label": "北向席位净买入",
+        "actor": "沪/深股通专用（北向席位）",
+        "actor_tier": "cn_lhb_day",
+        "company": "紫光股份",
+        "delta_pct": 0.0,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "buy_top5": [
+            {
+              "buy_cny": 244063968.84,
+              "kind": "northbound",
+              "net_cny": 101069258.97,
+              "seat": "深股通专用",
+              "sell_cny": 142994709.87
+            },
+            {
+              "buy_cny": 157409484.25,
+              "kind": "inst",
+              "net_cny": 98018297.21,
+              "seat": "机构专用",
+              "sell_cny": 59391187.04
+            },
+            {
+              "buy_cny": 138675125.0,
+              "kind": "broker",
+              "net_cny": 138619579.0,
+              "seat": "开源证券股份有限公司西安西大街证券营业部",
+              "sell_cny": 55546.0
+            },
+            {
+              "buy_cny": 131763255.22,
+              "kind": "inst",
+              "net_cny": 131763255.22,
+              "seat": "机构专用",
+              "sell_cny": 0.0
+            },
+            {
+              "buy_cny": 112199850.0,
+              "kind": "broker",
+              "net_cny": 112177530.0,
+              "seat": "开源证券股份有限公司西安高新成章路证券营业部",
+              "sell_cny": 22320.0
+            }
+          ],
+          "lhasa_buy_cny": 0,
+          "northbound_net_cny": 101069258.97,
+          "period_kind": "day",
+          "reason": "日涨幅偏离值达到7%的前5只证券",
+          "seat_mix": "机构+北向共振买",
+          "sell_top5": [
+            {
+              "buy_cny": 244063968.84,
+              "kind": "northbound",
+              "net_cny": 101069258.97,
+              "seat": "深股通专用",
+              "sell_cny": 142994709.87
+            },
+            {
+              "buy_cny": 157409484.25,
+              "kind": "inst",
+              "net_cny": 98018297.21,
+              "seat": "机构专用",
+              "sell_cny": 59391187.04
+            },
+            {
+              "buy_cny": 52800207.5,
+              "kind": "broker",
+              "net_cny": 2329086.79,
+              "seat": "中国国际金融股份有限公司上海分公司",
+              "sell_cny": 50471120.71
+            },
+            {
+              "buy_cny": 51245037.0,
+              "kind": "inst",
+              "net_cny": 2120721.9,
+              "seat": "机构专用",
+              "sell_cny": 49124315.1
+            },
+            {
+              "buy_cny": 54709113.0,
+              "kind": "inst",
+              "net_cny": 13659944.0,
+              "seat": "机构专用",
+              "sell_cny": 41049169.0
+            }
+          ]
+        },
+        "filing_at": "",
+        "filing_date": "",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://data.eastmoney.com/stock/lhb,2026-12-31,000938.html",
+        "signal_type": "OPPORTUNITY",
+        "source": "CN_LHB",
+        "source_id": "lhb_seat:000938:2026-12-31:日涨幅偏离值达到7%的前5只证券",
+        "source_label": "龙虎榜前五席位",
+        "summary": "机构+北向共振买。买方前五合计 7.84 亿元，卖方前五合计 3.43 亿元（买前三：深股通专用净买1.01 亿元；机构专用净买9,802 万元；开源证券股份有限公司西安净买1.39 亿元）。上榜日涨跌 +10.02%。上榜原因：日涨幅偏离值达到7%的前5只证券。",
+        "ticker": "000938",
+        "value_usd": 101069258.97
       },
       "supersedes": 0
     }
