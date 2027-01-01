@@ -1,21 +1,8 @@
 {
-  "alerts_today": [
-    {
-      "action": "ARK 等比例调仓 · 增持 ANT",
-      "company": "Anthropic · AI大模型",
-      "day": "2027-01-01",
-      "direction": "UP",
-      "kind": "ant_ark",
-      "score": 86,
-      "summary": "ARK 持仓快照 2026-12-30 至 2026-12-31：合计**增持 +4,260 股**（按快照价格估算约 **$653,356**，单只 ARK ETF 大额变动，触发 ANT 监控阈值）；但属 ARKK 全组合约 +0.27% 等比例加仓的一部分，非针对单只标的的定向信号",
-      "ticker": "ANT",
-      "time": "2027-01-01 16:25 CST",
-      "url": "https://arkfunds.io/"
-    }
-  ],
+  "alerts_today": [],
   "ant": {
     "carried_forward": true,
-    "carried_from": "2027-01-01 16:25 CST",
+    "carried_from": "2027-01-01 21:14 CST",
     "changes": [
       {
         "delta_shares": 4260.0,
@@ -100,7 +87,7 @@
   ],
   "enabled": true,
   "etf_rebalance": {},
-  "generated_day": "2027-01-01",
+  "generated_day": "2027-01-02",
   "groups": {
     "core": {
       "drawdown_levels": [
@@ -142,7 +129,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.88,
@@ -166,7 +153,7 @@
       "volume_ratio": 0.68
     },
     "AMD": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 1.88,
@@ -190,7 +177,7 @@
       "volume_ratio": 0.55
     },
     "AMZN": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 2.88,
@@ -214,7 +201,7 @@
       "volume_ratio": 0.66
     },
     "AVGO": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 13.66,
@@ -238,7 +225,7 @@
       "volume_ratio": 0.5
     },
     "GOOGL": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.56,
@@ -262,7 +249,7 @@
       "volume_ratio": 0.67
     },
     "META": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 8.79,
@@ -286,7 +273,7 @@
       "volume_ratio": 0.87
     },
     "MSFT": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -4.04,
@@ -310,7 +297,7 @@
       "volume_ratio": 0.59
     },
     "MU": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.49,
@@ -334,7 +321,7 @@
       "volume_ratio": 0.68
     },
     "NVDA": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -11.12,
@@ -358,7 +345,7 @@
       "volume_ratio": 0.62
     },
     "QQQ": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -0.56,
@@ -382,7 +369,7 @@
       "volume_ratio": 0.71
     },
     "SMH": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.35,
@@ -406,7 +393,7 @@
       "volume_ratio": 0.75
     },
     "TSLA": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.15,
@@ -430,7 +417,7 @@
       "volume_ratio": 0.62
     },
     "TSM": {
-      "age_minutes": 970.3,
+      "age_minutes": 1417.3,
       "as_of": "2027-01-01 05:04 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.5,
@@ -454,7 +441,7 @@
       "volume_ratio": 0.59
     },
     "VOO": {
-      "age_minutes": 974.9,
+      "age_minutes": 1422.0,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -2.08,
@@ -536,5 +523,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2027-01-01 21:14 CST"
+  "updated_at": "2027-01-02 04:41 CST"
 }
