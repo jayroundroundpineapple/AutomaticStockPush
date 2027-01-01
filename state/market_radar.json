@@ -2,7 +2,7 @@
   "alerts_today": [],
   "ant": {
     "carried_forward": true,
-    "carried_from": "2027-01-01 04:27 CST",
+    "carried_from": "2027-01-01 09:33 CST",
     "changes": [
       {
         "delta_shares": -7070.0,
@@ -130,7 +130,7 @@
   "session": "closed",
   "symbols": {
     "AAPL": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.88,
@@ -154,7 +154,7 @@
       "volume_ratio": 0.68
     },
     "AMD": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 1.88,
@@ -178,7 +178,7 @@
       "volume_ratio": 0.55
     },
     "AMZN": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 2.88,
@@ -202,7 +202,7 @@
       "volume_ratio": 0.66
     },
     "AVGO": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 13.66,
@@ -226,7 +226,7 @@
       "volume_ratio": 0.5
     },
     "GOOGL": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -3.56,
@@ -250,7 +250,7 @@
       "volume_ratio": 0.67
     },
     "META": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": 8.79,
@@ -274,7 +274,7 @@
       "volume_ratio": 0.87
     },
     "MSFT": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -4.04,
@@ -298,7 +298,7 @@
       "volume_ratio": 0.59
     },
     "MU": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.49,
@@ -322,7 +322,7 @@
       "volume_ratio": 0.68
     },
     "NVDA": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -11.12,
@@ -346,7 +346,7 @@
       "volume_ratio": 0.62
     },
     "QQQ": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -0.56,
@@ -370,7 +370,7 @@
       "volume_ratio": 0.71
     },
     "SMH": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -5.35,
@@ -394,7 +394,7 @@
       "volume_ratio": 0.75
     },
     "TSLA": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.15,
@@ -418,7 +418,7 @@
       "volume_ratio": 0.62
     },
     "TSM": {
-      "age_minutes": 269.1,
+      "age_minutes": 457.2,
       "as_of": "2027-01-01 05:04 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -8.5,
@@ -442,7 +442,7 @@
       "volume_ratio": 0.59
     },
     "VOO": {
-      "age_minutes": 273.8,
+      "age_minutes": 461.8,
       "as_of": "2027-01-01 05:00 CST",
       "as_of_cst_day": "2027-01-01",
       "change_20d_pct": -2.08,
@@ -524,5 +524,5 @@
       "name": "标普500 ETF"
     }
   },
-  "updated_at": "2027-01-01 09:33 CST"
+  "updated_at": "2027-01-01 12:41 CST"
 }

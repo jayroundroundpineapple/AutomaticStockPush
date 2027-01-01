@@ -38899,6 +38899,42 @@
       "supersedes": 0
     }
   ],
+  "e1e7f199b420128063a0ab14": [
+    {
+      "daily": "",
+      "day": "2027-01-01",
+      "fast": "",
+      "first_seen": "2027-01-01T04:42:12+00:00",
+      "groups": [
+        "opportunity_signals"
+      ],
+      "revision": "6203363a3af0b72e7d8e4d58",
+      "signal": {
+        "action_label": "大股东修订",
+        "actor": "HU SIGANG, FENG MINHUI",
+        "actor_tier": "holder_13g",
+        "company": "China Liberal Education Holdings Ltd",
+        "delta_pct": 9.7,
+        "event_date": "2026-12-31",
+        "evidence": {},
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": false,
+        "period_start": "",
+        "score": 60,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1775085/000216144826000002/0002161448-26-000002-index.htm",
+        "signal_type": "OPPORTUNITY",
+        "source": "SC13G",
+        "source_id": "0002161448-26-000002",
+        "source_label": "SEC 13G 大股东",
+        "summary": "[`SCHEDULE 13G/A`] 持股 **9.70%**（`325,515` 股）",
+        "ticker": "China Libera",
+        "value_usd": 0.0
+      },
+      "supersedes": 0
+    }
+  ],
   "e22d5b146d8d3dea10549972": [
     {
       "daily": "us:daily:2026-12-10",
