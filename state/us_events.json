@@ -41339,6 +41339,67 @@
         "value_usd": 0.0
       },
       "supersedes": 0
+    },
+    {
+      "daily": "us:daily:2027-01-02",
+      "day": "2027-01-02",
+      "fast": "",
+      "first_seen": "2027-01-02T07:47:00+00:00",
+      "groups": [
+        "watchlist_signals",
+        "risk_signals"
+      ],
+      "revision": "914091229046dc782eeb4434",
+      "signal": {
+        "action_label": "5日下跌 -11.80%",
+        "actor": "行情阈值雷达（腾讯美股行情）",
+        "actor_tier": "market_radar",
+        "company": "美光科技",
+        "delta_pct": -11.8,
+        "event_date": "2026-12-31",
+        "evidence": {
+          "kind": "5d",
+          "metrics": {
+            "age_minutes": 2086.4,
+            "as_of": "2027-01-01 05:00 CST",
+            "as_of_cst_day": "2027-01-01",
+            "change_20d_pct": -5.49,
+            "change_5d_pct": -11.8,
+            "change_pct": -2.61,
+            "coverage": "ok",
+            "currency": "USD",
+            "drawdown_pct": -45.81,
+            "high_52w": 1255.0,
+            "ma20": 746.5,
+            "ma200": 815.55,
+            "ma50": 760.76,
+            "prev_close": 698.22,
+            "price": 680.03,
+            "provider": "腾讯美股行情",
+            "quote_day": "2026-12-31",
+            "rsi14": 41.5,
+            "source_at": "2027-01-01T05:00:01+08:00",
+            "symbol": "MU",
+            "url": "https://finance.yahoo.com/quote/MU",
+            "volume_ratio": 0.68
+          }
+        },
+        "filing_at": "",
+        "filing_date": "2026-12-31",
+        "filing_time_kind": "acceptance",
+        "is_watchlist": true,
+        "period_start": "",
+        "score": 86,
+        "sec_url": "https://finance.yahoo.com/quote/MU",
+        "signal_type": "RISK",
+        "source": "MARKET_RADAR",
+        "source_id": "radar:us:MU:2026-12-31:5d:DOWN",
+        "source_label": "阈值监控 · 5日涨跌",
+        "summary": "最新价 **$680.03**，近 5 个交易日累计 **`-11.80%`**，触发 ±10.0% 阈值；行情时间 2027-01-01 05:00 CST",
+        "ticker": "MU",
+        "value_usd": 0.0
+      },
+      "supersedes": 1
     }
   ],
   "ed89093761ba9fc3331e9dda": [

@@ -659,6 +659,18 @@
       "ticker": "ANT",
       "time": "2027-01-01 16:25 CST",
       "url": "https://arkfunds.io/"
+    },
+    {
+      "action": "5日下跌 -11.80%",
+      "company": "美光科技",
+      "day": "2026-12-31",
+      "direction": "DOWN",
+      "kind": "5d",
+      "score": 86,
+      "summary": "最新价 **$680.03**，近 5 个交易日累计 **`-11.80%`**，触发 ±10.0% 阈值；行情时间 2027-01-01 05:00 CST",
+      "ticker": "MU",
+      "time": "2027-01-02 15:46 CST",
+      "url": "https://finance.yahoo.com/quote/MU"
     }
   ],
   "drawdown": {
@@ -719,11 +731,11 @@
     }
   },
   "initialized": "2026-12-16",
-  "last_run": "2027-01-02 12:06 CST",
+  "last_run": "2027-01-02 15:46 CST",
   "notified": {
-    "day": "2027-01-01",
+    "day": "2026-12-31",
     "keys": [
-      "ANT:ark:BUY:2026-12-30:2026-12-31"
+      "MU:5d:DOWN"
     ]
   }
 }
